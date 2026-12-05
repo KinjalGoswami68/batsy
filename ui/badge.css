@@ -1,0 +1,222 @@
+/* Lives inside batsy's shadow root: GitHub's CSS can't reach in and ours
+   can't leak out. CSS variables do cross the boundary, so every colour below is
+   one of GitHub's theme variables (verified in GitHub's CSS, Dec 2026), with the
+   older Primer name as a fallback. No hard-coded colours. */
+
+:host {
+  display: block;
+}
+
+/* One line, always 28px tall when collapsed, matching the space content.js
+   reserves before data arrives, so filling it in never moves the page. */
+.line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  font: 12px/20px var(--fontStack-system, -apple-system, 'Segoe UI', sans-serif);
+  color: var(--fgColor-muted, var(--color-fg-muted));
+}
+
+/* The bat image has no background. In light mode it sits on the icon's deep
+   violet square; in dark mode it stands alone, because that square blends into
+   GitHub's dark background. GitHub sets color-scheme per theme and it inherits
+   into this shadow root, so light-dark() follows GitHub's theme, not the OS.
+   This brand colour is allowed for the mark only (decided Dec 2026). */
+.mark {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background-color: #1b1533; /* browsers without light-dark() */
+  background-color: light-dark(#1b1533, transparent);
+}
+
+.retry {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--fgColor-accent, var(--color-accent-fg));
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.retry:focus-visible {
+  outline: 2px solid var(--focus-outlineColor, var(--color-accent-fg));
+  outline-offset: 1px;
+}
+
+.summary,
+.message {
+  box-sizing: border-box;
+  min-height: 28px;
+  padding: 3px 8px;
+  border: 1px solid var(--borderColor-default, var(--color-border-default));
+  border-radius: var(--borderRadius-medium, 6px);
+}
+
+.summary {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  cursor: pointer;
+}
+
+.summary:hover {
+  background: var(--bgColor-muted, var(--color-canvas-subtle));
+}
+
+.summary:focus-visible {
+  outline: 2px solid var(--focus-outlineColor, var(--color-accent-fg));
+  outline-offset: 1px;
+}
+
+.headline {
+  font-weight: 600;
+  color: var(--fgColor-default, var(--color-fg-default));
+}
+
+/* Dotted underline signals the hover explanation of "outside PRs". */
+.tip {
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+/* Each state has its own glyph as well as a colour (never colour alone). */
+.glyph {
+  display: inline-block;
+  width: 1em;
+  margin-right: 4px;
+  font-weight: 600;
+  text-align: center;
+}
+[data-state='open'] .glyph { color: var(--fgColor-success, var(--color-success-fg)); }
+[data-state='selective'] .glyph,
+[data-state='slow'] .glyph { color: var(--fgColor-attention, var(--color-attention-fg)); }
+[data-state='hard'] .glyph,
+[data-state='locked'] .glyph,
+[data-state='archived'] .glyph { color: var(--fgColor-danger, var(--color-danger-fg)); }
+[data-state='quiet'] .glyph,
+[data-state='notEnough'] .glyph { color: var(--fgColor-muted, var(--color-fg-muted)); }
+
+/* Issue pages: the issue line leads, in larger text. */
+.issue {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fgColor-default, var(--color-fg-default));
+}
+.issue a {
+  color: var(--fgColor-accent, var(--color-accent-fg));
+}
+.issue a:focus-visible {
+  outline: 2px solid var(--focus-outlineColor, var(--color-accent-fg));
+  outline-offset: 1px;
+}
+.issue .note {
+  font-weight: 400;
+}
+[data-level='1'] .glyph { color: var(--fgColor-muted, var(--color-fg-muted)); }
+[data-level='2'] .glyph,
+[data-level='3'] .glyph,
+[data-level='4'] .glyph,
+[data-level='5'] .glyph,
+[data-level='6'] .glyph { color: var(--fgColor-attention, var(--color-attention-fg)); }
+[data-level='7'] .glyph { color: var(--fgColor-success, var(--color-success-fg)); }
+/* The viewer's own open PR: news, not a warning. */
+[data-level='own'] .glyph { color: var(--fgColor-muted, var(--color-fg-muted)); }
+
+/* Issues list: link to GitHub's own filter for untaken issues. */
+.extra {
+  margin-left: 4px;
+  color: var(--fgColor-accent, var(--color-accent-fg));
+}
+.extra:focus-visible {
+  outline: 2px solid var(--focus-outlineColor, var(--color-accent-fg));
+  outline-offset: 1px;
+}
+
+/* The small ⓘ that opens the issue details panel. */
+.more {
+  margin: 0;
+  padding: 0 2px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--fgColor-muted, var(--color-fg-muted));
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.more:focus-visible {
+  outline: 2px solid var(--focus-outlineColor, var(--color-accent-fg));
+  outline-offset: 1px;
+}
+
+/* Issue pages: the issue line and the repo line under it share one box, so
+   they read as one unit. Its padding and border are counted in badge.js
+   (UNIT_EXTRA) for the reserved height. Inside it, the repo line drops its
+   own border. */
+.unit {
+  padding: 4px 8px;
+  border: 1px solid var(--borderColor-default, var(--color-border-default));
+  border-radius: var(--borderRadius-medium, 6px);
+}
+.unit .summary,
+.unit .message {
+  border: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* The repo verdict under the issue line: smaller and muted, indented to start
+   under the issue text rather than under the bat mark (16px mark + 8px gap). */
+.line.small {
+  padding-left: 24px;
+  font-size: 11px;
+}
+
+.panel {
+  margin: 6px 0 0;
+  padding: 8px 12px;
+  font: 13px/1.5 var(--fontStack-system, -apple-system, 'Segoe UI', sans-serif);
+  color: var(--fgColor-default, var(--color-fg-default));
+  background: var(--bgColor-muted, var(--color-canvas-subtle));
+  border: 1px solid var(--borderColor-default, var(--color-border-default));
+  border-radius: var(--borderRadius-medium, 6px);
+}
+.panel[hidden] {
+  display: none;
+}
+
+/* The "outside PRs" definition at the top of the panel. */
+.definition {
+  margin-bottom: 6px !important;
+  color: var(--fgColor-muted, var(--color-fg-muted));
+}
+
+/* Read by screen readers, invisible on screen (standard visually-hidden pattern). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.panel ul {
+  margin: 0 0 6px;
+  padding-left: 18px;
+}
+.panel p {
+  margin: 0;
+}
+.note {
+  margin-top: 6px !important;
+  font-size: 12px;
+  color: var(--fgColor-muted, var(--color-fg-muted));
+}

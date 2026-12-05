@@ -1,0 +1,20 @@
+{
+ "number": 72552,
+ "state": "open",
+ "assignees": [
+  {
+   "login": "user119"
+  }
+ ],
+ "labels": [
+  {
+   "name": "Bug"
+  },
+  {
+   "name": "Warnings"
+  },
+  {
+   "name": "Reduction Operations"
+  }
+ ]
+}

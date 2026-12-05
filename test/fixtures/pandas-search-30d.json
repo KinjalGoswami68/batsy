@@ -1,0 +1,2242 @@
+{
+ "fetched_at": "2026-12-03T16:02:33Z",
+ "total_count": 39461,
+ "incomplete_results": false,
+ "items": [
+  {
+   "number": 71852,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-02T19:37:30Z",
+   "closed_at": "2026-11-27T01:09:53Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user121",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Stale"
+    },
+    {
+     "name": "Needs Issue Assignment"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71850,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-02T17:27:51Z",
+   "closed_at": "2026-11-02T17:46:17Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user122",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "CI"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T17:46:17Z"
+   }
+  },
+  {
+   "number": 71848,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-02T16:35:13Z",
+   "closed_at": "2026-11-02T19:32:08Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pre-commit-ci[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "Code Style"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T19:32:08Z"
+   }
+  },
+  {
+   "number": 71845,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-02T14:47:39Z",
+   "closed_at": "2026-11-03T16:49:02Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user123",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-03T16:49:02Z"
+   }
+  },
+  {
+   "number": 71844,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-02T14:44:47Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user124",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71842,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-02T12:14:36Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user125",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Needs Issue Assignment"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71841,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-02T10:45:33Z",
+   "closed_at": "2026-11-02T10:45:52Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user126",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Needs Issue Assignment"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71840,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-02T06:37:24Z",
+   "closed_at": "2026-11-27T01:09:50Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user127",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Stale"
+    },
+    {
+     "name": "Needs Issue Assignment"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71837,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-01T22:59:08Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user128",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71836,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T22:54:34Z",
+   "closed_at": "2026-11-24T01:09:59Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user40",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Stale"
+    },
+    {
+     "name": "Needs Issue Assignment"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71834,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-01T21:23:12Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user129",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71833,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T21:11:03Z",
+   "closed_at": "2026-11-09T05:30:22Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Bug"
+    },
+    {
+     "name": "NA - MaskedArrays"
+    },
+    {
+     "name": "Reduction Operations"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-09T05:30:22Z"
+   }
+  },
+  {
+   "number": 71832,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T21:10:45Z",
+   "closed_at": "2026-11-03T15:23:48Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Testing"
+    },
+    {
+     "name": "Visualization"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-03T15:23:48Z"
+   }
+  },
+  {
+   "number": 71831,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T21:09:54Z",
+   "closed_at": "2026-11-03T15:23:18Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Bug"
+    },
+    {
+     "name": "expressions"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-03T15:23:18Z"
+   }
+  },
+  {
+   "number": 71830,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T21:09:35Z",
+   "closed_at": "2026-11-03T15:24:48Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Bug"
+    },
+    {
+     "name": "expressions"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-03T15:24:48Z"
+   }
+  },
+  {
+   "number": 71829,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T21:05:58Z",
+   "closed_at": "2026-11-10T18:02:51Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Bug"
+    },
+    {
+     "name": "Reduction Operations"
+    },
+    {
+     "name": "Arrow"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-10T18:02:51Z"
+   }
+  },
+  {
+   "number": 71828,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T21:05:00Z",
+   "closed_at": "2026-11-13T15:51:20Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Bug"
+    },
+    {
+     "name": "Groupby"
+    },
+    {
+     "name": "Algos"
+    },
+    {
+     "name": "Arrow"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-13T15:51:20Z"
+   }
+  },
+  {
+   "number": 71827,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T21:04:41Z",
+   "closed_at": "2026-11-09T18:07:39Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Bug"
+    },
+    {
+     "name": "Segfault"
+    },
+    {
+     "name": "Arrow"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-09T18:07:39Z"
+   }
+  },
+  {
+   "number": 71826,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T21:02:55Z",
+   "closed_at": "2026-11-13T22:11:41Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Deprecate"
+    },
+    {
+     "name": "Apply"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-13T22:11:41Z"
+   }
+  },
+  {
+   "number": 71825,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-01T21:02:32Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Bug"
+    },
+    {
+     "name": "Indexing"
+    },
+    {
+     "name": "MultiIndex"
+    },
+    {
+     "name": "Deprecate"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71824,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-01T21:01:45Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Enhancement"
+    },
+    {
+     "name": "IO Parquet"
+    },
+    {
+     "name": "freq retention"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71823,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T16:57:31Z",
+   "closed_at": "2026-11-10T23:15:43Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user130",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-10T23:15:43Z"
+   }
+  },
+  {
+   "number": 71821,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T15:41:40Z",
+   "closed_at": "2026-11-02T16:11:10Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Testing"
+    },
+    {
+     "name": "expressions"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T16:11:10Z"
+   }
+  },
+  {
+   "number": 71820,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T15:34:39Z",
+   "closed_at": "2026-11-02T17:07:51Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "CI"
+    },
+    {
+     "name": "Dependencies"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T17:07:51Z"
+   }
+  },
+  {
+   "number": 71818,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-01T09:05:59Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user131",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71817,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T05:25:29Z",
+   "closed_at": "2026-11-03T15:22:42Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user132",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71816,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-31T20:48:43Z",
+   "closed_at": "2026-11-24T01:09:56Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user133",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Stale"
+    },
+    {
+     "name": "Needs Issue Assignment"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71811,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-31T13:58:55Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user132",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71810,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-31T13:41:20Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user134",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71807,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-31T06:39:29Z",
+   "closed_at": "2026-11-02T22:19:58Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user135",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71805,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-31T00:40:00Z",
+   "closed_at": "2026-11-02T22:09:28Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user136",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T22:09:27Z"
+   }
+  },
+  {
+   "number": 71799,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-30T22:39:57Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user137",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71798,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-30T22:37:49Z",
+   "closed_at": "2026-11-06T19:09:54Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user135",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Needs Issue Assignment"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-06T19:09:54Z"
+   }
+  },
+  {
+   "number": 71797,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-30T21:02:18Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Frequency"
+    },
+    {
+     "name": "Deprecate"
+    },
+    {
+     "name": "Needs Discussion"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71796,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-30T21:01:17Z",
+   "closed_at": "2026-10-31T22:15:46Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Testing"
+    },
+    {
+     "name": "Docs"
+    },
+    {
+     "name": "Multithreading"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-31T22:15:46Z"
+   }
+  },
+  {
+   "number": 71795,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-30T21:01:15Z",
+   "closed_at": "2026-11-02T17:47:11Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Docs"
+    },
+    {
+     "name": "Resample"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T17:47:11Z"
+   }
+  },
+  {
+   "number": 71794,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-30T21:00:53Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Deprecate"
+    },
+    {
+     "name": "isin"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71793,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-30T20:59:25Z",
+   "closed_at": "2026-11-02T17:49:38Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Bug"
+    },
+    {
+     "name": "Indexing"
+    },
+    {
+     "name": "Nested Data"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T17:49:38Z"
+   }
+  },
+  {
+   "number": 71792,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-30T20:36:57Z",
+   "closed_at": "2026-11-01T16:03:18Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Bug"
+    },
+    {
+     "name": "Strings"
+    },
+    {
+     "name": "expressions"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-01T16:03:18Z"
+   }
+  },
+  {
+   "number": 71791,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-30T20:32:50Z",
+   "closed_at": "2026-11-03T20:45:53Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Bug"
+    },
+    {
+     "name": "Missing-data"
+    },
+    {
+     "name": "IO JSON"
+    },
+    {
+     "name": "Constructors"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71790,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-30T20:32:35Z",
+   "closed_at": "2026-11-02T17:48:04Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Bug"
+    },
+    {
+     "name": "Apply"
+    },
+    {
+     "name": "Window"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T17:48:04Z"
+   }
+  },
+  {
+   "number": 71789,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-30T20:30:20Z",
+   "closed_at": "2026-11-08T17:37:10Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Enhancement"
+    },
+    {
+     "name": "Groupby"
+    },
+    {
+     "name": "Error Reporting"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-08T17:37:10Z"
+   }
+  },
+  {
+   "number": 71788,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-30T20:26:01Z",
+   "closed_at": "2026-11-01T20:52:45Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Testing"
+    },
+    {
+     "name": "Visualization"
+    },
+    {
+     "name": "Timedelta"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-01T20:52:45Z"
+   }
+  },
+  {
+   "number": 71787,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-30T20:22:28Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Indexing"
+    },
+    {
+     "name": "Deprecate"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71786,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-30T20:19:14Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Deprecate"
+    },
+    {
+     "name": "Needs Discussion"
+    },
+    {
+     "name": "inplace"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71785,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-30T20:11:36Z",
+   "closed_at": "2026-10-31T22:14:40Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Docs"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-31T22:14:40Z"
+   }
+  },
+  {
+   "number": 71784,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-30T20:06:33Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Reshaping"
+    },
+    {
+     "name": "Deprecate"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71782,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-30T19:54:43Z",
+   "closed_at": "2026-11-04T08:17:34Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Bug"
+    },
+    {
+     "name": "IO Data"
+    },
+    {
+     "name": "Regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-04T08:17:34Z"
+   }
+  },
+  {
+   "number": 71780,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-30T15:27:48Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Docs"
+    },
+    {
+     "name": "Frequency"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71779,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-30T13:25:19Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user138",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71778,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-30T13:25:16Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user138",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71777,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-30T07:36:13Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user139",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71776,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-30T04:56:28Z",
+   "closed_at": "2026-11-03T16:00:24Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user140",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71774,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-29T22:23:02Z",
+   "closed_at": "2026-11-01T15:50:34Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Datetime"
+    },
+    {
+     "name": "Deprecate"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-01T15:50:34Z"
+   }
+  },
+  {
+   "number": 71773,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-29T22:15:06Z",
+   "closed_at": "2026-10-29T23:58:29Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user122",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Needs Issue Assignment"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-29T23:58:28Z"
+   }
+  },
+  {
+   "number": 71772,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-29T18:31:49Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user141",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Stale"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71770,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-29T17:23:20Z",
+   "closed_at": "2026-11-07T20:07:06Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Enhancement"
+    },
+    {
+     "name": "NA - MaskedArrays"
+    },
+    {
+     "name": "Astype"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-07T20:07:06Z"
+   }
+  },
+  {
+   "number": 71767,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-29T07:51:26Z",
+   "closed_at": "2026-11-08T15:49:52Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user131",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-11-08T15:49:52Z"
+   }
+  },
+  {
+   "number": 71764,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-29T00:31:46Z",
+   "closed_at": "2026-10-29T01:11:55Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user122",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "CI"
+    },
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-29T01:11:55Z"
+   }
+  },
+  {
+   "number": 71761,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-28T18:23:47Z",
+   "closed_at": "2026-11-17T20:55:51Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user142",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-11-17T20:55:51Z"
+   }
+  },
+  {
+   "number": 71760,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-28T17:50:45Z",
+   "closed_at": "2026-10-29T00:30:43Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "CI"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-29T00:30:43Z"
+   }
+  },
+  {
+   "number": 71759,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-28T11:47:41Z",
+   "closed_at": "2026-11-11T21:06:21Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user143",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-11-11T21:06:21Z"
+   }
+  },
+  {
+   "number": 71758,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-28T08:17:53Z",
+   "closed_at": "2026-11-02T19:30:05Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "dependabot[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "Build"
+    },
+    {
+     "name": "CI"
+    },
+    {
+     "name": "Dependencies"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T19:30:05Z"
+   }
+  },
+  {
+   "number": 71757,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-28T08:17:22Z",
+   "closed_at": "2026-10-28T15:16:36Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "dependabot[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "CI"
+    },
+    {
+     "name": "Dependencies"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-28T15:16:36Z"
+   }
+  },
+  {
+   "number": 71756,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-28T08:17:04Z",
+   "closed_at": "2026-10-28T15:15:16Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "dependabot[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "CI"
+    },
+    {
+     "name": "Dependencies"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-28T15:15:16Z"
+   }
+  },
+  {
+   "number": 71754,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-28T04:49:37Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user144",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71748,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-27T22:21:46Z",
+   "closed_at": "2026-11-10T17:41:58Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Enhancement"
+    },
+    {
+     "name": "ExtensionArray"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71746,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-27T22:02:04Z",
+   "closed_at": "2026-10-28T17:55:34Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Docs"
+    },
+    {
+     "name": "IO Excel"
+    },
+    {
+     "name": "Styler"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-28T17:55:34Z"
+   }
+  },
+  {
+   "number": 71745,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-27T21:46:52Z",
+   "closed_at": "2026-11-04T10:21:14Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user145",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Bug"
+    },
+    {
+     "name": "Copy / view semantics"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-04T10:21:14Z"
+   }
+  },
+  {
+   "number": 71744,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-27T21:11:58Z",
+   "closed_at": "2026-10-29T22:14:22Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user146",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Needs Issue Assignment"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-29T22:14:22Z"
+   }
+  },
+  {
+   "number": 71741,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-27T17:32:22Z",
+   "closed_at": "2026-11-03T21:30:37Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user147",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71738,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-26T22:02:59Z",
+   "closed_at": "2026-10-27T00:45:07Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user148",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Build"
+    },
+    {
+     "name": "CI"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-27T00:45:07Z"
+   }
+  },
+  {
+   "number": 71735,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-26T19:51:10Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user149",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71734,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-26T18:08:17Z",
+   "closed_at": "2026-11-01T16:06:10Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Enhancement"
+    },
+    {
+     "name": "Datetime"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-01T16:06:10Z"
+   }
+  },
+  {
+   "number": 71733,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-26T18:07:02Z",
+   "closed_at": "2026-10-27T07:35:55Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user150",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71732,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-26T17:01:29Z",
+   "closed_at": "2026-10-26T21:26:41Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user148",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Build"
+    },
+    {
+     "name": "CI"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-26T21:26:41Z"
+   }
+  },
+  {
+   "number": 71731,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-26T16:44:19Z",
+   "closed_at": "2026-10-27T17:27:40Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Testing"
+    },
+    {
+     "name": "Groupby"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-27T17:27:40Z"
+   }
+  },
+  {
+   "number": 71730,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-26T16:36:53Z",
+   "closed_at": "2026-12-02T18:40:29Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user151",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Needs Issue Assignment"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-12-02T18:40:29Z"
+   }
+  },
+  {
+   "number": 71729,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-26T16:36:30Z",
+   "closed_at": "2026-10-31T22:18:05Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user151",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Needs Issue Assignment"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-31T22:18:05Z"
+   }
+  },
+  {
+   "number": 71728,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-26T16:31:12Z",
+   "closed_at": "2026-10-27T07:35:52Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user150",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71727,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-26T15:36:40Z",
+   "closed_at": "2026-10-26T16:50:32Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user148",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Build"
+    },
+    {
+     "name": "CI"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-26T16:50:32Z"
+   }
+  },
+  {
+   "number": 71726,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-26T14:06:56Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user152",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71725,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-26T12:59:00Z",
+   "closed_at": "2026-11-18T18:57:47Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user153",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71724,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-26T12:17:27Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user154",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Stale"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71723,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-26T11:16:52Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user154",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71722,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-26T10:09:19Z",
+   "closed_at": "2026-11-10T16:58:26Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user152",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71721,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-26T07:00:37Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user155",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Stale"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71720,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-26T05:57:45Z",
+   "closed_at": "2026-11-10T23:21:08Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user156",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Docs"
+    },
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-10T23:21:08Z"
+   }
+  },
+  {
+   "number": 71703,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-26T00:34:56Z",
+   "closed_at": "2026-10-26T15:17:38Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user148",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Build"
+    },
+    {
+     "name": "CI"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-26T15:17:38Z"
+   }
+  },
+  {
+   "number": 71696,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-26T00:15:00Z",
+   "closed_at": "2026-11-17T20:30:02Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Enhancement"
+    },
+    {
+     "name": "Output-Formatting"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71692,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-25T23:36:53Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Enhancement"
+    },
+    {
+     "name": "Dtype Conversions"
+    },
+    {
+     "name": "Constructors"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71691,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-25T23:36:48Z",
+   "closed_at": "2026-10-26T17:18:20Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Bug"
+    },
+    {
+     "name": "Output-Formatting"
+    },
+    {
+     "name": "Nested Data"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-26T17:18:20Z"
+   }
+  },
+  {
+   "number": 71690,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-25T23:36:45Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Deprecate"
+    },
+    {
+     "name": "ExtensionArray"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71689,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-25T23:36:31Z",
+   "closed_at": "2026-10-27T16:35:22Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Bug"
+    },
+    {
+     "name": "Datetime"
+    },
+    {
+     "name": "Arrow"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-27T16:35:22Z"
+   }
+  },
+  {
+   "number": 71688,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-25T23:36:16Z",
+   "closed_at": "2026-11-02T18:02:04Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Enhancement"
+    },
+    {
+     "name": "Output-Formatting"
+    },
+    {
+     "name": "Series"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T18:02:04Z"
+   }
+  },
+  {
+   "number": 71687,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-25T23:36:09Z",
+   "closed_at": "2026-10-26T20:02:30Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Bug"
+    },
+    {
+     "name": "Output-Formatting"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-26T20:02:29Z"
+   }
+  },
+  {
+   "number": 71685,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-25T23:34:12Z",
+   "closed_at": "2026-10-30T14:48:38Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Bug"
+    },
+    {
+     "name": "Visualization"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-30T14:48:37Z"
+   }
+  },
+  {
+   "number": 71684,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-25T23:34:04Z",
+   "closed_at": "2026-11-02T18:09:55Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Datetime"
+    },
+    {
+     "name": "Performance"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T18:09:55Z"
+   }
+  },
+  {
+   "number": 71683,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-25T23:33:54Z",
+   "closed_at": "2026-10-26T17:12:00Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Docs"
+    },
+    {
+     "name": "Datetime"
+    },
+    {
+     "name": "Frequency"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-26T17:12:00Z"
+   }
+  },
+  {
+   "number": 71682,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-25T23:33:43Z",
+   "closed_at": "2026-10-26T17:20:28Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user118",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Docs"
+    },
+    {
+     "name": "Period"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-26T17:20:28Z"
+   }
+  }
+ ]
+}

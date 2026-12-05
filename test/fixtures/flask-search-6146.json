@@ -1,0 +1,104 @@
+{
+ "total_count": 7,
+ "incomplete_results": false,
+ "items": [
+  {
+   "number": 6150,
+   "state": "closed",
+   "title": "PR #6150",
+   "body": "#6146 Refs #6146",
+   "html_url": "https://github.com/pallets/flask/pull/6150",
+   "created_at": "2026-09-05T05:36:37Z",
+   "user": {
+    "login": "user32"
+   },
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 6155,
+   "state": "closed",
+   "title": "PR #6155",
+   "body": "Fixes #6146",
+   "html_url": "https://github.com/pallets/flask/pull/6155",
+   "created_at": "2026-09-10T12:17:19Z",
+   "user": {
+    "login": "user39"
+   },
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 6158,
+   "state": "closed",
+   "title": "PR #6158",
+   "body": "Closes #6146",
+   "html_url": "https://github.com/pallets/flask/pull/6158",
+   "created_at": "2026-09-11T14:53:09Z",
+   "user": {
+    "login": "user36"
+   },
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 6157,
+   "state": "closed",
+   "title": "PR #6157",
+   "body": "Closes #6146",
+   "html_url": "https://github.com/pallets/flask/pull/6157",
+   "created_at": "2026-09-11T04:14:20Z",
+   "user": {
+    "login": "user37"
+   },
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 6156,
+   "state": "closed",
+   "title": "PR #6156",
+   "body": "Fixes #6146",
+   "html_url": "https://github.com/pallets/flask/pull/6156",
+   "created_at": "2026-09-10T19:01:14Z",
+   "user": {
+    "login": "user38"
+   },
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 6151,
+   "state": "closed",
+   "title": "PR #6151",
+   "body": "fixes #6146",
+   "html_url": "https://github.com/pallets/flask/pull/6151",
+   "created_at": "2026-09-05T11:00:37Z",
+   "user": {
+    "login": "user42"
+   },
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 6147,
+   "state": "closed",
+   "title": "PR #6147",
+   "body": "Fixes #6146",
+   "html_url": "https://github.com/pallets/flask/pull/6147",
+   "created_at": "2026-09-01T12:53:30Z",
+   "user": {
+    "login": "user43"
+   },
+   "pull_request": {
+    "merged_at": null
+   }
+  }
+ ]
+}

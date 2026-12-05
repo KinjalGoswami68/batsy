@@ -1,0 +1,16 @@
+# Release zips are built, not committed
+*.zip
+
+# Never commit tokens or local secrets
+.env
+*.token
+secrets*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+
+# Release builds
+dist/

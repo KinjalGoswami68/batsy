@@ -1,0 +1,208 @@
+{
+ "props": {
+  "contextRegion": {
+   "crumbs": [
+    {
+     "crumb_type": "organization",
+     "label": "pallets",
+     "is_root": false,
+     "href": "/pallets"
+    },
+    {
+     "crumb_type": "repository",
+     "label": "flask",
+     "is_root": false,
+     "href": "/pallets/flask"
+    }
+   ],
+   "localNavigation": [
+    {
+     "id": "code",
+     "icon": "code",
+     "label": "Code",
+     "href": "/pallets/flask",
+     "selectedLinks": [
+      "repo_source",
+      "repo_downloads",
+      "repo_commits",
+      "repo_releases",
+      "repo_tags",
+      "repo_branches",
+      "repo_packages",
+      "repo_deployments",
+      "repo_attestations"
+     ],
+     "popoverTarget": false,
+     "commandId": "repositories:go-to-code",
+     "reactNav": {
+      "appTarget": "code-view",
+      "anchor": "code-view-repo-link"
+     },
+     "turboNav": {
+      "frame": "repo-content-turbo-frame"
+     }
+    },
+    {
+     "id": "issues",
+     "icon": "issue-opened",
+     "label": "Issues",
+     "href": "/pallets/flask/issues",
+     "selectedLinks": [
+      "repo_issues",
+      "repo_labels",
+      "repo_milestones"
+     ],
+     "count": 1,
+     "popoverTarget": false,
+     "commandId": "repositories:go-to-issues",
+     "reactNav": {
+      "appTarget": "repo",
+      "anchor": null
+     },
+     "turboNav": {
+      "frame": "repo-content-turbo-frame"
+     }
+    },
+    {
+     "id": "pull-requests",
+     "icon": "git-pull-request-locked",
+     "label": "Pull requests",
+     "tooltip": "Only collaborators can create PRs",
+     "href": "/pallets/flask/pulls",
+     "selectedLinks": [
+      "repo_pulls",
+      "checks"
+     ],
+     "count": 3,
+     "popoverTarget": false,
+     "commandId": "repositories:go-to-pull-requests",
+     "reactNav": {
+      "appTarget": null,
+      "anchor": null
+     },
+     "turboNav": {
+      "frame": "repo-content-turbo-frame"
+     }
+    },
+    {
+     "id": "actions",
+     "icon": "play",
+     "label": "Actions",
+     "href": "/pallets/flask/actions",
+     "selectedLinks": [
+      "repo_actions"
+     ],
+     "popoverTarget": false,
+     "commandId": "repositories:go-to-actions",
+     "reactNav": {
+      "appTarget": "repo",
+      "anchor": null
+     },
+     "turboNav": {
+      "frame": "repo-content-turbo-frame"
+     }
+    },
+    {
+     "id": "security-and-quality",
+     "icon": "shield",
+     "label": "Security and quality",
+     "href": "/pallets/flask/security",
+     "selectedLinks": [
+      "security",
+      "overview",
+      "alerts",
+      "policy",
+      "token_scanning",
+      "code_scanning"
+     ],
+     "count": 3,
+     "popoverTarget": false,
+     "commandId": "repositories:go-to-security",
+     "reactNav": {
+      "appTarget": null,
+      "anchor": null
+     },
+     "turboNav": {
+      "frame": "repo-content-turbo-frame"
+     }
+    },
+    {
+     "id": "insights",
+     "icon": "graph",
+     "label": "Insights",
+     "href": "/pallets/flask/insights",
+     "selectedLinks": [
+      "repo_graphs",
+      "repo_contributors",
+      "dependency_graph",
+      "dependabot_updates",
+      "pulse",
+      "people",
+      "community"
+     ],
+     "popoverTarget": false,
+     "commandId": "repositories:go-to-insights",
+     "reactNav": {
+      "appTarget": null,
+      "anchor": null
+     },
+     "turboNav": {
+      "frame": "repo-content-turbo-frame"
+     }
+    }
+   ],
+   "localNavigationUpdateChannel": null,
+   "selectedLink": null,
+   "currentPath": "/pallets/flask"
+  },
+  "owner": null,
+  "headerLogo": {
+   "href": "/",
+   "aria-label": "Homepage "
+  },
+  "notifications": {
+   "indicatorMode": "disabled",
+   "websocketChannel": null,
+   "fetchIndicatorSrc": "/notifications/indicator",
+   "fetchIndicatorEnabled": false
+  },
+  "issues": {
+   "href": "/issues"
+  },
+  "pulls": {
+   "href": "/pulls"
+  },
+  "contributedRepos": {
+   "href": "/repos"
+  },
+  "copilot": {
+   "show": false,
+   "showAgentsButton": false,
+   "showRelaunchAnnouncement": false,
+   "licenseGrantNudge": null,
+   "copilotChatUrl": null,
+   "copilotApiUrl": "https://api.githubcopilot.com"
+  },
+  "search": {
+   "show": true,
+   "showCommandPalette": false,
+   "isSearchPage": false,
+   "isJumpToSearch": false,
+   "searchContext": {
+    "scope": "repo:pallets/flask",
+    "current_repo_name": "flask",
+    "current_repo_nwo": "pallets/flask",
+    "current_repo_org": "pallets",
+    "user_id": "pallets"
+   }
+  },
+  "commandPalette": null,
+  "enterpriseBar": {
+   "show": false
+  },
+  "globalTransactionalMessage": [],
+  "ipmNudgeDelivery": null,
+  "payloadsUrl": "/_global-navigation/payloads.json?can_toggle_site_admin_and_employee_status=0&is_admin_mode_on=0&is_ui_opted_out=0&show_ui_opt_out=0&v=9",
+  "contextRegionUrl": null
+ }
+}

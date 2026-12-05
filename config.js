@@ -1,0 +1,78 @@
+// Every tunable number in one place. These are starting guesses from the brief;
+// change them here, not in the code that uses them.
+(function (root) {
+  'use strict';
+
+  const PREFLIGHT_CONFIG = Object.freeze({
+    // Verdict thresholds, applied to outsider PRs only.
+    openMergeRate: 0.5, // at or above: "Open to outside PRs"
+    selectiveMergeRate: 0.2, // at or above (and below open): "Selective"
+    minOutsidePrs: 10, // fewer than this: "Not enough outside PRs to judge"
+    quietDays: 180, // no outsider merge for this long: "Quiet lately"
+
+    // One API page; 100 is GitHub's maximum per_page.
+    prSampleSize: 100,
+    // Only PRs opened at least this many days ago are judged, whatever their
+    // state. Younger ones haven't had a fair chance yet. Counting the young ones
+    // that closed fast while dropping the young ones still open would make busy
+    // repos look quick (survivorship bias). Open PRs this old count as "still waiting".
+    // 30, not 14: a PR still open after 2 weeks is normal on healthy repos;
+    // after a month it means something (decided Dec 2026 on pandas/fastapi/apap data).
+    minPrAgeDays: 30,
+    // If more than this share of judged PRs is still waiting (open, not closed),
+    // the repo is "Slow to review" rather than judged on its merge rate.
+    slowWaitingShare: 0.5,
+    // Unmerged PRs closed this fast are reported as a fact in the panel.
+    quickCloseMinutes: 60,
+    // When more than this share of the sample was closed that fast, the next
+    // step becomes "get a maintainer's yes first".
+    quickCloseMajority: 0.5,
+    // Below this many merged PRs, a "typical time to merge" isn't shown.
+    minMergedForTime: 5,
+    // A label on unmerged outsider PRs is reported ("10 of these were labelled
+    // rejected AI.") if its name contains one of these as a whole word
+    // (case-insensitive) and it covers at least minLabelledPrs PRs. Topic labels
+    // like "docs" are ignored on purpose: they say what a PR was, not why it closed.
+    rejectLabelKeywords: ['reject', 'rejected', 'spam', 'invalid', 'wontfix', "won't fix", 'ai'],
+    minLabelledPrs: 5,
+
+    // Issue page: a claim this recent is shown as "asked to take this N days ago".
+    // Older, with no PR after it: "...and no PR followed. Ask if it's still taken."
+    // (The brief says 14 days for the first; 14-30 days is treated the same way.)
+    claimStaleDays: 30,
+    // A comment by a non-maintainer containing any of these (lowercase, straight
+    // apostrophes) counts as asking to take the issue. Quoted lines are ignored.
+    claimPhrases: [
+      'can i work on', 'could i work on', 'may i work on', 'can i take this', 'can i take it',
+      "i'd like to work on", 'i would like to work on', 'i want to work on', "i'd love to work on",
+      // Not "i'll take this" or "let me take this": they also match
+      // "I'll take this into account" and "let me take this opportunity".
+      "i'd like to take", 'i would like to take', 'happy to take this',
+      'let me work on this', "i'll work on this",
+      'i will work on this', "i'm working on this", 'i am working on this',
+      'please assign', 'assign this to me', 'assign it to me', 'assign me',
+    ],
+
+    // Cache lifetimes (milliseconds).
+    repoCacheMs: 24 * 60 * 60 * 1000,
+    // A 404 is cached too, so private/missing repos don't burn a call on every visit.
+    goneCacheMs: 60 * 60 * 1000,
+    // Issues change faster than repo stats, so their status is kept for 1 hour.
+    issueCacheMs: 60 * 60 * 1000,
+    // Old entries still serve as a fallback while rate-limited, until this age.
+    cacheKeepMs: 7 * 24 * 60 * 60 * 1000,
+
+    // After this long the badge says GitHub is slow, but keeps waiting and
+    // fills in the verdict on its own when it arrives (rule 4).
+    uiWaitMs: 8000,
+    // Each API request is abandoned after this long. The 100-PR response is
+    // ~2 MB uncompressed, so slow connections need far more than 8 s. Kept
+    // under 30 s because Chrome stops a worker waiting longer on a response.
+    fetchTimeoutMs: 25000,
+    // Stop this many calls short of GitHub's limit so we never hit zero.
+    rateLimitReserve: 2,
+  });
+
+  if (typeof module === 'object' && module.exports) module.exports = PREFLIGHT_CONFIG;
+  else root.PREFLIGHT_CONFIG = PREFLIGHT_CONFIG;
+})(globalThis);

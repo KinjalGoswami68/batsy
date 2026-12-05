@@ -1,0 +1,1878 @@
+[
+ {
+  "number": 16862,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-03T12:57:42Z",
+  "closed_at": "2026-12-03T13:10:02Z",
+  "merged_at": "2026-12-03T13:10:02Z",
+  "labels": [
+   {
+    "name": "release"
+   }
+  ]
+ },
+ {
+  "number": 16861,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user5",
+   "type": "User"
+  },
+  "author_association": "MEMBER",
+  "created_at": "2026-12-03T12:34:11Z",
+  "closed_at": "2026-12-03T12:56:06Z",
+  "merged_at": "2026-12-03T12:56:06Z",
+  "labels": [
+   {
+    "name": "bug"
+   }
+  ]
+ },
+ {
+  "number": 16860,
+  "state": "open",
+  "draft": false,
+  "user": {
+   "login": "user6",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-12-03T12:01:53Z",
+  "closed_at": null,
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16856,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user5",
+   "type": "User"
+  },
+  "author_association": "MEMBER",
+  "created_at": "2026-12-01T18:55:20Z",
+  "closed_at": "2026-12-01T18:58:24Z",
+  "merged_at": "2026-12-01T18:58:24Z",
+  "labels": [
+   {
+    "name": "internal"
+   }
+  ]
+ },
+ {
+  "number": 16855,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T12:28:14Z",
+  "closed_at": "2026-12-01T13:18:55Z",
+  "merged_at": "2026-12-01T13:18:55Z",
+  "labels": [
+   {
+    "name": "internal"
+   }
+  ]
+ },
+ {
+  "number": 16854,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T12:22:39Z",
+  "closed_at": "2026-12-02T11:48:56Z",
+  "merged_at": "2026-12-02T11:48:56Z",
+  "labels": [
+   {
+    "name": "dependencies"
+   },
+   {
+    "name": "internal"
+   },
+   {
+    "name": "pre-commit"
+   }
+  ]
+ },
+ {
+  "number": 16853,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "dependabot[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T12:18:47Z",
+  "closed_at": "2026-12-02T12:06:21Z",
+  "merged_at": "2026-12-02T12:06:21Z",
+  "labels": [
+   {
+    "name": "dependencies"
+   },
+   {
+    "name": "internal"
+   },
+   {
+    "name": "python:uv"
+   }
+  ]
+ },
+ {
+  "number": 16852,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "dependabot[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T12:18:36Z",
+  "closed_at": "2026-12-02T11:53:21Z",
+  "merged_at": "2026-12-02T11:53:21Z",
+  "labels": [
+   {
+    "name": "dependencies"
+   },
+   {
+    "name": "internal"
+   },
+   {
+    "name": "python:uv"
+   }
+  ]
+ },
+ {
+  "number": 16851,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "dependabot[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T12:18:27Z",
+  "closed_at": "2026-12-02T12:19:25Z",
+  "merged_at": "2026-12-02T12:19:25Z",
+  "labels": [
+   {
+    "name": "dependencies"
+   },
+   {
+    "name": "internal"
+   },
+   {
+    "name": "python:uv"
+   }
+  ]
+ },
+ {
+  "number": 16850,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "dependabot[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T12:18:16Z",
+  "closed_at": "2026-12-02T12:04:54Z",
+  "merged_at": "2026-12-02T12:04:54Z",
+  "labels": [
+   {
+    "name": "dependencies"
+   },
+   {
+    "name": "internal"
+   },
+   {
+    "name": "python:uv"
+   }
+  ]
+ },
+ {
+  "number": 16849,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "dependabot[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T12:18:06Z",
+  "closed_at": "2026-12-02T13:48:55Z",
+  "merged_at": "2026-12-02T13:48:55Z",
+  "labels": [
+   {
+    "name": "dependencies"
+   },
+   {
+    "name": "internal"
+   },
+   {
+    "name": "python:uv"
+   }
+  ]
+ },
+ {
+  "number": 16848,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "dependabot[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T12:10:40Z",
+  "closed_at": "2026-12-02T11:52:04Z",
+  "merged_at": "2026-12-02T11:52:04Z",
+  "labels": [
+   {
+    "name": "dependencies"
+   },
+   {
+    "name": "github_actions"
+   },
+   {
+    "name": "internal"
+   }
+  ]
+ },
+ {
+  "number": 16845,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T06:11:46Z",
+  "closed_at": "2026-12-01T11:24:09Z",
+  "merged_at": "2026-12-01T11:24:09Z",
+  "labels": [
+   {
+    "name": "internal"
+   }
+  ]
+ },
+ {
+  "number": 16844,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T05:14:14Z",
+  "closed_at": "2026-12-01T10:53:18Z",
+  "merged_at": "2026-12-01T10:53:18Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-tr"
+   }
+  ]
+ },
+ {
+  "number": 16843,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T05:13:46Z",
+  "closed_at": "2026-12-01T11:19:13Z",
+  "merged_at": "2026-12-01T11:19:13Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-zh-hant"
+   }
+  ]
+ },
+ {
+  "number": 16842,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T05:13:44Z",
+  "closed_at": "2026-12-01T10:53:39Z",
+  "merged_at": "2026-12-01T10:53:39Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-uk"
+   }
+  ]
+ },
+ {
+  "number": 16841,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T05:13:44Z",
+  "closed_at": "2026-12-01T10:54:03Z",
+  "merged_at": "2026-12-01T10:54:03Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-zh"
+   }
+  ]
+ },
+ {
+  "number": 16840,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T05:13:32Z",
+  "closed_at": "2026-12-01T10:52:54Z",
+  "merged_at": "2026-12-01T10:52:53Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-pt"
+   }
+  ]
+ },
+ {
+  "number": 16839,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T05:13:24Z",
+  "closed_at": "2026-12-01T11:21:38Z",
+  "merged_at": "2026-12-01T11:21:38Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-hi"
+   }
+  ]
+ },
+ {
+  "number": 16838,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T05:13:20Z",
+  "closed_at": "2026-12-01T11:21:17Z",
+  "merged_at": "2026-12-01T11:21:17Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-de"
+   }
+  ]
+ },
+ {
+  "number": 16837,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T05:12:55Z",
+  "closed_at": "2026-12-01T11:20:04Z",
+  "merged_at": "2026-12-01T11:20:04Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-ko"
+   }
+  ]
+ },
+ {
+  "number": 16836,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T05:12:52Z",
+  "closed_at": "2026-12-01T10:54:55Z",
+  "merged_at": "2026-12-01T10:54:55Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-fr"
+   }
+  ]
+ },
+ {
+  "number": 16835,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T05:12:47Z",
+  "closed_at": "2026-12-01T11:20:35Z",
+  "merged_at": "2026-12-01T11:20:35Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-ru"
+   }
+  ]
+ },
+ {
+  "number": 16834,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T05:12:42Z",
+  "closed_at": "2026-12-01T10:54:31Z",
+  "merged_at": "2026-12-01T10:54:31Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-ja"
+   }
+  ]
+ },
+ {
+  "number": 16833,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-12-01T05:12:42Z",
+  "closed_at": "2026-12-01T11:19:40Z",
+  "merged_at": "2026-12-01T11:19:40Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-es"
+   }
+  ]
+ },
+ {
+  "number": 16832,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user7",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-12-01T04:18:28Z",
+  "closed_at": "2026-12-01T09:03:27Z",
+  "merged_at": null,
+  "labels": [
+   {
+    "name": "lang-all"
+   }
+  ]
+ },
+ {
+  "number": 16829,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user8",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-29T19:28:00Z",
+  "closed_at": "2026-11-29T19:37:37Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16827,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user9",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-29T16:07:33Z",
+  "closed_at": "2026-11-29T17:42:04Z",
+  "merged_at": null,
+  "labels": [
+   {
+    "name": "docs"
+   }
+  ]
+ },
+ {
+  "number": 16825,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user7",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-29T08:03:43Z",
+  "closed_at": "2026-11-29T09:33:27Z",
+  "merged_at": null,
+  "labels": [
+   {
+    "name": "lang-all"
+   }
+  ]
+ },
+ {
+  "number": 16819,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user10",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-28T11:54:53Z",
+  "closed_at": "2026-11-28T18:37:50Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16818,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user10",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-28T11:54:48Z",
+  "closed_at": "2026-11-28T18:36:48Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16817,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user10",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-28T11:54:42Z",
+  "closed_at": "2026-11-28T18:34:54Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16816,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user10",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-28T11:54:37Z",
+  "closed_at": "2026-11-28T18:38:02Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16815,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user10",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-28T10:17:36Z",
+  "closed_at": "2026-11-28T11:48:56Z",
+  "merged_at": null,
+  "labels": [
+   {
+    "name": "internal"
+   }
+  ]
+ },
+ {
+  "number": 16814,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user11",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-28T06:51:21Z",
+  "closed_at": "2026-11-28T08:33:58Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16813,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user12",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-28T06:24:33Z",
+  "closed_at": "2026-11-28T08:28:49Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16810,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user13",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-28T04:05:24Z",
+  "closed_at": "2026-11-29T11:28:25Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16805,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user14",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-26T03:46:05Z",
+  "closed_at": "2026-11-26T08:34:24Z",
+  "merged_at": null,
+  "labels": [
+   {
+    "name": "docs"
+   }
+  ]
+ },
+ {
+  "number": 16802,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user15",
+   "type": "User"
+  },
+  "author_association": "MEMBER",
+  "created_at": "2026-11-24T10:51:40Z",
+  "closed_at": "2026-12-01T10:26:01Z",
+  "merged_at": "2026-12-01T10:26:01Z",
+  "labels": [
+   {
+    "name": "internal"
+   }
+  ]
+ },
+ {
+  "number": 16801,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user16",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-24T05:07:29Z",
+  "closed_at": "2026-11-24T08:40:29Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16800,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user17",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-24T03:45:00Z",
+  "closed_at": "2026-11-24T08:30:15Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16797,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user18",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-23T15:48:41Z",
+  "closed_at": "2026-11-23T20:21:09Z",
+  "merged_at": null,
+  "labels": [
+   {
+    "name": "lang-all"
+   }
+  ]
+ },
+ {
+  "number": 16796,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user19",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-23T14:56:27Z",
+  "closed_at": "2026-11-23T14:56:34Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16795,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user20",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-23T08:21:42Z",
+  "closed_at": "2026-11-23T20:18:53Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16789,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user21",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-20T07:25:41Z",
+  "closed_at": "2026-11-20T11:30:58Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16787,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user22",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-19T21:37:37Z",
+  "closed_at": "2026-11-23T12:59:40Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16785,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-18T18:58:41Z",
+  "closed_at": "2026-11-18T19:13:46Z",
+  "merged_at": "2026-11-18T19:13:46Z",
+  "labels": [
+   {
+    "name": "release"
+   }
+  ]
+ },
+ {
+  "number": 16784,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user5",
+   "type": "User"
+  },
+  "author_association": "MEMBER",
+  "created_at": "2026-11-18T18:45:58Z",
+  "closed_at": "2026-11-18T18:57:34Z",
+  "merged_at": "2026-11-18T18:57:34Z",
+  "labels": [
+   {
+    "name": "feature"
+   }
+  ]
+ },
+ {
+  "number": 16782,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-18T12:54:40Z",
+  "closed_at": "2026-11-18T13:07:45Z",
+  "merged_at": "2026-11-18T13:07:45Z",
+  "labels": [
+   {
+    "name": "release"
+   }
+  ]
+ },
+ {
+  "number": 16781,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user5",
+   "type": "User"
+  },
+  "author_association": "MEMBER",
+  "created_at": "2026-11-18T12:41:14Z",
+  "closed_at": "2026-11-18T12:52:38Z",
+  "merged_at": "2026-11-18T12:52:38Z",
+  "labels": [
+   {
+    "name": "feature"
+   }
+  ]
+ },
+ {
+  "number": 16780,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-17T18:13:55Z",
+  "closed_at": "2026-11-17T18:25:33Z",
+  "merged_at": "2026-11-17T18:25:33Z",
+  "labels": [
+   {
+    "name": "release"
+   }
+  ]
+ },
+ {
+  "number": 16779,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user5",
+   "type": "User"
+  },
+  "author_association": "MEMBER",
+  "created_at": "2026-11-17T17:32:46Z",
+  "closed_at": "2026-11-17T18:11:09Z",
+  "merged_at": "2026-11-17T18:11:09Z",
+  "labels": [
+   {
+    "name": "refactor"
+   }
+  ]
+ },
+ {
+  "number": 16777,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user23",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-16T09:31:22Z",
+  "closed_at": "2026-11-16T09:39:09Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16776,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user5",
+   "type": "User"
+  },
+  "author_association": "MEMBER",
+  "created_at": "2026-11-15T16:57:42Z",
+  "closed_at": "2026-11-15T17:10:35Z",
+  "merged_at": "2026-11-15T17:10:35Z",
+  "labels": [
+   {
+    "name": "internal"
+   }
+  ]
+ },
+ {
+  "number": 16775,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T09:17:54Z",
+  "closed_at": "2026-11-15T09:49:07Z",
+  "merged_at": "2026-11-15T09:49:06Z",
+  "labels": [
+   {
+    "name": "release"
+   }
+  ]
+ },
+ {
+  "number": 16774,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user24",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-15T06:41:27Z",
+  "closed_at": "2026-11-16T08:30:09Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16773,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:16:36Z",
+  "closed_at": "2026-11-16T09:35:22Z",
+  "merged_at": "2026-11-16T09:35:22Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-uk"
+   }
+  ]
+ },
+ {
+  "number": 16772,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:16:17Z",
+  "closed_at": "2026-11-16T09:36:32Z",
+  "merged_at": "2026-11-16T09:36:32Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-tr"
+   }
+  ]
+ },
+ {
+  "number": 16771,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:15:52Z",
+  "closed_at": "2026-11-16T09:35:54Z",
+  "merged_at": "2026-11-16T09:35:54Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-pt"
+   }
+  ]
+ },
+ {
+  "number": 16770,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:12:52Z",
+  "closed_at": "2026-11-16T09:26:50Z",
+  "merged_at": "2026-11-16T09:26:50Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-ja"
+   }
+  ]
+ },
+ {
+  "number": 16769,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:11:29Z",
+  "closed_at": "2026-11-16T09:34:57Z",
+  "merged_at": "2026-11-16T09:34:57Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-uk"
+   }
+  ]
+ },
+ {
+  "number": 16768,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:10:53Z",
+  "closed_at": "2026-11-16T09:25:43Z",
+  "merged_at": "2026-11-16T09:25:42Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-zh-hant"
+   }
+  ]
+ },
+ {
+  "number": 16767,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:10:33Z",
+  "closed_at": "2026-11-16T09:15:05Z",
+  "merged_at": "2026-11-16T09:15:05Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-zh"
+   }
+  ]
+ },
+ {
+  "number": 16766,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:10:01Z",
+  "closed_at": "2026-11-16T09:18:03Z",
+  "merged_at": "2026-11-16T09:18:03Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-hi"
+   }
+  ]
+ },
+ {
+  "number": 16765,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:09:58Z",
+  "closed_at": "2026-11-16T09:26:32Z",
+  "merged_at": "2026-11-16T09:26:32Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-tr"
+   }
+  ]
+ },
+ {
+  "number": 16764,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:09:58Z",
+  "closed_at": "2026-11-16T09:26:00Z",
+  "merged_at": "2026-11-16T09:26:00Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-zh-hant"
+   }
+  ]
+ },
+ {
+  "number": 16763,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:09:56Z",
+  "closed_at": "2026-11-16T09:04:26Z",
+  "merged_at": "2026-11-16T09:04:26Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-ru"
+   }
+  ]
+ },
+ {
+  "number": 16762,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:09:50Z",
+  "closed_at": "2026-11-16T09:17:34Z",
+  "merged_at": "2026-11-16T09:17:34Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-de"
+   }
+  ]
+ },
+ {
+  "number": 16761,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:09:48Z",
+  "closed_at": "2026-11-16T09:13:02Z",
+  "merged_at": "2026-11-16T09:13:02Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-pt"
+   }
+  ]
+ },
+ {
+  "number": 16760,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:09:45Z",
+  "closed_at": "2026-11-16T09:50:04Z",
+  "merged_at": "2026-11-16T09:50:04Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-ko"
+   }
+  ]
+ },
+ {
+  "number": 16759,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:09:43Z",
+  "closed_at": "2026-11-16T09:16:41Z",
+  "merged_at": "2026-11-16T09:16:41Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-fr"
+   }
+  ]
+ },
+ {
+  "number": 16758,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:09:34Z",
+  "closed_at": "2026-11-16T09:16:52Z",
+  "merged_at": "2026-11-16T09:16:52Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-es"
+   }
+  ]
+ },
+ {
+  "number": 16757,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:09:19Z",
+  "closed_at": "2026-11-16T09:04:51Z",
+  "merged_at": "2026-11-16T09:04:51Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-de"
+   }
+  ]
+ },
+ {
+  "number": 16756,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:09:15Z",
+  "closed_at": "2026-11-16T09:17:15Z",
+  "merged_at": "2026-11-16T09:17:15Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-zh"
+   }
+  ]
+ },
+ {
+  "number": 16755,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:09:07Z",
+  "closed_at": "2026-11-16T09:14:10Z",
+  "merged_at": "2026-11-16T09:14:10Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-ko"
+   }
+  ]
+ },
+ {
+  "number": 16754,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:08:35Z",
+  "closed_at": "2026-11-16T09:08:02Z",
+  "merged_at": "2026-11-16T09:08:02Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-ru"
+   }
+  ]
+ },
+ {
+  "number": 16753,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:08:32Z",
+  "closed_at": "2026-11-16T09:12:32Z",
+  "merged_at": "2026-11-16T09:12:32Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-hi"
+   }
+  ]
+ },
+ {
+  "number": 16752,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:08:24Z",
+  "closed_at": "2026-11-16T09:12:17Z",
+  "merged_at": "2026-11-16T09:12:17Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-ja"
+   }
+  ]
+ },
+ {
+  "number": 16751,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:08:22Z",
+  "closed_at": "2026-11-16T09:16:17Z",
+  "merged_at": "2026-11-16T09:16:17Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-es"
+   }
+  ]
+ },
+ {
+  "number": 16750,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-15T05:08:22Z",
+  "closed_at": "2026-11-16T09:34:42Z",
+  "merged_at": "2026-11-16T09:34:42Z",
+  "labels": [
+   {
+    "name": "lang-all"
+   },
+   {
+    "name": "lang-fr"
+   }
+  ]
+ },
+ {
+  "number": 16749,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user25",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-15T02:32:34Z",
+  "closed_at": "2026-11-16T08:55:35Z",
+  "merged_at": null,
+  "labels": [
+   {
+    "name": "docs"
+   }
+  ]
+ },
+ {
+  "number": 16747,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-14T16:30:43Z",
+  "closed_at": "2026-11-14T16:47:06Z",
+  "merged_at": "2026-11-14T16:47:06Z",
+  "labels": [
+   {
+    "name": "release"
+   }
+  ]
+ },
+ {
+  "number": 16746,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user5",
+   "type": "User"
+  },
+  "author_association": "MEMBER",
+  "created_at": "2026-11-14T15:48:33Z",
+  "closed_at": "2026-11-14T16:29:23Z",
+  "merged_at": "2026-11-14T16:29:23Z",
+  "labels": [
+   {
+    "name": "feature"
+   }
+  ]
+ },
+ {
+  "number": 16745,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user26",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-14T15:00:32Z",
+  "closed_at": "2026-11-14T15:43:24Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16744,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user27",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-14T13:19:26Z",
+  "closed_at": "2026-11-14T14:01:46Z",
+  "merged_at": null,
+  "labels": []
+ },
+ {
+  "number": 16743,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "dependabot[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-14T06:17:19Z",
+  "closed_at": "2026-11-16T08:58:00Z",
+  "merged_at": "2026-11-16T08:58:00Z",
+  "labels": [
+   {
+    "name": "dependencies"
+   },
+   {
+    "name": "internal"
+   },
+   {
+    "name": "python:uv"
+   }
+  ]
+ },
+ {
+  "number": 16740,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-13T17:23:48Z",
+  "closed_at": "2026-11-13T17:45:07Z",
+  "merged_at": "2026-11-13T17:45:07Z",
+  "labels": [
+   {
+    "name": "release"
+   }
+  ]
+ },
+ {
+  "number": 16739,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user5",
+   "type": "User"
+  },
+  "author_association": "MEMBER",
+  "created_at": "2026-11-13T16:37:20Z",
+  "closed_at": "2026-11-13T17:22:01Z",
+  "merged_at": "2026-11-13T17:22:01Z",
+  "labels": [
+   {
+    "name": "bug"
+   }
+  ]
+ },
+ {
+  "number": 16738,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-13T13:19:05Z",
+  "closed_at": "2026-11-13T13:34:00Z",
+  "merged_at": "2026-11-13T13:34:00Z",
+  "labels": [
+   {
+    "name": "release"
+   }
+  ]
+ },
+ {
+  "number": 16737,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user5",
+   "type": "User"
+  },
+  "author_association": "MEMBER",
+  "created_at": "2026-11-13T13:05:43Z",
+  "closed_at": "2026-11-13T13:17:32Z",
+  "merged_at": "2026-11-13T13:17:32Z",
+  "labels": [
+   {
+    "name": "breaking"
+   }
+  ]
+ },
+ {
+  "number": 16736,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user15",
+   "type": "User"
+  },
+  "author_association": "MEMBER",
+  "created_at": "2026-11-13T11:39:27Z",
+  "closed_at": "2026-11-13T14:28:34Z",
+  "merged_at": "2026-11-13T14:28:34Z",
+  "labels": [
+   {
+    "name": "internal"
+   }
+  ]
+ },
+ {
+  "number": 16735,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-11T22:13:17Z",
+  "closed_at": "2026-11-11T22:28:24Z",
+  "merged_at": "2026-11-11T22:28:24Z",
+  "labels": [
+   {
+    "name": "release"
+   }
+  ]
+ },
+ {
+  "number": 16734,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user5",
+   "type": "User"
+  },
+  "author_association": "MEMBER",
+  "created_at": "2026-11-11T19:31:30Z",
+  "closed_at": "2026-11-11T22:11:07Z",
+  "merged_at": "2026-11-11T22:11:07Z",
+  "labels": [
+   {
+    "name": "bug"
+   }
+  ]
+ },
+ {
+  "number": 16733,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user28",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-11T14:25:04Z",
+  "closed_at": "2026-11-11T16:02:27Z",
+  "merged_at": null,
+  "labels": [
+   {
+    "name": "docs"
+   }
+  ]
+ },
+ {
+  "number": 16731,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "pr-submit[bot]",
+   "type": "Bot"
+  },
+  "author_association": "CONTRIBUTOR",
+  "created_at": "2026-11-10T17:13:45Z",
+  "closed_at": "2026-11-10T17:49:00Z",
+  "merged_at": "2026-11-10T17:49:00Z",
+  "labels": [
+   {
+    "name": "release"
+   }
+  ]
+ },
+ {
+  "number": 16730,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user5",
+   "type": "User"
+  },
+  "author_association": "MEMBER",
+  "created_at": "2026-11-10T16:56:22Z",
+  "closed_at": "2026-11-10T17:12:43Z",
+  "merged_at": "2026-11-10T17:12:42Z",
+  "labels": [
+   {
+    "name": "bug"
+   }
+  ]
+ },
+ {
+  "number": 16729,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user5",
+   "type": "User"
+  },
+  "author_association": "MEMBER",
+  "created_at": "2026-11-10T14:03:16Z",
+  "closed_at": "2026-11-10T14:20:45Z",
+  "merged_at": "2026-11-10T14:20:45Z",
+  "labels": [
+   {
+    "name": "release"
+   }
+  ]
+ },
+ {
+  "number": 16728,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user5",
+   "type": "User"
+  },
+  "author_association": "MEMBER",
+  "created_at": "2026-11-10T13:13:39Z",
+  "closed_at": "2026-11-10T13:46:17Z",
+  "merged_at": "2026-11-10T13:46:17Z",
+  "labels": [
+   {
+    "name": "upgrade"
+   }
+  ]
+ },
+ {
+  "number": 16727,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user5",
+   "type": "User"
+  },
+  "author_association": "MEMBER",
+  "created_at": "2026-11-10T08:40:26Z",
+  "closed_at": "2026-11-10T14:01:35Z",
+  "merged_at": "2026-11-10T14:01:35Z",
+  "labels": [
+   {
+    "name": "upgrade"
+   }
+  ]
+ },
+ {
+  "number": 16725,
+  "state": "closed",
+  "draft": false,
+  "user": {
+   "login": "user29",
+   "type": "User"
+  },
+  "author_association": "NONE",
+  "created_at": "2026-11-09T23:40:58Z",
+  "closed_at": "2026-11-10T09:18:41Z",
+  "merged_at": null,
+  "labels": []
+ }
+]
