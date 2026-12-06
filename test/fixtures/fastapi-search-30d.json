@@ -1,0 +1,2081 @@
+{
+ "fetched_at": "2026-12-03T16:02:33Z",
+ "total_count": 6519,
+ "incomplete_results": false,
+ "items": [
+  {
+   "number": 16665,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-02T04:23:03Z",
+   "closed_at": "2026-11-02T07:42:47Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user1",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16661,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T13:29:48Z",
+   "closed_at": "2026-11-07T03:03:05Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16660,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T12:15:52Z",
+   "closed_at": "2026-11-02T11:52:53Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "internal"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T11:52:53Z"
+   }
+  },
+  {
+   "number": 16659,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T12:14:30Z",
+   "closed_at": "2026-11-02T08:21:10Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "dependencies"
+    },
+    {
+     "name": "internal"
+    },
+    {
+     "name": "pre-commit"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T08:21:10Z"
+   }
+  },
+  {
+   "number": 16658,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T11:45:01Z",
+   "closed_at": "2026-11-02T08:40:35Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "dependabot[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "dependencies"
+    },
+    {
+     "name": "github_actions"
+    },
+    {
+     "name": "internal"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T08:40:35Z"
+   }
+  },
+  {
+   "number": 16657,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T07:46:32Z",
+   "closed_at": "2026-11-02T08:16:37Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user3",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "lang-all"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16656,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T06:07:58Z",
+   "closed_at": "2026-11-02T11:54:42Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "internal"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T11:54:42Z"
+   }
+  },
+  {
+   "number": 16655,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T05:14:50Z",
+   "closed_at": "2026-11-02T11:26:52Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "lang-all"
+    },
+    {
+     "name": "lang-uk"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T11:26:52Z"
+   }
+  },
+  {
+   "number": 16654,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T05:13:48Z",
+   "closed_at": "2026-11-02T11:27:02Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "lang-all"
+    },
+    {
+     "name": "lang-zh-hant"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T11:27:02Z"
+   }
+  },
+  {
+   "number": 16653,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T05:13:47Z",
+   "closed_at": "2026-11-02T11:25:04Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "lang-all"
+    },
+    {
+     "name": "lang-pt"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T11:25:04Z"
+   }
+  },
+  {
+   "number": 16652,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T05:13:34Z",
+   "closed_at": "2026-11-02T11:25:31Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "lang-all"
+    },
+    {
+     "name": "lang-de"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T11:25:31Z"
+   }
+  },
+  {
+   "number": 16651,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T05:13:18Z",
+   "closed_at": "2026-11-02T11:21:22Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "lang-all"
+    },
+    {
+     "name": "lang-tr"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T11:21:22Z"
+   }
+  },
+  {
+   "number": 16650,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T05:12:56Z",
+   "closed_at": "2026-11-02T11:06:49Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "lang-all"
+    },
+    {
+     "name": "lang-ru"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T11:06:49Z"
+   }
+  },
+  {
+   "number": 16649,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T05:12:43Z",
+   "closed_at": "2026-11-02T11:23:27Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "lang-all"
+    },
+    {
+     "name": "lang-fr"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T11:23:27Z"
+   }
+  },
+  {
+   "number": 16648,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T05:12:37Z",
+   "closed_at": "2026-11-02T11:11:44Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "lang-all"
+    },
+    {
+     "name": "lang-ja"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T11:11:44Z"
+   }
+  },
+  {
+   "number": 16647,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T05:12:36Z",
+   "closed_at": "2026-11-02T11:09:43Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "lang-all"
+    },
+    {
+     "name": "lang-hi"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T11:09:43Z"
+   }
+  },
+  {
+   "number": 16646,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-11-01T05:12:32Z",
+   "closed_at": "2026-11-09T06:58:27Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "lang-all"
+    },
+    {
+     "name": "conflicts"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16645,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T05:12:31Z",
+   "closed_at": "2026-11-02T11:08:27Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "lang-all"
+    },
+    {
+     "name": "lang-es"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T11:08:27Z"
+   }
+  },
+  {
+   "number": 16644,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-01T05:12:31Z",
+   "closed_at": "2026-11-02T11:10:52Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "lang-all"
+    },
+    {
+     "name": "lang-zh"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T11:10:52Z"
+   }
+  },
+  {
+   "number": 16643,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-10-31T19:05:19Z",
+   "closed_at": "2026-11-10T19:24:31Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "dependabot[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "dependencies"
+    },
+    {
+     "name": "internal"
+    },
+    {
+     "name": "conflicts"
+    },
+    {
+     "name": "python:uv"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16642,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-31T11:01:35Z",
+   "closed_at": "2026-10-31T11:08:21Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "internal"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-31T11:08:21Z"
+   }
+  },
+  {
+   "number": 16641,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-31T10:37:19Z",
+   "closed_at": "2026-10-31T11:17:31Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "internal"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-31T11:17:31Z"
+   }
+  },
+  {
+   "number": 16638,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-10-30T20:31:57Z",
+   "closed_at": "2026-11-10T19:24:26Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "dependabot[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "dependencies"
+    },
+    {
+     "name": "internal"
+    },
+    {
+     "name": "conflicts"
+    },
+    {
+     "name": "python:uv"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16637,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-30T20:31:50Z",
+   "closed_at": "2026-11-02T07:58:13Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "dependabot[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "dependencies"
+    },
+    {
+     "name": "internal"
+    },
+    {
+     "name": "python:uv"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-02T07:58:13Z"
+   }
+  },
+  {
+   "number": 16635,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-30T18:23:10Z",
+   "closed_at": "2026-10-30T18:38:55Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user5",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16634,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-30T17:03:57Z",
+   "closed_at": "2026-10-30T18:44:01Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user6",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "docs"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16632,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-29T13:35:33Z",
+   "closed_at": "2026-10-29T13:59:01Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user7",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "internal"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16630,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-29T05:36:55Z",
+   "closed_at": "2026-10-29T09:44:03Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user8",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16628,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-28T12:16:14Z",
+   "closed_at": "2026-10-28T12:53:03Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user6",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "docs"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16621,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-26T21:30:01Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user9",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "lang-all"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16617,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-25T07:42:45Z",
+   "closed_at": "2026-10-25T11:42:05Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user10",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "lang-all"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16616,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-25T05:11:29Z",
+   "closed_at": "2026-10-26T09:04:05Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user11",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16615,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-24T16:45:48Z",
+   "closed_at": "2026-10-27T18:38:07Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user12",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16613,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-23T23:46:16Z",
+   "closed_at": "2026-10-26T10:29:08Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "dependabot[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "dependencies"
+    },
+    {
+     "name": "internal"
+    },
+    {
+     "name": "python:uv"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-26T10:29:08Z"
+   }
+  },
+  {
+   "number": 16611,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-23T23:45:53Z",
+   "closed_at": "2026-10-26T09:59:38Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "dependabot[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "dependencies"
+    },
+    {
+     "name": "internal"
+    },
+    {
+     "name": "python:uv"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-26T09:59:38Z"
+   }
+  },
+  {
+   "number": 16612,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-23T23:45:53Z",
+   "closed_at": "2026-10-26T09:38:20Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "dependabot[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "dependencies"
+    },
+    {
+     "name": "internal"
+    },
+    {
+     "name": "python:uv"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-26T09:38:20Z"
+   }
+  },
+  {
+   "number": 16610,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-23T23:45:52Z",
+   "closed_at": "2026-10-26T09:24:03Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "dependabot[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "dependencies"
+    },
+    {
+     "name": "internal"
+    },
+    {
+     "name": "python:uv"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-26T09:24:02Z"
+   }
+  },
+  {
+   "number": 16609,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-10-23T23:45:52Z",
+   "closed_at": "2026-11-10T19:24:06Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "dependabot[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "dependencies"
+    },
+    {
+     "name": "internal"
+    },
+    {
+     "name": "conflicts"
+    },
+    {
+     "name": "python:uv"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16606,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-23T18:36:31Z",
+   "closed_at": "2026-10-23T18:45:34Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-23T18:45:34Z"
+   }
+  },
+  {
+   "number": 16605,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-23T18:19:36Z",
+   "closed_at": "2026-10-23T18:33:37Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "breaking"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-23T18:33:37Z"
+   }
+  },
+  {
+   "number": 16604,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-10-23T14:59:46Z",
+   "closed_at": "2026-10-23T15:28:51Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user13",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "invalid"
+    },
+    {
+     "name": "docs"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16600,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-22T19:42:31Z",
+   "closed_at": "2026-10-23T06:43:08Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user14",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "maybe-ai"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16599,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-22T19:04:16Z",
+   "closed_at": "2026-10-22T19:13:02Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-22T19:13:02Z"
+   }
+  },
+  {
+   "number": 16598,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-22T18:49:52Z",
+   "closed_at": "2026-10-22T19:02:06Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-22T19:02:06Z"
+   }
+  },
+  {
+   "number": 16597,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-22T18:17:45Z",
+   "closed_at": "2026-10-22T18:27:21Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-22T18:27:21Z"
+   }
+  },
+  {
+   "number": 16596,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-22T17:36:38Z",
+   "closed_at": "2026-10-22T18:15:00Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "feature"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-22T18:15:00Z"
+   }
+  },
+  {
+   "number": 16595,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-22T16:32:20Z",
+   "closed_at": "2026-10-22T16:49:27Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-22T16:49:27Z"
+   }
+  },
+  {
+   "number": 16594,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-22T15:19:02Z",
+   "closed_at": "2026-10-22T16:29:48Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "breaking"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-22T16:29:48Z"
+   }
+  },
+  {
+   "number": 16589,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T22:15:08Z",
+   "closed_at": "2026-10-22T07:37:15Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user15",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16588,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T20:38:59Z",
+   "closed_at": "2026-10-21T20:49:12Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T20:49:12Z"
+   }
+  },
+  {
+   "number": 16586,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T20:30:50Z",
+   "closed_at": "2026-10-21T20:37:02Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "feature"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T20:37:02Z"
+   }
+  },
+  {
+   "number": 16585,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T19:55:06Z",
+   "closed_at": "2026-10-21T20:03:18Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T20:03:18Z"
+   }
+  },
+  {
+   "number": 16584,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T19:42:51Z",
+   "closed_at": "2026-10-21T19:53:12Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "feature"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T19:53:12Z"
+   }
+  },
+  {
+   "number": 16583,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T19:06:18Z",
+   "closed_at": "2026-10-21T19:18:06Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T19:18:06Z"
+   }
+  },
+  {
+   "number": 16582,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T18:55:15Z",
+   "closed_at": "2026-10-21T19:03:14Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "feature"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T19:03:14Z"
+   }
+  },
+  {
+   "number": 16580,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T17:33:52Z",
+   "closed_at": "2026-10-21T17:45:11Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T17:45:11Z"
+   }
+  },
+  {
+   "number": 16579,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T17:24:37Z",
+   "closed_at": "2026-10-21T17:31:36Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T17:31:35Z"
+   }
+  },
+  {
+   "number": 16578,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T16:46:54Z",
+   "closed_at": "2026-10-21T16:55:29Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T16:55:29Z"
+   }
+  },
+  {
+   "number": 16577,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T16:35:04Z",
+   "closed_at": "2026-10-21T16:43:10Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "feature"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T16:43:10Z"
+   }
+  },
+  {
+   "number": 16575,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T14:39:43Z",
+   "closed_at": "2026-10-21T14:46:25Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user16",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16574,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T13:46:58Z",
+   "closed_at": "2026-10-21T13:54:48Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T13:54:48Z"
+   }
+  },
+  {
+   "number": 16573,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T13:31:49Z",
+   "closed_at": "2026-10-21T13:43:12Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "feature"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T13:43:12Z"
+   }
+  },
+  {
+   "number": 16572,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-10-21T13:14:53Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user17",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16571,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T10:44:46Z",
+   "closed_at": "2026-10-22T09:10:10Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "dependabot[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "dependencies"
+    },
+    {
+     "name": "internal"
+    },
+    {
+     "name": "python:uv"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-22T09:10:10Z"
+   }
+  },
+  {
+   "number": 16570,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T09:57:49Z",
+   "closed_at": "2026-10-21T10:42:48Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "internal"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T10:42:48Z"
+   }
+  },
+  {
+   "number": 16569,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T09:24:15Z",
+   "closed_at": "2026-10-21T09:34:13Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "docs"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T09:34:13Z"
+   }
+  },
+  {
+   "number": 16568,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T08:51:48Z",
+   "closed_at": "2026-10-21T09:00:06Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "docs"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T09:00:06Z"
+   }
+  },
+  {
+   "number": 16567,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T08:33:01Z",
+   "closed_at": "2026-10-21T08:39:15Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T08:39:15Z"
+   }
+  },
+  {
+   "number": 16566,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T08:21:17Z",
+   "closed_at": "2026-10-21T08:26:50Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T08:26:50Z"
+   }
+  },
+  {
+   "number": 16565,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T08:08:16Z",
+   "closed_at": "2026-10-21T08:14:55Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T08:14:55Z"
+   }
+  },
+  {
+   "number": 16564,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T07:59:08Z",
+   "closed_at": "2026-10-21T08:05:32Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T08:05:32Z"
+   }
+  },
+  {
+   "number": 16563,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T07:48:11Z",
+   "closed_at": "2026-10-21T07:54:59Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T07:54:59Z"
+   }
+  },
+  {
+   "number": 16562,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T07:29:06Z",
+   "closed_at": "2026-10-21T07:43:58Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T07:43:58Z"
+   }
+  },
+  {
+   "number": 16561,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T07:16:10Z",
+   "closed_at": "2026-10-21T07:23:16Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T07:23:16Z"
+   }
+  },
+  {
+   "number": 16560,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-21T07:06:37Z",
+   "closed_at": "2026-10-21T07:13:30Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T07:13:30Z"
+   }
+  },
+  {
+   "number": 16559,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T22:39:40Z",
+   "closed_at": "2026-10-20T22:46:44Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T22:46:44Z"
+   }
+  },
+  {
+   "number": 16558,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T22:23:21Z",
+   "closed_at": "2026-10-20T22:55:52Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T22:55:52Z"
+   }
+  },
+  {
+   "number": 16557,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T22:12:38Z",
+   "closed_at": "2026-10-20T22:19:34Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T22:19:33Z"
+   }
+  },
+  {
+   "number": 16556,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T21:38:49Z",
+   "closed_at": "2026-10-20T21:46:26Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T21:46:26Z"
+   }
+  },
+  {
+   "number": 16555,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T21:18:57Z",
+   "closed_at": "2026-10-20T21:37:25Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T21:37:25Z"
+   }
+  },
+  {
+   "number": 16554,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T20:03:29Z",
+   "closed_at": "2026-10-20T20:10:38Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T20:10:38Z"
+   }
+  },
+  {
+   "number": 16553,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T19:53:50Z",
+   "closed_at": "2026-10-20T20:01:01Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T20:01:01Z"
+   }
+  },
+  {
+   "number": 16552,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T18:27:51Z",
+   "closed_at": "2026-10-20T18:52:57Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user18",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "internal"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 16550,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T18:13:32Z",
+   "closed_at": "2026-10-20T18:21:32Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T18:21:32Z"
+   }
+  },
+  {
+   "number": 16549,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T18:05:52Z",
+   "closed_at": "2026-10-20T18:12:11Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T18:12:11Z"
+   }
+  },
+  {
+   "number": 16548,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T17:21:34Z",
+   "closed_at": "2026-10-20T17:29:20Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T17:29:20Z"
+   }
+  },
+  {
+   "number": 16547,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T17:13:20Z",
+   "closed_at": "2026-10-20T17:19:32Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T17:19:32Z"
+   }
+  },
+  {
+   "number": 16546,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T16:37:06Z",
+   "closed_at": "2026-10-20T16:44:34Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T16:44:34Z"
+   }
+  },
+  {
+   "number": 16545,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T16:28:14Z",
+   "closed_at": "2026-10-20T16:34:48Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "breaking"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T16:34:47Z"
+   }
+  },
+  {
+   "number": 16544,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T15:31:21Z",
+   "closed_at": "2026-10-20T15:39:39Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T15:39:38Z"
+   }
+  },
+  {
+   "number": 16542,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T15:20:07Z",
+   "closed_at": "2026-10-20T15:29:15Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "feature"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T15:29:15Z"
+   }
+  },
+  {
+   "number": 16541,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T13:36:17Z",
+   "closed_at": "2026-10-20T13:45:15Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T13:45:15Z"
+   }
+  },
+  {
+   "number": 16540,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T13:26:40Z",
+   "closed_at": "2026-10-20T13:34:53Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T13:34:53Z"
+   }
+  },
+  {
+   "number": 16539,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T11:52:45Z",
+   "closed_at": "2026-10-20T12:00:28Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T12:00:28Z"
+   }
+  },
+  {
+   "number": 16538,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T11:44:26Z",
+   "closed_at": "2026-10-20T11:50:41Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T11:50:41Z"
+   }
+  },
+  {
+   "number": 16537,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T08:00:51Z",
+   "closed_at": "2026-10-20T08:09:01Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T08:09:01Z"
+   }
+  },
+  {
+   "number": 16536,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-20T07:47:27Z",
+   "closed_at": "2026-10-20T07:58:32Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "breaking"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-20T07:58:32Z"
+   }
+  },
+  {
+   "number": 16535,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-19T22:28:59Z",
+   "closed_at": "2026-10-19T22:36:22Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "pr-submit[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "release"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-19T22:36:22Z"
+   }
+  },
+  {
+   "number": 16534,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-10-19T22:20:35Z",
+   "closed_at": "2026-10-19T22:27:29Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "breaking"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-19T22:27:28Z"
+   }
+  },
+  {
+   "number": 16532,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-10-19T17:18:15Z",
+   "closed_at": "2026-10-20T07:45:27Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user19",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  }
+ ]
+}

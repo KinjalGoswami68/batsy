@@ -1,0 +1,123 @@
+// Checks on the website in site/ (the Cloudflare Pages web root).
+// Run with: node --test
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const SITE = path.join(__dirname, '..', 'site');
+const read = (f) => fs.readFileSync(path.join(SITE, f), 'utf8');
+const walk = (dir) =>
+  fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)]));
+// (fonts/ holds the font's own licence text, which isn't ours to word.)
+const textFiles = walk(SITE).filter((f) => /\.(html|css|js|txt)$|_headers$/.test(f) && !f.includes(`${path.sep}fonts${path.sep}`));
+const htmlFiles = textFiles.filter((f) => f.endsWith('.html'));
+const unescape = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
+test('demo data is exactly what batsy\'s own code produces today', () => {
+  const { build, render, OUT } = require('../tools/demo-data.js');
+  // Line endings are ignored: git on Windows checks files out with CRLF.
+  const lf = (s) => s.replace(/\r\n/g, '\n');
+  assert.equal(lf(fs.readFileSync(OUT, 'utf8')), lf(render(build())), 'run: node tools/demo-data.js');
+});
+
+test('every bat frame is exactly symmetric', () => {
+  const Art = require('../site/js/ascii/art.js');
+  for (const [name, f] of Object.entries(Art.hero)) {
+    const left = f.left.split('\n');
+    const right = f.right.split('\n');
+    left.forEach((row, i) => assert.equal(right[i], Art.mirror(row), `hero ${name} row ${i}`));
+    for (const row of f.body.split('\n')) assert.equal(row, Art.mirror(row), `hero ${name} body`);
+  }
+  for (const kind of ['medium', 'small', 'tiny']) {
+    Art[kind].forEach((frame, i) => frame.forEach((row) => assert.equal(row, Art.mirror(row), `${kind} frame ${i}`)));
+  }
+  for (const pattern of ['membrane', 'flock']) Art[pattern].forEach((row) => assert.equal(row, Art.mirror(row), pattern));
+});
+
+test('the hero bat\'s frames are all the same size, so flapping never moves the page', () => {
+  const Art = require('../site/js/ascii/art.js');
+  const size = (f) => ['left', 'body', 'right'].map((k) => f[k].split('\n').map((r) => r.length).join(','));
+  const base = size(Art.hero.level);
+  for (const name of ['up', 'down']) assert.deepEqual(size(Art.hero[name]), base, name);
+  for (const kind of ['medium', 'small', 'tiny']) {
+    const dims = Art[kind].map((frame) => `${frame.length}x${frame[0].length}:${frame.every((r) => r.length === frame[0].length)}`);
+    assert.equal(new Set(dims).size, 1, kind);
+  }
+  // Wing frames really differ from one another (the flap is visible).
+  assert.notEqual(Art.hero.up.left, Art.hero.level.left);
+  assert.notEqual(Art.hero.level.left, Art.hero.down.left);
+});
+
+test('first screen: one line, one Download button to the latest release', () => {
+  const html = read('index.html');
+  const hero = html.match(/<section id="hero"[\s\S]*?<\/section>/)[0];
+  assert.equal((hero.match(/<h1\b/g) || []).length, 1);
+  const buttons = hero.match(/<a class="(?:btn|cta)"[^>]*>/g) || [];
+  assert.equal(buttons.length, 1);
+  assert.match(buttons[0], /href="https:\/\/github\.com\/KinjalGoswami68\/batsy\/releases\/latest"/);
+  const nav = html.match(/<header class="nav"[\s\S]*?<\/header>/)[0];
+  assert.ok(!/class="btn"/.test(nav), 'no second button in the navigation');
+});
+
+test('stats live on stats.html and are linked from the footer', () => {
+  const footer = read('index.html').match(/<footer[\s\S]*?<\/footer>/)[0];
+  assert.match(footer, /href="stats\.html"/);
+  assert.match(read('stats.html'), /data-batsy-stats/);
+});
+
+test('honest labels: no page says "users"', () => {
+  // (The CSS property "user-select" is not a label, so it's allowed.)
+  for (const f of textFiles) assert.ok(!/\busers?\b(?!-)/i.test(fs.readFileSync(f, 'utf8')), path.relative(SITE, f));
+});
+
+test('nothing loads from other websites (no trackers, no CDNs)', () => {
+  for (const f of htmlFiles) {
+    const html = fs.readFileSync(f, 'utf8');
+    for (const m of html.matchAll(/<(?:script|link|img)\b[^>]*(?:src|href)="([^"]+)"/g)) {
+      assert.ok(!/^(https?:)?\/\//.test(m[1]), `${path.relative(SITE, f)} loads ${m[1]}`);
+    }
+  }
+});
+
+test('no inline styles or scripts, so the strict security policy holds', () => {
+  for (const f of htmlFiles) {
+    const html = fs.readFileSync(f, 'utf8');
+    const rel = path.relative(SITE, f);
+    assert.ok(!/\sstyle="/.test(html), `${rel}: style attribute`);
+    assert.ok(!/<style\b/.test(html), `${rel}: <style>`);
+    assert.ok(!/<script(?![^>]*\ssrc=)[^>]*>/.test(html), `${rel}: inline <script>`);
+    assert.ok(!/\son[a-z]+="/.test(html), `${rel}: inline event handler`);
+  }
+  const headers = read('_headers');
+  assert.match(headers, /Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self';/);
+  assert.match(headers, /connect-src https:\/\/api\.github\.com;/);
+});
+
+test('every local file a page refers to exists', () => {
+  for (const f of htmlFiles) {
+    const html = fs.readFileSync(f, 'utf8');
+    for (const m of html.matchAll(/(?:src|href)="([^"#?]+)(?:[#?][^"]*)?"/g)) {
+      const ref = m[1];
+      if (/^(https?:|mailto:)/.test(ref) || ref === '/') continue;
+      const target = ref.startsWith('/') ? path.join(SITE, ref) : path.join(path.dirname(f), ref);
+      assert.ok(fs.existsSync(target), `${path.relative(SITE, f)} -> ${ref}`);
+    }
+  }
+});
+
+test('the hero has only the rotating bat: no smoke, sky bats, REC, corner marks or old ASCII bat', () => {
+  const html = read('index.html');
+  for (const gone of ['data-smoke', 'data-sky', 'data-rec', 'class="marks"', 'data-emblem', 'chrome-bat', 'nv-grain']) assert.ok(!html.includes(gone), gone);
+  assert.match(html, /<canvas id="bg"/);
+  assert.ok(html.includes('src="js/gl/liquid-chrome.js"'));
+});
+
+test('in-page links point at sections that exist', () => {
+  const html = read('index.html');
+  for (const m of html.matchAll(/href="#([^"]+)"/g)) assert.match(html, new RegExp(`id="${m[1]}"`), `#${m[1]}`);
+});
+
+test('the site stays out of the extension zip', () => {
+  assert.ok(!/site/.test(fs.readFileSync(path.join(__dirname, '..', 'tools', 'make-zip.ps1'), 'utf8')));
+});

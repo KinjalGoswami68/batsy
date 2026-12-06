@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>batsy in numbers</title>
+    <meta name="description" content="Live download and star counts for batsy, straight from GitHub." />
+    <meta name="theme-color" content="#07080d" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/stats.css" />
+    <script src="js/site.js" defer></script>
+    <script src="js/ascii/art.js" defer></script>
+    <script src="js/gl/smoke.js" defer></script>
+    <script src="js/ascii/sky.js" defer></script>
+    <script src="stats.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <canvas class="smoke" data-smoke aria-hidden="true"></canvas>
+    <canvas class="sky sky-back" data-sky="back" aria-hidden="true"></canvas>
+    <canvas class="sky sky-front" data-sky="front" aria-hidden="true"></canvas>
+
+    <header class="nav" data-nav>
+      <nav class="nav-inner" aria-label="Main">
+        <a class="brand" href="index.html" aria-label="batsy home">
+          <span class="brand-bat" aria-hidden="true" data-brand-bat>~(oo)~</span>
+          <span class="brand-word">batsy</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html#demo">Demo</a></li>
+          <li><a href="index.html#install">Install</a></li>
+          <li class="nav-optional"><a href="index.html#privacy">Privacy</a></li>
+          <li class="nav-optional"><a href="https://github.com/KinjalGoswami68/batsy">GitHub</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="stats-page">
+      <p class="label"><span class="index">00</span><span class="rule-mini" aria-hidden="true"></span>Stats</p>
+      <h1 class="h2">batsy in numbers.</h1>
+      <p class="lede">Counted live from GitHub every time this page loads (at most once every 10 minutes per browser).</p>
+
+      <!-- ===== batsy stats block ===== -->
+      <section class="batsy-stats" data-batsy-stats data-repo="KinjalGoswami68/batsy" aria-labelledby="batsy-stats-title">
+        <h2 id="batsy-stats-title">Downloads and stars</h2>
+        <dl>
+          <div>
+            <dt>Total downloads</dt>
+            <dd data-stat="total"><span aria-hidden="true">—</span><span class="batsy-sr">Loading</span></dd>
+          </div>
+          <div>
+            <dt>Downloads of the latest version</dt>
+            <dd data-stat="latest"><span aria-hidden="true">—</span><span class="batsy-sr">Loading</span></dd>
+          </div>
+          <div>
+            <dt>GitHub stars</dt>
+            <dd data-stat="stars"><span aria-hidden="true">—</span><span class="batsy-sr">Loading</span></dd>
+          </div>
+          <div>
+            <dt>Latest version</dt>
+            <dd data-stat="version"><span aria-hidden="true">—</span><span class="batsy-sr">Loading</span></dd>
+          </div>
+        </dl>
+        <p class="batsy-stats-foot batsy-stats-note" data-stat="note" aria-live="polite"></p>
+        <p class="batsy-stats-foot">
+          Downloads count how many times the release zip was downloaded from GitHub. One person can download it
+          more than once, so this is not a count of people. Numbers come live from GitHub and refresh every 10 minutes.
+        </p>
+        <noscript><p class="batsy-stats-foot">Turn on JavaScript to see live numbers from GitHub.</p></noscript>
+      </section>
+      <!-- ===== end of stats block ===== -->
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-bat" aria-hidden="true">\(oo)/</p>
+          <p class="footer-note">batsy is free and open source. It is not affiliated with GitHub.</p>
+        </div>
+        <ul class="footer-links" aria-label="More">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="https://github.com/KinjalGoswami68/batsy">GitHub</a></li>
+          <li><a href="https://github.com/KinjalGoswami68/batsy/releases">Releases</a></li>
+          <li><a href="https://github.com/KinjalGoswami68/batsy/blob/main/PRIVACY.md">Privacy policy</a></li>
+          <li><a href="https://github.com/KinjalGoswami68/batsy/blob/main/LICENSE">MIT licence</a></li>
+        </ul>
+      </div>
+    </footer>
+    <div class="nv" aria-hidden="true">
+      <div class="nv-grain"></div>
+      <div class="nv-scan"></div>
+      <div class="nv-glitch"></div>
+      <div class="nv-vignette"></div>
+    </div>
+  </body>
+</html>

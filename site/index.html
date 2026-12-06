@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>batsy: know if your pull request will be looked at</title>
+    <meta name="description" content="batsy is a free Chrome extension. Open any GitHub repo and one line tells you whether outside pull requests get merged there, and whether an issue is already taken." />
+    <meta name="theme-color" content="#07080d" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="assets/icon-128.png" />
+    <meta property="og:title" content="batsy: know if your pull request will be looked at" />
+    <meta property="og:description" content="A free Chrome extension for first-time open source contributors." />
+    <meta property="og:image" content="assets/icon-128.png" />
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/hero.css" />
+    <script src="js/site.js" defer></script>
+    <script src="js/gl/liquid-chrome.js" defer></script>
+    <script src="js/hero.js" defer></script>
+    <script src="js/demo-data.js" defer></script>
+    <script src="js/demo.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <canvas id="bg" aria-hidden="true"></canvas>
+
+    <header class="nav" data-nav>
+      <nav class="nav-inner" aria-label="Main">
+        <a class="brand" href="#hero" aria-label="batsy, back to top">
+          <span class="brand-bat" aria-hidden="true" data-brand-bat>~(oo)~</span>
+          <span class="brand-word">batsy</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#demo" data-flock>Demo</a></li>
+          <li><a href="#install" data-flock>Install</a></li>
+          <li class="nav-optional"><a href="#privacy" data-flock>Privacy</a></li>
+          <li class="nav-optional"><a href="https://github.com/KinjalGoswami68/batsy">GitHub</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- ============ First screen (the approved hero.html) ============ -->
+      <section id="hero" aria-label="batsy">
+        <div class="pin">
+          <div class="stage">
+            <div class="col left">
+              <div class="card" data-step="0"><div class="line"><span class="dot dot-open"></span>Open to outside PRs · 53 of 64 merged</div><p>Every repo page gets one line like this.</p></div>
+              <div class="card" data-step="2"><div class="line"><span class="dot dot-next"></span>Next step: Pick an issue and comment before you start coding.</div><p>It can also tell you what to do next.</p></div>
+            </div>
+            <div id="slot" role="img" aria-label="A chrome bat, slowly rotating">
+              <svg id="fallback" viewBox="-110 -60 220 110" aria-hidden="true"><polygon fill="#c9cfde" points="0,-12 5,-28 9,-14 18,-8 40,-22 70,-40 100,-50 82,-12 78,22 62,4 48,36 34,16 20,38 8,22 0,40 -8,22 -20,38 -34,16 -48,36 -62,4 -78,22 -82,-12 -100,-50 -70,-40 -40,-22 -18,-8 -9,-14 -5,-28"/></svg>
+            </div>
+            <div class="col right">
+              <div class="card" data-step="1"><div class="line"><span class="dot dot-warn"></span>7 PRs for this (#6158, #6157 and 5 more) were closed without merging. Read why before you start.</div><p>Issue pages show if other people already tried.</p></div>
+            </div>
+          </div>
+          <div class="copy">
+            <h1>Does this repo merge <em>outside PRs?</em></h1>
+            <p>batsy answers that in one line on every GitHub repo and issue page. Free, open source, no sign in.</p>
+            <a class="cta" href="https://github.com/KinjalGoswami68/batsy/releases/latest">Download batsy</a>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============ Live demo ============ -->
+      <section class="section" id="demo" aria-labelledby="demo-title">
+        <p class="label"><span class="index">01</span>Live demo</p>
+        <h2 class="h2" id="demo-title" data-reveal>See what batsy says about a real repo.</h2>
+        <p class="lede" data-reveal>
+          Pick a repo or an issue. The line under the tabs is what batsy shows on GitHub; click it for the details, just
+          like in the extension.
+        </p>
+
+        <div class="demo-grid" data-reveal>
+          <div>
+            <div class="switcher" role="tablist" aria-label="Example pages" data-switcher></div>
+          </div>
+          <div>
+            <div class="mock" data-mock id="demo-panel" role="tabpanel">
+              <noscript><p class="mock-noscript">Turn on JavaScript to try the demo.</p></noscript>
+            </div>
+            <p class="sr-only" aria-live="polite" data-demo-status></p>
+            <p class="demo-caption meta" data-demo-caption>Example data captured on 3 Dec 2026 from public GitHub repos.</p>
+            <p class="demo-hint">These are real results batsy gave on that day. Open the same repos with batsy installed to see today's numbers.</p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============ How batsy reads a repo ============ -->
+      <section class="section" id="reads" aria-labelledby="reads-title">
+        <p class="label"><span class="index">02</span>How it reads a repo</p>
+        <h2 class="h2" id="reads-title" data-reveal>One glance, always with its evidence.</h2>
+        <p class="lede" data-reveal>
+          batsy looks at the pull requests people outside the project opened at least 30 days ago, so every one has had a
+          fair chance. It never shows a bare percentage, only the counts behind it.
+        </p>
+
+        <div class="reads">
+          <div data-reveal>
+            <h3>On a repo</h3>
+            <p class="meta">Eight possible lines</p>
+            <dl class="states">
+              <div><dt><span class="glyph glyph-good" aria-hidden="true">✓</span>Open to outside PRs</dt><dd>At least half of recent outside PRs were merged.</dd></div>
+              <div><dt><span class="glyph glyph-warn" aria-hidden="true">◐</span>Selective about outside PRs</dt><dd>Some get merged (20 to 50%).</dd></div>
+              <div><dt><span class="glyph glyph-bad" aria-hidden="true">✕</span>Hard to get a PR merged here</dt><dd>Fewer than 1 in 5 get merged.</dd></div>
+              <div><dt><span class="glyph glyph-warn" aria-hidden="true">◷</span>Slow to review</dt><dd>Most recent outside PRs are still waiting for a decision.</dd></div>
+              <div><dt><span class="glyph glyph-quiet" aria-hidden="true">◌</span>Quiet lately</dt><dd>No outside PR has been merged for 6 months.</dd></div>
+              <div><dt><span class="glyph glyph-bad" aria-hidden="true">⊗</span>Closed to outside PRs</dt><dd>The repo's settings let only collaborators open PRs.</dd></div>
+              <div><dt><span class="glyph glyph-bad" aria-hidden="true">⊘</span>Archived</dt><dd>The repo is read-only.</dd></div>
+              <div><dt><span class="glyph glyph-quiet" aria-hidden="true">?</span>Not enough outside PRs to judge</dt><dd>Fewer than 10 to go on.</dd></div>
+            </dl>
+          </div>
+          <div data-reveal>
+            <h3>On an issue</h3>
+            <p class="meta">The first of these that applies</p>
+            <ol class="levels">
+              <li><strong>The issue is closed.</strong> Pick an open one.</li>
+              <li><strong>It's assigned to someone.</strong> Pick another, or ask if they're still on it.</li>
+              <li><strong>A PR is already open for it.</strong> If it's yours and you're signed in, batsy says so.</li>
+              <li><strong>Someone asked to take it in the last 30 days.</strong></li>
+              <li><strong>Someone asked long ago and no PR followed.</strong> Ask if it's still taken.</li>
+              <li><strong>PRs for it were closed without merging.</strong> Read why first.</li>
+              <li><strong>It looks free.</strong> Comment before you start.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============ Install ============ -->
+      <section class="section" id="install" aria-labelledby="install-title">
+        <p class="label"><span class="index">03</span>Install</p>
+        <h2 class="h2" id="install-title" data-reveal>Installed in about a minute.</h2>
+        <p class="lede" data-reveal>
+          batsy isn't in the Chrome Web Store yet, so you load it yourself. Follow these five steps exactly; the button
+          names are the ones Chrome shows.
+        </p>
+
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <div>
+              <h3>Download the zip</h3>
+              <p>Open the <a href="https://github.com/KinjalGoswami68/batsy/releases/latest">latest release on GitHub</a>.</p>
+              <p>Under <span class="ui">Assets</span>, click the file named like <span class="ui">batsy-0.2.0.zip</span>.</p>
+            </div>
+            <div class="step-visual" aria-hidden="true">
+              <div class="folder">
+                <span>▾ Assets</span>
+                <span class="is-pick">&nbsp;&nbsp;▣ batsy-0.2.0.zip</span>
+                <span>&nbsp;&nbsp;▣ Source code (zip)</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="step" data-reveal>
+            <div>
+              <h3>Unzip it</h3>
+              <p><strong>Windows:</strong> right-click the zip, choose <span class="ui">Extract All…</span>, then <span class="ui">Extract</span>.</p>
+              <p><strong>Mac:</strong> double-click the zip.</p>
+              <p>You now have a folder called <span class="ui">batsy-0.2.0</span> with <span class="ui">manifest.json</span> inside it.</p>
+            </div>
+            <div class="step-visual" aria-hidden="true">
+              <div class="folder">
+                <span class="is-pick">▾ batsy-0.2.0</span>
+                <span>&nbsp;&nbsp;manifest.json</span>
+                <span>&nbsp;&nbsp;content.js</span>
+                <span>&nbsp;&nbsp;▸ icons · lib · ui</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="step" data-reveal>
+            <div>
+              <h3>Open Chrome's extensions page</h3>
+              <p>Copy this into Chrome's address bar and press <span class="ui">Enter</span>. (Websites aren't allowed to link to it directly.)</p>
+              <p>Then turn on <span class="ui">Developer mode</span>, top right.</p>
+            </div>
+            <div class="step-visual">
+              <div class="copybox">
+                <code id="ext-url">chrome://extensions</code>
+                <button class="copy-btn" type="button" data-copy="chrome://extensions" aria-describedby="ext-url">Copy</button>
+              </div>
+              <span class="copy-status" role="status" data-copy-status></span>
+              <div class="dev-toggle" aria-hidden="true"><span>Developer mode</span><span class="toggle"></span></div>
+            </div>
+          </li>
+
+          <li class="step" data-reveal>
+            <div>
+              <h3>Load it</h3>
+              <p>Click <span class="ui">Load unpacked</span> and choose the <span class="ui">batsy-0.2.0</span> folder: the one that has <span class="ui">manifest.json</span> directly inside.</p>
+            </div>
+            <div class="step-visual" aria-hidden="true">
+              <div class="chrome-buttons">
+                <span class="chrome-btn is-target">Load unpacked</span>
+                <span class="chrome-btn">Pack extension</span>
+                <span class="chrome-btn">Update</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="step" data-reveal>
+            <div>
+              <h3>Open any repo</h3>
+              <p>For example <a href="https://github.com/pandas-dev/pandas">github.com/pandas-dev/pandas</a>. batsy's line appears under the repo tabs.</p>
+              <p>Optional: click the puzzle icon in Chrome's toolbar and pin batsy.</p>
+            </div>
+            <div class="step-visual" aria-hidden="true">
+              <div class="mock mini-mock" data-state="selective">
+                <div class="b-line">
+                  <img class="b-mark" src="assets/mark32.png" alt="" width="16" height="16" />
+                  <span class="b-summary"><span class="b-glyph">◐</span><span class="b-headline">Selective about outside PRs</span> · 15 of 45 merged</span>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout" data-reveal>
+          <span class="callout-glyph" aria-hidden="true">!</span>
+          <div>
+            <p><strong>Chrome says "Manifest file is missing or unreadable"?</strong> You picked the wrong folder. Choose the folder that has <span class="ui">manifest.json</span> directly inside it, not the zip and not a folder above it.</p>
+            <p><strong>Nothing shows on GitHub?</strong> Reload the GitHub tab once after installing.</p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============ Privacy ============ -->
+      <section class="section" id="privacy" aria-labelledby="privacy-title">
+        <p class="label"><span class="index">04</span>Privacy</p>
+        <h2 class="h2" id="privacy-title" data-reveal>No server. Nothing tracked.</h2>
+        <ul class="privacy-list">
+          <li data-reveal><span class="glyph" aria-hidden="true">01</span><p><strong>No account, no token.</strong> <span>It works the moment it's installed.</span></p></li>
+          <li data-reveal><span class="glyph" aria-hidden="true">02</span><p><strong>Only GitHub's public API.</strong> <span>Requests carry no cookies and no login.</span></p></li>
+          <li data-reveal><span class="glyph" aria-hidden="true">03</span><p><strong>Results stay on your computer.</strong> <span>They're cached in your browser, nowhere else.</span></p></li>
+          <li data-reveal><span class="glyph" aria-hidden="true">04</span><p><strong>No analytics, no tracking.</strong> <span>Read the full <a href="https://github.com/KinjalGoswami68/batsy/blob/main/PRIVACY.md">privacy policy</a>.</span></p></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-bat" aria-hidden="true">\(oo)/</p>
+          <p class="footer-note">batsy is free and open source. It is not affiliated with GitHub.</p>
+        </div>
+        <ul class="footer-links" aria-label="More">
+          <li><a href="https://github.com/KinjalGoswami68/batsy">GitHub</a></li>
+          <li><a href="https://github.com/KinjalGoswami68/batsy/releases">Releases</a></li>
+          <li><a href="https://github.com/KinjalGoswami68/batsy/blob/main/PRIVACY.md">Privacy policy</a></li>
+          <li><a href="stats.html">Stats</a></li>
+          <li><a href="https://github.com/KinjalGoswami68/batsy/blob/main/LICENSE">MIT licence</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
