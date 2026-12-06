@@ -1,5 +1,7 @@
 # batsy
 
+Website: https://batsy.pages.dev
+
 Before you spend a weekend on a pull request, batsy tells you whether it is
 likely to be looked at.
 
