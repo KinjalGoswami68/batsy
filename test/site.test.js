@@ -49,13 +49,14 @@ test('the hero bat\'s frames are all the same size, so flapping never moves the 
   assert.notEqual(Art.hero.level.left, Art.hero.down.left);
 });
 
-test('first screen: one line, one Download button to the latest release', () => {
+test('first screen: one line, one main button to the Edge store, plus the zip link for Chrome', () => {
   const html = read('index.html');
   const hero = html.match(/<section id="hero"[\s\S]*?<\/section>/)[0];
   assert.equal((hero.match(/<h1\b/g) || []).length, 1);
   const buttons = hero.match(/<a class="(?:btn|cta)"[^>]*>/g) || [];
   assert.equal(buttons.length, 1);
-  assert.match(buttons[0], /href="https:\/\/github\.com\/KinjalGoswami68\/batsy\/releases\/latest"/);
+  assert.match(buttons[0], /href="https:\/\/microsoftedge\.microsoft\.com\/addons\/detail\/batsy\/gojdmegbphhgajpcbbdelkhgalhdajol"/);
+  assert.match(hero, /href="https:\/\/github\.com\/KinjalGoswami68\/batsy\/releases\/latest"/, 'the zip link for Chrome');
   const nav = html.match(/<header class="nav"[\s\S]*?<\/header>/)[0];
   assert.ok(!/class="btn"/.test(nav), 'no second button in the navigation');
 });

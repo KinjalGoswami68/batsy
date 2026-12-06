@@ -45,6 +45,11 @@
 #hero .copy p { margin: 12px auto 0; max-width: 56ch; color: var(--mute); font-size: clamp(14px, 1.3vw, 17px); line-height: 1.5; }
 #hero .cta { display: inline-block; margin-top: 18px; font: 700 15px/1 var(--body); color: var(--ink); background: linear-gradient(180deg, #ffffff, #c9cfde); border-radius: 12px; padding: 15px 22px; text-decoration: none; }
 #hero .cta:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+/* The smaller second way in, for Chrome: the zip on GitHub. */
+#hero .copy .alt-get { margin: 12px auto 0; font-size: 14px; line-height: 1.4; }
+#hero .alt-get a { color: var(--mute); text-decoration-color: rgba(154, 161, 184, .5); text-underline-offset: 3px; }
+#hero .alt-get a:hover { color: var(--paper); }
+#hero .alt-get a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
 
 /* phone: bat on top, one card slot under it, words at the bottom */
 @media (max-width: 860px) {

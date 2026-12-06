@@ -16,6 +16,13 @@ You don't need an account or a token, and there's nothing to set up.
 
 ## Install
 
+### Microsoft Edge
+
+Install batsy from the [Microsoft Edge Add-ons store](https://microsoftedge.microsoft.com/addons/detail/batsy/gojdmegbphhgajpcbbdelkhgalhdajol): open the link in Edge,
+click "Get", then "Add extension". The store link only works in Microsoft Edge.
+
+### Chrome
+
 batsy isn't in the Chrome Web Store yet. To install it:
 
 1. Download the zip from the [latest release](https://github.com/KinjalGoswami68/batsy/releases/latest) and unzip it.

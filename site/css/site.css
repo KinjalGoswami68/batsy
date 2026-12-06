@@ -970,6 +970,23 @@ main,
   -webkit-text-fill-color: transparent;
 }
 
+/* "On Microsoft Edge" / "On Chrome" above each list of steps. */
+.install-for {
+  margin: 64px 0 0;
+  font: 400 1.55rem/1.2 var(--serif);
+}
+
+.install-note {
+  max-width: 62ch;
+  margin: 8px 0 0;
+  color: var(--text-dim);
+}
+
+.install-for + .steps,
+.install-note + .steps {
+  margin-top: 20px;
+}
+
 .step h3 {
   margin: 0 0 6px;
   font: 600 1.12rem/1.35 var(--sans);
