@@ -215,6 +215,14 @@
 .panel p {
   margin: 0;
 }
+/* "About this repo": the repo's own facts, quieter than the reasons above. */
+.project {
+  margin-bottom: 6px !important;
+  color: var(--fgColor-muted, var(--color-fg-muted));
+}
+.project q {
+  font-style: italic;
+}
 .note {
   margin-top: 6px !important;
   font-size: 12px;

@@ -65,6 +65,11 @@
       { class: 'panel', id: 'pf-panel', hidden: '' },
       explains ? el('p', { class: 'definition' }, definition) : null,
       el('ul', {}, ...v.reasons.map((r) => el('li', {}, r))),
+      // The owner's description is text from the repo: el() adds it as a text
+      // node, never as HTML. <q> adds the quote marks.
+      v.project
+        ? el('p', { class: 'project' }, el('strong', {}, 'About this repo: '), v.project.facts, v.project.description ? '. ' : null, v.project.description ? el('q', {}, v.project.description) : null)
+        : null,
       el('p', {}, el('strong', {}, 'Next step: '), v.nextStep),
       view.note ? el('p', { class: 'note' }, view.note) : null,
     );

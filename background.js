@@ -138,6 +138,8 @@ async function refreshRepo(owner, repo, needOpenCount) {
       archived: details.archived,
       prsLocked,
       pushedAt: Date.parse(details.pushed_at) || null,
+      // For the panel's "About this repo" line. Same call, nothing extra fetched.
+      project: PreflightVerdict.projectFields(details),
       summary: PreflightPrs.summarizePrs(prs, CFG, Date.now()),
       openPrs: needOpenCount && !details.archived ? await countOpenPrs(base) : null,
     };

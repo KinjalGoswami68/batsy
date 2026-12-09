@@ -4,5 +4,13 @@
  "archived": false,
  "pushed_at": "2026-12-03T03:29:37Z",
  "has_pull_requests": true,
- "pull_request_creation_policy": "all"
+ "pull_request_creation_policy": "all",
+ "description": "Flexible and powerful data analysis / manipulation library for Python, providing labeled data structures similar to R data.frame objects, statistical functions, and much more",
+ "language": "Python",
+ "stargazers_count": 50815,
+ "license": {
+  "key": "bsd-3-clause",
+  "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+  "spdx_id": "BSD-3-Clause"
+ }
 }

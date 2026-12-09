@@ -86,6 +86,8 @@ test('first visit: 1 hourly call + 1 search; repeat visit: 0', async () => {
   assert.deepEqual([...first.verdict.stats], ['15 of 45 merged', '17 still waiting']); // copy: sandbox arrays differ
   assert.ok(first.verdict.reasons.includes('The repo has 349 open PRs in total.'));
   assert.deepEqual(w.calls, [PANDAS, PANDAS_SEARCH]);
+  // "About this repo" comes from the same repo call: no extra request.
+  assert.equal(first.verdict.project.facts.split(' · ').slice(0, 3).join(' · '), 'Python · 50,815 stars · BSD-3-Clause');
   const again = await w.send(ask);
   assert.equal(again.status, 'ok');
   assert.equal(w.calls.length, 2);
@@ -175,7 +177,8 @@ test('collaborators-only repo: closed to outside PRs, no PR sample fetched', asy
 test('the cache holds a small summary, not the 2 MB response', async () => {
   const w = startWorker(pandasRoutes());
   await w.send(ask);
-  assert.ok(JSON.stringify(w.store[KEY]).length < 600);
+  // About 650 bytes: the PR summary plus "About this repo" (description capped at 140 characters).
+  assert.ok(JSON.stringify(w.store[KEY]).length < 1000);
 });
 
 test('two tabs asking at once share one fetch', async () => {

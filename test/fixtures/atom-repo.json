@@ -2,5 +2,13 @@
  "full_name": "atom/atom",
  "private": false,
  "archived": true,
- "pushed_at": "2023-01-03T10:49:48Z"
+ "pushed_at": "2023-01-03T10:49:48Z",
+ "description": ":atom: The hackable text editor",
+ "language": "JavaScript",
+ "stargazers_count": 60659,
+ "license": {
+  "key": "mit",
+  "name": "MIT License",
+  "spdx_id": "MIT"
+ }
 }

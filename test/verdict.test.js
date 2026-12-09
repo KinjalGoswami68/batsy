@@ -271,3 +271,40 @@ test('no outside PRs in the sample: plain words, never "0 of 0"', () => {
   const one = computeVerdict({ archived: false, summary: s({ sampleSize: 100, judgedOutside: 1, mergedOutside: 0, lastOutsideCloseAt: NOW }) }, CFG, NOW);
   assert.deepEqual(one.stats, ['0 of 1 merged']);
 });
+
+test('about this repo: facts and description from the repo details batsy already fetches', () => {
+  const { projectFields } = require('../lib/verdict.js');
+  const pandasRepo = require('./fixtures/pandas-repo.json');
+  const entry = { archived: false, pushedAt: Date.parse(pandasRepo.pushed_at), project: projectFields(pandasRepo), summary: summary([]) };
+  const v = computeVerdict(entry, CFG, NOW);
+  assert.equal(v.project.facts, 'Python · 50,815 stars · BSD-3-Clause · last push today');
+  // Long descriptions are cut to 140 characters, ending in an ellipsis.
+  assert.equal(v.project.description.length, 140);
+  assert.ok(v.project.description.startsWith('Flexible and powerful data analysis'));
+  assert.ok(v.project.description.endsWith('…'));
+});
+
+test('about this repo: missing language, licence cases, one star, short description', () => {
+  const { projectFields } = require('../lib/verdict.js');
+  const facts = (details, pushedAt = null) =>
+    computeVerdict({ archived: false, pushedAt, project: projectFields(details), summary: summary([]) }, CFG, NOW).project;
+  const apap = require('./fixtures/apap-repo.json'); // GitHub finds no licence here
+  assert.equal(facts(apap).facts, 'HTML · 22 stars · no licence found');
+  assert.equal(facts(apap).description, 'Accord Project Agreement Protocol. Agreement Runtime and MCP Server');
+  assert.equal(facts({ stargazers_count: 1, license: { spdx_id: 'NOASSERTION' } }).facts, '1 star · custom licence');
+  assert.equal(facts({ stargazers_count: 0, license: null, description: '  ' }).description, null);
+  assert.equal(facts({ license: { spdx_id: 'MIT' } }, NOW - 40 * DAY).facts, 'MIT · last push 40 days ago');
+  // An older cache entry without these fields simply has no "About this repo".
+  assert.equal(computeVerdict({ archived: false, summary: summary([]) }, CFG, NOW).project, null);
+});
+
+test('about this repo is there in every state, including archived and closed to outside PRs', () => {
+  const { projectFields } = require('../lib/verdict.js');
+  const atom = require('./fixtures/atom-repo.json');
+  const flask = require('./fixtures/flask-repo.json');
+  const archived = computeVerdict({ archived: true, pushedAt: Date.parse(atom.pushed_at), project: projectFields(atom), summary: summary([]) }, CFG, NOW);
+  assert.equal(archived.project.facts, 'JavaScript · 60,659 stars · MIT · last push 4 years ago');
+  const locked = computeVerdict({ prsLocked: true, project: projectFields(flask), summary: summary([]) }, CFG, NOW);
+  assert.equal(locked.state, 'locked');
+  assert.equal(locked.project.description, 'The Python micro framework for building web applications.');
+});
