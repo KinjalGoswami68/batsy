@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "batsy",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "See at a glance whether an outside pull request is realistically welcome on a GitHub repo or issue.",
   "icons": {
     "16": "icons/icon16.png",
