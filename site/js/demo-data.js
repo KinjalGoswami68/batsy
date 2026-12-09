@@ -19,7 +19,7 @@ window.BATSY_DEMO = {
         "reasons": [
           "53 of 71 pull requests from non-maintainers (opened 33 days–8 months ago) were merged; 2 are still waiting.",
           "Merged ones typically took about 8 days.",
-          "Merged PRs came from 11 different people.",
+          "58 of these came from 6 regular contributors (3 or more PRs each). Among everyone else, 7 of 13 were merged.",
           "Last outside PR merged 6 days ago."
         ],
         "nextStep": "Pick an issue and comment before you start coding."
@@ -174,7 +174,7 @@ window.BATSY_DEMO = {
         "reasons": [
           "53 of 71 pull requests from non-maintainers (opened 33 days–8 months ago) were merged; 2 are still waiting.",
           "Merged ones typically took about 8 days.",
-          "Merged PRs came from 11 different people.",
+          "58 of these came from 6 regular contributors (3 or more PRs each). Among everyone else, 7 of 13 were merged.",
           "Last outside PR merged 6 days ago."
         ],
         "nextStep": "Pick an issue and comment before you start coding."

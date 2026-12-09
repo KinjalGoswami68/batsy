@@ -29,6 +29,13 @@
     quickCloseMajority: 0.5,
     // Below this many merged PRs, a "typical time to merge" isn't shown.
     minMergedForTime: 5,
+    // A "regular contributor" has at least this many judged PRs in the sample.
+    // Without sign-in, org members with private membership look like outsiders,
+    // and they're often exactly these people. When regulars wrote at least this
+    // share of the sample, the panel also gives the merge rate for everyone else
+    // (apap, Dec 2026: 75% overall, 54% without its 6 regulars).
+    regularMinPrs: 3,
+    regularShareToMention: 1 / 3,
     // A label on unmerged outsider PRs is reported ("10 of these were labelled
     // rejected AI.") if its name contains one of these as a whole word
     // (case-insensitive) and it covers at least minLabelledPrs PRs. Topic labels

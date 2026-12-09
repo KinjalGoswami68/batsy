@@ -179,7 +179,8 @@ test('the line has only the sample and waiting; time, period and open count are 
 });
 
 test('merged authors: different people, case-insensitive', () => {
-  const list = prs(12, 6).map((p, i) => (i < 6 ? { ...p, user: { login: i % 2 ? 'Alice' : 'alice', type: 'User' } } : p));
+  // Two PRs only, so Alice stays below the "regular contributor" threshold.
+  const list = prs(12, 2).map((p, i) => (i < 2 ? { ...p, user: { login: i % 2 ? 'Alice' : 'alice', type: 'User' } } : p));
   assert.equal(summary(list).mergedAuthors, 1);
   assert.ok(verdictFor(list).reasons.includes('Merged PRs came from 1 person.'));
   assert.ok(!verdictFor(prs(12, 0)).reasons.some((r) => r.startsWith('Merged PRs came from')));
@@ -307,4 +308,48 @@ test('about this repo is there in every state, including archived and closed to 
   const locked = computeVerdict({ prsLocked: true, project: projectFields(flask), summary: summary([]) }, CFG, NOW);
   assert.equal(locked.state, 'locked');
   assert.equal(locked.project.description, 'The Python micro framework for building web applications.');
+});
+
+test('regular contributors: real fixture apap, where 6 people wrote most of the sample', () => {
+  const j = require('./fixtures/apap-search-30d.json');
+  const now = Date.parse(j.fetched_at);
+  const s = summarizePrs(j.items, CFG, now);
+  assert.deepEqual(
+    { regularAuthors: s.regularAuthors, regularPrs: s.regularPrs, othersJudged: s.othersJudged, othersMerged: s.othersMerged },
+    { regularAuthors: 6, regularPrs: 58, othersJudged: 13, othersMerged: 7 },
+  );
+  const v = computeVerdict({ archived: false, summary: s }, CFG, now);
+  assert.ok(v.reasons.includes('58 of these came from 6 regular contributors (3 or more PRs each). Among everyone else, 7 of 13 were merged.'));
+  // It replaces the "different people" line, so the panel doesn't grow.
+  assert.ok(!v.reasons.some((r) => r.startsWith('Merged PRs came from')));
+  assert.ok(v.reasons.length <= 5);
+});
+
+test('regular contributors: not mentioned when they wrote under a third of the sample (pandas)', () => {
+  const j = require('./fixtures/pandas-search-30d.json');
+  const s = summarizePrs(j.items, CFG, Date.parse(j.fetched_at));
+  assert.equal(s.regularAuthors, 1);
+  assert.equal(s.regularPrs, 3); // 3 of 45: well under a third
+  const v = computeVerdict({ archived: false, summary: s }, CFG, Date.parse(j.fetched_at));
+  assert.ok(!v.reasons.some((r) => r.includes('regular contributor')));
+  assert.ok(v.reasons.includes('Merged PRs came from 12 different people.'));
+});
+
+test('regular contributors: names are case-insensitive; maintainers and bots never count', () => {
+  const by = (login, assoc = 'NONE', type = 'User') => (p) => ({ ...p, author_association: assoc, user: { login, type } });
+  const list = [
+    ...prs(3, 2).map((p, i) => by(['Bob', 'bob', 'BOB'][i])(p)), // one regular, 3 PRs
+    ...prs(3, 3).map(by('lead', 'MEMBER')), // a maintainer: not judged at all
+    ...prs(3, 3).map(by('renovate[bot]', 'NONE', 'Bot')), // a bot: not judged at all
+    ...prs(4, 1).map((p, i) => by(`newcomer${i}`)(p)),
+  ];
+  const s = summary(list);
+  assert.equal(s.judgedOutside, 7);
+  assert.deepEqual([s.regularAuthors, s.regularPrs, s.othersJudged, s.othersMerged], [1, 3, 4, 1]);
+  assert.ok(verdictFor(list).reasons.includes('3 of these came from 1 regular contributor (3 or more PRs in this sample). Among everyone else, 1 of 4 was merged.'));
+});
+
+test('regular contributors: when they wrote everything, it says so', () => {
+  const list = prs(12, 6).map((p, i) => ({ ...p, user: { login: i < 6 ? 'ann' : 'ben', type: 'User' } }));
+  assert.ok(verdictFor(list).reasons.includes('All of these came from 2 regular contributors (3 or more PRs each).'));
 });
