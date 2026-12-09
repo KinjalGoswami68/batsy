@@ -242,3 +242,32 @@ test('error messages are specific and calm', () => {
   assert.match(describeError('http', { status: 502 }), /HTTP 502/);
   assert.ok(describeError('somethingElse').length > 0);
 });
+
+test('search limit: says batsy retries on its own, and when', () => {
+  const { retryDelay } = require('../lib/verdict.js');
+  const now = Date.parse('2026-12-09T12:00:00Z');
+  assert.equal(
+    describeError('searchLimited', { resetAt: now + 38000, now }),
+    "GitHub's free search limit is used up for the moment. batsy will try again on its own in about 40 seconds.",
+  );
+  assert.equal(retryDelay(now + 38000, now), 39000); // just after the reset
+  assert.equal(retryDelay(now - 5000, now), 5000); // never sooner than 5 s
+  assert.equal(retryDelay(now + 10 * 60000, now), 120000); // never later than 2 min
+  assert.equal(retryDelay(undefined, now), 61000); // unknown reset: about a minute
+  assert.match(describeError('searchIncomplete'), /search stopped before it found any pull requests/);
+});
+
+test('no outside PRs in the sample: plain words, never "0 of 0"', () => {
+  const s = (over) => ({ ...summary([]), ...over });
+  const none = computeVerdict({ archived: false, summary: s({ sampleSize: 100 }) }, CFG, NOW, 12);
+  assert.equal(none.state, 'notEnough');
+  assert.deepEqual(none.stats, []);
+  assert.equal(none.reasons[0], 'None of the 100 most recent pull requests opened more than 30 days ago came from non-maintainers.');
+  assert.equal(none.reasons[1], 'The repo has 12 open PRs in total.');
+  const few = computeVerdict({ archived: false, summary: s({ sampleSize: 7 }) }, CFG, NOW);
+  assert.equal(few.reasons[0], 'None of the 7 pull requests opened more than 30 days ago came from non-maintainers.');
+  for (const v of [none, few]) assert.ok(!JSON.stringify(v).includes('0 of 0'));
+  // With at least one outside PR, the count is shown as before.
+  const one = computeVerdict({ archived: false, summary: s({ sampleSize: 100, judgedOutside: 1, mergedOutside: 0, lastOutsideCloseAt: NOW }) }, CFG, NOW);
+  assert.deepEqual(one.stats, ['0 of 1 merged']);
+});

@@ -9,7 +9,6 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const flaskRepo = require('./fixtures/flask-repo.json'); // collaborators_only
-const flaskPulls = require('./fixtures/flask-pulls-all.json');
 const atomRepo = require('./fixtures/atom-repo.json');
 const pandasRepo = require('./fixtures/pandas-repo.json');
 const pandasSearch = require('./fixtures/pandas-search-30d.json');
@@ -78,7 +77,7 @@ const PANDAS_OPEN = `${PANDAS}/pulls?state=open&per_page=1`;
 const pandasRoutes = () => ({ [PANDAS]: () => reply(pandasRepo), [PANDAS_SEARCH]: searchOk(pandasSearch) });
 // openPrs: the count the content script read from the page.
 const ask = { type: 'repoVerdict', owner: 'pandas-dev', repo: 'pandas', openPrs: 349 };
-const KEY = 'repo:v4:pandas-dev/pandas';
+const KEY = 'repo:v5:pandas-dev/pandas';
 
 test('first visit: 1 hourly call + 1 search; repeat visit: 0', async () => {
   const w = startWorker(pandasRoutes());
@@ -109,14 +108,60 @@ test('open PR count: from the page when given, else one tiny call', async () => 
   assert.ok(w2.calls.includes(PANDAS_OPEN));
 });
 
-test('search unavailable: falls back to the newest-100 pulls list', async () => {
-  const open = { ...flaskRepo, pull_request_creation_policy: 'all' };
-  const FLASK_PULLS = '/repos/pallets/flask/pulls?state=all&sort=created&direction=desc&per_page=100';
-  const w = startWorker({ '/repos/pallets/flask': () => reply(open), [FLASK_PULLS]: () => reply(flaskPulls) },
-    { rateSearch: { remaining: 0, resetAt: Date.now() + 30000 } });
-  const r = await w.send({ type: 'repoVerdict', owner: 'pallets', repo: 'flask', openPrs: 3 });
-  assert.deepEqual(w.calls, ['/repos/pallets/flask', FLASK_PULLS]);
-  assert.equal(r.verdict.stats[0], '2 of 96 merged');
+// A failed search used to fall back to the newest-100 pulls list. On busy
+// repos those are all too young to judge, so every failure showed up as
+// "Not enough outside PRs to judge · 0 of 0 merged" and was cached for a day.
+const searchFail = (status, headers, body = { message: 'x' }) => () =>
+  new Response(JSON.stringify(body), { status, headers: { 'x-ratelimit-reset': String(Math.floor(Date.now() / 1000) + 40), 'x-ratelimit-resource': 'search', ...headers } });
+const SEARCH_FAILURES = {
+  'limit used up (403, 0 left)': [searchFail(403, { 'x-ratelimit-remaining': '0' }), 'searchLimited'],
+  'secondary limit (403, some left)': [searchFail(403, { 'x-ratelimit-remaining': '7', 'retry-after': '60' }), 'searchLimited'],
+  'too many requests (429)': [searchFail(429, { 'x-ratelimit-remaining': '5', 'retry-after': '30' }), 'searchLimited'],
+  'query rejected (422)': [searchFail(422, { 'x-ratelimit-remaining': '8' }), 'http'],
+  'timed out': [() => { throw Object.assign(new Error('aborted'), { name: 'AbortError' }); }, 'timeout'],
+  'stopped early with no items': [searchOk({ total_count: 0, incomplete_results: true, items: [] }), 'searchIncomplete'],
+};
+for (const [name, [route, kind]] of Object.entries(SEARCH_FAILURES)) {
+  test(`search failure is an error, never "0 of 0", and isn't cached: ${name}`, async () => {
+    const w = startWorker({ [PANDAS]: () => reply(pandasRepo), [PANDAS_SEARCH]: route });
+    const r = await w.send(ask);
+    assert.equal(r.status, 'error');
+    assert.equal(r.kind, kind);
+    if (kind === 'searchLimited') assert.ok(r.resetAt > Date.now());
+    assert.deepEqual(w.calls, [PANDAS, PANDAS_SEARCH]); // no fallback call
+    assert.equal(w.store[KEY], undefined);
+  });
+}
+
+test('search limit already known to be spent: no search call, a searchLimited error', async () => {
+  const resetAt = Date.now() + 30000;
+  const w = startWorker(pandasRoutes(), { rateSearch: { remaining: 1, resetAt } });
+  const r = await w.send(ask);
+  assert.equal(r.kind, 'searchLimited');
+  assert.equal(r.resetAt, resetAt);
+  assert.deepEqual(w.calls, [PANDAS]);
+  assert.equal(w.store[KEY], undefined);
+});
+
+test('search limit with a saved result: the error comes with the saved verdict', async () => {
+  const fresh = startWorker(pandasRoutes());
+  await fresh.send(ask);
+  const w = startWorker(pandasRoutes(), { rateSearch: { remaining: 0, resetAt: Date.now() + 30000 } });
+  w.store[KEY] = { ...fresh.store[KEY], fetchedAt: Date.now() - 2 * DAY };
+  const r = await w.send(ask);
+  assert.equal(r.kind, 'searchLimited');
+  assert.equal(r.cached.verdict.stats[0], '15 of 45 merged');
+});
+
+test('a search that really finds nothing: "not enough", in words, with no "0 of 0"', async () => {
+  const w = startWorker({ [PANDAS]: () => reply(pandasRepo), [PANDAS_SEARCH]: searchOk({ total_count: 0, incomplete_results: false, items: [] }) });
+  const r = await w.send(ask);
+  assert.equal(r.status, 'ok');
+  assert.equal(r.verdict.state, 'notEnough');
+  assert.deepEqual([...r.verdict.stats], []);
+  assert.ok(!JSON.stringify(r.verdict).includes('0 of 0'));
+  assert.equal(r.verdict.reasons[0], 'This repo has no pull requests opened more than 30 days ago.');
+  assert.ok(w.store[KEY]); // a real answer is cached
 });
 
 test('collaborators-only repo: closed to outside PRs, no PR sample fetched', async () => {
@@ -219,7 +264,8 @@ test('no size logging is left in the worker', () => {
 });
 
 test('cache entries from an older format are ignored and refetched', async () => {
-  const w = startWorker(pandasRoutes(), { 'repo:v3:pandas-dev/pandas': { fetchedAt: Date.now(), archived: false, summary: { judgedOutside: 5 } } });
+  // v4 entries may hold a "0 of 0" that was really a failed search.
+  const w = startWorker(pandasRoutes(), { 'repo:v4:pandas-dev/pandas': { fetchedAt: Date.now(), archived: false, summary: { judgedOutside: 0, mergedOutside: 0 } } });
   const r = await w.send(ask);
   assert.equal(r.status, 'ok');
   assert.equal(w.calls.length, 2);

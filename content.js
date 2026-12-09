@@ -12,7 +12,7 @@
   const POLL_MS = 500;
   const CFG = globalThis.PREFLIGHT_CONFIG;
   const { parseGitHubUrl, findOpenPrCount } = globalThis.PreflightUrl;
-  const { describeError, ago } = globalThis.PreflightVerdict;
+  const { describeError, retryDelay, ago } = globalThis.PreflightVerdict;
   const Badge = globalThis.PreflightBadge;
   // Up to two worker fetches back to back, plus slack: past this, something is
   // wrong beyond a slow network, so stop waiting for good.
@@ -53,7 +53,8 @@
       if (reply.cached.verdict) return { kind: 'verdict', verdict: reply.cached.verdict, note };
       return { kind: 'issue', issue: reply.cached.issue, note };
     }
-    return { kind: 'message', text, retry: true };
+    // No "Try again" for the search limit: batsy already retries by itself.
+    return { kind: 'message', text, retry: reply.kind !== 'searchLimited' };
   }
 
   async function fill(name) {
@@ -70,8 +71,10 @@
     }, CFG.uiWaitMs);
 
     let view;
+    let reply = null;
     try {
-      view = viewFromReply(await ask(msg, HARD_STOP_MS));
+      reply = await ask(msg, HARD_STOP_MS);
+      view = viewFromReply(reply);
     } catch (e) {
       view = { kind: 'message', text: describeError(e.kind), retry: true };
     } finally {
@@ -80,6 +83,14 @@
     if (!stillHere()) return; // user moved on meanwhile
     slot.view = view;
     sync();
+    // The search limit resets within a minute: ask again just after it does,
+    // keeping the current message (or saved result) on screen meanwhile.
+    if (reply && reply.status === 'error' && reply.kind === 'searchLimited') {
+      clearTimeout(slot.again);
+      slot.again = setTimeout(() => {
+        if (stillHere()) fill(name);
+      }, retryDelay(reply.resetAt));
+    }
   }
 
   // The signed-in username, which GitHub puts in a <meta> tag on every page

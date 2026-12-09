@@ -80,25 +80,34 @@ async function hasBudget(calls, key) {
   }
 }
 
-// The PRs to judge. Preferred: the newest 100 PRs opened at least minPrAgeDays
-// ago, via search (its own per-minute limit). On busy repos the newest 100 PRs
-// span only days, so they'd all be too young; searching "created before the
-// cutoff" gets PRs that have had a fair chance. Fallback if search is
-// unavailable: the newest 100 from the pulls list (hourly limit); the age rule
-// in summarizePrs still applies, so that sample is fair but may be small.
-async function samplePrs(owner, repo, base) {
-  if (await hasBudget(1, 'rateSearch')) {
-    try {
-      const cutoff = new Date(Date.now() - CFG.minPrAgeDays * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-      const q = encodeURIComponent(`repo:${owner}/${repo} is:pr created:<${cutoff}`);
-      const { data } = await ghFetch(`/search/issues?q=${q}&sort=created&order=desc&per_page=${CFG.prSampleSize}`);
-      return data.items;
-    } catch {
-      // fall through to the pulls list
-    }
+// The PRs to judge: the newest 100 opened at least minPrAgeDays ago, via search
+// (its own per-minute limit). On busy repos the newest 100 PRs span only days,
+// so they'd all be too young; searching "created before the cutoff" gets PRs
+// that have had a fair chance.
+// No fallback on purpose. The old one (the newest-100 pulls list) held only
+// PRs too young to judge on busy repos, so every search failure came out as
+// "not enough PRs · 0 of 0" and was cached for a day. A failure is now an error
+// the line names, and nothing is cached.
+async function samplePrs(owner, repo) {
+  // The search limit resets within a minute, so it gets its own error kind:
+  // the content script waits for the reset and asks again on its own.
+  const limited = (resetAt) => new ApiError('searchLimited', { resetAt });
+  try {
+    await checkBudget(1, 'rateSearch');
+  } catch (e) {
+    throw limited(e.resetAt);
   }
-  await checkBudget(1);
-  return (await ghFetch(`${base}/pulls?state=all&sort=created&direction=desc&per_page=${CFG.prSampleSize}`)).data;
+  const cutoff = new Date(Date.now() - CFG.minPrAgeDays * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const q = encodeURIComponent(`repo:${owner}/${repo} is:pr created:<${cutoff}`);
+  let data;
+  try {
+    ({ data } = await ghFetch(`/search/issues?q=${q}&sort=created&order=desc&per_page=${CFG.prSampleSize}`));
+  } catch (e) {
+    throw e.kind === 'rateLimited' ? limited(e.resetAt) : e;
+  }
+  // GitHub stopped the search early and found nothing: unknown, not "no PRs".
+  if (data.incomplete_results && data.items.length === 0) throw new ApiError('searchIncomplete');
+  return data.items;
 }
 
 // Total open PRs, only when the page didn't show it: one tiny request whose
@@ -123,7 +132,7 @@ async function refreshRepo(owner, repo, needOpenCount) {
     // The repo's own setting, from the API: outsiders can't open PRs at all.
     const prsLocked = details.pull_request_creation_policy === 'collaborators_only' || details.has_pull_requests === false;
     // Archived or locked repos can't take outside PRs, so skip the PR sample.
-    const prs = details.archived || prsLocked ? [] : await samplePrs(owner, repo, base);
+    const prs = details.archived || prsLocked ? [] : await samplePrs(owner, repo);
     entry = {
       fetchedAt: Date.now(),
       archived: details.archived,
@@ -144,7 +153,8 @@ const inFlight = new Map();
 
 // Bump a version whenever a cached shape changes, so old entries are
 // ignored (and pruned) instead of breaking the code that reads them.
-const CACHE_PREFIXES = { repo: 'repo:v4:', issue: 'issue:v3:' };
+// repo v5: v4 entries may hold a "0 of 0" that was really a failed search.
+const CACHE_PREFIXES = { repo: 'repo:v5:', issue: 'issue:v3:' };
 
 /**
  * Cache first; otherwise one shared fetch. On failure, reply with the error
