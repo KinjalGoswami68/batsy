@@ -2,6 +2,7 @@
 // Do not edit by hand: run  node tools/demo-data.js  to rebuild it.
 window.BATSY_DEMO = {
   "captured": "2026-12-03T16:02:33Z",
+  "reposCaptured": "2026-12-10T17:46:27.273Z",
   "examples": [
     {
       "id": "apap",
@@ -13,14 +14,15 @@ window.BATSY_DEMO = {
         "state": "open",
         "headline": "Open to outside PRs",
         "stats": [
-          "53 of 71 merged",
+          "14 of 17 merged",
           "2 still waiting"
         ],
         "reasons": [
-          "53 of 71 pull requests from non-maintainers (opened 33 days–8 months ago) were merged; 2 are still waiting.",
-          "Merged ones typically took about 8 days.",
-          "58 of these came from 6 regular contributors (3 or more PRs each). Among everyone else, 7 of 13 were merged.",
-          "Last outside PR merged 6 days ago."
+          "Opened 26 Sep to 9 Nov: 12 of 14 outside PRs merged, 2 still waiting.",
+          "Opened 12 Aug to 25 Sep: 2 of 3 outside PRs merged.",
+          "Merged ones typically took about 9 days. The last of these was merged 8 days ago.",
+          "2 PRs from non-maintainers have been open for more than 30 days, the longest for 2 months.",
+          "10 of these came from 3 regular contributors (3 or more PRs each). Among everyone else, 5 of 7 were merged."
         ],
         "nextStep": "Pick an issue and comment before you start coding."
       }
@@ -35,15 +37,16 @@ window.BATSY_DEMO = {
         "state": "selective",
         "headline": "Selective about outside PRs",
         "stats": [
-          "15 of 45 merged",
-          "17 still waiting"
+          "27 of 74 merged",
+          "at least 77 still waiting"
         ],
         "reasons": [
-          "15 of 45 pull requests from non-maintainers (opened 30–38 days ago) were merged; 17 are still waiting.",
-          "Merged ones typically took about 7 days.",
-          "The repo has 349 open PRs in total.",
-          "1 of these was closed within an hour of opening.",
-          "Merged PRs came from 12 different people."
+          "Opened 3 Nov to 9 Nov: 13 of 35 outside PRs merged, 9 still waiting. That's only the newest 100 of the 980 PRs opened 26 Sep to 9 Nov: GitHub returns at most 100 per search.",
+          "Opened 19 Sep to 25 Sep: 14 of 39 outside PRs merged, 1 still waiting. That's only the newest 100 of the 762 PRs opened 12 Aug to 25 Sep: GitHub returns at most 100 per search.",
+          "Merged ones typically took less than a day. The last of these was merged 29 days ago.",
+          "At least 77 PRs from non-maintainers have been open for more than 30 days, the longest for 19 months. GitHub returns at most 100 per search, so there may be more. The repo has 349 open PRs in total.",
+          "11 of these were closed within an hour of opening.",
+          "Merged PRs came from 17 different people."
         ],
         "nextStep": "Pick a small issue a maintainer asked for, and comment before you start."
       }
@@ -58,15 +61,14 @@ window.BATSY_DEMO = {
         "state": "hard",
         "headline": "Hard to get a PR merged here",
         "stats": [
-          "0 of 18 merged",
-          "1 still waiting"
+          "0 of 114 merged",
+          "38 still waiting, typically 9 months"
         ],
         "reasons": [
-          "0 of 18 pull requests from non-maintainers (opened 31–44 days ago) were merged; 1 is still waiting.",
-          "Too few merged PRs to give a typical time.",
-          "The repo has 44 open PRs in total.",
-          "6 of these were closed within an hour of opening.",
-          "No outside PR was merged in this sample."
+          "Opened 21 Oct to 9 Nov: 0 of 28 outside PRs merged. That's only the newest 100 of the 249 PRs opened 26 Sep to 9 Nov: GitHub returns at most 100 per search.",
+          "Opened 21 Aug to 25 Sep: 0 of 86 outside PRs merged, 3 still waiting. That's only the newest 100 of the 129 PRs opened 12 Aug to 25 Sep: GitHub returns at most 100 per search.",
+          "38 PRs from non-maintainers have been open for more than 30 days; they've typically waited 9 months, the longest 3 years. The repo has 44 open PRs in total.",
+          "30 of these were closed within an hour of opening; 6 were labelled maybe-ai."
         ],
         "nextStep": "Ask a maintainer in an issue before you invest time, or pick another repo."
       }
@@ -168,14 +170,15 @@ window.BATSY_DEMO = {
         "state": "open",
         "headline": "Open to outside PRs",
         "stats": [
-          "53 of 71 merged",
+          "14 of 17 merged",
           "2 still waiting"
         ],
         "reasons": [
-          "53 of 71 pull requests from non-maintainers (opened 33 days–8 months ago) were merged; 2 are still waiting.",
-          "Merged ones typically took about 8 days.",
-          "58 of these came from 6 regular contributors (3 or more PRs each). Among everyone else, 7 of 13 were merged.",
-          "Last outside PR merged 6 days ago."
+          "Opened 26 Sep to 9 Nov: 12 of 14 outside PRs merged, 2 still waiting.",
+          "Opened 12 Aug to 25 Sep: 2 of 3 outside PRs merged.",
+          "Merged ones typically took about 9 days. The last of these was merged 8 days ago.",
+          "2 PRs from non-maintainers have been open for more than 30 days, the longest for 2 months.",
+          "10 of these came from 3 regular contributors (3 or more PRs each). Among everyone else, 5 of 7 were merged."
         ],
         "nextStep": "Pick an issue and comment before you start coding."
       }

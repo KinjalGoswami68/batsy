@@ -76,8 +76,9 @@ applies:
 | Term | What it means |
 |---|---|
 | Outside PR | A pull request whose author is not an owner, member or collaborator of the repo, and is not a bot. |
-| Sample | The 100 newest PRs that were opened at least 30 days ago. |
-| Still waiting | Open PRs in that sample. They count as not merged. |
+| Sample | PRs opened 30 to 120 days ago, in two windows: 30 to 75 days ago and 75 to 120 days ago. Each window holds at most its 100 newest PRs (GitHub's limit per search); the panel says when a window had more. The verdict and "m of n merged" use both windows together. |
+| Still waiting | Outside PRs (not drafts) still open after more than 30 days, from a separate search, however old they are. In the windows they count as not merged. |
+| Clearly slow | Said in the line itself when merged PRs typically took 30 days or more, or when at least 5 outside PRs are still waiting and they've typically waited 90 days or more. |
 
 Why 30 days: a PR that is still open after two weeks is normal, and after a
 month it means something. Newer PRs haven't had a fair chance yet. Counting
@@ -121,9 +122,14 @@ extension read public data.
 ## GitHub's free limits
 
 Without signing in, GitHub allows 60 API requests per hour and 10 search
-requests per minute, per internet connection. batsy uses about 2 per repo per
-day and 1 to 4 per issue per hour. Before it reaches the limit it stops and tells you when the limit resets. If it has
-a saved result for that repo, it shows that too.
+requests per minute, per internet connection. For each repo, once a day, batsy
+uses 1 API request plus 3 searches. It keeps 2 searches spare, so 2 new repos a
+minute load in full; a third shows what it got and fills in the rest on its own
+after the limit resets. Repos you opened in the last day cost nothing. Issues use 1 to
+4 per issue per hour. Before it reaches the limit it stops and tells you when the
+limit resets; for the search limit, which resets within a minute, it tries again
+on its own. If one of a repo's searches fails, the panel shows the others and
+says which part is missing. If it has a saved result for that repo, it shows that too.
 
 ## Development
 

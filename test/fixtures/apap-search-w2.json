@@ -1,0 +1,124 @@
+{
+ "fetched_at": "2026-12-10T17:46:27.273Z",
+ "query": "repo:accordproject/apap is:pr created:2026-08-12..2026-09-25",
+ "order": "desc",
+ "total_count": 6,
+ "incomplete_results": false,
+ "items": [
+  {
+   "number": 254,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-14T17:33:04Z",
+   "closed_at": "2026-10-06T20:13:10Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user8",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "maintainer-engaged"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-06T20:13:10Z"
+   }
+  },
+  {
+   "number": 253,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-14T12:15:53Z",
+   "closed_at": "2026-10-19T11:05:20Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "maintainer-engaged"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-19T11:05:20Z"
+   }
+  },
+  {
+   "number": 252,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-10T22:28:03Z",
+   "closed_at": "2026-10-06T20:01:34Z",
+   "author_association": "COLLABORATOR",
+   "user": {
+    "login": "user7",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "maintainer-engaged"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-06T20:01:34Z"
+   }
+  },
+  {
+   "number": 251,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-02T06:22:33Z",
+   "closed_at": "2026-10-30T12:43:50Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user9",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-10-30T12:43:50Z"
+   }
+  },
+  {
+   "number": 250,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-08-23T23:08:09Z",
+   "closed_at": "2026-09-07T11:42:07Z",
+   "author_association": "COLLABORATOR",
+   "user": {
+    "login": "user7",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 246,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-08-12T02:19:58Z",
+   "closed_at": "2026-11-10T08:43:37Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user10",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Stale"
+    },
+    {
+     "name": "maintainer-engaged"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  }
+ ]
+}

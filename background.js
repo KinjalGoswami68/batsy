@@ -80,34 +80,59 @@ async function hasBudget(calls, key) {
   }
 }
 
-// The PRs to judge: the newest 100 opened at least minPrAgeDays ago, via search
-// (its own per-minute limit). On busy repos the newest 100 PRs span only days,
-// so they'd all be too young; searching "created before the cutoff" gets PRs
-// that have had a fair chance.
+// One search request (its own per-minute limit). The search limit resets within
+// a minute, so it gets its own error kind: the content script waits for the
+// reset and asks again on its own.
 // No fallback on purpose. The old one (the newest-100 pulls list) held only
 // PRs too young to judge on busy repos, so every search failure came out as
-// "not enough PRs · 0 of 0" and was cached for a day. A failure is now an error
-// the line names, and nothing is cached.
-async function samplePrs(owner, repo) {
-  // The search limit resets within a minute, so it gets its own error kind:
-  // the content script waits for the reset and asks again on its own.
+// "not enough PRs · 0 of 0" and was cached for a day.
+async function searchPullRequests(query, order) {
   const limited = (resetAt) => new ApiError('searchLimited', { resetAt });
   try {
     await checkBudget(1, 'rateSearch');
   } catch (e) {
     throw limited(e.resetAt);
   }
-  const cutoff = new Date(Date.now() - CFG.minPrAgeDays * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-  const q = encodeURIComponent(`repo:${owner}/${repo} is:pr created:<${cutoff}`);
   let data;
   try {
-    ({ data } = await ghFetch(`/search/issues?q=${q}&sort=created&order=desc&per_page=${CFG.prSampleSize}`));
+    ({ data } = await ghFetch(`/search/issues?q=${encodeURIComponent(query)}&sort=created&order=${order}&per_page=${CFG.prSampleSize}`));
   } catch (e) {
     throw e.kind === 'rateLimited' ? limited(e.resetAt) : e;
   }
   // GitHub stopped the search early and found nothing: unknown, not "no PRs".
   if (data.incomplete_results && data.items.length === 0) throw new ApiError('searchIncomplete');
-  return data.items;
+  return data;
+}
+
+// The PRs to judge, in three searches run one after another (GitHub's
+// secondary limit punishes bursts):
+//   1. opened minPrAgeDays to windowSplitDays ago, newest 100
+//   2. opened windowSplitDays to maxPrAgeDays ago, newest 100
+//   3. still open and older than minPrAgeDays, oldest 100 first, so the longest
+//      wait is always seen
+// Younger PRs haven't had a fair chance yet. A failed search becomes {error}
+// so the others are still shown; only if both windows fail is it an error.
+async function samplePrs(owner, repo, now) {
+  const base = `repo:${owner}/${repo} is:pr`;
+  const dates = PreflightPrs.searchDates(CFG, now);
+  const run = async (query, order) => {
+    try {
+      return { data: await searchPullRequests(query, order) };
+    } catch (e) {
+      if (!(e instanceof ApiError)) throw e;
+      return { error: e.kind, resetAt: e.resetAt, status: e.status };
+    }
+  };
+
+  const found = [];
+  for (const w of dates.windows) found.push({ ...w, ...(await run(`${base} created:${w.from}..${w.to}`, 'desc')) });
+  if (found.every((w) => w.error)) {
+    const e = found[0];
+    throw new ApiError(e.error, { resetAt: e.resetAt, status: e.status });
+  }
+  const waiting = await run(`${base} is:open draft:false created:<${dates.waitingBefore}`, 'asc');
+  // Only the counts the panel prints are kept (cached for a day, so small).
+  return PreflightPrs.summarizeSearches(found, waiting.error ? waiting : waiting.data, CFG, now);
 }
 
 // Total open PRs, only when the page didn't show it: one tiny request whose
@@ -131,16 +156,22 @@ async function refreshRepo(owner, repo, needOpenCount) {
     const { data: details } = await ghFetch(base);
     // The repo's own setting, from the API: outsiders can't open PRs at all.
     const prsLocked = details.pull_request_creation_policy === 'collaborators_only' || details.has_pull_requests === false;
-    // Archived or locked repos can't take outside PRs, so skip the PR sample.
-    const prs = details.archived || prsLocked ? [] : await samplePrs(owner, repo);
+    // Archived or locked repos can't take outside PRs, so skip the PR searches.
+    const now = Date.now();
+    const sample =
+      details.archived || prsLocked
+        ? { summary: PreflightPrs.summarizePrs([], CFG, now), windows: [], waiting: null }
+        : await samplePrs(owner, repo, now);
     entry = {
-      fetchedAt: Date.now(),
+      fetchedAt: now,
       archived: details.archived,
       prsLocked,
       pushedAt: Date.parse(details.pushed_at) || null,
       // For the panel's "About this repo" line. Same call, nothing extra fetched.
       project: PreflightVerdict.projectFields(details),
-      summary: PreflightPrs.summarizePrs(prs, CFG, Date.now()),
+      ...sample,
+      // A search failed: show what the others found, but don't keep it for a day.
+      partial: [...sample.windows, sample.waiting].some((p) => p && p.error),
       openPrs: needOpenCount && !details.archived ? await countOpenPrs(base) : null,
     };
   } catch (e) {
@@ -155,8 +186,8 @@ const inFlight = new Map();
 
 // Bump a version whenever a cached shape changes, so old entries are
 // ignored (and pruned) instead of breaking the code that reads them.
-// repo v5: v4 entries may hold a "0 of 0" that was really a failed search.
-const CACHE_PREFIXES = { repo: 'repo:v5:', issue: 'issue:v3:' };
+// repo v6: two search windows plus the still-waiting search (v5 had one search).
+const CACHE_PREFIXES = { repo: 'repo:v6:', issue: 'issue:v3:' };
 
 /**
  * Cache first; otherwise one shared fetch. On failure, reply with the error
@@ -166,7 +197,8 @@ async function cachedLookup(key, maxAgeMs, refresh, toReply) {
   const { [key]: cached } = await chrome.storage.local.get(key);
   const now = Date.now();
   const maxAge = cached && cached.gone ? CFG.goneCacheMs : maxAgeMs;
-  if (cached && now - cached.fetchedAt < maxAge) return toReply(cached, now);
+  // A partial result (one search failed) is never fresh: it's only a fallback.
+  if (cached && !cached.partial && now - cached.fetchedAt < maxAge) return toReply(cached, now);
 
   if (!inFlight.has(key)) {
     const job = refresh().then(async (entry) => {

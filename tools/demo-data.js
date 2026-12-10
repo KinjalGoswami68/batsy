@@ -9,21 +9,35 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const CFG = require('../config.js');
-const { summarizePrs } = require('../lib/prs.js');
+const { summarizePrs, searchDates, summarizeSearches } = require('../lib/prs.js');
 const { computeVerdict } = require('../lib/verdict.js');
 const { extractIssueFacts, addSearchResults, issueStatus } = require('../lib/claims.js');
 
 const fixture = (name) => JSON.parse(fs.readFileSync(path.join(ROOT, 'test/fixtures', `${name}.json`), 'utf8'));
-// When the samples were fetched; ages ("opened 30–38 days ago") are relative to this.
+// When the issue examples were fetched; their ages ("asked 3 days ago") are relative to this.
 const CAPTURED = '2026-12-03T16:02:33Z';
 const NOW = Date.parse(CAPTURED);
+// The repo examples come from batsy's three PR searches, fetched later.
+const REPOS_CAPTURED = fixture('apap-search-w1').fetched_at;
 
-function repoVerdict({ search, repo, openPrs = null }) {
+// windows: the fixture prefix of the three saved searches (two windows, then
+// still-waiting), turned into the cached entry exactly as the worker does.
+function repoVerdict({ windows, repo, openPrs = null }) {
   const archived = Boolean(repo && repo.archived);
   const prsLocked = Boolean(repo && repo.pull_request_creation_policy === 'collaborators_only');
-  const summary = summarizePrs(search ? fixture(search).items : [], CFG, NOW);
+  const search = (part) => fixture(`${windows}-search-${part}`);
+  const now = windows ? Date.parse(search('w1').fetched_at) : NOW;
+  const d = searchDates(CFG, now);
+  const sample = windows
+    ? summarizeSearches(
+        [{ ...d.windows[0], data: search('w1') }, { ...d.windows[1], data: search('w2') }],
+        search('waiting'),
+        CFG,
+        now,
+      )
+    : { summary: summarizePrs([], CFG, now), windows: [], waiting: null };
   const pushedAt = repo && repo.pushed_at ? Date.parse(repo.pushed_at) : null;
-  const v = computeVerdict({ archived, prsLocked, pushedAt, summary }, CFG, NOW, openPrs);
+  const v = computeVerdict({ archived, prsLocked, pushedAt, ...sample }, CFG, now, openPrs);
   return { state: v.state, headline: v.headline, stats: v.stats, reasons: v.reasons, nextStep: v.nextStep };
 }
 
@@ -35,16 +49,17 @@ function issueLine({ issue, timeline, search, repo, number }) {
 }
 
 const flaskRepo = fixture('flask-repo');
-const apap = repoVerdict({ search: 'apap-search-30d' });
+const apap = repoVerdict({ windows: 'apap' });
 const flask = repoVerdict({ repo: flaskRepo, openPrs: 3 });
 
 function build() {
   return {
     captured: CAPTURED,
+    reposCaptured: REPOS_CAPTURED,
     examples: [
       { id: 'apap', kind: 'repo', owner: 'accordproject', repo: 'apap', openPrs: null, verdict: apap },
-      { id: 'pandas', kind: 'repo', owner: 'pandas-dev', repo: 'pandas', openPrs: 349, verdict: repoVerdict({ search: 'pandas-search-30d', openPrs: 349 }) },
-      { id: 'fastapi', kind: 'repo', owner: 'fastapi', repo: 'fastapi', openPrs: 44, verdict: repoVerdict({ search: 'fastapi-search-30d', openPrs: 44 }) },
+      { id: 'pandas', kind: 'repo', owner: 'pandas-dev', repo: 'pandas', openPrs: 349, verdict: repoVerdict({ windows: 'pandas', openPrs: 349 }) },
+      { id: 'fastapi', kind: 'repo', owner: 'fastapi', repo: 'fastapi', openPrs: 44, verdict: repoVerdict({ windows: 'fastapi', openPrs: 44 }) },
       { id: 'flask', kind: 'repo', owner: 'pallets', repo: 'flask', openPrs: 3, verdict: flask },
       { id: 'atom', kind: 'repo', owner: 'atom', repo: 'atom', openPrs: null, verdict: repoVerdict({ repo: fixture('atom-repo') }) },
       {

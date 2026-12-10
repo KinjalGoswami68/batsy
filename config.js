@@ -19,6 +19,23 @@
     // 30, not 14: a PR still open after 2 weeks is normal on healthy repos;
     // after a month it means something (decided Dec 2026 on pandas/fastapi/apap data).
     minPrAgeDays: 30,
+    // Two search windows, each up to prSampleSize PRs: opened minPrAgeDays to
+    // windowSplitDays ago, and windowSplitDays to maxPrAgeDays ago. One window
+    // of 100 covers only days on busy repos; two reach further back for 1 more
+    // search. A third search counts outside PRs still open after minPrAgeDays.
+    windowSplitDays: 75,
+    maxPrAgeDays: 120,
+    // "Clearly slow", said in the line itself, not only the panel. A merge that
+    // typically takes a month is past the point where minPrAgeDays already calls
+    // an open PR overdue. A typical wait of 3 months is more than the whole
+    // 30-120 day range the windows look at. Dec 2026 data: merges took 7-8 days
+    // (pandas, apap); open outside PRs had waited 52 (pandas), 63 (apap) and
+    // 267 days (fastapi), so only fastapi is flagged.
+    slowMergeDays: 30,
+    slowWaitDays: 90,
+    // A "typical" wait from 1-4 PRs would mislead (apap has 2), so below this
+    // only the count and the longest wait are shown.
+    minWaitingForTypical: 5,
     // If more than this share of judged PRs is still waiting (open, not closed),
     // the repo is "Slow to review" rather than judged on its merge rate.
     slowWaitingShare: 0.5,

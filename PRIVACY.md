@@ -21,7 +21,7 @@ The extension's author receives no data from it at all.
 batsy only sends requests to **GitHub's public API** (`api.github.com`) to read
 public information about the repo or issue you're viewing:
 
-- the repo's details, a sample of its pull requests, and its open pull request count;
+- the repo's details, three searches of its pull requests (two samples by when they were opened, and the ones still open after 30 days), and its open pull request count;
 - on an issue page: the issue, its timeline, and a search for pull requests that mention it.
 
 These requests carry **no cookies, no login and no token**. GitHub sees them the

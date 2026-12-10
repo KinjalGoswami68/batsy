@@ -85,11 +85,16 @@
     sync();
     // The search limit resets within a minute: ask again just after it does,
     // keeping the current message (or saved result) on screen meanwhile.
-    if (reply && reply.status === 'error' && reply.kind === 'searchLimited') {
+    // Also when only some searches hit it: the verdict then carries retryAt.
+    const limitedAt =
+      reply && reply.status === 'error' && reply.kind === 'searchLimited'
+        ? reply.resetAt
+        : reply && reply.status === 'ok' && reply.verdict && reply.verdict.retryAt;
+    if (limitedAt) {
       clearTimeout(slot.again);
       slot.again = setTimeout(() => {
         if (stillHere()) fill(name);
-      }, retryDelay(reply.resetAt));
+      }, retryDelay(limitedAt));
     }
   }
 

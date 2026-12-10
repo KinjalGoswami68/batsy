@@ -11,7 +11,9 @@ const ROOT = path.join(__dirname, '..');
 const flaskRepo = require('./fixtures/flask-repo.json'); // collaborators_only
 const atomRepo = require('./fixtures/atom-repo.json');
 const pandasRepo = require('./fixtures/pandas-repo.json');
-const pandasSearch = require('./fixtures/pandas-search-30d.json');
+const pandasW1 = require('./fixtures/pandas-search-w1.json');
+const pandasW2 = require('./fixtures/pandas-search-w2.json');
+const pandasWaiting = require('./fixtures/pandas-search-waiting.json');
 
 function reply(body, status = 200, remaining = '50') {
   return new Response(JSON.stringify(body), {
@@ -63,36 +65,64 @@ function startWorker(routes, store = {}) {
 
 // ---- Repo page ----
 const DAY = 24 * 60 * 60 * 1000;
-// The worker's search for PRs opened before the age cutoff (same date maths).
-const searchPath = (full) => {
-  const cutoff = new Date(Date.now() - 30 * DAY).toISOString().slice(0, 10);
-  return `/search/issues?q=${encodeURIComponent(`repo:${full} is:pr created:<${cutoff}`)}&sort=created&order=desc&per_page=100`;
-};
+// The worker's three searches (same date maths): two windows of PRs opened
+// 30-75 and 75-120 days ago, then outside PRs still open after 30 days.
+const cut = (days) => new Date(Date.now() - days * DAY).toISOString().slice(0, 10);
+const searchUrl = (q, order) => `/search/issues?q=${encodeURIComponent(q)}&sort=created&order=${order}&per_page=100`;
+const searchPaths = (full) => [
+  searchUrl(`repo:${full} is:pr created:${cut(75)}..${cut(31)}`, 'desc'),
+  searchUrl(`repo:${full} is:pr created:${cut(120)}..${cut(76)}`, 'desc'),
+  searchUrl(`repo:${full} is:pr is:open draft:false created:<${cut(30)}`, 'asc'),
+];
 const searchOk = (body) => () => new Response(JSON.stringify(body), {
   headers: { 'x-ratelimit-remaining': '9', 'x-ratelimit-reset': '9999999999', 'x-ratelimit-resource': 'search' },
 });
+const empty = { total_count: 0, incomplete_results: false, items: [] };
 const PANDAS = '/repos/pandas-dev/pandas';
-const PANDAS_SEARCH = searchPath('pandas-dev/pandas');
+const [W1, W2, WAITING] = searchPaths('pandas-dev/pandas');
+const SEARCHES = [W1, W2, WAITING];
 const PANDAS_OPEN = `${PANDAS}/pulls?state=open&per_page=1`;
-const pandasRoutes = () => ({ [PANDAS]: () => reply(pandasRepo), [PANDAS_SEARCH]: searchOk(pandasSearch) });
+const pandasRoutes = () => ({
+  [PANDAS]: () => reply(pandasRepo),
+  [W1]: searchOk(pandasW1),
+  [W2]: searchOk(pandasW2),
+  [WAITING]: searchOk(pandasWaiting),
+});
 // openPrs: the count the content script read from the page.
 const ask = { type: 'repoVerdict', owner: 'pandas-dev', repo: 'pandas', openPrs: 349 };
-const KEY = 'repo:v5:pandas-dev/pandas';
+const KEY = 'repo:v6:pandas-dev/pandas';
 
-test('first visit: 1 hourly call + 1 search; repeat visit: 0', async () => {
+test('first visit: 1 hourly call + 3 searches; repeat visit: 0', async () => {
   const w = startWorker(pandasRoutes());
   const first = await w.send(ask);
   assert.equal(first.status, 'ok');
-  assert.deepEqual([...first.verdict.stats], ['15 of 45 merged', '17 still waiting']); // copy: sandbox arrays differ
-  assert.ok(first.verdict.reasons.includes('The repo has 349 open PRs in total.'));
-  assert.deepEqual(w.calls, [PANDAS, PANDAS_SEARCH]);
+  // Both windows together: 13 of 35 plus 14 of 39. The waiting search hit
+  // GitHub's 100 cap (115 open), so the count is a minimum.
+  assert.deepEqual([...first.verdict.stats], ['27 of 74 merged', 'at least 77 still waiting']); // copy: sandbox arrays differ
+  assert.deepEqual(w.calls, [PANDAS, ...SEARCHES]);
+  assert.ok(first.verdict.reasons.some((r) => r.endsWith('The repo has 349 open PRs in total.')));
   // "About this repo" comes from the same repo call: no extra request.
   assert.equal(first.verdict.project.facts.split(' · ').slice(0, 3).join(' · '), 'Python · 50,815 stars · BSD-3-Clause');
   const again = await w.send(ask);
   assert.equal(again.status, 'ok');
-  assert.equal(w.calls.length, 2);
+  assert.equal(w.calls.length, 4);
   assert.equal(w.store.rate.remaining, 50); // hourly budget read from headers
   assert.equal(w.store.rateSearch.remaining, 9); // search budget tracked separately
+});
+
+test('the three searches run one after another, never at the same time', async () => {
+  let running = 0;
+  let most = 0;
+  const slow = (body) => async () => {
+    running += 1;
+    most = Math.max(most, running);
+    await new Promise((ok) => setTimeout(ok, 5));
+    running -= 1;
+    return searchOk(body)();
+  };
+  const w = startWorker({ [PANDAS]: () => reply(pandasRepo), [W1]: slow(pandasW1), [W2]: slow(pandasW2), [WAITING]: slow(pandasWaiting) });
+  await w.send(ask);
+  assert.equal(most, 1);
 });
 
 test('open PR count: from the page when given, else one tiny call', async () => {
@@ -102,8 +132,8 @@ test('open PR count: from the page when given, else one tiny call', async () => 
   });
   const w = startWorker({ ...pandasRoutes(), [PANDAS_OPEN]: counted });
   const r = await w.send({ ...ask, openPrs: undefined });
-  assert.deepEqual(w.calls, [PANDAS, PANDAS_SEARCH, PANDAS_OPEN]);
-  assert.ok(r.verdict.reasons.includes('The repo has 349 open PRs in total.'));
+  assert.deepEqual(w.calls, [PANDAS, ...SEARCHES, PANDAS_OPEN]);
+  assert.ok(r.verdict.reasons.some((x) => x.endsWith('The repo has 349 open PRs in total.')));
   // A bad value from the page is ignored, not trusted.
   const w2 = startWorker({ ...pandasRoutes(), [PANDAS_OPEN]: counted });
   await w2.send({ ...ask, openPrs: -5 });
@@ -124,16 +154,51 @@ const SEARCH_FAILURES = {
   'stopped early with no items': [searchOk({ total_count: 0, incomplete_results: true, items: [] }), 'searchIncomplete'],
 };
 for (const [name, [route, kind]] of Object.entries(SEARCH_FAILURES)) {
-  test(`search failure is an error, never "0 of 0", and isn't cached: ${name}`, async () => {
-    const w = startWorker({ [PANDAS]: () => reply(pandasRepo), [PANDAS_SEARCH]: route });
+  test(`both windows failing is an error, never "0 of 0", and isn't cached: ${name}`, async () => {
+    const w = startWorker({ [PANDAS]: () => reply(pandasRepo), [W1]: route, [W2]: route, [WAITING]: searchOk(pandasWaiting) });
     const r = await w.send(ask);
     assert.equal(r.status, 'error');
     assert.equal(r.kind, kind);
     if (kind === 'searchLimited') assert.ok(r.resetAt > Date.now());
-    assert.deepEqual(w.calls, [PANDAS, PANDAS_SEARCH]); // no fallback call
+    assert.equal(w.calls[0], PANDAS);
+    assert.equal(w.calls[1], W1);
+    assert.ok(!w.calls.includes(WAITING)); // no point spending the third search
     assert.equal(w.store[KEY], undefined);
   });
+
+  test(`one window failing still shows the rest and names the gap: ${name}`, async () => {
+    const w = startWorker({ ...pandasRoutes(), [W2]: route });
+    const r = await w.send(ask);
+    assert.equal(r.status, 'ok');
+    // Only the first window counts now: 13 of 35. When GitHub said 0 searches
+    // are left, the still-waiting search is skipped too, and named as missing.
+    const noneLeft = name === 'limit used up (403, 0 left)';
+    assert.deepEqual([...r.verdict.stats], noneLeft ? ['13 of 35 merged', 'some data missing'] : ['13 of 35 merged', 'at least 77 still waiting', 'some data missing']);
+    assert.match(r.verdict.reasons[0], /^Missing: PRs opened \d+ [A-Z][a-z]{2} to \d+ [A-Z][a-z]{2}\. /);
+    if (noneLeft) assert.match(r.verdict.reasons[1], /^Missing: how long open PRs have waited\. /);
+    assert.ok(r.verdict.reasons.some((x) => /^Opened 3 Nov to \d+ [A-Z][a-z]{2}: 13 of 35 outside PRs merged, 9 still waiting\. That's only the newest 100 of the 980 PRs/.test(x)));
+    if (kind === 'searchLimited') {
+      assert.match(r.verdict.reasons[0], /batsy will try again on its own/);
+      assert.ok(r.verdict.retryAt > Date.now()); // the content script asks again then
+    } else {
+      assert.match(r.verdict.reasons[0], /Reload the page to try again\.$/);
+      assert.equal(r.verdict.retryAt, null);
+    }
+    // Kept only as a fallback: the next visit asks GitHub again.
+    assert.equal(w.store[KEY].partial, true);
+    await w.send(ask);
+    assert.equal(w.calls.filter((c) => c === PANDAS).length, 2);
+  });
 }
+
+test('the still-waiting search failing: windows shown, the waiting line names the gap', async () => {
+  const w = startWorker({ ...pandasRoutes(), [WAITING]: SEARCH_FAILURES['limit used up (403, 0 left)'][0] });
+  const r = await w.send(ask);
+  assert.equal(r.status, 'ok');
+  assert.deepEqual([...r.verdict.stats], ['27 of 74 merged', 'some data missing']);
+  assert.match(r.verdict.reasons[0], /^Missing: how long open PRs have waited\. GitHub's free search limit was used up\. batsy will try again on its own in about \d+ seconds\.$/);
+  assert.ok(r.verdict.retryAt > Date.now());
+});
 
 test('search limit already known to be spent: no search call, a searchLimited error', async () => {
   const resetAt = Date.now() + 30000;
@@ -152,18 +217,20 @@ test('search limit with a saved result: the error comes with the saved verdict',
   w.store[KEY] = { ...fresh.store[KEY], fetchedAt: Date.now() - 2 * DAY };
   const r = await w.send(ask);
   assert.equal(r.kind, 'searchLimited');
-  assert.equal(r.cached.verdict.stats[0], '15 of 45 merged');
+  assert.equal(r.cached.verdict.stats[0], '27 of 74 merged');
 });
 
-test('a search that really finds nothing: "not enough", in words, with no "0 of 0"', async () => {
-  const w = startWorker({ [PANDAS]: () => reply(pandasRepo), [PANDAS_SEARCH]: searchOk({ total_count: 0, incomplete_results: false, items: [] }) });
+test('searches that really find nothing: "not enough", in words, with no "0 of 0"', async () => {
+  const w = startWorker({ [PANDAS]: () => reply(pandasRepo), [W1]: searchOk(empty), [W2]: searchOk(empty), [WAITING]: searchOk(empty) });
   const r = await w.send(ask);
   assert.equal(r.status, 'ok');
   assert.equal(r.verdict.state, 'notEnough');
   assert.deepEqual([...r.verdict.stats], []);
   assert.ok(!JSON.stringify(r.verdict).includes('0 of 0'));
-  assert.equal(r.verdict.reasons[0], 'This repo has no pull requests opened more than 30 days ago.');
+  assert.match(r.verdict.reasons[0], /^Opened \d+ [A-Z][a-z]{2} to \d+ [A-Z][a-z]{2}: no pull requests\.$/);
+  assert.match(r.verdict.reasons[2], /^No PR from a non-maintainer has been left open for more than 30 days\./);
   assert.ok(w.store[KEY]); // a real answer is cached
+  assert.equal(w.store[KEY].partial, false);
 });
 
 test('collaborators-only repo: closed to outside PRs, no PR sample fetched', async () => {
@@ -174,11 +241,12 @@ test('collaborators-only repo: closed to outside PRs, no PR sample fetched', asy
   assert.deepEqual(w.calls, ['/repos/pallets/flask']);
 });
 
-test('the cache holds a small summary, not the 2 MB response', async () => {
+test('the cache holds a small summary, not the 2 MB responses', async () => {
   const w = startWorker(pandasRoutes());
   await w.send(ask);
-  // About 650 bytes: the PR summary plus "About this repo" (description capped at 140 characters).
-  assert.ok(JSON.stringify(w.store[KEY]).length < 1000);
+  // About 1.1 KB: the PR summary, the counts per window and for the waiting
+  // search, plus "About this repo" (description capped at 140 characters).
+  assert.ok(JSON.stringify(w.store[KEY]).length < 1500);
 });
 
 test('two tabs asking at once share one fetch', async () => {
@@ -186,7 +254,7 @@ test('two tabs asking at once share one fetch', async () => {
   const [a, b] = await Promise.all([w.send(ask), w.send(ask)]);
   assert.equal(a.status, 'ok');
   assert.equal(b.status, 'ok');
-  assert.equal(w.calls.length, 2);
+  assert.equal(w.calls.length, 4);
 });
 
 test('archived repo skips the PR sample', async () => {
@@ -221,7 +289,7 @@ test('stops before the budget hits zero, and falls back to an old result', async
   w2.store[KEY] = { ...fresh.store[KEY], fetchedAt: Date.now() - 2 * DAY };
   const r2 = await w2.send(ask);
   assert.equal(r2.kind, 'rateLimited');
-  assert.equal(r2.cached.verdict.stats[0], '15 of 45 merged');
+  assert.equal(r2.cached.verdict.stats[0], '27 of 74 merged');
 });
 
 test('GitHub answering 403 with 0 remaining is reported as rate limited', async () => {
@@ -267,11 +335,11 @@ test('no size logging is left in the worker', () => {
 });
 
 test('cache entries from an older format are ignored and refetched', async () => {
-  // v4 entries may hold a "0 of 0" that was really a failed search.
-  const w = startWorker(pandasRoutes(), { 'repo:v4:pandas-dev/pandas': { fetchedAt: Date.now(), archived: false, summary: { judgedOutside: 0, mergedOutside: 0 } } });
+  // v5 entries hold one search sample, without the windows or the waiting count.
+  const w = startWorker(pandasRoutes(), { 'repo:v5:pandas-dev/pandas': { fetchedAt: Date.now(), archived: false, summary: { judgedOutside: 0, mergedOutside: 0 } } });
   const r = await w.send(ask);
   assert.equal(r.status, 'ok');
-  assert.equal(w.calls.length, 2);
+  assert.equal(w.calls.length, 4);
 });
 
 // ---- Issue page (M2) ----
