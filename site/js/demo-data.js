@@ -25,8 +25,10 @@ window.BATSY_DEMO = {
           "1 PR has been open for more than 30 days; none is from a non-maintainer.",
           "Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
         ],
-        "nextStep": "Pick an issue and comment before you start coding.",
-        "footnote": "Team: people who can be assigned issues; some can't be seen without signing in."
+        "hints": {
+          "Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.": "Team: people who can be assigned issues here. Some can't be seen without signing in, so a few may still count as outside."
+        },
+        "nextStep": "Pick an issue and comment before you start coding."
       }
     },
     {
@@ -52,8 +54,8 @@ window.BATSY_DEMO = {
           "5 merged PRs in these windows came from bots (not counted as outside).",
           "Regulars (3+ PRs each): 1 of 7 merged. Everyone else: 17 of 41 merged."
         ],
-        "nextStep": "Pick a small issue a maintainer asked for, and comment before you start.",
-        "footnote": "GitHub returns at most 100 PRs per search."
+        "hints": {},
+        "nextStep": "Pick a small issue a maintainer asked for, and comment before you start."
       }
     },
     {
@@ -78,8 +80,10 @@ window.BATSY_DEMO = {
           "14 of these were closed within an hour of opening; 8 were labelled spam.",
           "Left out as team: 6 people, 25 PRs. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged."
         ],
-        "nextStep": "Pick a small issue a maintainer asked for, and comment before you start.",
-        "footnote": "GitHub returns at most 100 PRs per search. Team: people who can be assigned issues; some can't be seen without signing in."
+        "hints": {
+          "Left out as team: 6 people, 25 PRs. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.": "Team: people who can be assigned issues here. Some can't be seen without signing in, so a few may still count as outside."
+        },
+        "nextStep": "Pick a small issue a maintainer asked for, and comment before you start."
       }
     },
     {
@@ -104,8 +108,8 @@ window.BATSY_DEMO = {
           "30 of these were closed within an hour of opening; 6 were labelled maybe-ai.",
           "39 merged PRs in these windows came from bots (not counted as outside)."
         ],
-        "nextStep": "Ask a maintainer in an issue before you invest time, or pick another repo.",
-        "footnote": "GitHub returns at most 100 PRs per search."
+        "hints": {},
+        "nextStep": "Ask a maintainer in an issue before you invest time, or pick another repo."
       }
     },
     {
@@ -122,8 +126,8 @@ window.BATSY_DEMO = {
           "The repo's settings only let collaborators open pull requests.",
           "A PR from anyone else cannot be opened at all, however good it is."
         ],
-        "nextStep": "Help through issues instead, or pick a repo that accepts outside PRs.",
-        "footnote": null
+        "hints": {},
+        "nextStep": "Help through issues instead, or pick a repo that accepts outside PRs."
       }
     },
     {
@@ -140,8 +144,8 @@ window.BATSY_DEMO = {
           "The owner archived this repository, so it is read-only.",
           "Last code change was pushed 4 years ago."
         ],
-        "nextStep": "Look for an active fork or a similar project to contribute to.",
-        "footnote": null
+        "hints": {},
+        "nextStep": "Look for an active fork or a similar project to contribute to."
       }
     },
     {
@@ -179,8 +183,8 @@ window.BATSY_DEMO = {
           "The repo's settings only let collaborators open pull requests.",
           "A PR from anyone else cannot be opened at all, however good it is."
         ],
-        "nextStep": "Help through issues instead, or pick a repo that accepts outside PRs.",
-        "footnote": null
+        "hints": {},
+        "nextStep": "Help through issues instead, or pick a repo that accepts outside PRs."
       }
     },
     {
@@ -219,8 +223,10 @@ window.BATSY_DEMO = {
           "1 PR has been open for more than 30 days; none is from a non-maintainer.",
           "Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
         ],
-        "nextStep": "Pick an issue and comment before you start coding.",
-        "footnote": "Team: people who can be assigned issues; some can't be seen without signing in."
+        "hints": {
+          "Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.": "Team: people who can be assigned issues here. Some can't be seen without signing in, so a few may still count as outside."
+        },
+        "nextStep": "Pick an issue and comment before you start coding."
       }
     }
   ]

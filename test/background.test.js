@@ -94,7 +94,7 @@ const pandasRoutes = () => ({
 });
 // openPrs: the count the content script read from the page.
 const ask = { type: 'repoVerdict', owner: 'pandas-dev', repo: 'pandas', openPrs: 349 };
-const KEY = 'repo:v8:pandas-dev/pandas';
+const KEY = 'repo:v9:pandas-dev/pandas';
 const TEAM_KEY = 'team:v1:pandas-dev/pandas';
 
 test('first visit: 2 hourly calls + 3 searches; repeat visit: 0', async () => {
@@ -105,12 +105,12 @@ test('first visit: 2 hourly calls + 3 searches; repeat visit: 0', async () => {
   // with 12 + 2 still waiting. pandas' long waits aren't flagged: its waiting
   // search hit GitHub's cap, so there's no typical wait to judge.
   assert.deepEqual([...first.verdict.stats], ['18 of 48 merged', '14 still waiting']); // copy: sandbox arrays differ
-  assert.match(first.verdict.footnote, /^GitHub returns at most 100 PRs per search/);
   assert.deepEqual(w.calls, [PANDAS, ...SEARCHES, TEAM]);
   assert.ok(first.verdict.reasons.some((r) => r.endsWith('The repo has 349 open PRs in total.')));
-  // "About this repo" comes from the same repo call: no extra request.
-  assert.match(first.verdict.project.description, /^Flexible and powerful data analysis/);
-  assert.equal(first.verdict.project.facts, undefined); // no language, stars or licence any more
+  // No footnote and no "About this repo"; the description isn't even stored.
+  assert.equal(first.verdict.footnote, undefined);
+  assert.equal(first.verdict.project, undefined);
+  assert.ok(!JSON.stringify(w.store[KEY]).includes('Flexible and powerful'));
   // The first line sums it up from the same numbers.
   assert.equal(first.verdict.reasons[0], 'In short: 1,786 PRs were opened here in the 90 days checked. Outside PRs get merged about 4 times in 10, typically in about 2 days, and 134 PRs in total have been open over 30 days.');
   const again = await w.send(ask);
@@ -348,7 +348,7 @@ test('no size logging is left in the worker', () => {
 
 test('cache entries from an older format are ignored and refetched', async () => {
   // v6 entries counted the team as outside.
-  const w = startWorker(pandasRoutes(), { 'repo:v7:pandas-dev/pandas': { fetchedAt: Date.now(), archived: false, summary: { judgedOutside: 0, mergedOutside: 0 } } });
+  const w = startWorker(pandasRoutes(), { 'repo:v8:pandas-dev/pandas': { fetchedAt: Date.now(), archived: false, summary: { judgedOutside: 0, mergedOutside: 0 } } });
   const r = await w.send(ask);
   assert.equal(r.status, 'ok');
   assert.equal(w.calls.length, 5);
@@ -374,11 +374,13 @@ test('team: left out of the rate, shown as counts only, never names', async () =
   const r = await w.send(askGodot);
   // godot, 14 Dec 2026: 54 of 128 with the team counted as outside.
   assert.deepEqual([...r.verdict.stats], ['36 of 103 merged', '39 still waiting']);
-  assert.ok(r.verdict.reasons.includes('Left out as team: 6 people, 25 PRs. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.'));
-  assert.match(r.verdict.footnote, /^GitHub returns at most 100 PRs per search\. Team: people who can be assigned issues; some can't be seen without signing in\.$/);
+  const teamLine = 'Left out as team: 6 people, 25 PRs. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.';
+  assert.ok(r.verdict.reasons.includes(teamLine));
+  // The caveat is hover text on that line, not a footnote.
+  assert.match(r.verdict.hints[teamLine], /^Team: people who can be assigned issues here\. Some can't be seen without signing in/);
   // No login reaches the panel or the 24-hour repo entry; only the team entry
   // (kept in this browser) holds them.
-  const shown = JSON.stringify(r.verdict) + JSON.stringify(w.store['repo:v8:godotengine/godot']);
+  const shown = JSON.stringify(r.verdict) + JSON.stringify(w.store['repo:v9:godotengine/godot']);
   assert.ok(!/user\d+/.test(shown));
   assert.equal(w.store['team:v1:godotengine/godot'].logins.length, 97);
 });
@@ -400,32 +402,48 @@ test('team list is kept 7 days, apart from the 24-hour PR data', async () => {
   assert.deepEqual(w2.calls, [PANDAS, ...SEARCHES, TEAM]);
 });
 
-test('team call failing: today\'s numbers, and the panel says the team wasn\'t checked', async () => {
+test('team call failing: a neutral "team check pending" tag, with the retry time in its hover text', async () => {
   const w = startWorker({ ...pandasRoutes(), [TEAM]: () => reply({}, 500) });
   const r = await w.send(ask);
   assert.equal(r.status, 'ok');
-  assert.deepEqual([...r.verdict.stats], ['18 of 48 merged', '14 still waiting']);
-  assert.ok(r.verdict.reasons.includes("Team members couldn't be checked: GitHub returned an error (HTTP 500). Regulars (3+ PRs each): 1 of 7 merged. Everyone else: 17 of 41 merged."));
-  assert.ok(!/Team means/.test(r.verdict.footnote));
-  // godot without its team list: 54 of 128, as before this check existed.
+  // pandas' regulars wrote 7 of 48, not most, so the counts stay as they are.
+  assert.deepEqual([...r.verdict.stats], ['18 of 48 merged', '14 still waiting', 'team check pending']);
+  assert.match(r.verdict.hints['team check pending'], /team members may be counted as outside\. It will try again when you open this repo after /);
+  assert.ok(!r.verdict.reasons.some((x) => /couldn't be checked/.test(x)));
+  assert.ok(r.verdict.reasons.includes('Regulars (3+ PRs each): 1 of 7 merged. Everyone else: 17 of 41 merged.'));
+  // The retry time is GitHub's reset time from the rate-limit headers (an hour here).
+  assert.equal(w.store[KEY].team.retryAt, w.store.rate.resetAt);
+  // godot without its team list: 54 of 128, as before this check existed, but tagged.
   const g = startWorker({ ...godotRoutes(), [GODOT_TEAM]: () => reply({}, 502) });
   assert.equal((await g.send(askGodot)).verdict.stats[0], '54 of 128 merged');
 });
 
-test('team call failed: only that call is retried after 10 minutes, counts recomputed, no new searches', async () => {
+test('hourly limit spent before the team call: retried at the reset time GitHub gave', async () => {
+  const resetAt = Date.now() + 25 * 60 * 1000;
+  // 3 left: enough for the repo call, then the team call would eat into the reserve.
+  const w = startWorker({ ...godotRoutes(), [GODOT]: () => reply(godotRepo, 200, '2') }, {});
+  w.store.rate = { remaining: 3, resetAt };
+  await w.send(askGodot);
+  assert.ok(!w.calls.includes(GODOT_TEAM));
+  const KEY_G = 'repo:v9:godotengine/godot';
+  assert.equal(w.store[KEY_G].team.error, 'rateLimited');
+  assert.ok(w.store[KEY_G].team.retryAt > Date.now());
+});
+
+test('team call failed: only that call is retried after the reset time, counts recomputed, no new searches', async () => {
   const failed = startWorker({ ...godotRoutes(), [GODOT_TEAM]: () => reply({}, 502) });
   await failed.send(askGodot);
-  const KEY_G = 'repo:v8:godotengine/godot';
+  const KEY_G = 'repo:v9:godotengine/godot';
   assert.ok(failed.store[KEY_G].pending); // the trimmed PRs, kept for the retry
-  // 5 minutes later: too soon, nothing is fetched.
+  // Before the reset time: nothing is fetched.
   const soon = structuredClone(failed.store);
-  soon[KEY_G].teamTriedAt -= 5 * 60 * 1000;
+  soon[KEY_G].team.retryAt = Date.now() + 60 * 1000;
   const w1 = startWorker(godotRoutes(), soon);
   assert.equal((await w1.send(askGodot)).verdict.stats[0], '54 of 128 merged');
   assert.deepEqual(w1.calls, []);
-  // 11 minutes later: the team call alone, then the team is left out.
+  // After it: the team call alone, then the team is left out.
   const later = structuredClone(failed.store);
-  later[KEY_G].teamTriedAt -= 11 * 60 * 1000;
+  later[KEY_G].team.retryAt = Date.now() - 1000;
   const w2 = startWorker(godotRoutes(), structuredClone(later));
   const r = await w2.send(askGodot);
   assert.deepEqual(w2.calls, [GODOT_TEAM]);
@@ -434,11 +452,13 @@ test('team call failed: only that call is retried after 10 minutes, counts recom
   // The saved PRs are dropped once the team is known, and the entry is small again.
   assert.equal(w2.store[KEY_G].pending, undefined);
   assert.ok(JSON.stringify(w2.store[KEY_G]).length < 1500);
-  // Failing again just moves the next try 10 minutes on.
+  assert.ok(!r.verdict.stats.includes('team check pending'));
+  // Failing again moves the next try to the new reset time.
   const again = startWorker({ ...godotRoutes(), [GODOT_TEAM]: () => reply({}, 502) }, structuredClone(later));
   await again.send(askGodot);
   assert.deepEqual(again.calls, [GODOT_TEAM]);
-  assert.ok(Date.now() - again.store[KEY_G].teamTriedAt < 1000);
+  assert.equal(again.store[KEY_G].team.retryAt, again.store.rate.resetAt);
+  assert.ok(again.store[KEY_G].team.retryAt > Date.now());
 });
 
 test('team list longer than one page: up to 5 regulars are asked about one by one', async () => {
@@ -466,7 +486,7 @@ test('team list longer than one page: up to 5 regulars are asked about one by on
   assert.match(r.verdict.reasons.find((x) => x.startsWith('Left out as team')), new RegExp(`^Left out as team: ${found} (person|people),`));
   // Answers are kept with the list: the next refresh asks only new people.
   const store = structuredClone(w.store);
-  store['repo:v8:godotengine/godot'].fetchedAt -= 2 * DAY;
+  store['repo:v9:godotengine/godot'].fetchedAt -= 2 * DAY;
   const before = asked.splice(0);
   const w2 = startWorker(new Proxy(routes, { get: (t, p) => (typeof p === 'string' && p.includes('/assignees/') ? () => { asked.push(p); return reply({}, 404); } : t[p]) }), store);
   await w2.send(askGodot);

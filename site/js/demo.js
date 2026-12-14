@@ -44,20 +44,21 @@
 
   function verdictNodes(verdict, panelId) {
     const line = [verdict.headline, ...verdict.stats].join(' · ');
+    const hints = verdict.hints || {};
     const button = el(
       'button',
       { class: 'b-summary', type: 'button', 'aria-expanded': 'true', 'aria-controls': panelId, 'aria-label': `batsy: ${line}. Show details` },
       el('span', { class: 'b-glyph', 'aria-hidden': 'true' }, GLYPHS[verdict.state]),
       headlineNode(verdict.headline),
-      ...verdict.stats.map((s) => ` · ${s}`),
+      ...verdict.stats.flatMap((s) => [' · ', hints[s] ? el('span', { class: 'b-tip', title: hints[s] }, s) : s]),
     );
     const panel = el(
       'div',
       { class: 'b-panel', id: panelId },
       verdict.headline.includes('outside PRs') ? el('p', { class: 'b-definition' }, `Outside PRs: ${OUTSIDE_TIP.charAt(0).toLowerCase()}${OUTSIDE_TIP.slice(1)}`) : null,
-      el('ul', {}, ...verdict.reasons.map((r) => el('li', {}, r))),
+      // Same hover text as the extension (for example what "team" means).
+      el('ul', {}, ...verdict.reasons.map((r) => el('li', {}, hints[r] ? el('span', { class: 'b-tip', title: hints[r] }, r) : r))),
       el('p', {}, el('strong', {}, 'Next step: '), verdict.nextStep),
-      verdict.footnote ? el('p', { class: 'b-footnote' }, verdict.footnote) : null,
     );
     button.addEventListener('click', () => {
       const open = button.getAttribute('aria-expanded') !== 'true';

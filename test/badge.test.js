@@ -1,5 +1,5 @@
-// The badge draws text that other people wrote (a repo's description). It must
-// always arrive as plain text, never as HTML. Run with: node --test
+// The badge must draw every piece of text as plain text, never as HTML, and its
+// hover text must reach screen readers too. Run with: node --test
 //
 // Node has no browser page, so this gives ui/badge.js a tiny stand-in DOM that
 // records exactly how text is inserted, and fails if anything tries to set HTML.
@@ -11,7 +11,7 @@ const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const CFG = require('../config.js');
 const { summarizePrs } = require('../lib/prs.js');
-const { computeVerdict, projectFields } = require('../lib/verdict.js');
+const { computeVerdict } = require('../lib/verdict.js');
 
 class FakeNode {
   constructor(tag) {
@@ -38,36 +38,30 @@ class FakeNode {
   *walk() { yield this; for (const c of this.childNodes) if (c instanceof FakeNode) yield* c.walk(); }
 }
 
-test('a repo description is drawn as plain text, never as HTML', () => {
+test('hover text: a title for the mouse, the same words for screen readers, all plain text', () => {
   globalThis.document = { createElement: (tag) => new FakeNode(tag) };
   try {
     const Badge = require('../ui/badge.js');
-    const attack = '<img src=x onerror=alert(1)>';
     const pandas = require('./fixtures/pandas-search-30d.json');
     const now = Date.parse(pandas.fetched_at);
-    const verdict = computeVerdict(
-      { archived: false, pushedAt: now, project: projectFields({ description: attack, language: 'Python', stargazers_count: 5, license: null }), summary: summarizePrs(pandas.items, CFG, now) },
-      CFG,
-      now,
-    );
-    assert.equal(verdict.project.description, attack); // passed along untouched, not escaped or altered
-
+    const verdict = computeVerdict({ archived: false, pushedAt: now, team: { error: 'rateLimited', retryAt: now + 30 * 60000 }, summary: summarizePrs(pandas.items, CFG, now) }, CFG, now);
+    // Even if a hint held markup, it would only ever be text.
+    verdict.hints['team check pending'] += ' <img src=x onerror=alert(1)>';
     const host = Badge.createHost('preflight-root');
     Badge.render(host, { kind: 'verdict', verdict }, undefined, null, () => {});
 
     const nodes = [...host.shadowRoot.walk()];
-    const quote = nodes.find((n) => n.tagName === 'Q');
-    assert.ok(quote, 'the description is in a <q>');
-    // Exactly one child: a Text node holding the exact string.
-    assert.equal(quote.childNodes.length, 1);
-    assert.equal(quote.childNodes[0].nodeType, 3);
-    assert.equal(quote.childNodes[0].data, attack);
-    // No element was made from it: there's no <img> anywhere (no assets were passed,
-    // so not even the bat mark), and no element has an onerror attribute.
+    const tag = nodes.find((n) => n.attributes.title && n.textContent === 'team check pending');
+    assert.ok(tag, 'the tag carries its hover text');
+    assert.match(tag.attributes.title, /It will try again when you open this repo after /);
+    // The button's label reads the hint aloud, since a title alone isn't reliable.
+    const button = nodes.find((n) => n.tagName === 'BUTTON');
+    assert.match(button.attributes['aria-label'], /team check pending\. batsy couldn't check yet who is on this repo's team/);
     assert.ok(!nodes.some((n) => n.tagName === 'IMG'));
     assert.ok(!nodes.some((n) => 'onerror' in n.attributes));
-    // Readers see the characters themselves.
-    assert.ok(host.shadowRoot.textContent.includes(`About this repo: ${attack}`));
+    // No "About this repo" and no footnote any more.
+    assert.ok(!host.shadowRoot.textContent.includes('About this repo'));
+    assert.ok(!nodes.some((n) => n.attributes.class === 'note'));
   } finally {
     delete globalThis.document;
   }

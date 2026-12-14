@@ -91,11 +91,15 @@ only the new ones that closed fast would make busy repos look quicker than
 they are.
 
 Known limitation: some team members can't be seen without signing in, so a few
-may still count as outside. If GitHub's team list can't be fetched, the panel
-says so and the numbers include anyone it would have left out. batsy then keeps
-a trimmed copy of that repo's PRs and, on a visit at least 10 minutes later,
-retries only the team list and recounts from the copy, without searching again.
-The copy is deleted once the team list arrives.
+may still count as outside.
+
+If GitHub's team list can't be fetched (usually because the free hourly limit is
+used up), the line is tagged "team check pending", and hovering it says when
+batsy will try again. If regulars wrote more than half the PRs checked, they may
+well be the team, so the verdict and "In short" count everyone else instead.
+batsy keeps a trimmed copy of that repo's PRs and, on a visit after GitHub's
+limit resets, retries only the team list and recounts from the copy, without
+searching again. The copy is deleted once the team list arrives.
 
 All thresholds are in [`config.js`](config.js).
 

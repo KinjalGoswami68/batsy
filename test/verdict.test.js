@@ -125,8 +125,9 @@ test('real fixtures, windows: pandas (both windows over GitHub\'s 100 cap, waiti
     // 31 assignable people, none of them among these authors.
     'Regulars (3+ PRs each): 1 of 7 merged. Everyone else: 17 of 41 merged.',
   ]);
-  // GitHub's 100 limit is said once, at the bottom. No team was left out, so no team note.
-  assert.equal(v.footnote, 'GitHub returns at most 100 PRs per search.');
+  // No footnote: "(newest 100 of 944)" says it. No team left out, so no hover text.
+  assert.equal(v.footnote, undefined);
+  assert.deepEqual(v.hints, {});
 });
 
 test('real fixtures, windows: apap (everything fits, one team member left out)', () => {
@@ -142,7 +143,11 @@ test('real fixtures, windows: apap (everything fits, one team member left out)',
     '1 PR has been open for more than 30 days; none is from a non-maintainer.',
     'Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.',
   ]);
-  assert.equal(v.footnote, "Team: people who can be assigned issues; some can't be seen without signing in."); // nothing was cut short
+  // The team caveat is hover text on the team line.
+  assert.deepEqual(v.hints, {
+    'Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.':
+      "Team: people who can be assigned issues here. Some can't be seen without signing in, so a few may still count as outside.",
+  });
 });
 
 test('real fixtures, windows: fastapi (long waits are said in the line itself)', () => {
@@ -175,17 +180,40 @@ test('real fixtures, team: godot and vscode, where team members look like outsid
     'In short: 8,710 PRs were opened here in the 90 days checked; the team wrote 103 of the 121 PRs checked. In a small sample, outside PRs get merged about 3 times in 10, typically in less than a day, and 2,030 PRs in total have been open over 30 days.',
   );
   assert.ok(vscode.reasons.includes('Left out as team: 21 people, 103 PRs. Regulars (3+ PRs each): 5 of 7 merged. Everyone else: 1 of 11 merged.'));
-  // Without the team list, both read as before this check existed.
-  const noTeam = { team: { error: 'http', status: 500 } };
-  assert.deepEqual(windowsVerdict('godot', 100, { fail: noTeam }).stats[0], '54 of 128 merged');
-  assert.equal(windowsVerdict('vscode', 100, { fail: noTeam }).state, 'open');
 });
 
-test('team call failed: the panel says so, the rest is unchanged, no team note', () => {
-  const v = windowsVerdict('apap', null, { fail: { team: { error: 'rateLimited' } } });
-  assert.deepEqual(v.stats, ['21 of 22 merged', 'small sample']);
-  assert.equal(v.reasons.at(-1), "Team members couldn't be checked: GitHub's free hourly limit was used up. Regulars (3+ PRs each): 15 of 15 merged. Everyone else: 6 of 7 merged.");
-  assert.equal(v.footnote, null);
+// Team check pending: the team call failed (in Chrome, 15 Dec: the hourly limit).
+const pendingTeam = (retryAt) => ({ team: { error: 'rateLimited', retryAt } });
+
+test('team check pending, regulars wrote most PRs (vscode): the verdict rests on everyone else', () => {
+  const at = Date.parse('2026-12-14T18:23:20Z');
+  const v = windowsVerdict('vscode', 100, { fail: pendingTeam(at) });
+  // Unfiltered it read "Open · 100 of 121"; with the team known it's 6 of 18.
+  assert.equal(v.state, 'selective');
+  assert.deepEqual(v.stats, ['8 of 20 merged', 'small sample', '8 still waiting', 'team check pending']);
+  assert.equal(v.reasons[0], 'In short: 8,710 PRs were opened here in the 90 days checked. In a small sample without regulars, outside PRs get merged about 4 times in 10, typically in less than a day, and 2,030 PRs in total have been open over 30 days.');
+  // The window lines count the same people, so they add up to the line.
+  assert.deepEqual(v.reasons.slice(1, 3), ['Opened 13 Nov (newest 100 of 5050): 3 of 10 merged, 5 waiting.', 'Opened 29 Sep (newest 100 of 3660): 5 of 10 merged, 3 waiting.']);
+  assert.equal(v.reasons.at(-1), 'Regulars (3+ PRs each): 92 of 101 merged. Everyone else: 8 of 20 merged.');
+  assert.match(v.hints['team check pending'], /^batsy couldn't check yet who is on this repo's team\. Regulars wrote most of these PRs and may be on the team, so the verdict counts everyone else\. It will try again when you open this repo after .+\.$/);
+  // No sentence about the failure in the panel itself.
+  assert.ok(!v.reasons.some((r) => /couldn't be checked|hourly limit/.test(r)));
+});
+
+test('team check pending, regulars wrote under half (godot, pandas): counts as they are, tagged', () => {
+  const godot = windowsVerdict('godot', 100, { fail: pendingTeam(null) });
+  assert.deepEqual(godot.stats, ['54 of 128 merged', '43 still waiting', 'team check pending']);
+  assert.match(godot.hints['team check pending'], /Until then, team members may be counted as outside\. It will try again next time you open this repo\.$/);
+  const pandas = windowsVerdict('pandas', 349, { fail: pendingTeam(null) });
+  assert.deepEqual(pandas.stats, ['18 of 48 merged', '14 still waiting', 'team check pending']);
+});
+
+test('team check pending on a small repo (apap): everyone else may be too few to judge', () => {
+  const v = windowsVerdict('apap', null, { fail: pendingTeam(null) });
+  // Regulars wrote 15 of 22, leaving 7: under the 10 needed for a verdict.
+  assert.equal(v.state, 'notEnough');
+  assert.deepEqual(v.stats, ['6 of 7 merged', 'small sample', 'team check pending']);
+  assert.equal(v.reasons.at(-1), 'Regulars (3+ PRs each): 15 of 15 merged. Everyone else: 6 of 7 merged.');
 });
 
 test('no team member and no regular: no groups line, the merged-authors count instead', () => {
@@ -476,43 +504,6 @@ test('no outside PRs in the windows: plain words, never "0 of 0"', () => {
   // With at least one outside PR, the count is shown.
   const one = computeVerdict({ archived: false, summary: { ...summary([]), judgedOutside: 1, mergedOutside: 0, lastOutsideCloseAt: NOW } }, CFG, NOW);
   assert.deepEqual(one.stats, ['0 of 1 merged', 'small sample']);
-});
-
-test('about this repo: only the description, cut to 140 characters', () => {
-  const { projectFields } = require('../lib/verdict.js');
-  const pandasRepo = require('./fixtures/pandas-repo.json');
-  // No language, stars or licence are kept.
-  assert.deepEqual(Object.keys(projectFields(pandasRepo)), ['description']);
-  const v = computeVerdict({ archived: false, pushedAt: NOW - 2 * DAY, project: projectFields(pandasRepo), summary: summary([]) }, CFG, NOW);
-  assert.equal(v.project.lastPush, null); // a recent push isn't worth a mention
-  assert.equal(v.project.description.length, 140);
-  assert.ok(v.project.description.startsWith('Flexible and powerful data analysis'));
-  assert.ok(v.project.description.endsWith('…'));
-});
-
-test('about this repo: the last push only when older than 30 days, and nothing when there is nothing', () => {
-  const { projectFields } = require('../lib/verdict.js');
-  const about = (details, pushedAt = null) =>
-    computeVerdict({ archived: false, pushedAt, project: projectFields(details), summary: summary([]) }, CFG, NOW).project;
-  const apap = require('./fixtures/apap-repo.json');
-  assert.deepEqual(about(apap), { description: 'Accord Project Agreement Protocol. Agreement Runtime and MCP Server', lastPush: null });
-  assert.deepEqual(about({ description: 'x' }, NOW - 30 * DAY), { description: 'x', lastPush: null });
-  assert.deepEqual(about({ description: 'x' }, NOW - 40 * DAY), { description: 'x', lastPush: '40 days ago' });
-  assert.deepEqual(about({ description: '  ' }, NOW - 40 * DAY), { description: null, lastPush: '40 days ago' });
-  assert.equal(about({ description: '  ' }, NOW - 2 * DAY), null);
-  // An older cache entry without these fields simply has no "About this repo".
-  assert.equal(computeVerdict({ archived: false, summary: summary([]) }, CFG, NOW).project, null);
-});
-
-test('about this repo is there in every state, including archived and closed to outside PRs', () => {
-  const { projectFields } = require('../lib/verdict.js');
-  const atom = require('./fixtures/atom-repo.json');
-  const flask = require('./fixtures/flask-repo.json');
-  const archived = computeVerdict({ archived: true, pushedAt: Date.parse(atom.pushed_at), project: projectFields(atom), summary: summary([]) }, CFG, NOW);
-  assert.equal(archived.project.lastPush, '4 years ago');
-  const locked = computeVerdict({ prsLocked: true, project: projectFields(flask), summary: summary([]) }, CFG, NOW);
-  assert.equal(locked.state, 'locked');
-  assert.equal(locked.project.description, 'The Python micro framework for building web applications.');
 });
 
 test('regular contributors: real fixture apap, where 6 people wrote most of the sample', () => {

@@ -135,6 +135,14 @@ async function samplePrs(owner, repo, now) {
   return { found, waiting: waiting.error ? waiting : waiting.data };
 }
 
+// When to try a failed team call again: when GitHub's hourly limit resets, from
+// the error or the last rate-limit headers seen; teamRetryMs only if neither is known.
+async function teamRetryAt(e) {
+  if (e.resetAt) return e.resetAt;
+  const { rate } = await chrome.storage.local.get('rate');
+  return rate && rate.resetAt > Date.now() ? rate.resetAt : Date.now() + CFG.teamRetryMs;
+}
+
 // The team: people GitHub lets be assigned issues here (anyone with push
 // access, whatever their association says). Kept 7 days apart from the PR
 // data, and only in this browser: the panel shows counts, never names.
@@ -152,7 +160,7 @@ async function getTeam(base, key, prs, now) {
   } catch (e) {
     // An older list is better than none; otherwise the panel says so.
     if (cached) return { logins: cached.logins.concat(Object.keys(cached.checked).filter((l) => cached.checked[l])) };
-    return { error: e.kind, status: e.status };
+    return { error: e.kind, status: e.status, retryAt: await teamRetryAt(e) };
   }
   if (team.full) {
     const known = new Set(team.logins.concat(Object.keys(team.checked)));
@@ -205,12 +213,12 @@ function trimReply(data) {
   };
 }
 
-// A failed team call is tried again on its own after teamRetryMs, and the
-// counts are recomputed from the saved PRs. No new searches.
+// A failed team call is tried again on its own once GitHub's limit has reset
+// (team.retryAt), and the counts are recomputed from the saved PRs. No new searches.
 async function retryTeam(key, owner, repo) {
   const { [key]: entry } = await chrome.storage.local.get(key);
   const now = Date.now();
-  if (!entry || !entry.pending || entry.partial || now - entry.fetchedAt >= CFG.repoCacheMs || now - entry.teamTriedAt < CFG.teamRetryMs) return;
+  if (!entry || !entry.pending || entry.partial || now - entry.fetchedAt >= CFG.repoCacheMs || now < (entry.team.retryAt || 0)) return;
   const jobKey = `${key}#team`;
   if (!inFlight.has(jobKey)) {
     const job = (async () => {
@@ -218,8 +226,8 @@ async function retryTeam(key, owner, repo) {
       const prs = found.flatMap((w) => (w.data ? w.data.items : []));
       const base = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
       const team = await getTeam(base, teamKey(owner, repo), prs, now);
-      if (team.error) return chrome.storage.local.set({ [key]: { ...entry, teamTriedAt: now } });
-      const { pending, teamTriedAt, ...rest } = entry; // the saved PRs go once the team is known
+      if (team.error) return chrome.storage.local.set({ [key]: { ...entry, team: { error: team.error, status: team.status, retryAt: team.retryAt } } });
+      const { pending, ...rest } = entry; // the saved PRs go once the team is known
       return chrome.storage.local.set({ [key]: { ...rest, ...PreflightPrs.summarizeSearches(found, waiting, CFG, entry.fetchedAt, team) } });
     })();
     inFlight.set(jobKey, job.finally(() => inFlight.delete(jobKey)));
@@ -250,7 +258,6 @@ async function refreshRepo(owner, repo, needOpenCount) {
       // that one call can recompute the counts without searching again.
       if (team.error) {
         sample.pending = { found: found.map((w) => (w.data ? { ...w, data: trimReply(w.data) } : w)), waiting: waiting.error ? waiting : trimReply(waiting) };
-        sample.teamTriedAt = now;
       }
     }
     entry = {
@@ -258,8 +265,6 @@ async function refreshRepo(owner, repo, needOpenCount) {
       archived: details.archived,
       prsLocked,
       pushedAt: Date.parse(details.pushed_at) || null,
-      // For the panel's "About this repo" line. Same call, nothing extra fetched.
-      project: PreflightVerdict.projectFields(details),
       ...sample,
       // A search failed: show what the others found, but don't keep it for a day.
       partial: [...sample.windows, sample.waiting].some((p) => p && p.error),
@@ -277,9 +282,9 @@ const inFlight = new Map();
 
 // Bump a version whenever a cached shape changes, so old entries are
 // ignored (and pruned) instead of breaking the code that reads them.
-// repo v8: the still-open search's total, and "About this repo" is the description only.
+// repo v9: counts for everyone but the regulars, team retry time, no description.
 // team: the assignable list (logins, kept 7 days, never shown).
-const CACHE_PREFIXES = { repo: 'repo:v8:', issue: 'issue:v3:', team: 'team:v1:' };
+const CACHE_PREFIXES = { repo: 'repo:v9:', issue: 'issue:v3:', team: 'team:v1:' };
 
 /**
  * Cache first; otherwise one shared fetch. On failure, reply with the error

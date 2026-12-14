@@ -37,9 +37,18 @@
     return el('span', { class: 'headline' }, text.slice(0, i), el('span', { class: 'tip', title: OUTSIDE_TIP }, 'outside PRs'), text.slice(i + 11));
   }
 
+  // A line or tag with hover text (mouse) and the same words for screen
+  // readers, who don't get title tooltips reliably.
+  function withHint(text, hint) {
+    if (!hint) return text;
+    return el('span', {}, el('span', { class: 'tip', title: hint }, text), el('span', { class: 'sr-only' }, ` (${hint})`));
+  }
+
   function verdictNodes(view) {
     const v = view.verdict;
+    const hints = v.hints || {};
     const line = [v.headline, ...v.stats].join(' · ');
+    const statHints = v.stats.filter((s) => hints[s]).map((s) => hints[s]);
     // "Outside PRs" is explained three ways (rule 9): a hover tooltip for mouse
     // users, a description screen readers announce with the button, and the
     // first line of the panel, which keyboard users open with Enter.
@@ -52,32 +61,21 @@
         type: 'button',
         'aria-expanded': 'false',
         'aria-controls': 'pf-panel',
-        'aria-label': `batsy: ${line}. Show details`,
+        'aria-label': `batsy: ${line}. ${statHints.map((h) => `${h} `).join('')}Show details`,
         ...(explains ? { 'aria-describedby': 'pf-outside-def' } : {}),
       },
       el('span', { class: 'glyph', 'aria-hidden': 'true' }, GLYPHS[v.state]),
       headlineNode(v.headline),
-      ...v.stats.map((s) => ` · ${s}`),
+      // The button's aria-label already carries the hints, so here they're hover only.
+      ...v.stats.flatMap((s) => [' · ', hints[s] ? el('span', { class: 'tip', title: hints[s] }, s) : s]),
       explains ? el('span', { class: 'sr-only', id: 'pf-outside-def' }, definition) : null,
     );
     const panel = el(
       'div',
       { class: 'panel', id: 'pf-panel', hidden: '' },
       explains ? el('p', { class: 'definition' }, definition) : null,
-      el('ul', {}, ...v.reasons.map((r) => el('li', {}, r))),
-      // The owner's description is text from the repo: el() adds it as a text
-      // node, never as HTML. <q> adds the quote marks.
-      v.project
-        ? el(
-            'p',
-            { class: 'project' },
-            el('strong', {}, 'About this repo: '),
-            v.project.description ? el('q', {}, v.project.description) : null,
-            v.project.lastPush ? `${v.project.description ? ' ' : ''}Last push ${v.project.lastPush}.` : null,
-          )
-        : null,
+      el('ul', {}, ...v.reasons.map((r) => el('li', {}, withHint(r, hints[r])))),
       el('p', {}, el('strong', {}, 'Next step: '), v.nextStep),
-      v.footnote ? el('p', { class: 'note' }, v.footnote) : null,
       view.note ? el('p', { class: 'note' }, view.note) : null,
     );
     summary.addEventListener('click', () => {
