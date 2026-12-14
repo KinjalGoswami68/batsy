@@ -114,10 +114,10 @@ test('real fixtures, windows: pandas (both windows over GitHub\'s 100 cap, waiti
   // Line counts come only from the windows: 12 + 2 still waiting in them.
   assert.deepEqual(v.stats, ['18 of 48 merged', '14 still waiting']);
   assert.deepEqual(v.reasons, [
-    'In short: 1,786 PRs were opened here in the 90 days checked. Outside PRs get merged about 4 times in 10, typically in about 2 days, and 134 open PRs are over 30 days old.',
+    'In short: 1,786 PRs were opened here in the 90 days checked. Outside PRs get merged about 4 times in 10, typically in about 2 days, and 134 PRs in total have been open over 30 days.',
     'Opened 9–13 Nov (newest 100 of 944): 8 of 33 merged, 12 waiting.',
     'Opened 27–29 Sep (newest 100 of 842): 10 of 15 merged, 2 waiting.',
-    'Merged ones typically took about 2 days. The last of these was merged 9 days ago.',
+    'Last outside PR merged 9 days ago.',
     // GitHub's total first, then what the 100 checked show.
     '134 PRs have been open for more than 30 days; of the oldest 100 checked, 74 are from non-maintainers, the longest waiting 19 months. The repo has 349 open PRs in total.',
     '4 of these were closed within an hour of opening.',
@@ -134,10 +134,10 @@ test('real fixtures, windows: apap (everything fits, one team member left out)',
   assert.equal(v.state, 'open');
   assert.deepEqual(v.stats, ['18 of 19 merged', 'small sample']); // 21 of 22 with the team member counted
   assert.deepEqual(v.reasons, [
-    'In short: 30 PRs were opened here in the 90 days checked. Outside PRs get merged about 9 times in 10, typically in about 9 days, and 1 open PR is over 30 days old.',
+    'In short: 30 PRs were opened here in the 90 days checked. In a small sample, outside PRs get merged about 9 times in 10, typically in about 9 days, and 1 PR in total has been open over 30 days.',
     'Opened 30 Sep–13 Nov: 17 of 18 merged.',
     'Opened 16 Aug–29 Sep: 1 of 1 merged.',
-    'Merged ones typically took about 9 days. The last of these was merged 2 days ago.',
+    'Last outside PR merged 2 days ago.',
     // That one PR is the team member's.
     '1 PR has been open for more than 30 days; none is from a non-maintainer.',
     'Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.',
@@ -151,7 +151,7 @@ test('real fixtures, windows: fastapi (long waits are said in the line itself)',
   // The windows' own 2 waiting, then the long waits as their own phrase:
   // 38 open, typically 9 months, past slowWaitDays (90).
   assert.deepEqual(v.stats, ['0 of 107 merged', '2 still waiting', '38 open for months']);
-  assert.equal(v.reasons[0], 'In short: 370 PRs were opened here in the 90 days checked. None of the 107 outside PRs checked was merged, and 42 open PRs are over 30 days old.');
+  assert.equal(v.reasons[0], 'In short: 370 PRs were opened here in the 90 days checked. None of the 107 outside PRs checked was merged, and 42 PRs in total have been open over 30 days.');
   assert.deepEqual(v.reasons.slice(1, 3), ['Opened 22 Oct–13 Nov (newest 100 of 252): 0 of 28 merged.', 'Opened 25 Aug–29 Sep (newest 100 of 118): 0 of 79 merged, 2 waiting.']);
   assert.equal(v.reasons[3], '42 PRs have been open for more than 30 days; 38 are from non-maintainers, typically waiting 9 months, the longest 3 years. The repo has 44 open PRs in total.');
   assert.ok(!v.reasons.some((r) => r.startsWith('Merged ones'))); // nothing merged, no time line
@@ -172,7 +172,7 @@ test('real fixtures, team: godot and vscode, where team members look like outsid
   assert.deepEqual(vscode.stats, ['6 of 18 merged', 'small sample', '8 still waiting']);
   assert.equal(
     vscode.reasons[0],
-    'In short: 8,710 PRs were opened here in the 90 days checked; the team wrote 103 of the 121 PRs checked. Outside PRs get merged about 3 times in 10, typically in less than a day, and 2,030 open PRs are over 30 days old.',
+    'In short: 8,710 PRs were opened here in the 90 days checked; the team wrote 103 of the 121 PRs checked. In a small sample, outside PRs get merged about 3 times in 10, typically in less than a day, and 2,030 PRs in total have been open over 30 days.',
   );
   assert.ok(vscode.reasons.includes('Left out as team: 21 people, 103 PRs. Regulars (3+ PRs each): 5 of 7 merged. Everyone else: 1 of 11 merged.'));
   // Without the team list, both read as before this check existed.
@@ -253,7 +253,7 @@ test('one search failing: the others are shown, the gap is named, and the line s
   const v = windowsVerdict('apap', null, { fail: { w2: { error: 'searchLimited', resetAt } } });
   assert.deepEqual(v.stats, ['17 of 18 merged', 'small sample', 'some data missing']);
   // One window missing: "In short" leaves out how busy the repo is.
-  assert.equal(v.reasons[0], 'In short: Outside PRs get merged about 9 times in 10, typically in about 6 days, and 1 open PR is over 30 days old.');
+  assert.equal(v.reasons[0], 'In short: In a small sample, outside PRs get merged about 9 times in 10, typically in about 6 days, and 1 PR in total has been open over 30 days.');
   assert.match(v.reasons[1], /^Missing: PRs opened 16 Aug–29 Sep\. GitHub's free search limit was used up\. batsy will try again on its own /);
   assert.equal(v.reasons[2], 'Opened 30 Sep–13 Nov: 17 of 18 merged.');
   assert.equal(v.retryAt, resetAt);
@@ -277,7 +277,7 @@ test('real fixture: pallets/flask pulls list (Dec 2026)', () => {
   assert.deepEqual(v.stats, ['2 of 96 merged']);
   assert.deepEqual(v.reasons, [
     'In short: Outside PRs get merged less than 1 time in 10.', // 2 of 96
-    'Too few merged PRs to give a typical time. The last of these was merged 4 months ago.',
+    'Last outside PR merged 4 months ago.',
     'The repo has 3 open PRs in total.',
     '60 of these were closed within an hour of opening; 10 were labelled rejected AI.',
     'Regulars (3+ PRs each): 0 of 6 merged. Everyone else: 2 of 90 merged.',
@@ -353,8 +353,8 @@ test('the line has only the counts; time and open count are in the panel', () =>
   assert.equal(v.state, 'open'); // 10 of 15
   assert.deepEqual(v.stats, ['10 of 15 merged', 'small sample', '5 still waiting']);
   assert.deepEqual(v.reasons, [
-    'In short: Outside PRs get merged about 7 times in 10, typically in about 4 days.',
-    'Merged ones typically took about 4 days. The last of these was merged 30 days ago.',
+    'In short: In a small sample, outside PRs get merged about 7 times in 10, typically in about 4 days.',
+    'Last outside PR merged 30 days ago.',
     'The repo has 42 open PRs in total.',
     'Merged PRs came from 10 different people.',
   ]);
@@ -380,10 +380,12 @@ test('period wording', () => {
 test('typical time to merge needs at least 5 merged PRs', () => {
   const four = verdictFor(prs(10, 4));
   assert.deepEqual(four.stats, ['4 of 10 merged', 'small sample']);
-  assert.match(four.reasons[1], /^Too few merged PRs to give a typical time\./);
+  assert.equal(four.reasons[0], 'In short: In a small sample, outside PRs get merged about 4 times in 10.'); // no time from 4
+  assert.equal(four.reasons[1], 'Last outside PR merged 30 days ago.');
   const five = verdictFor(prs(10, 5));
   assert.deepEqual(five.stats, ['5 of 10 merged', 'small sample']);
-  assert.match(five.reasons[1], /^Merged ones typically took about 4 days\./);
+  assert.match(five.reasons[0], /, typically in about 4 days\.$/);
+  assert.ok(!five.reasons.some((r) => r.startsWith('Merged ones'))); // said once, in "In short"
 });
 
 test('quick closes: stated as a fact; when most of the sample, the next step changes', () => {

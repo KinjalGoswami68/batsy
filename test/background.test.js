@@ -112,7 +112,7 @@ test('first visit: 2 hourly calls + 3 searches; repeat visit: 0', async () => {
   assert.match(first.verdict.project.description, /^Flexible and powerful data analysis/);
   assert.equal(first.verdict.project.facts, undefined); // no language, stars or licence any more
   // The first line sums it up from the same numbers.
-  assert.equal(first.verdict.reasons[0], 'In short: 1,786 PRs were opened here in the 90 days checked. Outside PRs get merged about 4 times in 10, typically in about 2 days, and 134 open PRs are over 30 days old.');
+  assert.equal(first.verdict.reasons[0], 'In short: 1,786 PRs were opened here in the 90 days checked. Outside PRs get merged about 4 times in 10, typically in about 2 days, and 134 PRs in total have been open over 30 days.');
   const again = await w.send(ask);
   assert.equal(again.status, 'ok');
   assert.equal(w.calls.length, 5);
