@@ -67,7 +67,7 @@ test('a repo description is drawn as plain text, never as HTML', () => {
     assert.ok(!nodes.some((n) => n.tagName === 'IMG'));
     assert.ok(!nodes.some((n) => 'onerror' in n.attributes));
     // Readers see the characters themselves.
-    assert.ok(host.shadowRoot.textContent.includes(`About this repo: Python · 5 stars · no licence found · last push today. ${attack}`));
+    assert.ok(host.shadowRoot.textContent.includes(`About this repo: ${attack}`));
   } finally {
     delete globalThis.document;
   }

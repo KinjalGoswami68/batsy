@@ -114,34 +114,35 @@ test('real fixtures, windows: pandas (both windows over GitHub\'s 100 cap, waiti
   // Line counts come only from the windows: 12 + 2 still waiting in them.
   assert.deepEqual(v.stats, ['18 of 48 merged', '14 still waiting']);
   assert.deepEqual(v.reasons, [
+    'In short: 1,786 PRs were opened here in the 90 days checked. Outside PRs get merged about 4 times in 10, typically in about 2 days, and 134 open PRs are over 30 days old.',
     'Opened 9–13 Nov (newest 100 of 944): 8 of 33 merged, 12 waiting.',
     'Opened 27–29 Sep (newest 100 of 842): 10 of 15 merged, 2 waiting.',
     'Merged ones typically took about 2 days. The last of these was merged 9 days ago.',
-    'At least 74 PRs from non-maintainers have been open for more than 30 days, the longest for 19 months. The repo has 349 open PRs in total.',
+    // GitHub's total first, then what the 100 checked show.
+    '134 PRs have been open for more than 30 days; of the oldest 100 checked, 74 are from non-maintainers, the longest waiting 19 months. The repo has 349 open PRs in total.',
     '4 of these were closed within an hour of opening.',
     '5 merged PRs in these windows came from bots (not counted as outside).',
     // 31 assignable people, none of them among these authors.
     'Regulars (3+ PRs each): 1 of 7 merged. Everyone else: 17 of 41 merged.',
   ]);
-  // GitHub's 100 limit is explained once, at the bottom, not in every line.
-  assert.equal(
-    v.footnote,
-    'GitHub returns at most 100 PRs per search, so "newest 100 of …" means only those were checked, and "at least" means there may be more. Team means people who can be assigned issues here. Some can\'t be seen without signing in.',
-  );
+  // GitHub's 100 limit is said once, at the bottom. No team was left out, so no team note.
+  assert.equal(v.footnote, 'GitHub returns at most 100 PRs per search.');
 });
 
 test('real fixtures, windows: apap (everything fits, one team member left out)', () => {
   const v = windowsVerdict('apap');
   assert.equal(v.state, 'open');
-  assert.deepEqual(v.stats, ['18 of 19 merged']); // 21 of 22 with the team member counted
+  assert.deepEqual(v.stats, ['18 of 19 merged', 'small sample']); // 21 of 22 with the team member counted
   assert.deepEqual(v.reasons, [
+    'In short: 30 PRs were opened here in the 90 days checked. Outside PRs get merged about 9 times in 10, typically in about 9 days, and 1 open PR is over 30 days old.',
     'Opened 30 Sep–13 Nov: 17 of 18 merged.',
     'Opened 16 Aug–29 Sep: 1 of 1 merged.',
     'Merged ones typically took about 9 days. The last of these was merged 2 days ago.',
-    'No PR from a non-maintainer has been left open for more than 30 days.',
+    // That one PR is the team member's.
+    '1 PR has been open for more than 30 days; none is from a non-maintainer.',
     'Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.',
   ]);
-  assert.equal(v.footnote, "Team means people who can be assigned issues here. Some can't be seen without signing in."); // nothing was cut short
+  assert.equal(v.footnote, "Team: people who can be assigned issues; some can't be seen without signing in."); // nothing was cut short
 });
 
 test('real fixtures, windows: fastapi (long waits are said in the line itself)', () => {
@@ -150,20 +151,29 @@ test('real fixtures, windows: fastapi (long waits are said in the line itself)',
   // The windows' own 2 waiting, then the long waits as their own phrase:
   // 38 open, typically 9 months, past slowWaitDays (90).
   assert.deepEqual(v.stats, ['0 of 107 merged', '2 still waiting', '38 open for months']);
-  assert.deepEqual(v.reasons.slice(0, 2), ['Opened 22 Oct–13 Nov (newest 100 of 252): 0 of 28 merged.', 'Opened 25 Aug–29 Sep (newest 100 of 118): 0 of 79 merged, 2 waiting.']);
-  assert.equal(v.reasons[2], "38 PRs from non-maintainers have been open for more than 30 days; they've typically waited 9 months, the longest 3 years. The repo has 44 open PRs in total.");
+  assert.equal(v.reasons[0], 'In short: 370 PRs were opened here in the 90 days checked. None of the 107 outside PRs checked was merged, and 42 open PRs are over 30 days old.');
+  assert.deepEqual(v.reasons.slice(1, 3), ['Opened 22 Oct–13 Nov (newest 100 of 252): 0 of 28 merged.', 'Opened 25 Aug–29 Sep (newest 100 of 118): 0 of 79 merged, 2 waiting.']);
+  assert.equal(v.reasons[3], '42 PRs have been open for more than 30 days; 38 are from non-maintainers, typically waiting 9 months, the longest 3 years. The repo has 44 open PRs in total.');
   assert.ok(!v.reasons.some((r) => r.startsWith('Merged ones'))); // nothing merged, no time line
-  assert.equal(v.reasons.at(-1), 'Regulars (3+ PRs each): 0 of 25 merged. Everyone else: 0 of 82 merged.');
+  // Nothing merged and no team left out: splitting the zeros says nothing.
+  assert.ok(!v.reasons.some((r) => /Regulars|Left out/.test(r)));
+  assert.equal(v.reasons.at(-1), '39 merged PRs in these windows came from bots (not counted as outside).');
 });
 
 test('real fixtures, team: godot and vscode, where team members look like outsiders', () => {
   const godot = windowsVerdict('godot', 100);
   assert.deepEqual(godot.stats, ['36 of 103 merged', '39 still waiting']);
   assert.ok(godot.reasons.includes('Left out as team: 6 people, 25 PRs. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.'));
+  // The team wrote 25 of godot's 128: under half, so "In short" doesn't mention it.
+  assert.ok(!godot.reasons[0].includes('team'));
   // vscode: 103 of its 121 "outside" PRs came from 21 assignable people.
   const vscode = windowsVerdict('vscode', 100);
   assert.equal(vscode.state, 'selective');
-  assert.deepEqual(vscode.stats, ['6 of 18 merged', '8 still waiting']);
+  assert.deepEqual(vscode.stats, ['6 of 18 merged', 'small sample', '8 still waiting']);
+  assert.equal(
+    vscode.reasons[0],
+    'In short: 8,710 PRs were opened here in the 90 days checked; the team wrote 103 of the 121 PRs checked. Outside PRs get merged about 3 times in 10, typically in less than a day, and 2,030 open PRs are over 30 days old.',
+  );
   assert.ok(vscode.reasons.includes('Left out as team: 21 people, 103 PRs. Regulars (3+ PRs each): 5 of 7 merged. Everyone else: 1 of 11 merged.'));
   // Without the team list, both read as before this check existed.
   const noTeam = { team: { error: 'http', status: 500 } };
@@ -173,7 +183,7 @@ test('real fixtures, team: godot and vscode, where team members look like outsid
 
 test('team call failed: the panel says so, the rest is unchanged, no team note', () => {
   const v = windowsVerdict('apap', null, { fail: { team: { error: 'rateLimited' } } });
-  assert.deepEqual(v.stats, ['21 of 22 merged']);
+  assert.deepEqual(v.stats, ['21 of 22 merged', 'small sample']);
   assert.equal(v.reasons.at(-1), "Team members couldn't be checked: GitHub's free hourly limit was used up. Regulars (3+ PRs each): 15 of 15 merged. Everyone else: 6 of 7 merged.");
   assert.equal(v.footnote, null);
 });
@@ -195,17 +205,35 @@ test('window labels always give a day with the month, never a bare month name', 
 });
 
 test('slow thresholds: merges over 30 days and waits over 90 days go on the line, not before', () => {
-  const slowMerges = verdictFor(prs(20, 10, { daysAgo: 40, mergeDays: 30 }));
-  assert.deepEqual(slowMerges.stats, ['10 of 20 merged', 'typically 30 days to merge']);
-  assert.deepEqual(verdictFor(prs(20, 10, { daysAgo: 40, mergeDays: 29 })).stats, ['10 of 20 merged']);
+  const slowMerges = verdictFor(prs(30, 10, { daysAgo: 40, mergeDays: 30 }));
+  assert.deepEqual(slowMerges.stats, ['10 of 30 merged', 'typically 30 days to merge']);
+  assert.deepEqual(verdictFor(prs(30, 10, { daysAgo: 40, mergeDays: 29 })).stats, ['10 of 30 merged']);
   const waiting = (days, n = 5, capped = false) =>
-    computeVerdict({ archived: false, summary: summary(prs(20, 10)), waiting: summarizeWaiting(openPrs(n, days), capped ? 200 : n, CFG, NOW) }, CFG, NOW).stats;
+    computeVerdict({ archived: false, summary: summary(prs(30, 10)), waiting: summarizeWaiting(openPrs(n, days), capped ? 200 : n, CFG, NOW) }, CFG, NOW).stats;
   // Long waits get their own phrase; they never change the window counts.
-  assert.deepEqual(waiting(90), ['10 of 20 merged', '5 open for months']);
-  assert.deepEqual(waiting(730), ['10 of 20 merged', '5 open for years']);
-  assert.deepEqual(waiting(89), ['10 of 20 merged']);
-  assert.deepEqual(waiting(300, 4), ['10 of 20 merged']); // too few for a typical wait
-  assert.deepEqual(waiting(300, 5, true), ['10 of 20 merged']); // capped: no typical wait to judge
+  assert.deepEqual(waiting(90), ['10 of 30 merged', '5 open for months']);
+  assert.deepEqual(waiting(730), ['10 of 30 merged', '5 open for years']);
+  assert.deepEqual(waiting(89), ['10 of 30 merged']);
+  assert.deepEqual(waiting(300, 4), ['10 of 30 merged']); // too few for a typical wait
+  assert.deepEqual(waiting(300, 5, true), ['10 of 30 merged']); // capped: no typical wait to judge
+});
+
+test('small sample: said on the line below 30 judged PRs, not at 30', () => {
+  assert.deepEqual(verdictFor(prs(29, 10)).stats, ['10 of 29 merged', 'small sample']);
+  assert.deepEqual(verdictFor(prs(30, 10)).stats, ['10 of 30 merged']);
+  assert.deepEqual(verdictFor(prs(5, 1)).stats, ['1 of 5 merged', 'small sample']); // "not enough" keeps it too
+});
+
+test('in short: odds in words, and parts without data are left out', () => {
+  const short = (n, m) => verdictFor(prs(n, m)).reasons[0];
+  assert.match(short(40, 16), /^In short: Outside PRs get merged about 4 times in 10, typically in /);
+  assert.match(short(40, 40), /^In short: Outside PRs get merged every time,/);
+  assert.match(short(40, 39), /merged almost every time/);
+  assert.equal(short(40, 4), 'In short: Outside PRs get merged about 1 time in 10.'); // under 5 merged: no typical time
+  assert.match(short(100, 2), /merged less than 1 time in 10/);
+  assert.match(short(40, 4), /merged about 1 time in 10/);
+  // Too few to judge: no odds at all, and with no windows or backlog, no line.
+  assert.ok(!verdictFor(prs(5, 1)).reasons.some((r) => r.startsWith('In short')));
 });
 
 test('still-waiting summary: outside, open, not draft, older than 30 days', () => {
@@ -223,17 +251,19 @@ test('still-waiting summary: outside, open, not draft, older than 30 days', () =
 test('one search failing: the others are shown, the gap is named, and the line says data is missing', () => {
   const resetAt = Date.parse('2026-12-14T17:44:30Z');
   const v = windowsVerdict('apap', null, { fail: { w2: { error: 'searchLimited', resetAt } } });
-  assert.deepEqual(v.stats, ['17 of 18 merged', 'some data missing']);
-  assert.match(v.reasons[0], /^Missing: PRs opened 16 Aug–29 Sep\. GitHub's free search limit was used up\. batsy will try again on its own /);
-  assert.equal(v.reasons[1], 'Opened 30 Sep–13 Nov: 17 of 18 merged.');
+  assert.deepEqual(v.stats, ['17 of 18 merged', 'small sample', 'some data missing']);
+  // One window missing: "In short" leaves out how busy the repo is.
+  assert.equal(v.reasons[0], 'In short: Outside PRs get merged about 9 times in 10, typically in about 6 days, and 1 open PR is over 30 days old.');
+  assert.match(v.reasons[1], /^Missing: PRs opened 16 Aug–29 Sep\. GitHub's free search limit was used up\. batsy will try again on its own /);
+  assert.equal(v.reasons[2], 'Opened 30 Sep–13 Nov: 17 of 18 merged.');
   assert.equal(v.retryAt, resetAt);
   const timedOut = windowsVerdict('apap', 7, { fail: { waiting: { error: 'timeout' } } });
-  assert.deepEqual(timedOut.stats, ['18 of 19 merged', 'some data missing']);
-  assert.equal(timedOut.reasons[0], "Missing: how long open PRs have waited. GitHub didn't answer in time. Reload the page to try again.");
+  assert.deepEqual(timedOut.stats, ['18 of 19 merged', 'small sample', 'some data missing']);
+  assert.equal(timedOut.reasons[1], "Missing: how long open PRs have waited. GitHub didn't answer in time. Reload the page to try again.");
   assert.ok(timedOut.reasons.includes('The repo has 7 open PRs in total.')); // still shown without the waiting line
   assert.equal(timedOut.retryAt, null);
   const http = windowsVerdict('apap', null, { fail: { w1: { error: 'http', status: 502 } } });
-  assert.match(http.reasons[0], /^Missing: PRs opened 30 Sep–13 Nov\. GitHub returned an error \(HTTP 502\)\. Reload the page to try again\.$/);
+  assert.match(http.reasons[1], /^Missing: PRs opened 30 Sep–13 Nov\. GitHub returned an error \(HTTP 502\)\. Reload the page to try again\.$/);
 });
 
 test('real fixture: pallets/flask pulls list (Dec 2026)', () => {
@@ -246,6 +276,7 @@ test('real fixture: pallets/flask pulls list (Dec 2026)', () => {
   assert.equal(v.state, 'hard');
   assert.deepEqual(v.stats, ['2 of 96 merged']);
   assert.deepEqual(v.reasons, [
+    'In short: Outside PRs get merged less than 1 time in 10.', // 2 of 96
     'Too few merged PRs to give a typical time. The last of these was merged 4 months ago.',
     'The repo has 3 open PRs in total.',
     '60 of these were closed within an hour of opening; 10 were labelled rejected AI.',
@@ -320,13 +351,14 @@ test('too few PRs and no push for over 180 days: quiet, not "not enough"', () =>
 test('the line has only the counts; time and open count are in the panel', () => {
   const v = verdictFor([...prs(10, 10), ...openPrs(5, 40)], {}, 42);
   assert.equal(v.state, 'open'); // 10 of 15
-  assert.deepEqual(v.stats, ['10 of 15 merged', '5 still waiting']);
+  assert.deepEqual(v.stats, ['10 of 15 merged', 'small sample', '5 still waiting']);
   assert.deepEqual(v.reasons, [
+    'In short: Outside PRs get merged about 7 times in 10, typically in about 4 days.',
     'Merged ones typically took about 4 days. The last of these was merged 30 days ago.',
     'The repo has 42 open PRs in total.',
     'Merged PRs came from 10 different people.',
   ]);
-  assert.deepEqual(verdictFor(prs(20, 10)).stats, ['10 of 20 merged']);
+  assert.deepEqual(verdictFor(prs(20, 10)).stats, ['10 of 20 merged', 'small sample']);
   assert.ok(verdictFor(prs(20, 10), {}, 1).reasons.includes('The repo has 1 open PR in total.'));
 });
 
@@ -347,11 +379,11 @@ test('period wording', () => {
 
 test('typical time to merge needs at least 5 merged PRs', () => {
   const four = verdictFor(prs(10, 4));
-  assert.deepEqual(four.stats, ['4 of 10 merged']);
-  assert.match(four.reasons[0], /^Too few merged PRs to give a typical time\./);
+  assert.deepEqual(four.stats, ['4 of 10 merged', 'small sample']);
+  assert.match(four.reasons[1], /^Too few merged PRs to give a typical time\./);
   const five = verdictFor(prs(10, 5));
-  assert.deepEqual(five.stats, ['5 of 10 merged']);
-  assert.match(five.reasons[0], /^Merged ones typically took about 4 days\./);
+  assert.deepEqual(five.stats, ['5 of 10 merged', 'small sample']);
+  assert.match(five.reasons[1], /^Merged ones typically took about 4 days\./);
 });
 
 test('quick closes: stated as a fact; when most of the sample, the next step changes', () => {
@@ -389,11 +421,11 @@ test('bots: their merges are named in one line, never counted as outside', () =>
   assert.equal(summary([{ ...bot, created_at: new Date(NOW - 5 * DAY).toISOString() }]).botMerged, 0);
 });
 
-test('at most 7 reasons, and every state has a next step', () => {
-  // A missing search plus everything else: 8 lines available, the last one drops.
+test('at most 8 reasons, and every state has a next step', () => {
+  // A missing search plus everything else: 9 lines available, the last one drops.
   const many = windowsVerdict('pandas', 349, { fail: { waiting: { error: 'network' } } });
-  assert.equal(many.reasons.length, 7);
-  assert.match(many.reasons[0], /^Missing: /); // the gap is never the one dropped
+  assert.equal(many.reasons.length, 8);
+  assert.match(many.reasons[1], /^Missing: /); // the gap is never the one dropped
   assert.ok(!many.reasons.some((r) => r.startsWith('Merged PRs came from')));
   for (const state of ['open', 'selective', 'hard', 'slow', 'quiet', 'archived', 'locked', 'notEnough']) {
     assert.ok(NEXT_STEPS[state], state);
@@ -433,38 +465,39 @@ test('no outside PRs in the windows: plain words, never "0 of 0"', () => {
   assert.equal(none.state, 'notEnough');
   assert.deepEqual(none.stats, []);
   assert.deepEqual(none.reasons, [
+    'In short: 1 PR was opened here in the 90 days checked.',
     'Opened 26 Sep–9 Nov: no PRs from non-maintainers.',
     'Opened 12 Aug–25 Sep: no pull requests.',
-    'No PR from a non-maintainer has been left open for more than 30 days. The repo has 12 open PRs in total.',
+    'No PR has been left open for more than 30 days. The repo has 12 open PRs in total.',
   ]);
   assert.ok(!JSON.stringify(none).includes('0 of 0'));
   // With at least one outside PR, the count is shown.
   const one = computeVerdict({ archived: false, summary: { ...summary([]), judgedOutside: 1, mergedOutside: 0, lastOutsideCloseAt: NOW } }, CFG, NOW);
-  assert.deepEqual(one.stats, ['0 of 1 merged']);
+  assert.deepEqual(one.stats, ['0 of 1 merged', 'small sample']);
 });
 
-test('about this repo: facts and description from the repo details batsy already fetches', () => {
+test('about this repo: only the description, cut to 140 characters', () => {
   const { projectFields } = require('../lib/verdict.js');
   const pandasRepo = require('./fixtures/pandas-repo.json');
-  const entry = { archived: false, pushedAt: Date.parse(pandasRepo.pushed_at), project: projectFields(pandasRepo), summary: summary([]) };
-  const v = computeVerdict(entry, CFG, NOW);
-  assert.equal(v.project.facts, 'Python · 50,815 stars · BSD-3-Clause · last push today');
-  // Long descriptions are cut to 140 characters, ending in an ellipsis.
+  // No language, stars or licence are kept.
+  assert.deepEqual(Object.keys(projectFields(pandasRepo)), ['description']);
+  const v = computeVerdict({ archived: false, pushedAt: NOW - 2 * DAY, project: projectFields(pandasRepo), summary: summary([]) }, CFG, NOW);
+  assert.equal(v.project.lastPush, null); // a recent push isn't worth a mention
   assert.equal(v.project.description.length, 140);
   assert.ok(v.project.description.startsWith('Flexible and powerful data analysis'));
   assert.ok(v.project.description.endsWith('…'));
 });
 
-test('about this repo: missing language, licence cases, one star, short description', () => {
+test('about this repo: the last push only when older than 30 days, and nothing when there is nothing', () => {
   const { projectFields } = require('../lib/verdict.js');
-  const facts = (details, pushedAt = null) =>
+  const about = (details, pushedAt = null) =>
     computeVerdict({ archived: false, pushedAt, project: projectFields(details), summary: summary([]) }, CFG, NOW).project;
-  const apap = require('./fixtures/apap-repo.json'); // GitHub finds no licence here
-  assert.equal(facts(apap).facts, 'HTML · 22 stars · no licence found');
-  assert.equal(facts(apap).description, 'Accord Project Agreement Protocol. Agreement Runtime and MCP Server');
-  assert.equal(facts({ stargazers_count: 1, license: { spdx_id: 'NOASSERTION' } }).facts, '1 star · custom licence');
-  assert.equal(facts({ stargazers_count: 0, license: null, description: '  ' }).description, null);
-  assert.equal(facts({ license: { spdx_id: 'MIT' } }, NOW - 40 * DAY).facts, 'MIT · last push 40 days ago');
+  const apap = require('./fixtures/apap-repo.json');
+  assert.deepEqual(about(apap), { description: 'Accord Project Agreement Protocol. Agreement Runtime and MCP Server', lastPush: null });
+  assert.deepEqual(about({ description: 'x' }, NOW - 30 * DAY), { description: 'x', lastPush: null });
+  assert.deepEqual(about({ description: 'x' }, NOW - 40 * DAY), { description: 'x', lastPush: '40 days ago' });
+  assert.deepEqual(about({ description: '  ' }, NOW - 40 * DAY), { description: null, lastPush: '40 days ago' });
+  assert.equal(about({ description: '  ' }, NOW - 2 * DAY), null);
   // An older cache entry without these fields simply has no "About this repo".
   assert.equal(computeVerdict({ archived: false, summary: summary([]) }, CFG, NOW).project, null);
 });
@@ -474,7 +507,7 @@ test('about this repo is there in every state, including archived and closed to 
   const atom = require('./fixtures/atom-repo.json');
   const flask = require('./fixtures/flask-repo.json');
   const archived = computeVerdict({ archived: true, pushedAt: Date.parse(atom.pushed_at), project: projectFields(atom), summary: summary([]) }, CFG, NOW);
-  assert.equal(archived.project.facts, 'JavaScript · 60,659 stars · MIT · last push 4 years ago');
+  assert.equal(archived.project.lastPush, '4 years ago');
   const locked = computeVerdict({ prsLocked: true, project: projectFields(flask), summary: summary([]) }, CFG, NOW);
   assert.equal(locked.state, 'locked');
   assert.equal(locked.project.description, 'The Python micro framework for building web applications.');

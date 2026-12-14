@@ -56,6 +56,10 @@
     // When the list is longer than one page, up to this many regulars are
     // checked one by one instead (1 call each).
     maxTeamChecks: 5,
+    // Fewer judged PRs than this: the line adds "small sample".
+    smallSample: 30,
+    // "About this repo" mentions the last push only when it's older than this.
+    pushNoteDays: 30,
     // A label on unmerged outsider PRs is reported ("10 of these were labelled
     // rejected AI.") if its name contains one of these as a whole word
     // (case-insensitive) and it covers at least minLabelledPrs PRs. Topic labels
@@ -84,6 +88,8 @@
     repoCacheMs: 24 * 60 * 60 * 1000,
     // Teams change slowly, so the assignable list is kept for a week.
     teamCacheMs: 7 * 24 * 60 * 60 * 1000,
+    // A failed team call is tried again (that call only) after this long.
+    teamRetryMs: 10 * 60 * 1000,
     // A 404 is cached too, so private/missing repos don't burn a call on every visit.
     goneCacheMs: 60 * 60 * 1000,
     // Issues change faster than repo stats, so their status is kept for 1 hour.

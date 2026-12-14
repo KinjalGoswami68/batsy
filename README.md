@@ -80,7 +80,9 @@ applies:
 | Regulars | Outside authors with 3 or more PRs in the sample. The panel gives their merge rate and everyone else's apart, since a regular's record says little about a newcomer's chances. |
 | Sample | PRs opened 30 to 120 days ago, in two windows: 30 to 75 days ago and 75 to 120 days ago. Each window holds at most its 100 newest PRs (GitHub's limit per search); the panel says when a window had more. The verdict and "m of n merged" use both windows together. |
 | Still waiting | Outside PRs in the two windows that are still open (not drafts). They count as not merged. Every count on the line comes from the windows, so the numbers add up. |
-| Long-open PRs | A separate search finds every outside PR still open after 30 days, however old. The panel gives how many and how long they've waited. |
+| Long-open PRs | A separate search counts every PR still open after 30 days, however old (GitHub's total), then checks the oldest 100 and says how many are from non-maintainers and how long they've waited. |
+| Small sample | Added to the line when fewer than 30 outside PRs were judged. |
+| In short | The panel's first line sums up the numbers above in one or two sentences: how many PRs were opened, how often outside PRs get merged ("about 4 times in 10"), how fast, and the backlog. When the team wrote most of the PRs checked, it says so. |
 | Clearly slow | Said in the line itself when merged PRs typically took 30 days or more ("typically 45 days to merge"), or when at least 5 outside PRs have been open over 30 days and they've typically waited 90 days or more ("38 open for months"). |
 
 Why 30 days: a PR that is still open after two weeks is normal, and after a
@@ -90,7 +92,10 @@ they are.
 
 Known limitation: some team members can't be seen without signing in, so a few
 may still count as outside. If GitHub's team list can't be fetched, the panel
-says so and the numbers include anyone it would have left out.
+says so and the numbers include anyone it would have left out. batsy then keeps
+a trimmed copy of that repo's PRs and, on a visit at least 10 minutes later,
+retries only the team list and recounts from the copy, without searching again.
+The copy is deleted once the team list arrives.
 
 All thresholds are in [`config.js`](config.js).
 

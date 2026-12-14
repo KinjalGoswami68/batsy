@@ -68,7 +68,13 @@
       // The owner's description is text from the repo: el() adds it as a text
       // node, never as HTML. <q> adds the quote marks.
       v.project
-        ? el('p', { class: 'project' }, el('strong', {}, 'About this repo: '), v.project.facts, v.project.description ? '. ' : null, v.project.description ? el('q', {}, v.project.description) : null)
+        ? el(
+            'p',
+            { class: 'project' },
+            el('strong', {}, 'About this repo: '),
+            v.project.description ? el('q', {}, v.project.description) : null,
+            v.project.lastPush ? `${v.project.description ? ' ' : ''}Last push ${v.project.lastPush}.` : null,
+          )
         : null,
       el('p', {}, el('strong', {}, 'Next step: '), v.nextStep),
       v.footnote ? el('p', { class: 'note' }, v.footnote) : null,

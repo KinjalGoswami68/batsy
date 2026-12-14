@@ -45,6 +45,11 @@ stored the same way, on your computer only, refreshed after 7 days, and used
 only to leave those people's pull requests out of the counts. batsy never shows
 these names and never sends them anywhere.
 
+If the team list can't be fetched, batsy keeps a trimmed copy of that repo's
+public pull request data (authors' usernames, dates, states and labels) on your
+computer, so it can recount later without searching again. The copy is deleted
+as soon as the team list arrives, and with the rest of the entry otherwise.
+
 To delete everything, remove the extension from `chrome://extensions`.
 
 ## Permissions

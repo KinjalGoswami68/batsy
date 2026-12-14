@@ -185,6 +185,48 @@ async function countOpenPrs(base) {
   }
 }
 
+const teamKey = (owner, repo) => `${CACHE_PREFIXES.team}${owner}/${repo}`.toLowerCase();
+
+// Only the fields lib/prs.js reads: about 80 KB for godot's 300 PRs. Kept only
+// while the team is unknown.
+function trimReply(data) {
+  return {
+    total_count: data.total_count,
+    items: data.items.map((p) => ({
+      user: p.user ? { login: p.user.login, type: p.user.type } : null,
+      author_association: p.author_association,
+      state: p.state,
+      draft: p.draft,
+      created_at: p.created_at,
+      closed_at: p.closed_at,
+      merged_at: p.merged_at !== undefined ? p.merged_at : (p.pull_request && p.pull_request.merged_at) || null,
+      labels: (p.labels || []).map((l) => ({ name: l.name })),
+    })),
+  };
+}
+
+// A failed team call is tried again on its own after teamRetryMs, and the
+// counts are recomputed from the saved PRs. No new searches.
+async function retryTeam(key, owner, repo) {
+  const { [key]: entry } = await chrome.storage.local.get(key);
+  const now = Date.now();
+  if (!entry || !entry.pending || entry.partial || now - entry.fetchedAt >= CFG.repoCacheMs || now - entry.teamTriedAt < CFG.teamRetryMs) return;
+  const jobKey = `${key}#team`;
+  if (!inFlight.has(jobKey)) {
+    const job = (async () => {
+      const { found, waiting } = entry.pending;
+      const prs = found.flatMap((w) => (w.data ? w.data.items : []));
+      const base = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+      const team = await getTeam(base, teamKey(owner, repo), prs, now);
+      if (team.error) return chrome.storage.local.set({ [key]: { ...entry, teamTriedAt: now } });
+      const { pending, teamTriedAt, ...rest } = entry; // the saved PRs go once the team is known
+      return chrome.storage.local.set({ [key]: { ...rest, ...PreflightPrs.summarizeSearches(found, waiting, CFG, entry.fetchedAt, team) } });
+    })();
+    inFlight.set(jobKey, job.finally(() => inFlight.delete(jobKey)));
+  }
+  await inFlight.get(jobKey).catch(() => {});
+}
+
 async function refreshRepo(owner, repo, needOpenCount) {
   let entry;
   try {
@@ -201,9 +243,15 @@ async function refreshRepo(owner, repo, needOpenCount) {
     } else {
       const { found, waiting } = await samplePrs(owner, repo, now);
       const prs = found.flatMap((w) => (w.data ? w.data.items : []));
-      const team = await getTeam(base, `${CACHE_PREFIXES.team}${owner}/${repo}`.toLowerCase(), prs, now);
+      const team = await getTeam(base, teamKey(owner, repo), prs, now);
       // Only the counts the panel prints are kept (cached for a day, so small).
       sample = PreflightPrs.summarizeSearches(found, waiting, CFG, now, team);
+      // Team unknown: keep a trimmed copy of the PRs, so a later retry of
+      // that one call can recompute the counts without searching again.
+      if (team.error) {
+        sample.pending = { found: found.map((w) => (w.data ? { ...w, data: trimReply(w.data) } : w)), waiting: waiting.error ? waiting : trimReply(waiting) };
+        sample.teamTriedAt = now;
+      }
     }
     entry = {
       fetchedAt: now,
@@ -229,9 +277,9 @@ const inFlight = new Map();
 
 // Bump a version whenever a cached shape changes, so old entries are
 // ignored (and pruned) instead of breaking the code that reads them.
-// repo v7: team left out, with team/regulars/everyone-else counts.
+// repo v8: the still-open search's total, and "About this repo" is the description only.
 // team: the assignable list (logins, kept 7 days, never shown).
-const CACHE_PREFIXES = { repo: 'repo:v7:', issue: 'issue:v3:', team: 'team:v1:' };
+const CACHE_PREFIXES = { repo: 'repo:v8:', issue: 'issue:v3:', team: 'team:v1:' };
 
 /**
  * Cache first; otherwise one shared fetch. On failure, reply with the error
@@ -261,8 +309,9 @@ async function cachedLookup(key, maxAgeMs, refresh, toReply) {
 
 // pageOpenPrs: the open PR count the content script read from the page, or
 // null. Only when it's missing does a refresh spend a call on counting.
-function getRepoVerdict(owner, repo, pageOpenPrs) {
+async function getRepoVerdict(owner, repo, pageOpenPrs) {
   const key = `${CACHE_PREFIXES.repo}${owner}/${repo}`.toLowerCase();
+  await retryTeam(key, owner, repo);
   return cachedLookup(key, CFG.repoCacheMs, () => refreshRepo(owner, repo, pageOpenPrs === null), (entry, now) =>
     entry.gone
       ? { status: 'gone' }
