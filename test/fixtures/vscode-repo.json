@@ -1,0 +1,14 @@
+{
+ "full_name": "microsoft/vscode",
+ "private": false,
+ "archived": false,
+ "pushed_at": "2026-12-14T17:59:26Z",
+ "has_pull_requests": true,
+ "pull_request_creation_policy": "all",
+ "description": "Visual Studio Code",
+ "language": "TypeScript",
+ "stargazers_count": 195588,
+ "license": {
+  "spdx_id": "MIT"
+ }
+}

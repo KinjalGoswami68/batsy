@@ -1,0 +1,2609 @@
+{
+ "fetched_at": "2026-12-14T17:43:20.985Z",
+ "query": null,
+ "order": "desc",
+ "total_count": 901,
+ "incomplete_results": false,
+ "items": [
+  {
+   "number": 125459,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T23:12:27Z",
+   "closed_at": "2026-11-17T15:35:38Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user1",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "crash"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-17T15:35:38Z"
+   }
+  },
+  {
+   "number": 125458,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-13T22:45:29Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:2d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125457,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-13T22:12:28Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user3",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:gdscript"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125455,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-13T21:22:22Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "usability"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125452,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T19:22:57Z",
+   "closed_at": "2026-11-16T16:58:29Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user5",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:buildsystem"
+    },
+    {
+     "name": "topic:codestyle"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-16T16:58:29Z"
+   }
+  },
+  {
+   "number": 125451,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-13T19:15:42Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user6",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "crash"
+    },
+    {
+     "name": "topic:2d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125449,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T17:29:05Z",
+   "closed_at": "2026-11-16T18:48:05Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user7",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:core"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-16T18:48:05Z"
+   }
+  },
+  {
+   "number": 125447,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T17:11:53Z",
+   "closed_at": "2026-11-20T14:36:07Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user8",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:export"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-20T14:36:07Z"
+   }
+  },
+  {
+   "number": 125444,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T16:31:58Z",
+   "closed_at": "2026-11-16T18:48:05Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user9",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-16T18:48:05Z"
+   }
+  },
+  {
+   "number": 125442,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T15:56:27Z",
+   "closed_at": "2026-11-16T16:58:29Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user1",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:android"
+    },
+    {
+     "name": "topic:platforms"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-16T16:58:28Z"
+   }
+  },
+  {
+   "number": 125440,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T15:10:31Z",
+   "closed_at": "2026-11-25T14:54:49Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "regression"
+    },
+    {
+     "name": "topic:2d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-25T14:54:48Z"
+   }
+  },
+  {
+   "number": 125439,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T14:42:40Z",
+   "closed_at": "2026-11-13T15:58:38Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user5",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:buildsystem"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-13T15:58:38Z"
+   }
+  },
+  {
+   "number": 125437,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T14:11:47Z",
+   "closed_at": "2026-11-13T14:45:02Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user10",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "archived"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "usability"
+    },
+    {
+     "name": "topic:export"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125435,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T11:57:39Z",
+   "closed_at": "2026-11-13T11:57:55Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user11",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    },
+    {
+     "name": "spam"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125434,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T11:33:55Z",
+   "closed_at": "2026-12-11T16:42:36Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user12",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:rendering"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-12-11T16:42:36Z"
+   }
+  },
+  {
+   "number": 125431,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T09:53:49Z",
+   "closed_at": "2026-11-13T10:05:28Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user13",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125430,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T09:30:53Z",
+   "closed_at": "2026-11-16T16:58:29Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user14",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:input"
+    },
+    {
+     "name": "regression"
+    },
+    {
+     "name": "topic:gui"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-16T16:58:29Z"
+   }
+  },
+  {
+   "number": 125429,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T08:22:30Z",
+   "closed_at": "2026-11-16T18:48:06Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user14",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:windows"
+    },
+    {
+     "name": "topic:input"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-16T18:48:05Z"
+   }
+  },
+  {
+   "number": 125428,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T08:11:24Z",
+   "closed_at": "2026-11-13T11:03:40Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user15",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:core"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-13T11:03:39Z"
+   }
+  },
+  {
+   "number": 125427,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T06:41:23Z",
+   "closed_at": "2026-11-13T15:58:38Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user16",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:web"
+    },
+    {
+     "name": "topic:buildsystem"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-13T15:58:38Z"
+   }
+  },
+  {
+   "number": 125426,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T05:21:07Z",
+   "closed_at": "2026-11-13T07:10:59Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user17",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125425,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-13T01:39:01Z",
+   "closed_at": "2026-11-13T15:58:38Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:gui"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-13T15:58:38Z"
+   }
+  },
+  {
+   "number": 125417,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-12T21:29:32Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user18",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:gui"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125415,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-12T19:23:32Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user5",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:buildsystem"
+    },
+    {
+     "name": "topic:codestyle"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125414,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-12T18:53:33Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user19",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:animation"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125412,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-12T18:12:02Z",
+   "closed_at": "2026-11-16T16:58:29Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user20",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-16T16:58:29Z"
+   }
+  },
+  {
+   "number": 125411,
+   "state": "open",
+   "draft": true,
+   "created_at": "2026-11-12T17:44:20Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user21",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:rendering"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125410,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-12T17:17:02Z",
+   "closed_at": "2026-12-11T15:39:36Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user22",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-12-11T15:39:36Z"
+   }
+  },
+  {
+   "number": 125409,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-12T15:59:22Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:assetlib"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125408,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-12T15:32:22Z",
+   "closed_at": "2026-11-13T15:58:38Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user23",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "platform:macos"
+    },
+    {
+     "name": "topic:platforms"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-13T15:58:38Z"
+   }
+  },
+  {
+   "number": 125407,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-12T15:07:24Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user24",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:ios"
+    },
+    {
+     "name": "platform:android"
+    },
+    {
+     "name": "topic:gui"
+    },
+    {
+     "name": "cherrypick:4.8"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125406,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-12T14:38:21Z",
+   "closed_at": "2026-11-12T14:38:42Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user25",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    },
+    {
+     "name": "spam"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125405,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-12T14:35:50Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user7",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:core"
+    },
+    {
+     "name": "performance"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125404,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-12T14:15:02Z",
+   "closed_at": "2026-11-12T14:22:03Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user8",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "archived"
+    },
+    {
+     "name": "discussion"
+    },
+    {
+     "name": "platform:macos"
+    },
+    {
+     "name": "topic:platforms"
+    },
+    {
+     "name": "topic:export"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125403,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-12T13:50:23Z",
+   "closed_at": "2026-11-12T16:08:47Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user20",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-12T16:08:47Z"
+   }
+  },
+  {
+   "number": 125400,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-12T13:07:06Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user15",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:core"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125398,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-12T12:26:17Z",
+   "closed_at": "2026-11-12T16:08:47Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user20",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "documentation"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-12T16:08:47Z"
+   }
+  },
+  {
+   "number": 125397,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-12T12:14:57Z",
+   "closed_at": "2026-11-13T15:58:38Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user9",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "crash"
+    },
+    {
+     "name": "topic:gui"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-13T15:58:38Z"
+   }
+  },
+  {
+   "number": 125396,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-12T12:04:04Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user26",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:core"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125394,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-12T11:23:46Z",
+   "closed_at": "2026-11-18T01:38:10Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user27",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-18T01:38:10Z"
+   }
+  },
+  {
+   "number": 125393,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-12T10:18:42Z",
+   "closed_at": "2026-12-11T15:39:36Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user21",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:rendering"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-12-11T15:39:36Z"
+   }
+  },
+  {
+   "number": 125392,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-12T10:01:22Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user14",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:ios"
+    },
+    {
+     "name": "topic:platforms"
+    },
+    {
+     "name": "topic:input"
+    },
+    {
+     "name": "cherrypick:4.7"
+    },
+    {
+     "name": "cherrypick:4.8"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125391,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-12T09:58:31Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user14",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "platform:ios"
+    },
+    {
+     "name": "topic:platforms"
+    },
+    {
+     "name": "topic:input"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125389,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-12T09:34:25Z",
+   "closed_at": "2026-11-12T09:35:15Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user28",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    },
+    {
+     "name": "spam"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125388,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-12T09:25:07Z",
+   "closed_at": "2026-11-12T16:08:47Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user29",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:core"
+    },
+    {
+     "name": "regression"
+    },
+    {
+     "name": "cherrypick:4.5"
+    },
+    {
+     "name": "cherrypick:4.6"
+    },
+    {
+     "name": "cherrypick:4.7"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-12T16:08:47Z"
+   }
+  },
+  {
+   "number": 125383,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-12T06:29:14Z",
+   "closed_at": "2026-11-12T16:08:47Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user14",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:macos"
+    },
+    {
+     "name": "topic:input"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-12T16:08:47Z"
+   }
+  },
+  {
+   "number": 125382,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-12T06:23:03Z",
+   "closed_at": "2026-11-12T06:40:14Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user28",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125381,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-12T06:16:18Z",
+   "closed_at": "2026-11-12T06:21:17Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user28",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    },
+    {
+     "name": "spam"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125380,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-12T05:53:23Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user14",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "platform:windows"
+    },
+    {
+     "name": "topic:platforms"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125379,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-12T03:44:55Z",
+   "closed_at": "2026-11-12T16:08:47Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user23",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:macos"
+    },
+    {
+     "name": "topic:platforms"
+    },
+    {
+     "name": "cherrypick:4.7"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-12T16:08:47Z"
+   }
+  },
+  {
+   "number": 125374,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-11T22:49:59Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user30",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125373,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T21:09:16Z",
+   "closed_at": "2026-11-12T16:08:47Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user20",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-12T16:08:47Z"
+   }
+  },
+  {
+   "number": 125372,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-11T20:32:31Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user31",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:tests"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125371,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T20:10:03Z",
+   "closed_at": "2026-11-12T15:42:43Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user32",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "archived"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125370,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-11T20:05:28Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user33",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125369,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-11T19:29:42Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user16",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:windows"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125368,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-11T19:12:41Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user31",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:tests"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125367,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T19:09:25Z",
+   "closed_at": "2026-11-12T06:49:51Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user16",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:physics"
+    },
+    {
+     "name": "crash"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-12T06:49:51Z"
+   }
+  },
+  {
+   "number": 125366,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-11T18:17:27Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:core"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125365,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T17:37:38Z",
+   "closed_at": "2026-11-16T23:37:48Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user34",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "archived"
+    },
+    {
+     "name": "platform:android"
+    },
+    {
+     "name": "topic:platforms"
+    },
+    {
+     "name": "topic:audio"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125364,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-11T15:12:14Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125363,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T14:54:17Z",
+   "closed_at": "2026-11-12T16:08:47Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user20",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "crash"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-12T16:08:47Z"
+   }
+  },
+  {
+   "number": 125362,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T14:28:32Z",
+   "closed_at": "2026-11-11T17:31:12Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user32",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:gui"
+    },
+    {
+     "name": "cherrypick:4.6"
+    },
+    {
+     "name": "cherrypick:4.7"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-11T17:31:12Z"
+   }
+  },
+  {
+   "number": 125361,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-11T13:46:07Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user27",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:rendering"
+    },
+    {
+     "name": "topic:shaders"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125360,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T13:35:50Z",
+   "closed_at": "2026-11-26T23:50:50Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user20",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:physics"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-26T23:50:50Z"
+   }
+  },
+  {
+   "number": 125357,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T12:14:00Z",
+   "closed_at": "2026-12-11T16:42:36Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user35",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:core"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-12-11T16:42:36Z"
+   }
+  },
+  {
+   "number": 125356,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-11T12:03:08Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user36",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:gdscript"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125355,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T12:01:20Z",
+   "closed_at": "2026-12-14T15:04:51Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user35",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:rendering"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-12-14T15:04:51Z"
+   }
+  },
+  {
+   "number": 125353,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T11:41:08Z",
+   "closed_at": "2026-11-12T16:08:47Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user31",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:core"
+    },
+    {
+     "name": "usability"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-12T16:08:47Z"
+   }
+  },
+  {
+   "number": 125351,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T11:29:58Z",
+   "closed_at": "2026-11-17T15:35:38Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user37",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:core"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-17T15:35:38Z"
+   }
+  },
+  {
+   "number": 125350,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-11T11:00:59Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user7",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:core"
+    },
+    {
+     "name": "performance"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125348,
+   "state": "open",
+   "draft": true,
+   "created_at": "2026-11-11T08:24:20Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user14",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "platform:macos"
+    },
+    {
+     "name": "topic:platforms"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125347,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T08:23:19Z",
+   "closed_at": "2026-11-20T14:36:08Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user38",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:audio"
+    },
+    {
+     "name": "topic:3d"
+    },
+    {
+     "name": "performance"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-20T14:36:07Z"
+   }
+  },
+  {
+   "number": 125346,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-11T06:01:26Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user16",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:core"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125345,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T05:45:40Z",
+   "closed_at": "2026-11-11T09:44:43Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user39",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125344,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T05:41:46Z",
+   "closed_at": "2026-11-11T09:22:36Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user40",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125343,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T04:08:28Z",
+   "closed_at": "2026-11-11T12:58:24Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user1",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:android"
+    },
+    {
+     "name": "topic:input"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-11T12:58:24Z"
+   }
+  },
+  {
+   "number": 125342,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-11T02:53:58Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user41",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125341,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T02:43:09Z",
+   "closed_at": "2026-11-30T14:23:35Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user16",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "archived"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125340,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-11T02:17:08Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125339,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T01:54:23Z",
+   "closed_at": "2026-11-11T10:14:04Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user42",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "archived"
+    },
+    {
+     "name": "topic:rendering"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125336,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T01:17:52Z",
+   "closed_at": "2026-11-23T15:17:15Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user43",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-23T15:17:15Z"
+   }
+  },
+  {
+   "number": 125335,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T00:24:47Z",
+   "closed_at": "2026-11-11T13:08:36Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user44",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "archived"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "usability"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125334,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T00:12:56Z",
+   "closed_at": "2026-11-11T12:58:24Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user1",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "platform:android"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:xr"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-11T12:58:23Z"
+   }
+  },
+  {
+   "number": 125333,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-11T00:02:06Z",
+   "closed_at": "2026-11-23T15:17:15Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user34",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:audio"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-23T15:17:15Z"
+   }
+  },
+  {
+   "number": 125332,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-10T23:37:02Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user45",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:buildsystem"
+    },
+    {
+     "name": "performance"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125330,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-10T22:39:49Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user32",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:shaders"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125328,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-10T19:00:30Z",
+   "closed_at": "2026-11-14T04:32:09Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user24",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "archived"
+    },
+    {
+     "name": "platform:android"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125327,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-10T18:19:32Z",
+   "closed_at": "2026-11-11T12:58:24Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user46",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:gdscript"
+    },
+    {
+     "name": "crash"
+    },
+    {
+     "name": "cherrypick:4.7"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-11T12:58:24Z"
+   }
+  },
+  {
+   "number": 125326,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-10T16:54:37Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user9",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125325,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-10T16:51:33Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user47",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125324,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-10T15:54:55Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user42",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:rendering"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125323,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-10T15:52:41Z",
+   "closed_at": "2026-11-16T16:58:29Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user48",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "regression"
+    },
+    {
+     "name": "topic:gui"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-16T16:58:29Z"
+   }
+  },
+  {
+   "number": 125322,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-10T15:49:57Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "cherrypick:4.8"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125321,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-10T15:03:57Z",
+   "closed_at": "2026-11-11T12:58:24Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user49",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:gui"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-11T12:58:24Z"
+   }
+  },
+  {
+   "number": 125320,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-10T12:45:11Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user50",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:core"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125319,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-10T11:29:25Z",
+   "closed_at": "2026-11-11T17:31:12Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user1",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:windows"
+    },
+    {
+     "name": "platform:android"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:platforms"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-11T17:31:12Z"
+   }
+  },
+  {
+   "number": 125318,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-10T10:17:14Z",
+   "closed_at": "2026-11-30T17:51:05Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user51",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "archived"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 125317,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-10T09:07:13Z",
+   "closed_at": "2026-11-11T12:58:24Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user14",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "platform:windows"
+    },
+    {
+     "name": "platform:linuxbsd"
+    },
+    {
+     "name": "platform:macos"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:export"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-11T12:58:24Z"
+   }
+  },
+  {
+   "number": 125313,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-11-10T04:29:34Z",
+   "closed_at": "2026-11-11T12:58:24Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user1",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:android"
+    },
+    {
+     "name": "topic:platforms"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-11T12:58:24Z"
+   }
+  }
+ ]
+}

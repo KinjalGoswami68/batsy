@@ -1,8 +1,8 @@
 {
- "fetched_at": "2026-12-10T17:46:27.273Z",
- "query": "repo:accordproject/apap is:pr is:open draft:false created:<2026-11-10",
+ "fetched_at": "2026-12-14T17:43:20.985Z",
+ "query": "repo:accordproject/apap is:pr is:open draft:false created:<2026-11-14",
  "order": "asc",
- "total_count": 3,
+ "total_count": 1,
  "incomplete_results": false,
  "items": [
   {
@@ -28,61 +28,6 @@
     },
     {
      "name": "ai/kind:deps"
-    }
-   ],
-   "pull_request": {
-    "merged_at": null
-   }
-  },
-  {
-   "number": 255,
-   "state": "open",
-   "draft": false,
-   "created_at": "2026-10-01T08:18:25Z",
-   "closed_at": null,
-   "author_association": "CONTRIBUTOR",
-   "user": {
-    "login": "user2",
-    "type": "User"
-   },
-   "labels": [
-    {
-     "name": "maintainer-engaged"
-    },
-    {
-     "name": "ai/kind:bugfix"
-    },
-    {
-     "name": "ai/risk:medium"
-    },
-    {
-     "name": "ai/decision:needs-review"
-    }
-   ],
-   "pull_request": {
-    "merged_at": null
-   }
-  },
-  {
-   "number": 262,
-   "state": "open",
-   "draft": false,
-   "created_at": "2026-10-14T08:54:50Z",
-   "closed_at": null,
-   "author_association": "NONE",
-   "user": {
-    "login": "KinjalGoswami68",
-    "type": "User"
-   },
-   "labels": [
-    {
-     "name": "Stale"
-    },
-    {
-     "name": "maintainer-engaged"
-    },
-    {
-     "name": "ai/kind:feature"
     }
    ],
    "pull_request": {

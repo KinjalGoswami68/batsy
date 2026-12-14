@@ -1,6 +1,6 @@
 # batsy privacy policy
 
-Last updated: 3 December 2026
+Last updated: 14 December 2026
 
 batsy is a browser extension that shows whether a GitHub repository accepts
 pull requests from outside contributors. It has no server and no account.
@@ -22,6 +22,7 @@ batsy only sends requests to **GitHub's public API** (`api.github.com`) to read
 public information about the repo or issue you're viewing:
 
 - the repo's details, three searches of its pull requests (two samples by when they were opened, and the ones still open after 30 days), and its open pull request count;
+- the repo's list of people who can be assigned issues (its team), and, when that list is longer than 100 people, up to 5 checks of single PR authors against it;
 - on an issue page: the issue, its timeline, and a search for pull requests that mention it.
 
 These requests carry **no cookies, no login and no token**. GitHub sees them the
@@ -38,6 +39,11 @@ Results (verdicts and the counts behind them) and GitHub's rate-limit numbers
 are kept in your browser's extension storage (`chrome.storage.local`), on your
 computer only. Repo results are refreshed after 24 hours and issue results after
 1 hour. Entries older than 7 days are deleted automatically.
+
+The team list holds the GitHub usernames GitHub returned for that repo. It is
+stored the same way, on your computer only, refreshed after 7 days, and used
+only to leave those people's pull requests out of the counts. batsy never shows
+these names and never sends them anywhere.
 
 To delete everything, remove the extension from `chrome://extensions`.
 

@@ -14,6 +14,7 @@ const pandasRepo = require('./fixtures/pandas-repo.json');
 const pandasW1 = require('./fixtures/pandas-search-w1.json');
 const pandasW2 = require('./fixtures/pandas-search-w2.json');
 const pandasWaiting = require('./fixtures/pandas-search-waiting.json');
+const pandasTeam = require('./fixtures/pandas-assignees.json');
 
 function reply(body, status = 200, remaining = '50') {
   return new Response(JSON.stringify(body), {
@@ -82,32 +83,36 @@ const PANDAS = '/repos/pandas-dev/pandas';
 const [W1, W2, WAITING] = searchPaths('pandas-dev/pandas');
 const SEARCHES = [W1, W2, WAITING];
 const PANDAS_OPEN = `${PANDAS}/pulls?state=open&per_page=1`;
+// The assignable list (the team), asked for after the searches.
+const TEAM = `${PANDAS}/assignees?per_page=100`;
 const pandasRoutes = () => ({
   [PANDAS]: () => reply(pandasRepo),
   [W1]: searchOk(pandasW1),
   [W2]: searchOk(pandasW2),
   [WAITING]: searchOk(pandasWaiting),
+  [TEAM]: () => reply(pandasTeam.people),
 });
 // openPrs: the count the content script read from the page.
 const ask = { type: 'repoVerdict', owner: 'pandas-dev', repo: 'pandas', openPrs: 349 };
-const KEY = 'repo:v6:pandas-dev/pandas';
+const KEY = 'repo:v7:pandas-dev/pandas';
+const TEAM_KEY = 'team:v1:pandas-dev/pandas';
 
-test('first visit: 1 hourly call + 3 searches; repeat visit: 0', async () => {
+test('first visit: 2 hourly calls + 3 searches; repeat visit: 0', async () => {
   const w = startWorker(pandasRoutes());
   const first = await w.send(ask);
   assert.equal(first.status, 'ok');
-  // Every count on the line is from the two windows: 13 of 35 plus 14 of 39,
-  // with 9 + 1 still waiting. pandas' long waits aren't flagged: its waiting
+  // Every count on the line is from the two windows: 8 of 33 plus 10 of 15,
+  // with 12 + 2 still waiting. pandas' long waits aren't flagged: its waiting
   // search hit GitHub's cap, so there's no typical wait to judge.
-  assert.deepEqual([...first.verdict.stats], ['27 of 74 merged', '10 still waiting']); // copy: sandbox arrays differ
+  assert.deepEqual([...first.verdict.stats], ['18 of 48 merged', '14 still waiting']); // copy: sandbox arrays differ
   assert.match(first.verdict.footnote, /^GitHub returns at most 100 PRs per search/);
-  assert.deepEqual(w.calls, [PANDAS, ...SEARCHES]);
+  assert.deepEqual(w.calls, [PANDAS, ...SEARCHES, TEAM]);
   assert.ok(first.verdict.reasons.some((r) => r.endsWith('The repo has 349 open PRs in total.')));
   // "About this repo" comes from the same repo call: no extra request.
   assert.equal(first.verdict.project.facts.split(' · ').slice(0, 3).join(' · '), 'Python · 50,815 stars · BSD-3-Clause');
   const again = await w.send(ask);
   assert.equal(again.status, 'ok');
-  assert.equal(w.calls.length, 4);
+  assert.equal(w.calls.length, 5);
   assert.equal(w.store.rate.remaining, 50); // hourly budget read from headers
   assert.equal(w.store.rateSearch.remaining, 9); // search budget tracked separately
 });
@@ -122,7 +127,7 @@ test('the three searches run one after another, never at the same time', async (
     running -= 1;
     return searchOk(body)();
   };
-  const w = startWorker({ [PANDAS]: () => reply(pandasRepo), [W1]: slow(pandasW1), [W2]: slow(pandasW2), [WAITING]: slow(pandasWaiting) });
+  const w = startWorker({ ...pandasRoutes(), [W1]: slow(pandasW1), [W2]: slow(pandasW2), [WAITING]: slow(pandasWaiting) });
   await w.send(ask);
   assert.equal(most, 1);
 });
@@ -134,7 +139,7 @@ test('open PR count: from the page when given, else one tiny call', async () => 
   });
   const w = startWorker({ ...pandasRoutes(), [PANDAS_OPEN]: counted });
   const r = await w.send({ ...ask, openPrs: undefined });
-  assert.deepEqual(w.calls, [PANDAS, ...SEARCHES, PANDAS_OPEN]);
+  assert.deepEqual(w.calls, [PANDAS, ...SEARCHES, TEAM, PANDAS_OPEN]);
   assert.ok(r.verdict.reasons.some((x) => x.endsWith('The repo has 349 open PRs in total.')));
   // A bad value from the page is ignored, not trusted.
   const w2 = startWorker({ ...pandasRoutes(), [PANDAS_OPEN]: counted });
@@ -172,14 +177,14 @@ for (const [name, [route, kind]] of Object.entries(SEARCH_FAILURES)) {
     const w = startWorker({ ...pandasRoutes(), [W2]: route });
     const r = await w.send(ask);
     assert.equal(r.status, 'ok');
-    // Only the first window counts now: 13 of 35. When GitHub said 0 searches
+    // Only the first window counts now: 8 of 33. When GitHub said 0 searches
     // are left, the still-waiting search is skipped too, and named as missing.
     const noneLeft = name === 'limit used up (403, 0 left)';
-    assert.deepEqual([...r.verdict.stats], ['13 of 35 merged', '9 still waiting', 'some data missing']);
+    assert.deepEqual([...r.verdict.stats], ['8 of 33 merged', '12 still waiting', 'some data missing']);
     assert.match(r.verdict.reasons[0], /^Missing: PRs opened \d+ [A-Z][a-z]{2}–\d+ [A-Z][a-z]{2}\. /);
     if (noneLeft) assert.match(r.verdict.reasons[1], /^Missing: how long open PRs have waited\. /);
     // The end date moves with today's date, so it's matched loosely.
-    assert.ok(r.verdict.reasons.some((x) => /^Opened 3( Nov)?–\d+ [A-Z][a-z]{2} \(newest 100 of 980\): 13 of 35 merged, 9 waiting\.$/.test(x)));
+    assert.ok(r.verdict.reasons.some((x) => /^Opened 9( Nov)?–\d+ [A-Z][a-z]{2} \(newest 100 of 944\): 8 of 33 merged, 12 waiting\.$/.test(x)));
     if (kind === 'searchLimited') {
       assert.match(r.verdict.reasons[0], /batsy will try again on its own/);
       assert.ok(r.verdict.retryAt > Date.now()); // the content script asks again then
@@ -198,7 +203,7 @@ test('the still-waiting search failing: windows shown, the waiting line names th
   const w = startWorker({ ...pandasRoutes(), [WAITING]: SEARCH_FAILURES['limit used up (403, 0 left)'][0] });
   const r = await w.send(ask);
   assert.equal(r.status, 'ok');
-  assert.deepEqual([...r.verdict.stats], ['27 of 74 merged', '10 still waiting', 'some data missing']);
+  assert.deepEqual([...r.verdict.stats], ['18 of 48 merged', '14 still waiting', 'some data missing']);
   assert.match(r.verdict.reasons[0], /^Missing: how long open PRs have waited\. GitHub's free search limit was used up\. batsy will try again on its own in about \d+ seconds\.$/);
   assert.ok(r.verdict.retryAt > Date.now());
 });
@@ -220,11 +225,11 @@ test('search limit with a saved result: the error comes with the saved verdict',
   w.store[KEY] = { ...fresh.store[KEY], fetchedAt: Date.now() - 2 * DAY };
   const r = await w.send(ask);
   assert.equal(r.kind, 'searchLimited');
-  assert.equal(r.cached.verdict.stats[0], '27 of 74 merged');
+  assert.equal(r.cached.verdict.stats[0], '18 of 48 merged');
 });
 
 test('searches that really find nothing: "not enough", in words, with no "0 of 0"', async () => {
-  const w = startWorker({ [PANDAS]: () => reply(pandasRepo), [W1]: searchOk(empty), [W2]: searchOk(empty), [WAITING]: searchOk(empty) });
+  const w = startWorker({ ...pandasRoutes(), [W1]: searchOk(empty), [W2]: searchOk(empty), [WAITING]: searchOk(empty) });
   const r = await w.send(ask);
   assert.equal(r.status, 'ok');
   assert.equal(r.verdict.state, 'notEnough');
@@ -257,7 +262,7 @@ test('two tabs asking at once share one fetch', async () => {
   const [a, b] = await Promise.all([w.send(ask), w.send(ask)]);
   assert.equal(a.status, 'ok');
   assert.equal(b.status, 'ok');
-  assert.equal(w.calls.length, 4);
+  assert.equal(w.calls.length, 5);
 });
 
 test('archived repo skips the PR sample', async () => {
@@ -292,7 +297,7 @@ test('stops before the budget hits zero, and falls back to an old result', async
   w2.store[KEY] = { ...fresh.store[KEY], fetchedAt: Date.now() - 2 * DAY };
   const r2 = await w2.send(ask);
   assert.equal(r2.kind, 'rateLimited');
-  assert.equal(r2.cached.verdict.stats[0], '27 of 74 merged');
+  assert.equal(r2.cached.verdict.stats[0], '18 of 48 merged');
 });
 
 test('GitHub answering 403 with 0 remaining is reported as rate limited', async () => {
@@ -338,11 +343,101 @@ test('no size logging is left in the worker', () => {
 });
 
 test('cache entries from an older format are ignored and refetched', async () => {
-  // v5 entries hold one search sample, without the windows or the waiting count.
-  const w = startWorker(pandasRoutes(), { 'repo:v5:pandas-dev/pandas': { fetchedAt: Date.now(), archived: false, summary: { judgedOutside: 0, mergedOutside: 0 } } });
+  // v6 entries counted the team as outside.
+  const w = startWorker(pandasRoutes(), { 'repo:v6:pandas-dev/pandas': { fetchedAt: Date.now(), archived: false, summary: { judgedOutside: 0, mergedOutside: 0 } } });
   const r = await w.send(ask);
   assert.equal(r.status, 'ok');
-  assert.equal(w.calls.length, 4);
+  assert.equal(w.calls.length, 5);
+});
+
+// ---- The team (assignable users) ----
+const godotRepo = require('./fixtures/godot-repo.json');
+const godotTeam = require('./fixtures/godot-assignees.json');
+const GODOT = '/repos/godotengine/godot';
+const GODOT_TEAM = `${GODOT}/assignees?per_page=100`;
+const [GW1, GW2, GWAITING] = searchPaths('godotengine/godot');
+const askGodot = { type: 'repoVerdict', owner: 'godotengine', repo: 'godot', openPrs: 100 };
+const godotRoutes = () => ({
+  [GODOT]: () => reply(godotRepo),
+  [GW1]: searchOk(require('./fixtures/godot-search-w1.json')),
+  [GW2]: searchOk(require('./fixtures/godot-search-w2.json')),
+  [GWAITING]: searchOk(require('./fixtures/godot-search-waiting.json')),
+  [GODOT_TEAM]: () => reply(godotTeam.people),
+});
+
+test('team: left out of the rate, shown as counts only, never names', async () => {
+  const w = startWorker(godotRoutes());
+  const r = await w.send(askGodot);
+  // godot, 14 Dec 2026: 54 of 128 with the team counted as outside.
+  assert.deepEqual([...r.verdict.stats], ['36 of 103 merged', '39 still waiting']);
+  assert.ok(r.verdict.reasons.includes('Left out as team: 6 people, 25 PRs. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.'));
+  assert.match(r.verdict.footnote, /Some can't be seen without signing in\.$/);
+  // No login reaches the panel or the 24-hour repo entry; only the team entry
+  // (kept in this browser) holds them.
+  const shown = JSON.stringify(r.verdict) + JSON.stringify(w.store['repo:v7:godotengine/godot']);
+  assert.ok(!/user\d+/.test(shown));
+  assert.equal(w.store['team:v1:godotengine/godot'].logins.length, 97);
+});
+
+test('team list is kept 7 days, apart from the 24-hour PR data', async () => {
+  const first = startWorker(pandasRoutes());
+  await first.send(ask);
+  // PR data 2 days old, team list 2 days old: only the PR data is fetched again.
+  const store = structuredClone(first.store);
+  store[KEY].fetchedAt -= 2 * DAY;
+  store[TEAM_KEY].fetchedAt -= 2 * DAY;
+  const w = startWorker(pandasRoutes(), structuredClone(store));
+  await w.send(ask);
+  assert.deepEqual(w.calls, [PANDAS, ...SEARCHES]);
+  // After 8 days the team list is asked for again.
+  store[TEAM_KEY].fetchedAt -= 6 * DAY;
+  const w2 = startWorker(pandasRoutes(), structuredClone(store));
+  await w2.send(ask);
+  assert.deepEqual(w2.calls, [PANDAS, ...SEARCHES, TEAM]);
+});
+
+test('team call failing: today\'s numbers, and the panel says the team wasn\'t checked', async () => {
+  const w = startWorker({ ...pandasRoutes(), [TEAM]: () => reply({}, 500) });
+  const r = await w.send(ask);
+  assert.equal(r.status, 'ok');
+  assert.deepEqual([...r.verdict.stats], ['18 of 48 merged', '14 still waiting']);
+  assert.ok(r.verdict.reasons.includes("Team members couldn't be checked: GitHub returned an error (HTTP 500). Regulars (3+ PRs each): 1 of 7 merged. Everyone else: 17 of 41 merged."));
+  assert.ok(!/Team means/.test(r.verdict.footnote));
+  // godot without its team list: 54 of 128, as before this check existed.
+  const g = startWorker({ ...godotRoutes(), [GODOT_TEAM]: () => reply({}, 502) });
+  assert.equal((await g.send(askGodot)).verdict.stats[0], '54 of 128 merged');
+});
+
+test('team list longer than one page: up to 5 regulars are asked about one by one', async () => {
+  const onPage1 = new Set(godotTeam.people.map((p) => p.login.toLowerCase()));
+  const asked = [];
+  const routes = {
+    ...godotRoutes(),
+    // Page 1 with a next page, and nobody from this sample on it.
+    [GODOT_TEAM]: () => new Response('[]', { headers: { 'x-ratelimit-remaining': '50', 'x-ratelimit-reset': '9999999999', link: '<https://api.github.com/x?page=2>; rel="next"' } }),
+  };
+  const w = startWorker(new Proxy(routes, {
+    get(target, p) {
+      const m = typeof p === 'string' && p.match(/^\/repos\/godotengine\/godot\/assignees\/([^/?]+)$/);
+      if (!m) return target[p];
+      return () => {
+        asked.push(m[1]);
+        return onPage1.has(m[1]) ? new Response(null, { status: 204, headers: { 'x-ratelimit-remaining': '50' } }) : reply({ message: 'Not Found' }, 404);
+      };
+    },
+  }));
+  const r = await w.send(askGodot);
+  assert.equal(asked.length, 5);
+  const found = asked.filter((l) => onPage1.has(l)).length;
+  assert.ok(found > 0);
+  assert.match(r.verdict.reasons.find((x) => x.startsWith('Left out as team')), new RegExp(`^Left out as team: ${found} (person|people),`));
+  // Answers are kept with the list: the next refresh asks only new people.
+  const store = structuredClone(w.store);
+  store['repo:v7:godotengine/godot'].fetchedAt -= 2 * DAY;
+  const before = asked.splice(0);
+  const w2 = startWorker(new Proxy(routes, { get: (t, p) => (typeof p === 'string' && p.includes('/assignees/') ? () => { asked.push(p); return reply({}, 404); } : t[p]) }), store);
+  await w2.send(askGodot);
+  assert.ok(asked.every((p) => !before.some((l) => p.endsWith(`/${l}`))));
 });
 
 // ---- Issue page (M2) ----

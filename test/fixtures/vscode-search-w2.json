@@ -1,0 +1,1698 @@
+{
+ "fetched_at": "2026-12-14T17:43:20.985Z",
+ "query": "repo:microsoft/vscode is:pr created:2026-08-16..2026-09-29",
+ "order": "desc",
+ "total_count": 3660,
+ "incomplete_results": false,
+ "items": [
+  {
+   "number": 338808,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T23:58:47Z",
+   "closed_at": "2026-10-02T23:00:52Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user5",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-10-02T23:00:51Z"
+   }
+  },
+  {
+   "number": 338807,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T23:26:29Z",
+   "closed_at": "2026-09-30T00:17:08Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user37",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-30T00:17:07Z"
+   }
+  },
+  {
+   "number": 338806,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T23:24:40Z",
+   "closed_at": "2026-09-30T03:41:13Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user38",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-30T03:41:13Z"
+   }
+  },
+  {
+   "number": 338804,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T23:08:28Z",
+   "closed_at": "2026-09-30T06:45:55Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user38",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-30T06:45:55Z"
+   }
+  },
+  {
+   "number": 338800,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T22:56:52Z",
+   "closed_at": "2026-09-30T00:13:35Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-30T00:13:35Z"
+   }
+  },
+  {
+   "number": 338799,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T22:56:08Z",
+   "closed_at": "2026-09-30T22:24:14Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user39",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338798,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T22:55:14Z",
+   "closed_at": "2026-09-30T14:43:27Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user34",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-30T14:43:27Z"
+   }
+  },
+  {
+   "number": 338796,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T22:35:49Z",
+   "closed_at": "2026-10-02T15:33:59Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user11",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "on-testplan"
+    },
+    {
+     "name": "modernization"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-02T15:33:59Z"
+   }
+  },
+  {
+   "number": 338795,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T22:34:24Z",
+   "closed_at": "2026-10-13T23:16:41Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user39",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338794,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T22:32:03Z",
+   "closed_at": "2026-09-30T00:14:08Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user39",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-30T00:14:08Z"
+   }
+  },
+  {
+   "number": 338791,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T22:04:54Z",
+   "closed_at": "2026-09-30T08:00:46Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user30",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-30T08:00:46Z"
+   }
+  },
+  {
+   "number": 338789,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T21:55:05Z",
+   "closed_at": "2026-09-29T21:55:25Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user23",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338787,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T21:46:27Z",
+   "closed_at": "2026-09-29T23:07:18Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user39",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T23:07:18Z"
+   }
+  },
+  {
+   "number": 338786,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T21:44:49Z",
+   "closed_at": "2026-09-30T09:35:57Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-30T09:35:57Z"
+   }
+  },
+  {
+   "number": 338785,
+   "state": "open",
+   "draft": true,
+   "created_at": "2026-09-29T21:36:59Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user20",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338784,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T21:36:55Z",
+   "closed_at": "2026-09-30T02:47:59Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user38",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-30T02:47:59Z"
+   }
+  },
+  {
+   "number": 338783,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T21:36:35Z",
+   "closed_at": "2026-10-08T03:42:44Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user16",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338781,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T21:33:43Z",
+   "closed_at": "2026-09-30T18:00:26Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user39",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-30T18:00:26Z"
+   }
+  },
+  {
+   "number": 338779,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T21:28:52Z",
+   "closed_at": "2026-09-29T22:35:20Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user30",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T22:35:20Z"
+   }
+  },
+  {
+   "number": 338777,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T21:25:06Z",
+   "closed_at": "2026-09-30T21:43:12Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user17",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338772,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T21:09:51Z",
+   "closed_at": "2026-09-29T22:06:47Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user40",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T22:06:47Z"
+   }
+  },
+  {
+   "number": 338771,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-29T21:00:38Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user16",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338769,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T20:27:37Z",
+   "closed_at": "2026-09-30T02:57:07Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user41",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338767,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T20:27:00Z",
+   "closed_at": "2026-11-11T03:45:22Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user42",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "perf"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-11T03:45:21Z"
+   }
+  },
+  {
+   "number": 338765,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-29T20:05:19Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user16",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338764,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T20:01:49Z",
+   "closed_at": "2026-09-29T20:57:46Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user43",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T20:57:46Z"
+   }
+  },
+  {
+   "number": 338762,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T19:53:57Z",
+   "closed_at": "2026-10-01T15:26:32Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user17",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-10-01T15:26:32Z"
+   }
+  },
+  {
+   "number": 338761,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T19:50:56Z",
+   "closed_at": "2026-09-30T18:43:39Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user5",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-30T18:43:39Z"
+   }
+  },
+  {
+   "number": 338760,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T19:50:12Z",
+   "closed_at": "2026-09-29T21:06:46Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user17",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T21:06:46Z"
+   }
+  },
+  {
+   "number": 338758,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T19:45:07Z",
+   "closed_at": "2026-09-30T03:46:04Z",
+   "author_association": "COLLABORATOR",
+   "user": {
+    "login": "user3",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "engineering"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-30T03:46:04Z"
+   }
+  },
+  {
+   "number": 338757,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T19:45:06Z",
+   "closed_at": "2026-10-09T07:09:59Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "vs-code-engineering[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "codex-sdk-auto-upgrade"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338756,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T19:44:07Z",
+   "closed_at": "2026-09-30T12:50:11Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user18",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-30T12:50:11Z"
+   }
+  },
+  {
+   "number": 338755,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T19:36:17Z",
+   "closed_at": "2026-09-29T22:10:31Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user44",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T22:10:31Z"
+   }
+  },
+  {
+   "number": 338754,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-29T19:34:04Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user45",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338753,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T19:33:49Z",
+   "closed_at": "2026-09-29T20:21:42Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "vs-code-engineering[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "cherry-pick-artifact"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-29T20:21:42Z"
+   }
+  },
+  {
+   "number": 338751,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T19:29:39Z",
+   "closed_at": "2026-09-29T20:06:41Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user34",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "modernization"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-29T20:06:41Z"
+   }
+  },
+  {
+   "number": 338746,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T19:04:05Z",
+   "closed_at": "2026-09-29T23:04:02Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user15",
+    "type": "Bot"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T23:04:02Z"
+   }
+  },
+  {
+   "number": 338745,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T19:01:25Z",
+   "closed_at": "2026-09-29T20:18:24Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user20",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "on-testplan"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-29T20:18:24Z"
+   }
+  },
+  {
+   "number": 338744,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T19:00:48Z",
+   "closed_at": "2026-09-29T19:40:42Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user22",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T19:40:42Z"
+   }
+  },
+  {
+   "number": 338742,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T18:48:11Z",
+   "closed_at": "2026-09-30T00:13:03Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user39",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-30T00:13:03Z"
+   }
+  },
+  {
+   "number": 338740,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T18:39:51Z",
+   "closed_at": "2026-09-29T21:12:43Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T21:12:43Z"
+   }
+  },
+  {
+   "number": 338739,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T18:37:39Z",
+   "closed_at": "2026-10-02T18:16:55Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "dependabot[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "javascript"
+    },
+    {
+     "name": "dependencies"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338738,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T18:32:30Z",
+   "closed_at": "2026-09-29T23:03:18Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "dependabot[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "javascript"
+    },
+    {
+     "name": "dependencies"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-29T23:03:18Z"
+   }
+  },
+  {
+   "number": 338736,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T18:28:35Z",
+   "closed_at": "2026-09-29T20:05:38Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user46",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T20:05:38Z"
+   }
+  },
+  {
+   "number": 338735,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T18:25:40Z",
+   "closed_at": "2026-09-29T20:54:12Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user39",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T20:54:12Z"
+   }
+  },
+  {
+   "number": 338733,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T18:22:00Z",
+   "closed_at": "2026-09-29T22:07:02Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user5",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T22:07:02Z"
+   }
+  },
+  {
+   "number": 338732,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T18:18:42Z",
+   "closed_at": "2026-09-29T19:31:34Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user47",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "release-cherry-pick"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-29T19:31:34Z"
+   }
+  },
+  {
+   "number": 338730,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T18:14:24Z",
+   "closed_at": "2026-09-29T19:03:31Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user20",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T19:03:31Z"
+   }
+  },
+  {
+   "number": 338729,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T18:09:58Z",
+   "closed_at": "2026-09-29T18:59:55Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user14",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T18:59:55Z"
+   }
+  },
+  {
+   "number": 338728,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T17:58:57Z",
+   "closed_at": "2026-10-20T18:01:05Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user48",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338726,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T17:41:30Z",
+   "closed_at": "2026-10-01T06:40:37Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user4",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-10-01T06:40:37Z"
+   }
+  },
+  {
+   "number": 338723,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T17:12:09Z",
+   "closed_at": "2026-10-01T15:46:27Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user24",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "on-testplan"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-01T15:46:27Z"
+   }
+  },
+  {
+   "number": 338721,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T17:01:46Z",
+   "closed_at": "2026-09-30T15:41:39Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user40",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-30T15:41:39Z"
+   }
+  },
+  {
+   "number": 338717,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T16:56:30Z",
+   "closed_at": "2026-09-29T19:41:25Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "vs-code-engineering[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "codex-sdk-auto-upgrade"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338713,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T16:29:33Z",
+   "closed_at": "2026-09-29T18:09:29Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user24",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338711,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T16:26:53Z",
+   "closed_at": "2026-09-29T17:25:22Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user23",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T17:25:22Z"
+   }
+  },
+  {
+   "number": 338710,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T16:17:15Z",
+   "closed_at": "2026-09-29T17:39:53Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T17:39:53Z"
+   }
+  },
+  {
+   "number": 338709,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T16:10:46Z",
+   "closed_at": "2026-10-01T18:09:23Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user10",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "*question"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338707,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T16:06:16Z",
+   "closed_at": "2026-09-29T19:57:12Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user11",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "on-testplan"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-29T19:57:12Z"
+   }
+  },
+  {
+   "number": 338706,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T16:00:32Z",
+   "closed_at": "2026-09-29T17:59:44Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user15",
+    "type": "Bot"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T17:59:44Z"
+   }
+  },
+  {
+   "number": 338705,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T15:57:10Z",
+   "closed_at": "2026-09-30T20:53:46Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user10",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-30T20:53:46Z"
+   }
+  },
+  {
+   "number": 338704,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T15:56:59Z",
+   "closed_at": "2026-09-29T16:34:40Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user27",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T16:34:40Z"
+   }
+  },
+  {
+   "number": 338703,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T15:55:07Z",
+   "closed_at": "2026-09-29T17:42:09Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user1",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T17:42:09Z"
+   }
+  },
+  {
+   "number": 338702,
+   "state": "open",
+   "draft": true,
+   "created_at": "2026-09-29T15:54:42Z",
+   "closed_at": null,
+   "author_association": "COLLABORATOR",
+   "user": {
+    "login": "user3",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "editor-core"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338701,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T15:49:00Z",
+   "closed_at": "2026-09-29T16:09:43Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user14",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T16:09:43Z"
+   }
+  },
+  {
+   "number": 338698,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T15:18:59Z",
+   "closed_at": "2026-09-29T18:09:49Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user27",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T18:09:48Z"
+   }
+  },
+  {
+   "number": 338696,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-29T15:12:09Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user49",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338690,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T15:01:48Z",
+   "closed_at": "2026-09-29T15:24:11Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user40",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T15:24:11Z"
+   }
+  },
+  {
+   "number": 338689,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T14:57:36Z",
+   "closed_at": "2026-09-29T16:12:38Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user30",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T16:12:38Z"
+   }
+  },
+  {
+   "number": 338685,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T14:49:37Z",
+   "closed_at": "2026-09-29T15:37:12Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user43",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T15:37:12Z"
+   }
+  },
+  {
+   "number": 338684,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T14:39:05Z",
+   "closed_at": "2026-09-29T15:09:23Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T15:09:23Z"
+   }
+  },
+  {
+   "number": 338683,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T14:38:10Z",
+   "closed_at": "2026-09-29T14:41:52Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338682,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T14:37:54Z",
+   "closed_at": "2026-09-29T14:41:49Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338679,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T14:28:55Z",
+   "closed_at": "2026-10-01T15:29:40Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user18",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-10-01T15:29:40Z"
+   }
+  },
+  {
+   "number": 338677,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T14:19:39Z",
+   "closed_at": "2026-09-29T16:53:27Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "vs-code-engineering[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "codex-sdk-auto-upgrade"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338675,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T14:15:55Z",
+   "closed_at": "2026-09-29T14:21:02Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338674,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T14:15:05Z",
+   "closed_at": "2026-09-29T14:51:54Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user30",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T14:51:54Z"
+   }
+  },
+  {
+   "number": 338673,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T14:10:15Z",
+   "closed_at": "2026-09-29T14:51:37Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user30",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T14:51:37Z"
+   }
+  },
+  {
+   "number": 338672,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T13:57:31Z",
+   "closed_at": "2026-09-29T15:19:37Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user27",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T15:19:37Z"
+   }
+  },
+  {
+   "number": 338671,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T13:51:04Z",
+   "closed_at": "2026-09-29T14:37:19Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user43",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338670,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T13:33:13Z",
+   "closed_at": "2026-09-29T15:33:15Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user13",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T15:33:15Z"
+   }
+  },
+  {
+   "number": 338669,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T13:07:13Z",
+   "closed_at": "2026-09-29T14:35:52Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user43",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T14:35:52Z"
+   }
+  },
+  {
+   "number": 338668,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-29T12:33:41Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user50",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338667,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T12:30:34Z",
+   "closed_at": "2026-09-29T13:20:29Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user30",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T13:20:29Z"
+   }
+  },
+  {
+   "number": 338666,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T12:18:19Z",
+   "closed_at": "2026-09-29T14:48:42Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user30",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T14:48:42Z"
+   }
+  },
+  {
+   "number": 338664,
+   "state": "open",
+   "draft": true,
+   "created_at": "2026-09-29T11:36:23Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user33",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338660,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T11:01:13Z",
+   "closed_at": "2026-09-29T11:44:47Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "vs-code-engineering[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "cherry-pick-artifact"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-29T11:44:47Z"
+   }
+  },
+  {
+   "number": 338659,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T10:53:54Z",
+   "closed_at": "2026-09-29T10:57:09Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "vs-code-engineering[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "cherry-pick-artifact"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338658,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T10:44:25Z",
+   "closed_at": "2026-09-29T12:16:39Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user30",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T12:16:39Z"
+   }
+  },
+  {
+   "number": 338657,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T10:40:13Z",
+   "closed_at": "2026-09-29T14:16:24Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "vs-code-engineering[bot]",
+    "type": "Bot"
+   },
+   "labels": [
+    {
+     "name": "codex-sdk-auto-upgrade"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338655,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T10:36:37Z",
+   "closed_at": "2026-09-29T10:59:10Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user43",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T10:59:10Z"
+   }
+  },
+  {
+   "number": 338654,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T10:34:07Z",
+   "closed_at": "2026-09-29T13:54:33Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user22",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T13:54:33Z"
+   }
+  },
+  {
+   "number": 338651,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T10:20:59Z",
+   "closed_at": "2026-09-29T10:29:35Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338650,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T10:20:57Z",
+   "closed_at": "2026-09-29T10:29:31Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338649,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T10:12:41Z",
+   "closed_at": "2026-09-29T10:18:17Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 338648,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T10:10:37Z",
+   "closed_at": "2026-09-29T10:33:40Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user30",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T10:33:40Z"
+   }
+  },
+  {
+   "number": 338647,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T10:02:00Z",
+   "closed_at": "2026-09-29T14:07:47Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user18",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T14:07:47Z"
+   }
+  },
+  {
+   "number": 338646,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T09:55:27Z",
+   "closed_at": "2026-09-29T10:37:52Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user18",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": "2026-09-29T10:37:52Z"
+   }
+  },
+  {
+   "number": 338645,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T09:55:19Z",
+   "closed_at": "2026-09-29T10:52:17Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user47",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "release-cherry-pick"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-29T10:52:17Z"
+   }
+  },
+  {
+   "number": 338644,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T09:48:20Z",
+   "closed_at": "2026-09-29T09:51:39Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [],
+   "pull_request": {
+    "merged_at": null
+   }
+  }
+ ]
+}

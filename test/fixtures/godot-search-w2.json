@@ -1,0 +1,2555 @@
+{
+ "fetched_at": "2026-12-14T17:43:20.985Z",
+ "query": null,
+ "order": "desc",
+ "total_count": 976,
+ "incomplete_results": false,
+ "items": [
+  {
+   "number": 123998,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T23:08:29Z",
+   "closed_at": "2026-11-10T18:57:22Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user52",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:core"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-10T18:57:22Z"
+   }
+  },
+  {
+   "number": 123996,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T22:09:44Z",
+   "closed_at": "2026-10-29T17:23:23Z",
+   "author_association": "COLLABORATOR",
+   "user": {
+    "login": "user53",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:web"
+    },
+    {
+     "name": "topic:audio"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-29T17:23:23Z"
+   }
+  },
+  {
+   "number": 123993,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T21:19:24Z",
+   "closed_at": "2026-12-11T16:42:36Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user54",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:rendering"
+    },
+    {
+     "name": "crash"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-12-11T16:42:36Z"
+   }
+  },
+  {
+   "number": 123991,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T21:09:00Z",
+   "closed_at": "2026-09-30T16:57:13Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user55",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:web"
+    },
+    {
+     "name": "topic:rendering"
+    },
+    {
+     "name": "topic:xr"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-30T16:57:13Z"
+   }
+  },
+  {
+   "number": 123990,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T20:38:31Z",
+   "closed_at": "2026-09-30T16:57:13Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user55",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:web"
+    },
+    {
+     "name": "topic:rendering"
+    },
+    {
+     "name": "topic:xr"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-30T16:57:13Z"
+   }
+  },
+  {
+   "number": 123988,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-29T20:25:37Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user33",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "needs testing"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123987,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T19:19:53Z",
+   "closed_at": "2026-10-01T15:58:29Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:gui"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-01T15:58:29Z"
+   }
+  },
+  {
+   "number": 123986,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-29T18:43:35Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123985,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T18:43:22Z",
+   "closed_at": "2026-09-30T01:31:08Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user16",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:import"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-30T01:31:08Z"
+   }
+  },
+  {
+   "number": 123984,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T18:41:46Z",
+   "closed_at": "2026-09-30T16:57:13Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user56",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:core"
+    },
+    {
+     "name": "performance"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-30T16:57:13Z"
+   }
+  },
+  {
+   "number": 123983,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T18:34:33Z",
+   "closed_at": "2026-09-29T18:44:06Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user57",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123979,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-29T17:00:00Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user58",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:buildsystem"
+    },
+    {
+     "name": "topic:rendering"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123978,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-29T16:57:07Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user15",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:core"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123977,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-29T16:56:48Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user33",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:animation"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123976,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T16:48:12Z",
+   "closed_at": "2026-09-30T16:57:13Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user59",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:dotnet"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-30T16:57:13Z"
+   }
+  },
+  {
+   "number": 123975,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T16:43:33Z",
+   "closed_at": "2026-09-30T16:57:13Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user49",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "regression"
+    },
+    {
+     "name": "topic:gui"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-30T16:57:13Z"
+   }
+  },
+  {
+   "number": 123973,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T16:24:21Z",
+   "closed_at": "2026-11-11T15:26:20Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "archived"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123971,
+   "state": "closed",
+   "draft": true,
+   "created_at": "2026-09-29T15:30:31Z",
+   "closed_at": "2026-10-14T02:59:35Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user27",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "archived"
+    },
+    {
+     "name": "topic:rendering"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123970,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T15:29:16Z",
+   "closed_at": "2026-11-04T16:36:46Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user60",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:thirdparty"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-04T16:36:46Z"
+   }
+  },
+  {
+   "number": 123969,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T15:17:55Z",
+   "closed_at": "2026-09-30T19:43:02Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user56",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:buildsystem"
+    },
+    {
+     "name": "performance"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-30T19:43:02Z"
+   }
+  },
+  {
+   "number": 123968,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T15:01:25Z",
+   "closed_at": "2026-09-30T01:31:08Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user56",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:core"
+    },
+    {
+     "name": "performance"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-30T01:31:08Z"
+   }
+  },
+  {
+   "number": 123967,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T14:27:41Z",
+   "closed_at": "2026-09-30T01:31:08Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user20",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "crash"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-30T01:31:08Z"
+   }
+  },
+  {
+   "number": 123966,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T14:19:40Z",
+   "closed_at": "2026-10-06T17:11:06Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user20",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:codestyle"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-06T17:11:06Z"
+   }
+  },
+  {
+   "number": 123965,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T14:10:10Z",
+   "closed_at": "2026-09-29T22:35:42Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user55",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "archived"
+    },
+    {
+     "name": "platform:web"
+    },
+    {
+     "name": "topic:platforms"
+    },
+    {
+     "name": "topic:audio"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123962,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T13:07:04Z",
+   "closed_at": "2026-10-01T15:58:35Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user46",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:buildsystem"
+    },
+    {
+     "name": "topic:codestyle"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-01T15:58:35Z"
+   }
+  },
+  {
+   "number": 123960,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T12:40:49Z",
+   "closed_at": "2026-09-30T01:31:08Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user56",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:core"
+    },
+    {
+     "name": "performance"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-30T01:31:08Z"
+   }
+  },
+  {
+   "number": 123959,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T12:11:57Z",
+   "closed_at": "2026-10-21T17:28:24Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user61",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:particles"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-21T17:28:24Z"
+   }
+  },
+  {
+   "number": 123957,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T11:55:24Z",
+   "closed_at": "2026-12-11T15:39:36Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user31",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:dotnet"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-12-11T15:39:36Z"
+   }
+  },
+  {
+   "number": 123955,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-29T10:15:13Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user15",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:core"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123954,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T10:12:01Z",
+   "closed_at": "2026-09-30T01:31:08Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user62",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:gui"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-30T01:31:08Z"
+   }
+  },
+  {
+   "number": 123952,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T09:41:32Z",
+   "closed_at": "2026-09-29T19:11:39Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user63",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:buildsystem"
+    },
+    {
+     "name": "topic:physics"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-29T19:11:39Z"
+   }
+  },
+  {
+   "number": 123951,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T09:24:26Z",
+   "closed_at": "2026-09-29T11:27:47Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user1",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:android"
+    },
+    {
+     "name": "regression"
+    },
+    {
+     "name": "topic:export"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-29T11:27:46Z"
+   }
+  },
+  {
+   "number": 123949,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T08:13:25Z",
+   "closed_at": "2026-09-29T08:16:39Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user64",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    },
+    {
+     "name": "spam"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123947,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-29T02:54:28Z",
+   "closed_at": "2026-09-29T03:09:30Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user65",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123946,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-28T23:23:25Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user52",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:linuxbsd"
+    },
+    {
+     "name": "topic:platforms"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123945,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T22:40:12Z",
+   "closed_at": "2026-09-29T19:11:39Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user55",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:xr"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-29T19:11:39Z"
+   }
+  },
+  {
+   "number": 123944,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T20:43:00Z",
+   "closed_at": "2026-10-28T01:19:54Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-28T01:19:54Z"
+   }
+  },
+  {
+   "number": 123942,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T20:29:24Z",
+   "closed_at": "2026-09-29T19:11:39Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user26",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:animation"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-29T19:11:38Z"
+   }
+  },
+  {
+   "number": 123941,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-28T18:14:24Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user14",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:macos"
+    },
+    {
+     "name": "crash"
+    },
+    {
+     "name": "topic:gui"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123940,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T17:57:07Z",
+   "closed_at": "2026-09-28T23:26:15Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user66",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:import"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-28T23:26:15Z"
+   }
+  },
+  {
+   "number": 123939,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T17:49:46Z",
+   "closed_at": "2026-09-28T18:37:39Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user5",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:dotnet"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-28T18:37:39Z"
+   }
+  },
+  {
+   "number": 123938,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T17:09:34Z",
+   "closed_at": "2026-10-05T15:59:31Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user27",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:rendering"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-05T15:59:31Z"
+   }
+  },
+  {
+   "number": 123937,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T16:39:43Z",
+   "closed_at": "2026-09-28T18:37:39Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user67",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "documentation"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-28T18:37:39Z"
+   }
+  },
+  {
+   "number": 123935,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T16:01:44Z",
+   "closed_at": "2026-09-28T16:08:33Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user68",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    },
+    {
+     "name": "spam"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123934,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T15:55:54Z",
+   "closed_at": "2026-09-29T19:11:38Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user69",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:dotnet"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-29T19:11:38Z"
+   }
+  },
+  {
+   "number": 123933,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T15:53:25Z",
+   "closed_at": "2026-10-01T15:58:29Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-01T15:58:29Z"
+   }
+  },
+  {
+   "number": 123932,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-28T15:49:35Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user70",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:gdscript"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123931,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-28T15:19:24Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user20",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123930,
+   "state": "open",
+   "draft": true,
+   "created_at": "2026-09-28T15:11:27Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user31",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "platform:web"
+    },
+    {
+     "name": "topic:platforms"
+    },
+    {
+     "name": "topic:gdextension"
+    },
+    {
+     "name": "topic:dotnet"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123929,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T14:51:04Z",
+   "closed_at": "2026-10-16T16:38:12Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user71",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "regression"
+    },
+    {
+     "name": "topic:gui"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-16T16:38:12Z"
+   }
+  },
+  {
+   "number": 123927,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T14:35:18Z",
+   "closed_at": "2026-09-28T14:35:43Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user72",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    },
+    {
+     "name": "spam"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123925,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-28T14:24:33Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user73",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "usability"
+    },
+    {
+     "name": "topic:shaders"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123924,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T14:08:19Z",
+   "closed_at": "2026-09-28T14:09:44Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user74",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123923,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-28T14:05:42Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user75",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "needs testing"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123922,
+   "state": "open",
+   "draft": true,
+   "created_at": "2026-09-28T14:01:34Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user31",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:gdextension"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123920,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-28T13:10:01Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user76",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:animation"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123919,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T12:47:40Z",
+   "closed_at": "2026-11-10T18:57:22Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user77",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "regression"
+    },
+    {
+     "name": "topic:tests"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-11-10T18:57:22Z"
+   }
+  },
+  {
+   "number": 123917,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T12:46:49Z",
+   "closed_at": "2026-12-14T17:39:26Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user46",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:core"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-12-14T17:39:25Z"
+   }
+  },
+  {
+   "number": 123916,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T12:10:41Z",
+   "closed_at": "2026-10-14T02:58:19Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user20",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-14T02:58:19Z"
+   }
+  },
+  {
+   "number": 123914,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T11:52:14Z",
+   "closed_at": "2026-09-29T11:51:26Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user78",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "archived"
+    },
+    {
+     "name": "topic:core"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123911,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-28T09:47:38Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user31",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:gdextension"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123909,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-28T08:55:32Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user79",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:buildsystem"
+    },
+    {
+     "name": "topic:codestyle"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123908,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T08:52:16Z",
+   "closed_at": "2026-09-28T18:37:39Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user80",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:xr"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-28T18:37:38Z"
+   }
+  },
+  {
+   "number": 123907,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T08:43:13Z",
+   "closed_at": "2026-10-14T19:52:01Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user14",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:linuxbsd"
+    },
+    {
+     "name": "topic:platforms"
+    },
+    {
+     "name": "topic:gui"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-14T19:52:01Z"
+   }
+  },
+  {
+   "number": 123906,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-28T08:05:18Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user81",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:rendering"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123903,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T06:42:44Z",
+   "closed_at": "2026-09-28T18:37:39Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user14",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:ios"
+    },
+    {
+     "name": "topic:platforms"
+    },
+    {
+     "name": "topic:thirdparty"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-28T18:37:39Z"
+   }
+  },
+  {
+   "number": 123902,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T06:04:30Z",
+   "closed_at": "2026-09-28T07:05:02Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user28",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    },
+    {
+     "name": "spam"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123901,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-28T06:04:02Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user14",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:macos"
+    },
+    {
+     "name": "topic:platforms"
+    },
+    {
+     "name": "topic:input"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123900,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T04:29:20Z",
+   "closed_at": "2026-10-02T08:05:49Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user82",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "archived"
+    },
+    {
+     "name": "breaks compat"
+    },
+    {
+     "name": "topic:animation"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123899,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T01:11:55Z",
+   "closed_at": "2026-09-28T23:26:16Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user45",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:ios"
+    },
+    {
+     "name": "topic:platforms"
+    },
+    {
+     "name": "topic:thirdparty"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-28T23:26:16Z"
+   }
+  },
+  {
+   "number": 123897,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-28T00:12:19Z",
+   "closed_at": "2026-09-28T19:36:09Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user83",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "archived"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123895,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-27T19:38:37Z",
+   "closed_at": "2026-09-28T08:01:59Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user84",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123889,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-27T15:40:03Z",
+   "closed_at": "2026-10-07T18:34:32Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user85",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:rendering"
+    },
+    {
+     "name": "crash"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-07T18:34:32Z"
+   }
+  },
+  {
+   "number": 123888,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-27T14:56:07Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user86",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:dotnet"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123886,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-27T14:04:00Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user15",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123885,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-27T09:52:37Z",
+   "closed_at": "2026-09-27T17:22:40Z",
+   "author_association": "NONE",
+   "user": {
+    "login": "user87",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123884,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-27T08:12:21Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user88",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:rendering"
+    },
+    {
+     "name": "crash"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123882,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-27T07:44:15Z",
+   "closed_at": "2026-09-28T18:37:39Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user88",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:rendering"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-28T18:37:39Z"
+   }
+  },
+  {
+   "number": 123881,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-27T04:39:22Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user89",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:core"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123880,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-27T04:08:12Z",
+   "closed_at": "2026-09-27T16:30:19Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user90",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-27T16:30:19Z"
+   }
+  },
+  {
+   "number": 123879,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-27T03:34:10Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user84",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:gdscript"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123877,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-27T02:42:48Z",
+   "closed_at": "2026-12-14T17:39:25Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user91",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:dotnet"
+    },
+    {
+     "name": "performance"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-12-14T17:39:25Z"
+   }
+  },
+  {
+   "number": 123876,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-26T22:52:20Z",
+   "closed_at": "2026-09-26T23:34:45Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user69",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "archived"
+    },
+    {
+     "name": "topic:editor"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123875,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-26T22:42:07Z",
+   "closed_at": "2026-12-14T15:04:51Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user92",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:physics"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-12-14T15:04:51Z"
+   }
+  },
+  {
+   "number": 123872,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-26T21:05:37Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user93",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:buildsystem"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123870,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-26T19:05:38Z",
+   "closed_at": "2026-09-27T16:30:19Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user14",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:thirdparty"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-27T16:30:19Z"
+   }
+  },
+  {
+   "number": 123869,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-26T17:39:03Z",
+   "closed_at": "2026-09-27T16:30:19Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user5",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:dotnet"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-27T16:30:19Z"
+   }
+  },
+  {
+   "number": 123868,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-26T17:32:17Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user5",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:buildsystem"
+    },
+    {
+     "name": "topic:dotnet"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123867,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-26T17:25:22Z",
+   "closed_at": "2026-09-29T19:11:39Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user67",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:audio"
+    },
+    {
+     "name": "topic:gui"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-29T19:11:38Z"
+   }
+  },
+  {
+   "number": 123865,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-26T16:34:55Z",
+   "closed_at": "2026-09-28T23:26:16Z",
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user2",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "regression"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-09-28T23:26:16Z"
+   }
+  },
+  {
+   "number": 123864,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-26T16:23:48Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user67",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:rendering"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:3d"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123862,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-26T15:20:36Z",
+   "closed_at": "2026-09-26T16:50:02Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user91",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "archived"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123860,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-26T12:40:23Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user29",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:core"
+    },
+    {
+     "name": "needs testing"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123858,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-26T10:33:10Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user94",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:gui"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123857,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-26T09:33:43Z",
+   "closed_at": null,
+   "author_association": "MEMBER",
+   "user": {
+    "login": "user14",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "feature proposal"
+    },
+    {
+     "name": "topic:core"
+    },
+    {
+     "name": "topic:gui"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123856,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-26T09:32:28Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user95",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "platform:web"
+    },
+    {
+     "name": "topic:platforms"
+    },
+    {
+     "name": "topic:audio"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123853,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-26T08:59:16Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user31",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:core"
+    },
+    {
+     "name": "performance"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123849,
+   "state": "closed",
+   "draft": false,
+   "created_at": "2026-09-26T05:48:49Z",
+   "closed_at": "2026-10-01T15:58:29Z",
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user96",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "documentation"
+    }
+   ],
+   "pull_request": {
+    "merged_at": "2026-10-01T15:58:29Z"
+   }
+  },
+  {
+   "number": 123845,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-26T00:39:55Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user97",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "topic:editor"
+    },
+    {
+     "name": "topic:audio"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 123844,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-09-26T00:22:33Z",
+   "closed_at": null,
+   "author_association": "CONTRIBUTOR",
+   "user": {
+    "login": "user85",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "bug"
+    },
+    {
+     "name": "enhancement"
+    },
+    {
+     "name": "topic:rendering"
+    },
+    {
+     "name": "topic:3d"
+    },
+    {
+     "name": "performance"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  }
+ ]
+}

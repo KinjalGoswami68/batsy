@@ -75,7 +75,9 @@ applies:
 
 | Term | What it means |
 |---|---|
-| Outside PR | A pull request whose author is not an owner, member or collaborator of the repo, and is not a bot. |
+| Outside PR | A pull request whose author is not an owner, member or collaborator of the repo, is not a bot, and is not on the team. |
+| Team | People GitHub lets be assigned issues in the repo (one list, kept 7 days). Some of them show up as plain contributors, because their organisation membership is private, so without this check their PRs would count as outside. The panel says how many people and PRs were left out, never who. |
+| Regulars | Outside authors with 3 or more PRs in the sample. The panel gives their merge rate and everyone else's apart, since a regular's record says little about a newcomer's chances. |
 | Sample | PRs opened 30 to 120 days ago, in two windows: 30 to 75 days ago and 75 to 120 days ago. Each window holds at most its 100 newest PRs (GitHub's limit per search); the panel says when a window had more. The verdict and "m of n merged" use both windows together. |
 | Still waiting | Outside PRs in the two windows that are still open (not drafts). They count as not merged. Every count on the line comes from the windows, so the numbers add up. |
 | Long-open PRs | A separate search finds every outside PR still open after 30 days, however old. The panel gives how many and how long they've waited. |
@@ -86,8 +88,9 @@ month it means something. Newer PRs haven't had a fair chance yet. Counting
 only the new ones that closed fast would make busy repos look quicker than
 they are.
 
-Known limitation: organisation members who keep their membership private look
-like outsiders to GitHub's API, so batsy counts them as outsiders.
+Known limitation: some team members can't be seen without signing in, so a few
+may still count as outside. If GitHub's team list can't be fetched, the panel
+says so and the numbers include anyone it would have left out.
 
 All thresholds are in [`config.js`](config.js).
 
@@ -106,7 +109,8 @@ batsy has no server and tracks nothing. Full details are in
 [PRIVACY.md](PRIVACY.md). In short:
 
 - It only talks to GitHub's public API (`api.github.com`). It doesn't use cookies or a login.
-- Results are saved on your computer only.
+- Results are saved on your computer only. That includes each repo's team list
+  (usernames from GitHub), used only to leave their PRs out of the counts.
 - If you're signed in to GitHub, batsy reads your username from the page so it
   can say "Your PR". The username is never stored or sent anywhere.
 
@@ -124,7 +128,9 @@ extension read public data.
 
 Without signing in, GitHub allows 60 API requests per hour and 10 search
 requests per minute, per internet connection. For each repo, once a day, batsy
-uses 1 API request plus 3 searches. It keeps 2 searches spare, so 2 new repos a
+uses 1 API request plus 3 searches, and 1 more request once a week for the team
+list. On repos whose team list is longer than 100 people, it also checks up to 5
+regular authors one by one (1 request each). It keeps 2 searches spare, so 2 new repos a
 minute load in full; a third shows what it got and fills in the rest on its own
 after the limit resets. Repos you opened in the last day cost nothing. Issues use 1 to
 4 per issue per hour. Before it reaches the limit it stops and tells you when the

@@ -2,7 +2,7 @@
 // Do not edit by hand: run  node tools/demo-data.js  to rebuild it.
 window.BATSY_DEMO = {
   "captured": "2026-12-03T16:02:33Z",
-  "reposCaptured": "2026-12-10T17:46:27.273Z",
+  "reposCaptured": "2026-12-14T17:43:20.985Z",
   "examples": [
     {
       "id": "apap",
@@ -14,18 +14,17 @@ window.BATSY_DEMO = {
         "state": "open",
         "headline": "Open to outside PRs",
         "stats": [
-          "14 of 17 merged",
-          "2 still waiting"
+          "18 of 19 merged"
         ],
         "reasons": [
-          "Opened 26 Sep–9 Nov: 12 of 14 merged, 2 waiting.",
-          "Opened 12 Aug–25 Sep: 2 of 3 merged.",
-          "Merged ones typically took about 9 days. The last of these was merged 8 days ago.",
-          "2 PRs from non-maintainers have been open for more than 30 days, the longest for 2 months.",
-          "10 of these came from 3 regular contributors (3 or more PRs each). Among everyone else, 5 of 7 were merged."
+          "Opened 30 Sep–13 Nov: 17 of 18 merged.",
+          "Opened 16 Aug–29 Sep: 1 of 1 merged.",
+          "Merged ones typically took about 9 days. The last of these was merged 2 days ago.",
+          "No PR from a non-maintainer has been left open for more than 30 days.",
+          "Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
         ],
         "nextStep": "Pick an issue and comment before you start coding.",
-        "footnote": null
+        "footnote": "Team means people who can be assigned issues here. Some can't be seen without signing in."
       }
     },
     {
@@ -38,20 +37,45 @@ window.BATSY_DEMO = {
         "state": "selective",
         "headline": "Selective about outside PRs",
         "stats": [
-          "27 of 74 merged",
-          "10 still waiting"
+          "18 of 48 merged",
+          "14 still waiting"
         ],
         "reasons": [
-          "Opened 3–9 Nov (newest 100 of 980): 13 of 35 merged, 9 waiting.",
-          "Opened 19–25 Sep (newest 100 of 762): 14 of 39 merged, 1 waiting.",
-          "Merged ones typically took less than a day. The last of these was merged 29 days ago.",
-          "At least 77 PRs from non-maintainers have been open for more than 30 days, the longest for 19 months. The repo has 349 open PRs in total.",
-          "11 of these were closed within an hour of opening.",
-          "6 merged PRs in these windows came from bots (not counted as outside).",
-          "Merged PRs came from 17 different people."
+          "Opened 9–13 Nov (newest 100 of 944): 8 of 33 merged, 12 waiting.",
+          "Opened 27–29 Sep (newest 100 of 842): 10 of 15 merged, 2 waiting.",
+          "Merged ones typically took about 2 days. The last of these was merged 9 days ago.",
+          "At least 74 PRs from non-maintainers have been open for more than 30 days, the longest for 19 months. The repo has 349 open PRs in total.",
+          "4 of these were closed within an hour of opening.",
+          "5 merged PRs in these windows came from bots (not counted as outside).",
+          "Regulars (3+ PRs each): 1 of 7 merged. Everyone else: 17 of 41 merged."
         ],
         "nextStep": "Pick a small issue a maintainer asked for, and comment before you start.",
-        "footnote": "GitHub returns at most 100 PRs per search, so \"newest 100 of …\" means only those were checked, and \"at least\" means there may be more."
+        "footnote": "GitHub returns at most 100 PRs per search, so \"newest 100 of …\" means only those were checked, and \"at least\" means there may be more. Team means people who can be assigned issues here. Some can't be seen without signing in."
+      }
+    },
+    {
+      "id": "godot",
+      "kind": "repo",
+      "owner": "godotengine",
+      "repo": "godot",
+      "openPrs": null,
+      "verdict": {
+        "state": "selective",
+        "headline": "Selective about outside PRs",
+        "stats": [
+          "36 of 103 merged",
+          "39 still waiting"
+        ],
+        "reasons": [
+          "Opened 10–13 Nov (newest 100 of 901): 18 of 52 merged, 19 waiting.",
+          "Opened 26–29 Sep (newest 100 of 976): 18 of 51 merged, 20 waiting.",
+          "Merged ones typically took about 6 days. The last of these was merged today.",
+          "At least 66 PRs from non-maintainers have been open for more than 30 days, the longest for 7 years.",
+          "14 of these were closed within an hour of opening; 8 were labelled spam.",
+          "Left out as team: 6 people, 25 PRs. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged."
+        ],
+        "nextStep": "Pick a small issue a maintainer asked for, and comment before you start.",
+        "footnote": "GitHub returns at most 100 PRs per search, so \"newest 100 of …\" means only those were checked, and \"at least\" means there may be more. Team means people who can be assigned issues here. Some can't be seen without signing in."
       }
     },
     {
@@ -64,19 +88,20 @@ window.BATSY_DEMO = {
         "state": "hard",
         "headline": "Hard to get a PR merged here",
         "stats": [
-          "0 of 114 merged",
-          "3 still waiting",
+          "0 of 107 merged",
+          "2 still waiting",
           "38 open for months"
         ],
         "reasons": [
-          "Opened 21 Oct–9 Nov (newest 100 of 249): 0 of 28 merged.",
-          "Opened 21 Aug–25 Sep (newest 100 of 129): 0 of 86 merged, 3 waiting.",
+          "Opened 22 Oct–13 Nov (newest 100 of 252): 0 of 28 merged.",
+          "Opened 25 Aug–29 Sep (newest 100 of 118): 0 of 79 merged, 2 waiting.",
           "38 PRs from non-maintainers have been open for more than 30 days; they've typically waited 9 months, the longest 3 years. The repo has 44 open PRs in total.",
           "30 of these were closed within an hour of opening; 6 were labelled maybe-ai.",
-          "39 merged PRs in these windows came from bots (not counted as outside)."
+          "39 merged PRs in these windows came from bots (not counted as outside).",
+          "Regulars (3+ PRs each): 0 of 25 merged. Everyone else: 0 of 82 merged."
         ],
         "nextStep": "Ask a maintainer in an issue before you invest time, or pick another repo.",
-        "footnote": "GitHub returns at most 100 PRs per search, so \"newest 100 of …\" means only those were checked."
+        "footnote": "GitHub returns at most 100 PRs per search, so \"newest 100 of …\" means only those were checked. Team means people who can be assigned issues here. Some can't be seen without signing in."
       }
     },
     {
@@ -179,18 +204,17 @@ window.BATSY_DEMO = {
         "state": "open",
         "headline": "Open to outside PRs",
         "stats": [
-          "14 of 17 merged",
-          "2 still waiting"
+          "18 of 19 merged"
         ],
         "reasons": [
-          "Opened 26 Sep–9 Nov: 12 of 14 merged, 2 waiting.",
-          "Opened 12 Aug–25 Sep: 2 of 3 merged.",
-          "Merged ones typically took about 9 days. The last of these was merged 8 days ago.",
-          "2 PRs from non-maintainers have been open for more than 30 days, the longest for 2 months.",
-          "10 of these came from 3 regular contributors (3 or more PRs each). Among everyone else, 5 of 7 were merged."
+          "Opened 30 Sep–13 Nov: 17 of 18 merged.",
+          "Opened 16 Aug–29 Sep: 1 of 1 merged.",
+          "Merged ones typically took about 9 days. The last of these was merged 2 days ago.",
+          "No PR from a non-maintainer has been left open for more than 30 days.",
+          "Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
         ],
         "nextStep": "Pick an issue and comment before you start coding.",
-        "footnote": null
+        "footnote": "Team means people who can be assigned issues here. Some can't be seen without signing in."
       }
     }
   ]

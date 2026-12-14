@@ -1,0 +1,14 @@
+{
+ "full_name": "godotengine/godot",
+ "private": false,
+ "archived": false,
+ "pushed_at": "2026-12-14T17:39:21Z",
+ "has_pull_requests": true,
+ "pull_request_creation_policy": "all",
+ "description": "Godot Engine – Multi-platform 2D and 3D game engine",
+ "language": "C++",
+ "stargazers_count": 122124,
+ "license": {
+  "spdx_id": "MIT"
+ }
+}

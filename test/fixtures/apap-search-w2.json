@@ -1,8 +1,8 @@
 {
- "fetched_at": "2026-12-10T17:46:27.273Z",
- "query": "repo:accordproject/apap is:pr created:2026-08-12..2026-09-25",
+ "fetched_at": "2026-12-14T17:43:20.985Z",
+ "query": null,
  "order": "desc",
- "total_count": 6,
+ "total_count": 5,
  "incomplete_results": false,
  "items": [
   {
@@ -13,7 +13,7 @@
    "closed_at": "2026-10-06T20:13:10Z",
    "author_association": "MEMBER",
    "user": {
-    "login": "user8",
+    "login": "user10",
     "type": "User"
    },
    "labels": [
@@ -33,7 +33,7 @@
    "closed_at": "2026-10-19T11:05:20Z",
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user4",
+    "login": "user7",
     "type": "User"
    },
    "labels": [
@@ -53,7 +53,7 @@
    "closed_at": "2026-10-06T20:01:34Z",
    "author_association": "COLLABORATOR",
    "user": {
-    "login": "user7",
+    "login": "user4",
     "type": "User"
    },
    "labels": [
@@ -73,7 +73,7 @@
    "closed_at": "2026-10-30T12:43:50Z",
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user9",
+    "login": "user11",
     "type": "User"
    },
    "labels": [],
@@ -89,33 +89,10 @@
    "closed_at": "2026-09-07T11:42:07Z",
    "author_association": "COLLABORATOR",
    "user": {
-    "login": "user7",
+    "login": "user4",
     "type": "User"
    },
    "labels": [],
-   "pull_request": {
-    "merged_at": null
-   }
-  },
-  {
-   "number": 246,
-   "state": "closed",
-   "draft": false,
-   "created_at": "2026-08-12T02:19:58Z",
-   "closed_at": "2026-11-10T08:43:37Z",
-   "author_association": "NONE",
-   "user": {
-    "login": "user10",
-    "type": "User"
-   },
-   "labels": [
-    {
-     "name": "Stale"
-    },
-    {
-     "name": "maintainer-engaged"
-    }
-   ],
    "pull_request": {
     "merged_at": null
    }

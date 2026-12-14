@@ -21,7 +21,8 @@ const NOW = Date.parse(CAPTURED);
 const REPOS_CAPTURED = fixture('apap-search-w1').fetched_at;
 
 // windows: the fixture prefix of the three saved searches (two windows, then
-// still-waiting), turned into the cached entry exactly as the worker does.
+// still-waiting) and the assignable list (the team), turned into the cached
+// entry exactly as the worker does.
 function repoVerdict({ windows, repo, openPrs = null }) {
   const archived = Boolean(repo && repo.archived);
   const prsLocked = Boolean(repo && repo.pull_request_creation_policy === 'collaborators_only');
@@ -34,6 +35,7 @@ function repoVerdict({ windows, repo, openPrs = null }) {
         search('waiting'),
         CFG,
         now,
+        { logins: fixture(`${windows}-assignees`).people.map((p) => p.login.toLowerCase()) },
       )
     : { summary: summarizePrs([], CFG, now), windows: [], waiting: null };
   const pushedAt = repo && repo.pushed_at ? Date.parse(repo.pushed_at) : null;
@@ -59,6 +61,8 @@ function build() {
     examples: [
       { id: 'apap', kind: 'repo', owner: 'accordproject', repo: 'apap', openPrs: null, verdict: apap },
       { id: 'pandas', kind: 'repo', owner: 'pandas-dev', repo: 'pandas', openPrs: 349, verdict: repoVerdict({ windows: 'pandas', openPrs: 349 }) },
+      // Shows the team line: 6 assignable people whose PRs read as outside.
+      { id: 'godot', kind: 'repo', owner: 'godotengine', repo: 'godot', openPrs: null, verdict: repoVerdict({ windows: 'godot', repo: fixture('godot-repo') }) },
       { id: 'fastapi', kind: 'repo', owner: 'fastapi', repo: 'fastapi', openPrs: 44, verdict: repoVerdict({ windows: 'fastapi', openPrs: 44 }) },
       { id: 'flask', kind: 'repo', owner: 'pallets', repo: 'flask', openPrs: 3, verdict: flask },
       { id: 'atom', kind: 'repo', owner: 'atom', repo: 'atom', openPrs: null, verdict: repoVerdict({ repo: fixture('atom-repo') }) },

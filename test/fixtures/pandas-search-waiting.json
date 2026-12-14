@@ -1,8 +1,8 @@
 {
- "fetched_at": "2026-12-10T17:46:27.273Z",
- "query": "repo:pandas-dev/pandas is:pr is:open draft:false created:<2026-11-10",
+ "fetched_at": "2026-12-14T17:43:20.985Z",
+ "query": "repo:pandas-dev/pandas is:pr is:open draft:false created:<2026-11-14",
  "order": "asc",
- "total_count": 115,
+ "total_count": 134,
  "incomplete_results": false,
  "items": [
   {
@@ -13,7 +13,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user24",
+    "login": "user41",
     "type": "User"
    },
    "labels": [
@@ -39,7 +39,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user52",
+    "login": "user42",
     "type": "User"
    },
    "labels": [
@@ -65,7 +65,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user53",
+    "login": "user43",
     "type": "User"
    },
    "labels": [
@@ -94,7 +94,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user54",
+    "login": "user44",
     "type": "User"
    },
    "labels": [
@@ -114,7 +114,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user24",
+    "login": "user41",
     "type": "User"
    },
    "labels": [
@@ -134,7 +134,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user55",
+    "login": "user45",
     "type": "User"
    },
    "labels": [
@@ -160,7 +160,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user56",
+    "login": "user46",
     "type": "User"
    },
    "labels": [
@@ -180,7 +180,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user57",
+    "login": "user47",
     "type": "User"
    },
    "labels": [],
@@ -196,7 +196,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user13",
+    "login": "user48",
     "type": "User"
    },
    "labels": [
@@ -222,7 +222,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user58",
+    "login": "user49",
     "type": "User"
    },
    "labels": [
@@ -242,7 +242,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user59",
+    "login": "user50",
     "type": "User"
    },
    "labels": [
@@ -262,7 +262,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user60",
+    "login": "user36",
     "type": "User"
    },
    "labels": [
@@ -282,7 +282,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user6",
+    "login": "user11",
     "type": "User"
    },
    "labels": [
@@ -305,10 +305,14 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user61",
+    "login": "user51",
     "type": "User"
    },
-   "labels": [],
+   "labels": [
+    {
+     "name": "Stale"
+    }
+   ],
    "pull_request": {
     "merged_at": null
    }
@@ -321,7 +325,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user62",
+    "login": "user52",
     "type": "User"
    },
    "labels": [
@@ -344,7 +348,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user2",
+    "login": "user3",
     "type": "User"
    },
    "labels": [
@@ -367,7 +371,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user2",
+    "login": "user3",
     "type": "User"
    },
    "labels": [
@@ -390,7 +394,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user63",
+    "login": "user53",
     "type": "User"
    },
    "labels": [
@@ -410,7 +414,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user50",
+    "login": "user54",
     "type": "User"
    },
    "labels": [
@@ -430,7 +434,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user64",
+    "login": "user55",
     "type": "User"
    },
    "labels": [
@@ -453,7 +457,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user65",
+    "login": "user56",
     "type": "User"
    },
    "labels": [
@@ -473,7 +477,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user66",
+    "login": "user57",
     "type": "User"
    },
    "labels": [
@@ -493,7 +497,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user67",
+    "login": "user39",
     "type": "User"
    },
    "labels": [],
@@ -509,7 +513,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user68",
+    "login": "user58",
     "type": "User"
    },
    "labels": [
@@ -529,7 +533,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user69",
+    "login": "user59",
     "type": "User"
    },
    "labels": [
@@ -549,7 +553,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user70",
+    "login": "user60",
     "type": "User"
    },
    "labels": [
@@ -569,7 +573,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user70",
+    "login": "user60",
     "type": "User"
    },
    "labels": [
@@ -589,7 +593,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user70",
+    "login": "user60",
     "type": "User"
    },
    "labels": [
@@ -609,32 +613,12 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user71",
+    "login": "user61",
     "type": "User"
    },
    "labels": [
     {
      "name": "Awaiting Review"
-    }
-   ],
-   "pull_request": {
-    "merged_at": null
-   }
-  },
-  {
-   "number": 68593,
-   "state": "open",
-   "draft": false,
-   "created_at": "2026-09-13T06:12:09Z",
-   "closed_at": null,
-   "author_association": "NONE",
-   "user": {
-    "login": "user72",
-    "type": "User"
-   },
-   "labels": [
-    {
-     "name": "Stale"
     }
    ],
    "pull_request": {
@@ -649,7 +633,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user24",
+    "login": "user41",
     "type": "User"
    },
    "labels": [
@@ -672,7 +656,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user73",
+    "login": "user62",
     "type": "User"
    },
    "labels": [],
@@ -688,7 +672,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user74",
+    "login": "user63",
     "type": "User"
    },
    "labels": [
@@ -711,7 +695,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user75",
+    "login": "user64",
     "type": "User"
    },
    "labels": [
@@ -731,7 +715,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user30",
+    "login": "user65",
     "type": "User"
    },
    "labels": [
@@ -751,7 +735,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user2",
+    "login": "user3",
     "type": "User"
    },
    "labels": [
@@ -783,7 +767,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user2",
+    "login": "user3",
     "type": "User"
    },
    "labels": [
@@ -809,32 +793,12 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user76",
+    "login": "user66",
     "type": "User"
    },
    "labels": [
     {
      "name": "Awaiting Review"
-    }
-   ],
-   "pull_request": {
-    "merged_at": null
-   }
-  },
-  {
-   "number": 69534,
-   "state": "open",
-   "draft": false,
-   "created_at": "2026-09-27T07:09:53Z",
-   "closed_at": null,
-   "author_association": "NONE",
-   "user": {
-    "login": "user77",
-    "type": "User"
-   },
-   "labels": [
-    {
-     "name": "Stale"
     }
    ],
    "pull_request": {
@@ -849,7 +813,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user78",
+    "login": "user37",
     "type": "User"
    },
    "labels": [
@@ -869,7 +833,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user79",
+    "login": "user34",
     "type": "User"
    },
    "labels": [
@@ -889,7 +853,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user2",
+    "login": "user3",
     "type": "User"
    },
    "labels": [
@@ -918,7 +882,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user31",
+    "login": "user67",
     "type": "User"
    },
    "labels": [
@@ -938,7 +902,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user80",
+    "login": "user68",
     "type": "User"
    },
    "labels": [
@@ -958,7 +922,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user81",
+    "login": "user69",
     "type": "User"
    },
    "labels": [
@@ -978,7 +942,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user82",
+    "login": "user70",
     "type": "User"
    },
    "labels": [
@@ -998,7 +962,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user83",
+    "login": "user71",
     "type": "User"
    },
    "labels": [
@@ -1018,7 +982,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user84",
+    "login": "user19",
     "type": "User"
    },
    "labels": [],
@@ -1034,7 +998,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user85",
+    "login": "user72",
     "type": "User"
    },
    "labels": [
@@ -1054,10 +1018,14 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user46",
+    "login": "user73",
     "type": "User"
    },
-   "labels": [],
+   "labels": [
+    {
+     "name": "Stale"
+    }
+   ],
    "pull_request": {
     "merged_at": null
    }
@@ -1070,7 +1038,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user86",
+    "login": "user74",
     "type": "User"
    },
    "labels": [
@@ -1090,7 +1058,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user2",
+    "login": "user3",
     "type": "User"
    },
    "labels": [
@@ -1116,7 +1084,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user87",
+    "login": "user75",
     "type": "User"
    },
    "labels": [
@@ -1136,7 +1104,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user26",
+    "login": "user76",
     "type": "User"
    },
    "labels": [],
@@ -1152,7 +1120,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user2",
+    "login": "user3",
     "type": "User"
    },
    "labels": [
@@ -1175,7 +1143,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user6",
+    "login": "user11",
     "type": "User"
    },
    "labels": [
@@ -1195,7 +1163,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user88",
+    "login": "user77",
     "type": "User"
    },
    "labels": [
@@ -1221,7 +1189,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user67",
+    "login": "user39",
     "type": "User"
    },
    "labels": [
@@ -1241,7 +1209,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user89",
+    "login": "user78",
     "type": "User"
    },
    "labels": [
@@ -1261,7 +1229,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user90",
+    "login": "user79",
     "type": "User"
    },
    "labels": [
@@ -1281,7 +1249,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user88",
+    "login": "user77",
     "type": "User"
    },
    "labels": [
@@ -1307,7 +1275,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user91",
+    "login": "user80",
     "type": "User"
    },
    "labels": [
@@ -1327,7 +1295,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user92",
+    "login": "user81",
     "type": "User"
    },
    "labels": [
@@ -1347,7 +1315,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user93",
+    "login": "user82",
     "type": "User"
    },
    "labels": [
@@ -1367,7 +1335,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user94",
+    "login": "user83",
     "type": "User"
    },
    "labels": [],
@@ -1383,7 +1351,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user95",
+    "login": "user84",
     "type": "User"
    },
    "labels": [
@@ -1403,7 +1371,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user2",
+    "login": "user3",
     "type": "User"
    },
    "labels": [
@@ -1432,7 +1400,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user2",
+    "login": "user3",
     "type": "User"
    },
    "labels": [
@@ -1458,7 +1426,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user96",
+    "login": "user85",
     "type": "User"
    },
    "labels": [
@@ -1478,7 +1446,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user97",
+    "login": "user86",
     "type": "User"
    },
    "labels": [
@@ -1498,7 +1466,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user98",
+    "login": "user87",
     "type": "User"
    },
    "labels": [
@@ -1518,7 +1486,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user99",
+    "login": "user88",
     "type": "User"
    },
    "labels": [
@@ -1538,7 +1506,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user100",
+    "login": "user89",
     "type": "User"
    },
    "labels": [
@@ -1558,7 +1526,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user101",
+    "login": "user90",
     "type": "User"
    },
    "labels": [
@@ -1578,7 +1546,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user102",
+    "login": "user91",
     "type": "User"
    },
    "labels": [
@@ -1598,7 +1566,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user103",
+    "login": "user92",
     "type": "User"
    },
    "labels": [
@@ -1618,7 +1586,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user2",
+    "login": "user3",
     "type": "User"
    },
    "labels": [
@@ -1641,32 +1609,12 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user104",
+    "login": "user93",
     "type": "User"
    },
    "labels": [
     {
      "name": "Awaiting Review"
-    }
-   ],
-   "pull_request": {
-    "merged_at": null
-   }
-  },
-  {
-   "number": 71511,
-   "state": "open",
-   "draft": false,
-   "created_at": "2026-10-24T14:16:49Z",
-   "closed_at": null,
-   "author_association": "NONE",
-   "user": {
-    "login": "user105",
-    "type": "User"
-   },
-   "labels": [
-    {
-     "name": "Stale"
     }
    ],
    "pull_request": {
@@ -1681,7 +1629,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user106",
+    "login": "user94",
     "type": "User"
    },
    "labels": [
@@ -1701,7 +1649,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user107",
+    "login": "user95",
     "type": "User"
    },
    "labels": [
@@ -1721,7 +1669,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user2",
+    "login": "user3",
     "type": "User"
    },
    "labels": [
@@ -1744,7 +1692,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user2",
+    "login": "user3",
     "type": "User"
    },
    "labels": [
@@ -1770,32 +1718,12 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user108",
+    "login": "user96",
     "type": "User"
    },
    "labels": [
     {
      "name": "Awaiting Review"
-    }
-   ],
-   "pull_request": {
-    "merged_at": null
-   }
-  },
-  {
-   "number": 71724,
-   "state": "open",
-   "draft": false,
-   "created_at": "2026-10-26T12:17:27Z",
-   "closed_at": null,
-   "author_association": "NONE",
-   "user": {
-    "login": "user108",
-    "type": "User"
-   },
-   "labels": [
-    {
-     "name": "Stale"
     }
    ],
    "pull_request": {
@@ -1810,7 +1738,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user109",
+    "login": "user97",
     "type": "User"
    },
    "labels": [
@@ -1830,7 +1758,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user110",
+    "login": "user98",
     "type": "User"
    },
    "labels": [
@@ -1850,7 +1778,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user111",
+    "login": "user99",
     "type": "User"
    },
    "labels": [
@@ -1870,7 +1798,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user112",
+    "login": "user100",
     "type": "User"
    },
    "labels": [],
@@ -1886,7 +1814,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user113",
+    "login": "user101",
     "type": "User"
    },
    "labels": [
@@ -1906,7 +1834,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user113",
+    "login": "user101",
     "type": "User"
    },
    "labels": [
@@ -1926,7 +1854,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user2",
+    "login": "user3",
     "type": "User"
    },
    "labels": [
@@ -1952,7 +1880,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user2",
+    "login": "user3",
     "type": "User"
    },
    "labels": [
@@ -1975,7 +1903,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user2",
+    "login": "user3",
     "type": "User"
    },
    "labels": [
@@ -2001,7 +1929,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user114",
+    "login": "user102",
     "type": "User"
    },
    "labels": [
@@ -2021,7 +1949,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user115",
+    "login": "user103",
     "type": "User"
    },
    "labels": [],
@@ -2037,7 +1965,7 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user116",
+    "login": "user104",
     "type": "User"
    },
    "labels": [
@@ -2057,7 +1985,7 @@
    "closed_at": null,
    "author_association": "CONTRIBUTOR",
    "user": {
-    "login": "user3",
+    "login": "user26",
     "type": "User"
    },
    "labels": [
@@ -2077,7 +2005,7 @@
    "closed_at": null,
    "author_association": "MEMBER",
    "user": {
-    "login": "user2",
+    "login": "user3",
     "type": "User"
    },
    "labels": [
@@ -2103,12 +2031,92 @@
    "closed_at": null,
    "author_association": "NONE",
    "user": {
-    "login": "user117",
+    "login": "user105",
     "type": "User"
    },
    "labels": [
     {
      "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71837,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-01T22:59:08Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user106",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71842,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-02T12:14:36Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user107",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Needs Issue Assignment"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71844,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-02T14:44:47Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user108",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Awaiting Review"
+    }
+   ],
+   "pull_request": {
+    "merged_at": null
+   }
+  },
+  {
+   "number": 71858,
+   "state": "open",
+   "draft": false,
+   "created_at": "2026-11-03T06:58:20Z",
+   "closed_at": null,
+   "author_association": "NONE",
+   "user": {
+    "login": "user109",
+    "type": "User"
+   },
+   "labels": [
+    {
+     "name": "Stale"
     }
    ],
    "pull_request": {

@@ -47,12 +47,15 @@
     // Below this many merged PRs, a "typical time to merge" isn't shown.
     minMergedForTime: 5,
     // A "regular contributor" has at least this many judged PRs in the sample.
-    // Without sign-in, org members with private membership look like outsiders,
-    // and they're often exactly these people. When regulars wrote at least this
-    // share of the sample, the panel also gives the merge rate for everyone else
-    // (apap, Dec 2026: 75% overall, 54% without its 6 regulars).
+    // The panel gives regulars' and everyone else's merge rates apart, since a
+    // regular's record says little about a newcomer's chances.
     regularMinPrs: 3,
-    regularShareToMention: 1 / 3,
+    // The team: people GitHub lists as assignable (1 call, up to 100 people).
+    // Their association can read CONTRIBUTOR when their org membership is
+    // private (godot, Dec 2026: 6 such people, 25 PRs), so they're left out.
+    // When the list is longer than one page, up to this many regulars are
+    // checked one by one instead (1 call each).
+    maxTeamChecks: 5,
     // A label on unmerged outsider PRs is reported ("10 of these were labelled
     // rejected AI.") if its name contains one of these as a whole word
     // (case-insensitive) and it covers at least minLabelledPrs PRs. Topic labels
@@ -79,6 +82,8 @@
 
     // Cache lifetimes (milliseconds).
     repoCacheMs: 24 * 60 * 60 * 1000,
+    // Teams change slowly, so the assignable list is kept for a week.
+    teamCacheMs: 7 * 24 * 60 * 60 * 1000,
     // A 404 is cached too, so private/missing repos don't burn a call on every visit.
     goneCacheMs: 60 * 60 * 1000,
     // Issues change faster than repo stats, so their status is kept for 1 hour.

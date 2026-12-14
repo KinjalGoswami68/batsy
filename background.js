@@ -50,7 +50,8 @@ async function ghFetch(path) {
     const link = res.headers.get('link') || '';
     const last = link.match(/<([^>]+)>;\s*rel="last"/);
     return {
-      data: JSON.parse(text),
+      // 204 (e.g. "yes, this person can be assigned") has no body.
+      data: text ? JSON.parse(text) : null,
       hasNext: /rel="next"/.test(link),
       lastPath: last && last[1].startsWith(API) ? last[1].slice(API.length) : null,
     };
@@ -131,8 +132,44 @@ async function samplePrs(owner, repo, now) {
     throw new ApiError(e.error, { resetAt: e.resetAt, status: e.status });
   }
   const waiting = await run(`${base} is:open draft:false created:<${dates.waitingBefore}`, 'asc');
-  // Only the counts the panel prints are kept (cached for a day, so small).
-  return PreflightPrs.summarizeSearches(found, waiting.error ? waiting : waiting.data, CFG, now);
+  return { found, waiting: waiting.error ? waiting : waiting.data };
+}
+
+// The team: people GitHub lets be assigned issues here (anyone with push
+// access, whatever their association says). Kept 7 days apart from the PR
+// data, and only in this browser: the panel shows counts, never names.
+// When the list is longer than one page, the few regulars in the sample are
+// asked about one by one instead (204 = can be assigned, 404 = can't).
+async function getTeam(base, key, prs, now) {
+  const { [key]: cached } = await chrome.storage.local.get(key);
+  let team = cached && now - cached.fetchedAt < CFG.teamCacheMs ? cached : null;
+  try {
+    if (!team) {
+      await checkBudget(1);
+      const { data, hasNext } = await ghFetch(`${base}/assignees?per_page=100`);
+      team = { fetchedAt: now, logins: data.map((u) => u.login.toLowerCase()), full: hasNext, checked: {} };
+    }
+  } catch (e) {
+    // An older list is better than none; otherwise the panel says so.
+    if (cached) return { logins: cached.logins.concat(Object.keys(cached.checked).filter((l) => cached.checked[l])) };
+    return { error: e.kind, status: e.status };
+  }
+  if (team.full) {
+    const known = new Set(team.logins.concat(Object.keys(team.checked)));
+    const toAsk = PreflightPrs.regularsToCheck(prs, CFG, now, known).slice(0, CFG.maxTeamChecks);
+    for (const login of toAsk) {
+      if (!(await hasBudget(1))) break;
+      try {
+        await ghFetch(`${base}/assignees/${encodeURIComponent(login)}`);
+        team.checked[login] = true;
+      } catch (e) {
+        if (e.kind === 'gone') team.checked[login] = false;
+        else break; // unknown, so ask again next time
+      }
+    }
+  }
+  await chrome.storage.local.set({ [key]: team });
+  return { logins: team.logins.concat(Object.keys(team.checked).filter((l) => team.checked[l])) };
 }
 
 // Total open PRs, only when the page didn't show it: one tiny request whose
@@ -158,10 +195,16 @@ async function refreshRepo(owner, repo, needOpenCount) {
     const prsLocked = details.pull_request_creation_policy === 'collaborators_only' || details.has_pull_requests === false;
     // Archived or locked repos can't take outside PRs, so skip the PR searches.
     const now = Date.now();
-    const sample =
-      details.archived || prsLocked
-        ? { summary: PreflightPrs.summarizePrs([], CFG, now), windows: [], waiting: null }
-        : await samplePrs(owner, repo, now);
+    let sample;
+    if (details.archived || prsLocked) {
+      sample = { summary: PreflightPrs.summarizePrs([], CFG, now), windows: [], waiting: null, team: null };
+    } else {
+      const { found, waiting } = await samplePrs(owner, repo, now);
+      const prs = found.flatMap((w) => (w.data ? w.data.items : []));
+      const team = await getTeam(base, `${CACHE_PREFIXES.team}${owner}/${repo}`.toLowerCase(), prs, now);
+      // Only the counts the panel prints are kept (cached for a day, so small).
+      sample = PreflightPrs.summarizeSearches(found, waiting, CFG, now, team);
+    }
     entry = {
       fetchedAt: now,
       archived: details.archived,
@@ -186,8 +229,9 @@ const inFlight = new Map();
 
 // Bump a version whenever a cached shape changes, so old entries are
 // ignored (and pruned) instead of breaking the code that reads them.
-// repo v6: two search windows plus the still-waiting search (v5 had one search).
-const CACHE_PREFIXES = { repo: 'repo:v6:', issue: 'issue:v3:' };
+// repo v7: team left out, with team/regulars/everyone-else counts.
+// team: the assignable list (logins, kept 7 days, never shown).
+const CACHE_PREFIXES = { repo: 'repo:v7:', issue: 'issue:v3:', team: 'team:v1:' };
 
 /**
  * Cache first; otherwise one shared fetch. On failure, reply with the error
