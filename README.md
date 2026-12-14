@@ -42,7 +42,7 @@ batsy isn't in the Chrome Web Store yet. To install it:
 | ◐ Selective about outside PRs | Some get merged (20 to 50%). |
 | ✕ Hard to get a PR merged here | Fewer than 1 in 5 get merged. |
 | ◷ Slow to review | Most recent outside PRs are still waiting for a decision. |
-| ◌ Quiet lately | No outside PR has been merged for 6 months. |
+| ◌ Quiet lately | No outside PR has been merged for 6 months, or there are too few recent outside PRs to judge and no code has been pushed for 6 months. |
 | ⊗ Closed to outside PRs | The repo's settings let only collaborators open PRs. |
 | ⊘ Archived | The repo is read-only. |
 | ? Not enough outside PRs to judge | Fewer than 10 to go on. |
@@ -77,8 +77,9 @@ applies:
 |---|---|
 | Outside PR | A pull request whose author is not an owner, member or collaborator of the repo, and is not a bot. |
 | Sample | PRs opened 30 to 120 days ago, in two windows: 30 to 75 days ago and 75 to 120 days ago. Each window holds at most its 100 newest PRs (GitHub's limit per search); the panel says when a window had more. The verdict and "m of n merged" use both windows together. |
-| Still waiting | Outside PRs (not drafts) still open after more than 30 days, from a separate search, however old they are. In the windows they count as not merged. |
-| Clearly slow | Said in the line itself when merged PRs typically took 30 days or more, or when at least 5 outside PRs are still waiting and they've typically waited 90 days or more. |
+| Still waiting | Outside PRs in the two windows that are still open (not drafts). They count as not merged. Every count on the line comes from the windows, so the numbers add up. |
+| Long-open PRs | A separate search finds every outside PR still open after 30 days, however old. The panel gives how many and how long they've waited. |
+| Clearly slow | Said in the line itself when merged PRs typically took 30 days or more ("typically 45 days to merge"), or when at least 5 outside PRs have been open over 30 days and they've typically waited 90 days or more ("38 open for months"). |
 
 Why 30 days: a PR that is still open after two weeks is normal, and after a
 month it means something. Newer PRs haven't had a fair chance yet. Counting

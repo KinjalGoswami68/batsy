@@ -18,13 +18,14 @@ window.BATSY_DEMO = {
           "2 still waiting"
         ],
         "reasons": [
-          "Opened 26 Sep to 9 Nov: 12 of 14 outside PRs merged, 2 still waiting.",
-          "Opened 12 Aug to 25 Sep: 2 of 3 outside PRs merged.",
+          "Opened 26 Sep–9 Nov: 12 of 14 merged, 2 waiting.",
+          "Opened 12 Aug–25 Sep: 2 of 3 merged.",
           "Merged ones typically took about 9 days. The last of these was merged 8 days ago.",
           "2 PRs from non-maintainers have been open for more than 30 days, the longest for 2 months.",
           "10 of these came from 3 regular contributors (3 or more PRs each). Among everyone else, 5 of 7 were merged."
         ],
-        "nextStep": "Pick an issue and comment before you start coding."
+        "nextStep": "Pick an issue and comment before you start coding.",
+        "footnote": null
       }
     },
     {
@@ -38,17 +39,19 @@ window.BATSY_DEMO = {
         "headline": "Selective about outside PRs",
         "stats": [
           "27 of 74 merged",
-          "at least 77 still waiting"
+          "10 still waiting"
         ],
         "reasons": [
-          "Opened 3 Nov to 9 Nov: 13 of 35 outside PRs merged, 9 still waiting. That's only the newest 100 of the 980 PRs opened 26 Sep to 9 Nov: GitHub returns at most 100 per search.",
-          "Opened 19 Sep to 25 Sep: 14 of 39 outside PRs merged, 1 still waiting. That's only the newest 100 of the 762 PRs opened 12 Aug to 25 Sep: GitHub returns at most 100 per search.",
+          "Opened 3–9 Nov (newest 100 of 980): 13 of 35 merged, 9 waiting.",
+          "Opened 19–25 Sep (newest 100 of 762): 14 of 39 merged, 1 waiting.",
           "Merged ones typically took less than a day. The last of these was merged 29 days ago.",
-          "At least 77 PRs from non-maintainers have been open for more than 30 days, the longest for 19 months. GitHub returns at most 100 per search, so there may be more. The repo has 349 open PRs in total.",
+          "At least 77 PRs from non-maintainers have been open for more than 30 days, the longest for 19 months. The repo has 349 open PRs in total.",
           "11 of these were closed within an hour of opening.",
+          "6 merged PRs in these windows came from bots (not counted as outside).",
           "Merged PRs came from 17 different people."
         ],
-        "nextStep": "Pick a small issue a maintainer asked for, and comment before you start."
+        "nextStep": "Pick a small issue a maintainer asked for, and comment before you start.",
+        "footnote": "GitHub returns at most 100 PRs per search, so \"newest 100 of …\" means only those were checked, and \"at least\" means there may be more."
       }
     },
     {
@@ -62,15 +65,18 @@ window.BATSY_DEMO = {
         "headline": "Hard to get a PR merged here",
         "stats": [
           "0 of 114 merged",
-          "38 still waiting, typically 9 months"
+          "3 still waiting",
+          "38 open for months"
         ],
         "reasons": [
-          "Opened 21 Oct to 9 Nov: 0 of 28 outside PRs merged. That's only the newest 100 of the 249 PRs opened 26 Sep to 9 Nov: GitHub returns at most 100 per search.",
-          "Opened 21 Aug to 25 Sep: 0 of 86 outside PRs merged, 3 still waiting. That's only the newest 100 of the 129 PRs opened 12 Aug to 25 Sep: GitHub returns at most 100 per search.",
+          "Opened 21 Oct–9 Nov (newest 100 of 249): 0 of 28 merged.",
+          "Opened 21 Aug–25 Sep (newest 100 of 129): 0 of 86 merged, 3 waiting.",
           "38 PRs from non-maintainers have been open for more than 30 days; they've typically waited 9 months, the longest 3 years. The repo has 44 open PRs in total.",
-          "30 of these were closed within an hour of opening; 6 were labelled maybe-ai."
+          "30 of these were closed within an hour of opening; 6 were labelled maybe-ai.",
+          "39 merged PRs in these windows came from bots (not counted as outside)."
         ],
-        "nextStep": "Ask a maintainer in an issue before you invest time, or pick another repo."
+        "nextStep": "Ask a maintainer in an issue before you invest time, or pick another repo.",
+        "footnote": "GitHub returns at most 100 PRs per search, so \"newest 100 of …\" means only those were checked."
       }
     },
     {
@@ -87,7 +93,8 @@ window.BATSY_DEMO = {
           "The repo's settings only let collaborators open pull requests.",
           "A PR from anyone else cannot be opened at all, however good it is."
         ],
-        "nextStep": "Help through issues instead, or pick a repo that accepts outside PRs."
+        "nextStep": "Help through issues instead, or pick a repo that accepts outside PRs.",
+        "footnote": null
       }
     },
     {
@@ -104,7 +111,8 @@ window.BATSY_DEMO = {
           "The owner archived this repository, so it is read-only.",
           "Last code change was pushed 4 years ago."
         ],
-        "nextStep": "Look for an active fork or a similar project to contribute to."
+        "nextStep": "Look for an active fork or a similar project to contribute to.",
+        "footnote": null
       }
     },
     {
@@ -142,7 +150,8 @@ window.BATSY_DEMO = {
           "The repo's settings only let collaborators open pull requests.",
           "A PR from anyone else cannot be opened at all, however good it is."
         ],
-        "nextStep": "Help through issues instead, or pick a repo that accepts outside PRs."
+        "nextStep": "Help through issues instead, or pick a repo that accepts outside PRs.",
+        "footnote": null
       }
     },
     {
@@ -174,13 +183,14 @@ window.BATSY_DEMO = {
           "2 still waiting"
         ],
         "reasons": [
-          "Opened 26 Sep to 9 Nov: 12 of 14 outside PRs merged, 2 still waiting.",
-          "Opened 12 Aug to 25 Sep: 2 of 3 outside PRs merged.",
+          "Opened 26 Sep–9 Nov: 12 of 14 merged, 2 waiting.",
+          "Opened 12 Aug–25 Sep: 2 of 3 merged.",
           "Merged ones typically took about 9 days. The last of these was merged 8 days ago.",
           "2 PRs from non-maintainers have been open for more than 30 days, the longest for 2 months.",
           "10 of these came from 3 regular contributors (3 or more PRs each). Among everyone else, 5 of 7 were merged."
         ],
-        "nextStep": "Pick an issue and comment before you start coding."
+        "nextStep": "Pick an issue and comment before you start coding.",
+        "footnote": null
       }
     }
   ]

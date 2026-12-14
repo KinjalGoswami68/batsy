@@ -57,6 +57,7 @@
       verdict.headline.includes('outside PRs') ? el('p', { class: 'b-definition' }, `Outside PRs: ${OUTSIDE_TIP.charAt(0).toLowerCase()}${OUTSIDE_TIP.slice(1)}`) : null,
       el('ul', {}, ...verdict.reasons.map((r) => el('li', {}, r))),
       el('p', {}, el('strong', {}, 'Next step: '), verdict.nextStep),
+      verdict.footnote ? el('p', { class: 'b-footnote' }, verdict.footnote) : null,
     );
     button.addEventListener('click', () => {
       const open = button.getAttribute('aria-expanded') !== 'true';

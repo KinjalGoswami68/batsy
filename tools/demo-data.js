@@ -38,7 +38,7 @@ function repoVerdict({ windows, repo, openPrs = null }) {
     : { summary: summarizePrs([], CFG, now), windows: [], waiting: null };
   const pushedAt = repo && repo.pushed_at ? Date.parse(repo.pushed_at) : null;
   const v = computeVerdict({ archived, prsLocked, pushedAt, ...sample }, CFG, now, openPrs);
-  return { state: v.state, headline: v.headline, stats: v.stats, reasons: v.reasons, nextStep: v.nextStep };
+  return { state: v.state, headline: v.headline, stats: v.stats, reasons: v.reasons, nextStep: v.nextStep, footnote: v.footnote };
 }
 
 function issueLine({ issue, timeline, search, repo, number }) {

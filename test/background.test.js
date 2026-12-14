@@ -96,9 +96,11 @@ test('first visit: 1 hourly call + 3 searches; repeat visit: 0', async () => {
   const w = startWorker(pandasRoutes());
   const first = await w.send(ask);
   assert.equal(first.status, 'ok');
-  // Both windows together: 13 of 35 plus 14 of 39. The waiting search hit
-  // GitHub's 100 cap (115 open), so the count is a minimum.
-  assert.deepEqual([...first.verdict.stats], ['27 of 74 merged', 'at least 77 still waiting']); // copy: sandbox arrays differ
+  // Every count on the line is from the two windows: 13 of 35 plus 14 of 39,
+  // with 9 + 1 still waiting. pandas' long waits aren't flagged: its waiting
+  // search hit GitHub's cap, so there's no typical wait to judge.
+  assert.deepEqual([...first.verdict.stats], ['27 of 74 merged', '10 still waiting']); // copy: sandbox arrays differ
+  assert.match(first.verdict.footnote, /^GitHub returns at most 100 PRs per search/);
   assert.deepEqual(w.calls, [PANDAS, ...SEARCHES]);
   assert.ok(first.verdict.reasons.some((r) => r.endsWith('The repo has 349 open PRs in total.')));
   // "About this repo" comes from the same repo call: no extra request.
@@ -173,10 +175,11 @@ for (const [name, [route, kind]] of Object.entries(SEARCH_FAILURES)) {
     // Only the first window counts now: 13 of 35. When GitHub said 0 searches
     // are left, the still-waiting search is skipped too, and named as missing.
     const noneLeft = name === 'limit used up (403, 0 left)';
-    assert.deepEqual([...r.verdict.stats], noneLeft ? ['13 of 35 merged', 'some data missing'] : ['13 of 35 merged', 'at least 77 still waiting', 'some data missing']);
-    assert.match(r.verdict.reasons[0], /^Missing: PRs opened \d+ [A-Z][a-z]{2} to \d+ [A-Z][a-z]{2}\. /);
+    assert.deepEqual([...r.verdict.stats], ['13 of 35 merged', '9 still waiting', 'some data missing']);
+    assert.match(r.verdict.reasons[0], /^Missing: PRs opened \d+ [A-Z][a-z]{2}–\d+ [A-Z][a-z]{2}\. /);
     if (noneLeft) assert.match(r.verdict.reasons[1], /^Missing: how long open PRs have waited\. /);
-    assert.ok(r.verdict.reasons.some((x) => /^Opened 3 Nov to \d+ [A-Z][a-z]{2}: 13 of 35 outside PRs merged, 9 still waiting\. That's only the newest 100 of the 980 PRs/.test(x)));
+    // The end date moves with today's date, so it's matched loosely.
+    assert.ok(r.verdict.reasons.some((x) => /^Opened 3( Nov)?–\d+ [A-Z][a-z]{2} \(newest 100 of 980\): 13 of 35 merged, 9 waiting\.$/.test(x)));
     if (kind === 'searchLimited') {
       assert.match(r.verdict.reasons[0], /batsy will try again on its own/);
       assert.ok(r.verdict.retryAt > Date.now()); // the content script asks again then
@@ -195,7 +198,7 @@ test('the still-waiting search failing: windows shown, the waiting line names th
   const w = startWorker({ ...pandasRoutes(), [WAITING]: SEARCH_FAILURES['limit used up (403, 0 left)'][0] });
   const r = await w.send(ask);
   assert.equal(r.status, 'ok');
-  assert.deepEqual([...r.verdict.stats], ['27 of 74 merged', 'some data missing']);
+  assert.deepEqual([...r.verdict.stats], ['27 of 74 merged', '10 still waiting', 'some data missing']);
   assert.match(r.verdict.reasons[0], /^Missing: how long open PRs have waited\. GitHub's free search limit was used up\. batsy will try again on its own in about \d+ seconds\.$/);
   assert.ok(r.verdict.retryAt > Date.now());
 });
@@ -227,7 +230,7 @@ test('searches that really find nothing: "not enough", in words, with no "0 of 0
   assert.equal(r.verdict.state, 'notEnough');
   assert.deepEqual([...r.verdict.stats], []);
   assert.ok(!JSON.stringify(r.verdict).includes('0 of 0'));
-  assert.match(r.verdict.reasons[0], /^Opened \d+ [A-Z][a-z]{2} to \d+ [A-Z][a-z]{2}: no pull requests\.$/);
+  assert.match(r.verdict.reasons[0], /^Opened \d+ [A-Z][a-z]{2}–\d+ [A-Z][a-z]{2}: no pull requests\.$/);
   assert.match(r.verdict.reasons[2], /^No PR from a non-maintainer has been left open for more than 30 days\./);
   assert.ok(w.store[KEY]); // a real answer is cached
   assert.equal(w.store[KEY].partial, false);

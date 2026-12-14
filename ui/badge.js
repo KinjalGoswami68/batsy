@@ -71,6 +71,7 @@
         ? el('p', { class: 'project' }, el('strong', {}, 'About this repo: '), v.project.facts, v.project.description ? '. ' : null, v.project.description ? el('q', {}, v.project.description) : null)
         : null,
       el('p', {}, el('strong', {}, 'Next step: '), v.nextStep),
+      v.footnote ? el('p', { class: 'note' }, v.footnote) : null,
       view.note ? el('p', { class: 'note' }, view.note) : null,
     );
     summary.addEventListener('click', () => {
