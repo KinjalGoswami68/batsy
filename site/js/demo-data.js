@@ -123,6 +123,19 @@ window.BATSY_DEMO = {
             "text": "Merged ones take about 6 days."
           },
           {
+            "label": "Activity",
+            "text": "last push today.",
+            "parts": [
+              {
+                "text": "last push today"
+              },
+              {
+                "text": ".",
+                "glue": ""
+              }
+            ]
+          },
+          {
             "label": "Note",
             "text": "8 closed PRs were labelled spam.",
             "parts": [

@@ -697,6 +697,7 @@ test('signs of life: 1 hourly + 1 search, only when asked (panel opened), cached
   assert.deepEqual([...w.calls.slice(before)], [PROFILE, GFI]);
   assert.equal(opened.verdict.answers.find((a) => a.label === 'Activity').text.split(' · ').slice(1).join(' · '), 'CONTRIBUTING guide available · 4 open good first issues.');
   assert.equal(opened.verdict.wantsSigns, false);
+  assert.equal(opened.verdict.answers.find((a) => a.label === 'Activity').parts.find((p) => p.href).href, 'https://github.com/pandas-dev/pandas/blob/main/CONTRIBUTING.md');
   const again = w.calls.length;
   await w.send({ ...ask, signs: true });
   assert.equal(w.calls.length, again); // cached

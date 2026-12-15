@@ -338,8 +338,8 @@ async function cachedLookup(key, maxAgeMs, refresh, toReply) {
 
 // pageOpenPrs: the open PR count the content script read from the page, or
 // null. Only when it's missing does a refresh spend a call on counting.
-// Activity for small repos, only when the panel is opened: whether GitHub
-// reports a CONTRIBUTING file (1 hourly call) and how many open good first
+// Activity for any repo, only when the panel is opened: whether GitHub
+// reports a CONTRIBUTING file, and where (1 hourly call) and how many open good first
 // issues there are (1 search). Kept 24 hours; a part that failed is just left
 // out, and asked again next time.
 async function getSigns(owner, repo) {
@@ -350,7 +350,10 @@ async function getSigns(owner, repo) {
   try {
     await checkBudget(1);
     const { data } = await ghFetch(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/community/profile`);
-    signs.contributing = !!(data.files && data.files.contributing);
+    const guide = data.files && data.files.contributing;
+    signs.contributing = !!guide;
+    // Only a github.com address becomes a link in the panel.
+    if (guide && typeof guide.html_url === 'string' && guide.html_url.startsWith('https://github.com/')) signs.contributingUrl = guide.html_url;
   } catch {
     signs.partial = true;
   }

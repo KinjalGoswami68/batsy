@@ -58,7 +58,7 @@
       verdict.headline.includes('outside PRs') ? el('p', { class: 'b-definition' }, `Outside PRs: ${OUTSIDE_TIP.charAt(0).toLowerCase()}${OUTSIDE_TIP.slice(1)}`) : null,
       // Same lines, hover text and "Details" toggle as the extension.
       ...(verdict.answers || []).map((a) =>
-        el('p', {}, el('strong', {}, `${a.label}${a.label.endsWith('?') ? '' : ':'} `), ...(a.parts || [a]).flatMap((p, i) => [i ? ' ' : null, p.hint ? el('span', { class: 'b-tip', title: p.hint }, p.text) : p.text])),
+        el('p', {}, el('strong', {}, `${a.label}${a.label.endsWith('?') ? '' : ':'} `), ...(a.parts || [a]).flatMap((p, i) => [i && p.glue !== '' ? ' ' : null, p.href ? el('a', { href: p.href }, p.text) : p.hint ? el('span', { class: 'b-tip', title: p.hint }, p.text) : p.text])),
       ),
       el('p', {}, el('strong', {}, 'Next step: '), verdict.nextStep),
       verdict.reasons.length

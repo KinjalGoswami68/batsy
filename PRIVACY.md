@@ -26,7 +26,7 @@ batsy only sends requests to **GitHub's public API** (`api.github.com`) to read
 public information about the repo or issue you're viewing:
 
 - the repo's details, three searches of its pull requests (two samples by when they were opened, and the ones still open after 30 days), on small repos a fourth search for its newest pull requests of any age, and its open pull request count. That fourth search names the repo's team members and bots (public GitHub usernames batsy saw in the first searches) so their pull requests are left out;
-- on small repos, only when you open the panel: whether GitHub reports a CONTRIBUTING file, and a search counting open issues labelled "good first issue";
+- only when you open the panel: whether GitHub reports a CONTRIBUTING file, and a search counting open issues labelled "good first issue";
 - the repo's list of people who can be assigned issues (its team), and, when that list is longer than 100 people, up to 5 checks of single PR authors against it;
 - on an issue page: the issue, its timeline, and a search for pull requests that mention it.
 

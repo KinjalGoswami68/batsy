@@ -45,9 +45,11 @@
     return el('span', {}, el('span', { class: 'tip', title: hint }, text), el('span', { class: 'sr-only' }, ` (${hint})`));
   }
 
-  // An answer line's words, with hover text on each part that has some.
+  // An answer line's words, with hover text on each part that has some, and links.
   function answerText(a) {
-    return (a.parts || [a]).flatMap((p, i) => [i ? ' ' : null, withHint(p.text, p.hint)]).filter((x) => x !== null);
+    return (a.parts || [a])
+      .flatMap((p, i) => [i && p.glue !== '' ? ' ' : null, p.href ? el('a', { href: p.href, target: '_top' }, p.text) : withHint(p.text, p.hint)])
+      .filter((x) => x !== null);
   }
 
   // panelState: {open, onToggle}. The panel stays open when the view is redrawn

@@ -115,10 +115,12 @@
   font-weight: 600;
   color: var(--fgColor-default, var(--color-fg-default));
 }
-.issue a {
+.issue a,
+.answer a {
   color: var(--fgColor-accent, var(--color-accent-fg));
 }
-.issue a:focus-visible {
+.issue a:focus-visible,
+.answer a:focus-visible {
   outline: 2px solid var(--focus-outlineColor, var(--color-accent-fg));
   outline-offset: 1px;
 }

@@ -688,9 +688,9 @@ test('small repo, no outside PRs at all (made up): "no outside PR has been opene
   assert.equal(v.state, 'noneYet');
   assert.equal(v.headline, 'No outside PRs here yet');
   assert.deepEqual(v.stats, []);
-  assert.deepEqual(v.answers, [
-    { label: 'Worth your time?', text: "No outside PR has been opened here yet." },
-    { label: 'Activity', text: 'last push 3 days ago.' },
+  assert.deepEqual(v.answers.map((a) => [a.label, a.text]), [
+    ['Worth your time?', 'No outside PR has been opened here yet.'],
+    ['Activity', 'last push 3 days ago.'],
   ]);
   assert.equal(v.nextStep, NEXT_STEPS.noneYet);
   // The fallback hit its cap: it can only say what the newest PRs show.
@@ -745,7 +745,7 @@ test('early-read leanings: more than half merged, none merged and mostly closed,
   assert.deepEqual([CFG.earlyReadMin, CFG.minOutsidePrs, CFG.earlyOpenShare], [3, 10, 0.5]);
 });
 
-test('signs of life: shown for the small cases, filled in after the panel opens, next step uses them', () => {
+test('activity: shown on every repo, filled in after the panel opens, next step uses them', () => {
   const fx = require('./fixtures/small-5.json');
   const now = Date.parse(fx.fetched_at);
   const d = searchDates(CFG, now);
@@ -770,7 +770,12 @@ test('signs of life: shown for the small cases, filled in after the panel opens,
   assert.equal(none.nextStep, 'Start with one of the 3 good first issues, and comment first so a maintainer knows.');
   const one = computeVerdict({ ...base('small-0'), signs: { goodFirstIssues: 1 } }, CFG, now);
   assert.equal(one.nextStep, 'Start with the open good first issue, and comment first so a maintainer knows.');
-  // Full verdicts never ask for signs.
-  assert.equal(windowsVerdict('pandas', 349).wantsSigns, false);
-  assert.ok(!windowsVerdict('pandas', 349).answers.some((a) => a.label === 'Activity'));
+  // Every repo asks for them when the panel opens, not only small ones.
+  assert.equal(windowsVerdict('pandas', 349).wantsSigns, true);
+  // The guide is a link when GitHub gave its address; the dots stay outside the link.
+  const url = 'https://github.com/o/r/blob/main/CONTRIBUTING.md';
+  const linked = signsLine(computeVerdict({ ...base('small-5'), signs: { contributing: true, contributingUrl: url } }, CFG, now));
+  assert.deepEqual(linked.parts.map((p) => [p.text, p.href || null]), [['last push 3 days ago', null], ['·', null], ['CONTRIBUTING guide available', url], ['.', null]]);
+  // Archived and collaborators-only repos: no Activity line, no extra calls.
+  assert.equal(computeVerdict({ ...base('small-5'), archived: true }, CFG, now).wantsSigns, false);
 });
