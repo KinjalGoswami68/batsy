@@ -88,7 +88,7 @@ test('real fixture: pandas search sample (PRs opened 30+ days ago)', () => {
 // Builds the cached entry exactly as the worker does, from saved real replies
 // (fetched 14 Dec 2026, usernames anonymised), with the repo's assignable
 // list as the team unless fail.team says that call failed.
-function windowsVerdict(key, openPrs = null, { fail = {} } = {}) {
+function windowsVerdict(key, openPrs = null, { fail = {}, mergedLabel } = {}) {
   const fx = (part) => require(`./fixtures/${key}-search-${part}.json`);
   const now = Date.parse(fx('w1').fetched_at);
   const d = searchDates(CFG, now);
@@ -96,7 +96,9 @@ function windowsVerdict(key, openPrs = null, { fail = {} } = {}) {
   const windows = [part('w1', d.windows[0]), part('w2', d.windows[1])];
   const waiting = fail.waiting || fx('waiting');
   const team = fail.team || { logins: require(`./fixtures/${key}-assignees.json`).people.map((p) => p.login.toLowerCase()) };
-  return computeVerdict({ archived: false, ...summarizeSearches(windows, waiting, CFG, now, team) }, CFG, now, openPrs);
+  const entry = summarizeSearches(windows, waiting, CFG, now, team);
+  if (mergedLabel) entry.summary = { ...entry.summary, mergedLabel };
+  return computeVerdict({ archived: false, ...entry }, CFG, now, openPrs);
 }
 
 test('search dates: 30-75 and 75-120 days ago, no gap or overlap, and open PRs older than 30 days', () => {
@@ -778,4 +780,37 @@ test('activity: shown on every repo, filled in after the panel opens, next step 
   assert.deepEqual(linked.parts.map((p) => [p.text, p.href || null]), [['last push 3 days ago', null], ['·', null], ['CONTRIBUTING guide available', url], ['.', null]]);
   // Archived and collaborators-only repos: no Activity line, no extra calls.
   assert.equal(computeVerdict({ ...base('small-5'), archived: true }, CFG, now).wantsSigns, false);
+});
+
+// ---- What gets merged: the label on at least half of all merged outside PRs ----
+test('what gets merged: a kind label on at least half of the merges, never a process label, a tie or under 5 merges', () => {
+  const now = Date.parse('2026-12-15T00:00:00Z');
+  const pr = (labels, merged = true) => ({
+    user: { login: `u${Math.random()}`, type: 'User' }, author_association: 'NONE', state: 'closed', draft: false,
+    created_at: '2026-10-01T00:00:00Z', closed_at: '2026-10-03T00:00:00Z', merged_at: merged ? '2026-10-03T00:00:00Z' : null,
+    labels: labels.map((name) => ({ name })),
+  });
+  const label = (prs) => summarizePrs(prs, CFG, now).mergedLabel;
+  // Unlabelled merges count in the total: 6 Docs of 9 merged (not of 6 labelled); unmerged Docs PRs don't count.
+  const mixed = [...Array(6).fill(['Docs']), [], [], ['Bug']].map((l) => pr(l)).concat(Array(5).fill(['Docs']).map((l) => pr(l, false)));
+  assert.deepEqual(label(mixed), { name: 'Docs', count: 6, of: 9 });
+  assert.equal(label(Array(4).fill(['Docs']).map((l) => pr(l))), null); // under minMergedForTime
+  assert.equal(label([['Docs'], ['Docs'], ['Docs'], ['Bug'], ['Bug'], ['Bug']].map((l) => pr(l))), null); // tie
+  assert.equal(label([['Docs'], ['Docs'], [], [], [], []].map((l) => pr(l))), null); // under half
+  assert.equal(label(Array(6).fill(['size/S', 'Needs Review', 'maintainer-engaged']).map((l) => pr(l))), null); // process labels only
+});
+
+test('what gets merged in the panel: godot "mostly bug"; nothing on pandas, apap, arkor or while the team check is pending', () => {
+  const line = (v) => v.answers.find((a) => a.label === 'What gets merged');
+  const godot = line(windowsVerdict('godot', 100));
+  assert.equal(godot.text, 'mostly bug (27 of 36).');
+  assert.equal(godot.hint, 'Labels on the 36 outside PRs merged here, from the PRs batsy checked. Labels can change after merging.');
+  assert.equal(line(windowsVerdict('pandas', 349)), undefined); // top kind label "Bug" is on only 3 of 18
+  assert.equal(line(windowsVerdict('apap')), undefined); // "maintainer-engaged" is a process label
+  assert.equal(line(smallVerdict('arkor-small')), undefined); // "Open in the past, not lately": the merges are old
+  assert.equal(line(windowsVerdict('godot', 100, { fail: { team: { error: 'limit' } } })), undefined); // team pending
+  // 50% to 60%: "about half".
+  const g = windowsVerdict('godot', 100, { mergedLabel: { name: 'Docs', count: 5, of: 10 } });
+  const half = line(g);
+  assert.equal(half.text, 'about half Docs (5 of 10).');
 });

@@ -84,6 +84,9 @@
     // like "docs" are ignored on purpose: they say what a PR was, not why it closed.
     rejectLabelKeywords: ['reject', 'rejected', 'spam', 'invalid', 'wontfix', "won't fix", 'ai'],
     minLabelledPrs: 5,
+    // "What gets merged": labels on merged outside PRs that say what state a PR
+    // is in, not what kind of change it is, are never the answer (whole words).
+    processLabelKeywords: ['size', 'status', 'needs', 'review', 'cla', 'dependencies', 'approved', 'lgtm', 'ready', 'merge', 'ci', 'backport', 'stale', 'triage', 'awaiting', 'blocked', 'priority', 'wip', 'maintainer'],
 
     // Issue page: a claim this recent is shown as "asked to take this N days ago".
     // Older, with no PR after it: "...and no PR followed. Ask if it's still taken."

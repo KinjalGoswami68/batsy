@@ -61,6 +61,7 @@ questions in plain words, leaving out any it has nothing to say about:
 - "Worth your time?": Yes, Maybe, Probably not, No, Only if you can wait, or Can't tell yet, with one reason.
 - "Track record": what happened to other people's outside PRs, for example "Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed." It describes the past and doesn't predict your PR.
 - "Wait time": how long merged PRs typically took, and how long open ones have waited when that's very long.
+- "What gets merged": the label on at least half of the outside PRs merged here, for example "mostly bug (27 of 36)". Labels about a PR's state (size, needs review, awaiting review) are skipped. No line with fewer than 5 merges, a tie, no label on half, a team check still pending, or "Open in the past, not lately".
 - "Activity": when code was last pushed, and, once you open the panel, a link to the CONTRIBUTING guide and how many good first issues are open. Only what's found is mentioned.
 - "Note": at most two things that matter most for this repo, such as the team writing most of the PRs, many PRs closed within an hour, spam or AI labels, a small sample, or a team check that is still pending.
 - "Next step": always one.

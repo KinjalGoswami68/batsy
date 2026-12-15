@@ -123,6 +123,11 @@ window.BATSY_DEMO = {
             "text": "Merged ones take about 6 days."
           },
           {
+            "label": "What gets merged",
+            "text": "mostly bug (27 of 36).",
+            "hint": "Labels on the 36 outside PRs merged here, from the PRs batsy checked. Labels can change after merging."
+          },
+          {
             "label": "Activity",
             "text": "last push today.",
             "parts": [
