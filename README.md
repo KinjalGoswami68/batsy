@@ -128,7 +128,9 @@ batsy has no server and tracks nothing. Full details are in
 - Results are saved on your computer only. That includes each repo's team list
   (usernames from GitHub), used only to leave their PRs out of the counts.
 - If you're signed in to GitHub, batsy reads your username from the page so it
-  can say "Your PR". The username is never stored or sent anywhere.
+  can say "Your PR". It never sends it anywhere. GitHub's public data kept on
+  your computer (issue details for 1 hour, team lists for 7 days) can include
+  your username, for example when you're assigned to an issue.
 
 ## Permissions
 

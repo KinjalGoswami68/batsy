@@ -13,8 +13,12 @@ The extension's author receives no data from it at all.
 - **Numbers GitHub shows on the page**: the open pull request count in the
   repo's tabs. That count is used inside your browser only.
 - **Your GitHub username, if you're signed in.** GitHub puts it in the page
-  (`<meta name="user-login">`). batsy uses it only to say "Your PR" instead of
-  "A PR". It is never stored and never sent anywhere.
+  (`<meta name="user-login">`). batsy uses it only to tell whether a PR is
+  yours, for example to say "Your PR" instead of "A PR". It is never sent
+  anywhere. batsy doesn't save it on its own, but GitHub's public data that
+  batsy keeps on your computer (issue details for 1 hour, a repo's team list
+  for 7 days) can include your username, for example when you're assigned to
+  an issue or opened a PR for it.
 
 ## What batsy sends, and to whom
 
