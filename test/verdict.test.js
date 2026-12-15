@@ -765,8 +765,9 @@ test('activity: shown on every repo, filled in after the panel opens, next step 
   assert.equal(open.wantsSigns, false); // already loaded: don't ask again
   // Only what was found is said. Built on an assumption: GitHub's community
   // profile can miss an org-wide CONTRIBUTING guide (apap reported none on
-  // 15 Dec 2026), and the OR label search was only checked on a repo with 0 such
-  // issues, so neither "no guide" nor "no good first issues" is ever claimed.
+  // 15 Dec 2026), and a repo can name its label in a way batsy doesn't know (the OR
+  // itself was checked live, see gfi-or-check.json), so neither "no guide" nor
+  // "no good first issues" is ever claimed.
   const nothing = computeVerdict({ ...base('small-5'), signs: { contributing: false, goodFirstIssues: 0 } }, CFG, now);
   assert.equal(signsLine(nothing).text, 'last push 3 days ago.');
   assert.ok(!nothing.answers.some((a) => a.label === 'Where to start')); // 0: no line

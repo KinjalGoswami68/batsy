@@ -1,0 +1,1573 @@
+{
+ "about": "Live replies of 15 Dec 2026 checking the two-label OR. Search 1 (all of GitHub, 1 per page) picked the repo; searches 2 and 3 ran on it. Repo name, titles, users and URLs removed; only numbers, states and labels kept.",
+ "fetched_at": "2026-12-15",
+ "queries": {
+  "all": "is:issue is:open label:\"good first issue\"",
+  "or": "repo:owner1/repo1 is:issue is:open label:\"good first issue\",\"good-first-issue\"",
+  "single": "repo:owner1/repo1 is:issue is:open label:\"good first issue\""
+ },
+ "all": {
+  "total_count": 493541,
+  "incomplete_results": false
+ },
+ "or": {
+  "total_count": 80,
+  "incomplete_results": false,
+  "items": [
+   {
+    "number": 779,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 778,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 775,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 774,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 770,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 768,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 764,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 761,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 759,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 755,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 751,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 747,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 746,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 745,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 736,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 734,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 729,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 718,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 698,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 683,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 682,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 653,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 652,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 648,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 645,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 639,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 637,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 629,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 626,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 615,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 614,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 613,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 608,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 607,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 599,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 598,
+    "state": "open",
+    "labels": [
+     {
+      "name": "documentation"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 583,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 580,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 578,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 563,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 546,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 542,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 532,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 531,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 522,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 502,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 501,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 497,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 496,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 489,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 482,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 479,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 468,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 445,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 444,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 443,
+    "state": "open",
+    "labels": [
+     {
+      "name": "documentation"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 441,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 438,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 437,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 435,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 422,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 410,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 396,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 378,
+    "state": "open",
+    "labels": [
+     {
+      "name": "documentation"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 331,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 323,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 308,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 264,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 244,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 220,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 200,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 159,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 149,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 125,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 91,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 60,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 57,
+    "state": "open",
+    "labels": [
+     {
+      "name": "documentation"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 55,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 6,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 3,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   }
+  ]
+ },
+ "single": {
+  "total_count": 80,
+  "incomplete_results": false,
+  "items": [
+   {
+    "number": 779,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 778,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 775,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 774,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 770,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 768,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 764,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 761,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 759,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 755,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 751,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 747,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 746,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 745,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 736,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 734,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 729,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 718,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 698,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 683,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 682,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 653,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 652,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 648,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 645,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 639,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 637,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 629,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 626,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 615,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 614,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 613,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 608,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 607,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 599,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 598,
+    "state": "open",
+    "labels": [
+     {
+      "name": "documentation"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 583,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 580,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 578,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 563,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 546,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 542,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 532,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 531,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 522,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 502,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 501,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 497,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 496,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 489,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 482,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 479,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 468,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 445,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 444,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 443,
+    "state": "open",
+    "labels": [
+     {
+      "name": "documentation"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 441,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 438,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 437,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 435,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 422,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 410,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 396,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 378,
+    "state": "open",
+    "labels": [
+     {
+      "name": "documentation"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 331,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 323,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 308,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 264,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 244,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 220,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 200,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 159,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 149,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 125,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 91,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 60,
+    "state": "open",
+    "labels": [
+     {
+      "name": "enhancement"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 57,
+    "state": "open",
+    "labels": [
+     {
+      "name": "documentation"
+     },
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 55,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 6,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   },
+   {
+    "number": 3,
+    "state": "open",
+    "labels": [
+     {
+      "name": "good first issue"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -729,3 +729,16 @@ test('signs of life failing: the parts that failed are left out, and asked again
   await w.send({ ...ask, signs: true });
   assert.ok(w.calls.slice(before).includes(PROFILE)); // not cached as if it were an answer
 });
+
+test('good first issues: the two-label OR was checked live and matches what batsy sends', () => {
+  // 15 Dec 2026, on a repo found by searching all of GitHub: the OR and the
+  // single label found the same 80 issues. If the comma meant AND, the OR
+  // would have found 0 (none of them has "good-first-issue").
+  const fx = require('./fixtures/gfi-or-check.json');
+  assert.ok(fx.single.total_count > 0);
+  assert.equal(fx.or.total_count, fx.single.total_count);
+  assert.deepEqual(fx.or.items.map((i) => i.number).sort(), fx.single.items.map((i) => i.number).sort());
+  // batsy builds its label part the same way (the URL itself is checked in the activity tests).
+  const labels = CFG.goodFirstIssueLabels.map((l) => `"${l}"`).join(',');
+  assert.equal(`repo:owner1/repo1 is:issue is:open label:${labels}`, fx.queries.or);
+});
