@@ -215,6 +215,26 @@
 .panel p {
   margin: 0;
 }
+.panel .answer + .answer {
+  margin-top: 2px;
+}
+
+/* "Show the numbers": the raw counts, closed until asked for. */
+.numbers {
+  margin-top: 6px;
+}
+.numbers summary {
+  cursor: pointer;
+  color: var(--fgColor-accent, var(--color-accent-fg));
+}
+.numbers summary:focus-visible {
+  outline: 2px solid var(--focus-outlineColor, var(--color-accent-fg));
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.numbers ul {
+  margin: 4px 0 0;
+}
 .note {
   margin-top: 6px !important;
   font-size: 12px;

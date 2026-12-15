@@ -778,6 +778,23 @@ main,
   margin: 0;
 }
 
+.b-panel p + p {
+  margin-top: 2px;
+}
+
+.b-numbers {
+  margin-top: 6px;
+}
+
+.b-numbers summary {
+  cursor: pointer;
+  color: var(--gh-accent);
+}
+
+.b-numbers ul {
+  margin: 4px 0 0;
+}
+
 .b-definition {
   margin-bottom: 6px !important;
   color: var(--gh-muted);

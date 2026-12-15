@@ -67,6 +67,51 @@ test('hover text: a title for the mouse, the same words for screen readers, all 
   }
 });
 
+test('panel: answer lines first, then the next step, then the numbers behind a closed toggle', () => {
+  globalThis.document = { createElement: (tag) => new FakeNode(tag) };
+  try {
+    const Badge = require('../ui/badge.js');
+    const pandas = require('./fixtures/pandas-search-30d.json');
+    const now = Date.parse(pandas.fetched_at);
+    const verdict = computeVerdict({ archived: false, pushedAt: now, team: { error: 'rateLimited', retryAt: now + 30 * 60000 }, summary: summarizePrs(pandas.items, CFG, now) }, CFG, now);
+    const host = Badge.createHost('preflight-root');
+    Badge.render(host, { kind: 'verdict', verdict }, undefined, null, () => {});
+    const panel = [...host.shadowRoot.walk()].find((n) => n.attributes.id === 'pf-panel');
+    const kids = panel.childNodes;
+    const labels = kids.filter((n) => n.attributes.class === 'answer').map((p) => p.childNodes[0].textContent.trim());
+    assert.deepEqual(labels.slice(0, 2), ['Worth your time?', 'Past record']);
+    assert.equal(labels.at(-1), 'Next step:');
+    assert.ok(labels.includes('Watch out')); // pending team is always worth a warning
+    // A native <details>: Enter and Space open it, screen readers hear open/closed.
+    const details = kids.at(-1);
+    assert.equal(details.tagName, 'DETAILS');
+    assert.equal(details.getAttribute('open'), null); // closed by default
+    assert.equal(details.childNodes[0].tagName, 'SUMMARY');
+    assert.equal(details.childNodes[0].textContent, 'Show the numbers');
+    assert.equal(details.childNodes[1].childNodes.length, verdict.reasons.length);
+    // The warning's hover text sits on its own sentence.
+    const watch = kids.find((n) => n.attributes.class === 'answer' && n.childNodes[0].textContent.startsWith('Watch out'));
+    assert.match([...watch.walk()].find((n) => n.attributes.title).attributes.title, /^batsy couldn't check yet/);
+  } finally {
+    delete globalThis.document;
+  }
+});
+
+test('panel: no toggle when there are no numbers to show (locked repo)', () => {
+  globalThis.document = { createElement: (tag) => new FakeNode(tag) };
+  try {
+    const Badge = require('../ui/badge.js');
+    const verdict = computeVerdict({ archived: false, prsLocked: true, summary: summarizePrs([], CFG, Date.now()) }, CFG, Date.now());
+    const host = Badge.createHost('preflight-root');
+    Badge.render(host, { kind: 'verdict', verdict }, undefined, null, () => {});
+    const nodes = [...host.shadowRoot.walk()];
+    assert.ok(!nodes.some((n) => n.tagName === 'DETAILS'));
+    assert.match(host.shadowRoot.textContent, /Worth your time\? No\. Only collaborators can open pull requests here\./);
+  } finally {
+    delete globalThis.document;
+  }
+});
+
 test('the badge code never uses an HTML-parsing API', () => {
   for (const f of ['ui/badge.js', 'content.js']) {
     const src = fs.readFileSync(path.join(ROOT, f), 'utf8');

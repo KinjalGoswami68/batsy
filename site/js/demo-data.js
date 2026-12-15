@@ -17,8 +17,30 @@ window.BATSY_DEMO = {
           "18 of 19 merged",
           "small sample"
         ],
+        "answers": [
+          {
+            "label": "Worth your time?",
+            "text": "Yes. Most outside PRs here get merged."
+          },
+          {
+            "label": "Past record",
+            "text": "Out of 10 outside PRs, about 9 got merged, 1 was closed."
+          },
+          {
+            "label": "How long",
+            "text": "Merged ones take about 9 days."
+          },
+          {
+            "label": "Watch out",
+            "text": "Based on only 19 outside PRs.",
+            "parts": [
+              {
+                "text": "Based on only 19 outside PRs."
+              }
+            ]
+          }
+        ],
         "reasons": [
-          "In short: 30 PRs were opened here in the 90 days checked. In a small sample, outside PRs get merged about 9 times in 10, typically in about 9 days, and 1 PR in total has been open over 30 days.",
           "Opened 30 Sep–13 Nov: 17 of 18 merged.",
           "Opened 16 Aug–29 Sep: 1 of 1 merged.",
           "Last outside PR merged 2 days ago.",
@@ -28,7 +50,7 @@ window.BATSY_DEMO = {
         "hints": {
           "Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.": "Team: people who can be assigned issues here. Some can't be seen without signing in, so a few may still count as outside."
         },
-        "nextStep": "Pick an issue and comment before you start coding."
+        "nextStep": "Pick an issue, check it's free, and start."
       }
     },
     {
@@ -44,8 +66,21 @@ window.BATSY_DEMO = {
           "18 of 48 merged",
           "14 still waiting"
         ],
+        "answers": [
+          {
+            "label": "Worth your time?",
+            "text": "Maybe. Some outside PRs get merged, but more do not."
+          },
+          {
+            "label": "Past record",
+            "text": "Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed."
+          },
+          {
+            "label": "How long",
+            "text": "Merged ones take about 2 days."
+          }
+        ],
         "reasons": [
-          "In short: 1,786 PRs were opened here in the 90 days checked. Outside PRs get merged about 4 times in 10, typically in about 2 days, and 134 PRs in total have been open over 30 days.",
           "Opened 9–13 Nov (newest 100 of 944): 8 of 33 merged, 12 waiting.",
           "Opened 27–29 Sep (newest 100 of 842): 10 of 15 merged, 2 waiting.",
           "Last outside PR merged 9 days ago.",
@@ -71,8 +106,30 @@ window.BATSY_DEMO = {
           "36 of 103 merged",
           "39 still waiting"
         ],
+        "answers": [
+          {
+            "label": "Worth your time?",
+            "text": "Maybe. Some outside PRs get merged, but more do not."
+          },
+          {
+            "label": "Past record",
+            "text": "Out of 10 outside PRs, about 3 got merged, 4 are still waiting after a month, 3 were closed."
+          },
+          {
+            "label": "How long",
+            "text": "Merged ones take about 6 days."
+          },
+          {
+            "label": "Watch out",
+            "text": "8 closed PRs were labelled spam.",
+            "parts": [
+              {
+                "text": "8 closed PRs were labelled spam."
+              }
+            ]
+          }
+        ],
         "reasons": [
-          "In short: 1,877 PRs were opened here in the 90 days checked. Outside PRs get merged about 3 times in 10, typically in about 6 days, and 4,732 PRs in total have been open over 30 days.",
           "Opened 10–13 Nov (newest 100 of 901): 18 of 52 merged, 19 waiting.",
           "Opened 26–29 Sep (newest 100 of 976): 18 of 51 merged, 20 waiting.",
           "Last outside PR merged today.",
@@ -100,8 +157,33 @@ window.BATSY_DEMO = {
           "2 still waiting",
           "38 open for months"
         ],
+        "answers": [
+          {
+            "label": "Worth your time?",
+            "text": "No. None of the 107 outside PRs checked was merged."
+          },
+          {
+            "label": "Past record",
+            "text": "105 were closed, 2 are still waiting."
+          },
+          {
+            "label": "How long",
+            "text": "Open ones have typically waited 9 months."
+          },
+          {
+            "label": "Watch out",
+            "text": "30 of 107 were closed within an hour of opening. 6 closed PRs were labelled maybe-ai.",
+            "parts": [
+              {
+                "text": "30 of 107 were closed within an hour of opening."
+              },
+              {
+                "text": "6 closed PRs were labelled maybe-ai."
+              }
+            ]
+          }
+        ],
         "reasons": [
-          "In short: 370 PRs were opened here in the 90 days checked. None of the 107 outside PRs checked was merged, and 42 PRs in total have been open over 30 days.",
           "Opened 22 Oct–13 Nov (newest 100 of 252): 0 of 28 merged.",
           "Opened 25 Aug–29 Sep (newest 100 of 118): 0 of 79 merged, 2 waiting.",
           "42 PRs have been open for more than 30 days; 38 are from non-maintainers, typically waiting 9 months, the longest 3 years. The repo has 44 open PRs in total.",
@@ -122,10 +204,13 @@ window.BATSY_DEMO = {
         "state": "locked",
         "headline": "Closed to outside PRs. Only collaborators can open them.",
         "stats": [],
-        "reasons": [
-          "The repo's settings only let collaborators open pull requests.",
-          "A PR from anyone else cannot be opened at all, however good it is."
+        "answers": [
+          {
+            "label": "Worth your time?",
+            "text": "No. Only collaborators can open pull requests here."
+          }
         ],
+        "reasons": [],
         "hints": {},
         "nextStep": "Help through issues instead, or pick a repo that accepts outside PRs."
       }
@@ -140,8 +225,13 @@ window.BATSY_DEMO = {
         "state": "archived",
         "headline": "Archived. PRs can't be merged.",
         "stats": [],
+        "answers": [
+          {
+            "label": "Worth your time?",
+            "text": "No. The repo is archived, so nothing can be merged."
+          }
+        ],
         "reasons": [
-          "The owner archived this repository, so it is read-only.",
           "Last code change was pushed 4 years ago."
         ],
         "hints": {},
@@ -179,10 +269,13 @@ window.BATSY_DEMO = {
         "state": "locked",
         "headline": "Closed to outside PRs. Only collaborators can open them.",
         "stats": [],
-        "reasons": [
-          "The repo's settings only let collaborators open pull requests.",
-          "A PR from anyone else cannot be opened at all, however good it is."
+        "answers": [
+          {
+            "label": "Worth your time?",
+            "text": "No. Only collaborators can open pull requests here."
+          }
         ],
+        "reasons": [],
         "hints": {},
         "nextStep": "Help through issues instead, or pick a repo that accepts outside PRs."
       }
@@ -215,8 +308,30 @@ window.BATSY_DEMO = {
           "18 of 19 merged",
           "small sample"
         ],
+        "answers": [
+          {
+            "label": "Worth your time?",
+            "text": "Yes. Most outside PRs here get merged."
+          },
+          {
+            "label": "Past record",
+            "text": "Out of 10 outside PRs, about 9 got merged, 1 was closed."
+          },
+          {
+            "label": "How long",
+            "text": "Merged ones take about 9 days."
+          },
+          {
+            "label": "Watch out",
+            "text": "Based on only 19 outside PRs.",
+            "parts": [
+              {
+                "text": "Based on only 19 outside PRs."
+              }
+            ]
+          }
+        ],
         "reasons": [
-          "In short: 30 PRs were opened here in the 90 days checked. In a small sample, outside PRs get merged about 9 times in 10, typically in about 9 days, and 1 PR in total has been open over 30 days.",
           "Opened 30 Sep–13 Nov: 17 of 18 merged.",
           "Opened 16 Aug–29 Sep: 1 of 1 merged.",
           "Last outside PR merged 2 days ago.",
@@ -226,7 +341,7 @@ window.BATSY_DEMO = {
         "hints": {
           "Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.": "Team: people who can be assigned issues here. Some can't be seen without signing in, so a few may still count as outside."
         },
-        "nextStep": "Pick an issue and comment before you start coding."
+        "nextStep": "Pick an issue, check it's free, and start."
       }
     }
   ]

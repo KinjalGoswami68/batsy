@@ -44,6 +44,11 @@
     return el('span', {}, el('span', { class: 'tip', title: hint }, text), el('span', { class: 'sr-only' }, ` (${hint})`));
   }
 
+  // An answer line's words, with hover text on each part that has some.
+  function answerText(a) {
+    return (a.parts || [a]).flatMap((p, i) => [i ? ' ' : null, withHint(p.text, p.hint)]).filter((x) => x !== null);
+  }
+
   function verdictNodes(view) {
     const v = view.verdict;
     const hints = v.hints || {};
@@ -74,8 +79,13 @@
       'div',
       { class: 'panel', id: 'pf-panel', hidden: '' },
       explains ? el('p', { class: 'definition' }, definition) : null,
-      el('ul', {}, ...v.reasons.map((r) => el('li', {}, withHint(r, hints[r])))),
-      el('p', {}, el('strong', {}, 'Next step: '), v.nextStep),
+      ...(v.answers || []).map((a) => el('p', { class: 'answer' }, el('strong', {}, `${a.label} `), ...answerText(a))),
+      el('p', { class: 'answer' }, el('strong', {}, 'Next step: '), v.nextStep),
+      // <details> opens with Enter or Space and tells screen readers whether
+      // it's open, with no script of ours. Closed by default.
+      v.reasons.length
+        ? el('details', { class: 'numbers' }, el('summary', {}, 'Show the numbers'), el('ul', {}, ...v.reasons.map((r) => el('li', {}, withHint(r, hints[r])))))
+        : null,
       view.note ? el('p', { class: 'note' }, view.note) : null,
     );
     summary.addEventListener('click', () => {

@@ -58,6 +58,11 @@
     maxTeamChecks: 5,
     // Fewer judged PRs than this: the line adds "small sample".
     smallSample: 30,
+    // "Watch out" names quick closes when at least this share of the judged
+    // outside PRs was closed within quickCloseMinutes (fastapi: 30 of 107).
+    quickCloseWarnShare: 0.25,
+    // "Watch out" shows at most this many things, most important first.
+    maxWatchOuts: 2,
     // A label on unmerged outsider PRs is reported ("10 of these were labelled
     // rejected AI.") if its name contains one of these as a whole word
     // (case-insensitive) and it covers at least minLabelledPrs PRs. Topic labels

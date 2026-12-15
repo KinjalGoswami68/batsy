@@ -112,7 +112,7 @@ test('first visit: 2 hourly calls + 3 searches; repeat visit: 0', async () => {
   assert.equal(first.verdict.project, undefined);
   assert.ok(!JSON.stringify(w.store[KEY]).includes('Flexible and powerful'));
   // The first line sums it up from the same numbers.
-  assert.equal(first.verdict.reasons[0], 'In short: 1,786 PRs were opened here in the 90 days checked. Outside PRs get merged about 4 times in 10, typically in about 2 days, and 134 PRs in total have been open over 30 days.');
+  assert.equal(first.verdict.answers[1].text, 'Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed.');
   const again = await w.send(ask);
   assert.equal(again.status, 'ok');
   assert.equal(w.calls.length, 5);
@@ -184,15 +184,15 @@ for (const [name, [route, kind]] of Object.entries(SEARCH_FAILURES)) {
     // are left, the still-waiting search is skipped too, and named as missing.
     const noneLeft = name === 'limit used up (403, 0 left)';
     assert.deepEqual([...r.verdict.stats], ['8 of 33 merged', '12 still waiting', 'some data missing']);
-    assert.match(r.verdict.reasons[1], /^Missing: PRs opened \d+ [A-Z][a-z]{2}–\d+ [A-Z][a-z]{2}\. /);
-    if (noneLeft) assert.match(r.verdict.reasons[2], /^Missing: how long open PRs have waited\. /);
+    assert.match(r.verdict.reasons[0], /^Missing: PRs opened \d+ [A-Z][a-z]{2}–\d+ [A-Z][a-z]{2}\. /);
+    if (noneLeft) assert.match(r.verdict.reasons[1], /^Missing: how long open PRs have waited\. /);
     // The end date moves with today's date, so it's matched loosely.
     assert.ok(r.verdict.reasons.some((x) => /^Opened 9( Nov)?–\d+ [A-Z][a-z]{2} \(newest 100 of 944\): 8 of 33 merged, 12 waiting\.$/.test(x)));
     if (kind === 'searchLimited') {
-      assert.match(r.verdict.reasons[1], /batsy will try again on its own/);
+      assert.match(r.verdict.reasons[0], /batsy will try again on its own/);
       assert.ok(r.verdict.retryAt > Date.now()); // the content script asks again then
     } else {
-      assert.match(r.verdict.reasons[1], /Reload the page to try again\.$/);
+      assert.match(r.verdict.reasons[0], /Reload the page to try again\.$/);
       assert.equal(r.verdict.retryAt, null);
     }
     // Kept only as a fallback: the next visit asks GitHub again.
@@ -207,7 +207,7 @@ test('the still-waiting search failing: windows shown, the waiting line names th
   const r = await w.send(ask);
   assert.equal(r.status, 'ok');
   assert.deepEqual([...r.verdict.stats], ['18 of 48 merged', '14 still waiting', 'some data missing']);
-  assert.match(r.verdict.reasons[1], /^Missing: how long open PRs have waited\. GitHub's free search limit was used up\. batsy will try again on its own in about \d+ seconds\.$/);
+  assert.match(r.verdict.reasons[0], /^Missing: how long open PRs have waited\. GitHub's free search limit was used up\. batsy will try again on its own in about \d+ seconds\.$/);
   assert.ok(r.verdict.retryAt > Date.now());
 });
 
@@ -238,9 +238,9 @@ test('searches that really find nothing: "not enough", in words, with no "0 of 0
   assert.equal(r.verdict.state, 'notEnough');
   assert.deepEqual([...r.verdict.stats], []);
   assert.ok(!JSON.stringify(r.verdict).includes('0 of 0'));
-  assert.equal(r.verdict.reasons[0], 'In short: No PRs were opened here in the 90 days checked.');
-  assert.match(r.verdict.reasons[1], /^Opened \d+ [A-Z][a-z]{2}–\d+ [A-Z][a-z]{2}: no pull requests\.$/);
-  assert.match(r.verdict.reasons[3], /^No PR has been left open for more than 30 days\./);
+  assert.equal(r.verdict.answers[0].text, "Can't tell yet. There are too few outside PRs to go on.");
+  assert.match(r.verdict.reasons[0], /^Opened \d+ [A-Z][a-z]{2}–\d+ [A-Z][a-z]{2}: no pull requests\.$/);
+  assert.match(r.verdict.reasons[2], /^No PR has been left open for more than 30 days\./);
   assert.ok(w.store[KEY]); // a real answer is cached
   assert.equal(w.store[KEY].partial, false);
 });

@@ -56,9 +56,19 @@
       'div',
       { class: 'b-panel', id: panelId },
       verdict.headline.includes('outside PRs') ? el('p', { class: 'b-definition' }, `Outside PRs: ${OUTSIDE_TIP.charAt(0).toLowerCase()}${OUTSIDE_TIP.slice(1)}`) : null,
-      // Same hover text as the extension (for example what "team" means).
-      el('ul', {}, ...verdict.reasons.map((r) => el('li', {}, hints[r] ? el('span', { class: 'b-tip', title: hints[r] }, r) : r))),
+      // Same lines, hover text and "Show the numbers" toggle as the extension.
+      ...(verdict.answers || []).map((a) =>
+        el('p', {}, el('strong', {}, `${a.label} `), ...(a.parts || [a]).flatMap((p, i) => [i ? ' ' : null, p.hint ? el('span', { class: 'b-tip', title: p.hint }, p.text) : p.text])),
+      ),
       el('p', {}, el('strong', {}, 'Next step: '), verdict.nextStep),
+      verdict.reasons.length
+        ? el(
+            'details',
+            { class: 'b-numbers' },
+            el('summary', {}, 'Show the numbers'),
+            el('ul', {}, ...verdict.reasons.map((r) => el('li', {}, hints[r] ? el('span', { class: 'b-tip', title: hints[r] }, r) : r))),
+          )
+        : null,
     );
     button.addEventListener('click', () => {
       const open = button.getAttribute('aria-expanded') !== 'true';

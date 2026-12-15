@@ -50,10 +50,17 @@ batsy isn't in the Chrome Web Store yet. To install it:
 Most lines show their evidence, for example "Selective about outside PRs · 15 of 45
 merged · 17 still waiting". Archived and Closed show only the headline.
 
-Click the line, or press Enter on it, to see the details. Depending on the repo,
-these can include what "outside PRs" means, when those PRs were opened, how long
-merges typically took, the repo's total open PRs and how many different people got
-PRs merged. It always includes one suggested next step.
+Click the line, or press Enter on it, to open the panel. It answers a few
+questions in plain words, leaving out any it has nothing to say about:
+
+- "Worth your time?": Yes, Maybe, Probably not, No, Only if you can wait, or Can't tell yet, with one reason.
+- "Past record": what happened to other people's outside PRs, for example "Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed." It describes the past and doesn't predict your PR.
+- "How long": how long merged PRs typically took, and how long open ones have waited when that's very long.
+- "Watch out": at most two things that matter most for this repo, such as the team writing most of the PRs, many PRs closed within an hour, spam or AI labels, a small sample, or a team check that is still pending.
+- "Next step": always one.
+
+The counts behind these (each window, long-open PRs, bots, regulars and team)
+are under "Show the numbers", closed until you open it.
 
 On the issues list there's also a link, "Show issues nobody has taken". It
 opens GitHub's own search for open issues with no assignee and no linked PR.
@@ -82,7 +89,7 @@ applies:
 | Still waiting | Outside PRs in the two windows that are still open (not drafts). They count as not merged. Every count on the line comes from the windows, so the numbers add up. |
 | Long-open PRs | A separate search counts every PR still open after 30 days, however old (GitHub's total), then checks the oldest 100 and says how many are from non-maintainers and how long they've waited. |
 | Small sample | Added to the line when fewer than 30 outside PRs were judged. |
-| In short | The panel's first line sums up the numbers above in one or two sentences: how many PRs were opened, how often outside PRs get merged ("about 4 times in 10"), how fast, and the backlog. When the team wrote most of the PRs checked, it says so. |
+| Past record | The same counts as the line, scaled to 10 and rounded so the parts add up to 10. A part that isn't zero but rounds to zero says "fewer than 1". When nothing was merged it gives the real counts instead ("105 were closed, 2 are still waiting"). Shown only when there are at least 10 outside PRs. |
 | Clearly slow | Said in the line itself when merged PRs typically took 30 days or more ("typically 45 days to merge"), or when at least 5 outside PRs have been open over 30 days and they've typically waited 90 days or more ("38 open for months"). |
 
 Why 30 days: a PR that is still open after two weeks is normal, and after a
@@ -96,7 +103,7 @@ may still count as outside.
 If GitHub's team list can't be fetched (usually because the free hourly limit is
 used up), the line is tagged "team check pending", and hovering it says when
 batsy will try again. If regulars wrote more than half the PRs checked, they may
-well be the team, so the verdict and "In short" count everyone else instead.
+well be the team, so the verdict and the answers count everyone else instead.
 batsy keeps a trimmed copy of that repo's PRs and, on a visit after GitHub's
 limit resets, retries only the team list and recounts from the copy, without
 searching again. The copy is deleted once the team list arrives.
