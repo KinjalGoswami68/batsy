@@ -1,6 +1,6 @@
 # batsy privacy policy
 
-Last updated: 14 December 2026
+Last updated: 15 December 2026
 
 batsy is a browser extension that shows whether a GitHub repository accepts
 pull requests from outside contributors. It has no server and no account.
@@ -14,9 +14,10 @@ The extension's author receives no data from it at all.
   repo's tabs. That count is used inside your browser only.
 - **Your GitHub username, if you're signed in.** GitHub puts it in the page
   (`<meta name="user-login">`). batsy uses it only to tell whether a PR is
-  yours, for example to say "Your PR" instead of "A PR". It is never sent
+  yours, for example to say "Your PR" instead of "A PR", or to show how your
+  own open pull request is doing. It is never sent
   anywhere. batsy doesn't save it on its own, but GitHub's public data that
-  batsy keeps on your computer (issue details for 1 hour, a repo's team list
+  batsy keeps on your computer (issue and pull request details for 1 hour, a repo's team list
   for 7 days) can include your username, for example when you're assigned to
   an issue or opened a PR for it.
 
@@ -28,7 +29,8 @@ public information about the repo or issue you're viewing:
 - the repo's details, three searches of its pull requests (two samples by when they were opened, and the ones still open after 30 days), on small repos a fourth search for its newest pull requests of any age, and its open pull request count. That fourth search names the repo's team members and bots (public GitHub usernames batsy saw in the first searches) so their pull requests are left out;
 - only when you open the panel: whether GitHub reports a CONTRIBUTING file, and a search counting open issues labelled "good first issue" with no assignee and no linked pull request;
 - the repo's list of people who can be assigned issues (its team), and, when that list is longer than 100 people, up to 5 checks of single PR authors against it;
-- on an issue page: the issue, its timeline, and a search for pull requests that mention it.
+- on an issue page: the issue, its timeline, and a search for pull requests that mention it;
+- on a pull request page, only when you're signed in and the page doesn't show someone else as its author: the pull request, and if it's your own open one, its timeline (comments, reviews and when it was marked ready).
 
 These requests carry **no cookies, no login and no token**. GitHub sees them the
 way it sees any visitor's request: it can see your IP address and which public
@@ -42,8 +44,9 @@ no advertising and no remote logging**.
 
 Results (verdicts and the counts behind them) and GitHub's rate-limit numbers
 are kept in your browser's extension storage (`chrome.storage.local`), on your
-computer only. Repo results are refreshed after 24 hours and issue results after
-1 hour. Entries older than 7 days are deleted automatically.
+computer only. Repo results are refreshed after 24 hours, and issue and pull request results after
+1 hour. A pull request result holds GitHub's public data about it, including
+its author's username and the usernames of people who commented or reviewed. Entries older than 7 days are deleted automatically.
 
 The team list holds the GitHub usernames GitHub returned for that repo. It is
 stored the same way, on your computer only, refreshed after 7 days, and used

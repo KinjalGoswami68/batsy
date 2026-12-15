@@ -37,13 +37,20 @@ test('GitHub own pages are never repos (trap 1)', () => {
 test('other pages show nothing', () => {
   for (const url of [
     `${G}/`, `${G}/pallets`, `${G}/search?q=flask`,
-    `${G}/pallets/flask/pull/5000`, `${G}/pallets/flask/pulls`, `${G}/pallets/flask/issues/new`,
+    `${G}/pallets/flask/pull/5000/extra`, `${G}/pallets/flask/pull/abc`, `${G}/pallets/flask/pulls`, `${G}/pallets/flask/issues/new`,
     `${G}/pallets/flask/tree/main/src`, `${G}/pallets/flask/issues/5000/extra`,
     'https://gist.github.com/someone/abc', 'http://github.com/pallets/flask',
     'https://github.com.evil.example/pallets/flask', 'not a url',
   ]) {
     assert.equal(parseGitHubUrl(url), null, url);
   }
+});
+
+test('a pull request is one page type on all four tabs', () => {
+  for (const tab of ['', '/files', '/commits', '/checks']) {
+    assert.deepEqual(parseGitHubUrl(`${G}/pallets/flask/pull/5000${tab}`), { owner: 'pallets', repo: 'flask', type: 'pull', number: 5000 });
+  }
+  assert.equal(parseGitHubUrl(`${G}/pallets/flask/pull/5000/files/abc`), null);
 });
 
 test('invalid owner or repo names are rejected', () => {

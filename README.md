@@ -86,6 +86,23 @@ applies:
 6. PRs for it were closed without merging. Read why first.
 7. It looks free. Comment before you start.
 
+### On your own pull request
+
+When you're signed in and open a PR you wrote that is still open, one line says
+where you stand. batsy never posts, comments or clicks anything. It shows the
+first of these that applies:
+
+1. The repo is archived, so the PR can't be merged.
+2. It's a draft, and most maintainers wait until it's marked ready.
+3. How long you've waited against how long merged outside PRs here took. Up to
+   twice that (and at least a week) is "still normal"; after that it's fair to
+   ask politely. If very few outside PRs here were merged after waiting as long
+   as you have, it says that instead. With too few merges to compare, it gives
+   the wait alone, and from 14 days says it's fair to ask once.
+
+On PRs by maintainers, closed or merged PRs, and other people's PRs it shows
+nothing.
+
 ## How the numbers work
 
 | Term | What it means |
@@ -125,6 +142,8 @@ This is an early release. These have not been checked by hand in Chrome yet:
 
 - GitHub's light theme. The dark theme has been checked.
 - What happens when GitHub can't be reached and you click "Try again".
+- The pull request line: how GitHub's header shows the author was checked on a
+  signed-out page only.
 
 If something looks wrong, please open an issue.
 

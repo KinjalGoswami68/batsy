@@ -347,7 +347,8 @@ test('the cache holds a small summary, not the 2 MB responses', async () => {
   await w.send(ask);
   // About 1.1 KB: the PR summary, the counts per window and for the waiting
   // search, plus "About this repo" (description capped at 140 characters).
-  assert.ok(JSON.stringify(w.store[KEY]).length < 1600); // plus the current repo name
+  // Plus about 10 bytes per judged outside PR for the PR tracker (rule 7c).
+  assert.ok(JSON.stringify(w.store[KEY]).length < 1650 + 14 * w.store[KEY].evidence.length);
 });
 
 test('two tabs asking at once share one fetch', async () => {
@@ -540,7 +541,7 @@ test('team call failed: only that call is retried after the reset time, counts r
   assert.ok(r.verdict.reasons.some((x) => x.startsWith('Left out as team: 6 people, 25 PRs.')));
   // The saved PRs are dropped once the team is known, and the entry is small again.
   assert.equal(w2.store[KEY_G].pending, undefined);
-  assert.ok(JSON.stringify(w2.store[KEY_G]).length < 1600); // about 1.5 KB
+  assert.ok(JSON.stringify(w2.store[KEY_G]).length < 1650 + 14 * w2.store[KEY_G].evidence.length);
   assert.ok(!r.verdict.stats.includes('team check pending'));
   // Failing again moves the next try to the new reset time.
   const again = startWorker({ ...godotRoutes(), [GODOT_TEAM]: () => reply({}, 502) }, structuredClone(later));
@@ -748,4 +749,45 @@ test('good first issues: the two-label OR was checked live and matches what bats
   // batsy builds its label part the same way (the URL itself is checked in the activity tests).
   const labels = CFG.goodFirstIssueLabels.map((l) => `"${l}"`).join(',');
   assert.equal(`repo:owner1/repo1 is:issue is:open label:${labels}`, fx.queries.or);
+});
+
+// ---- Your PR tracker ----
+const myPr = { ...require('./fixtures/mypr-pr.json'), created_at: new Date(Date.now() - 5 * DAY).toISOString() };
+const PR_PATH = `${PANDAS}/issues/501`;
+const PR_TIMELINE = `${PR_PATH}/timeline?per_page=100`;
+const askPr = (viewer) => ({ type: 'prStatus', owner: 'pandas-dev', repo: 'pandas', number: 501, viewer });
+
+test('PR tracker: own open PR costs the PR + timeline (+ the repo verdict once); a repeat costs 0', async () => {
+  const w = startWorker({ ...pandasRoutes(), [PR_PATH]: () => reply(myPr), [PR_TIMELINE]: () => reply([]) });
+  const r = await w.send(askPr('user1'));
+  assert.equal(r.status, 'ok');
+  // pandas: 18 outside merges, median about 2 days, so N = 7: still normal at 5 days.
+  assert.equal(r.issue.parts[0], "You've waited 5 days. Merged ones here took about 2 days. Still normal.");
+  assert.deepEqual(w.calls.slice(0, 2), [PR_PATH, PR_TIMELINE]);
+  assert.ok(w.calls.includes(PANDAS)); // the repo verdict, cached 24 hours
+  const before = w.calls.length;
+  await w.send(askPr('user1'));
+  assert.equal(w.calls.length, before);
+  // The viewer shapes the reply only: never stored.
+  assert.ok(!JSON.stringify(w.store).includes('"viewer"'));
+});
+
+test("PR tracker: someone else's PR costs 1 call (no timeline, no repo verdict) and shows nothing", async () => {
+  const w = startWorker({ [PR_PATH]: () => reply(myPr) });
+  const r = await w.send(askPr('user2'));
+  assert.equal(r.status, 'gone');
+  assert.deepEqual(w.calls, [PR_PATH]);
+});
+
+test('PR tracker: not signed in or a bad viewer name is refused before any call', async () => {
+  const w = startWorker({});
+  assert.equal(await w.send(askPr(null)), 'ignored');
+  assert.equal(await w.send(askPr('<script>')), 'ignored');
+  assert.equal(w.calls.length, 0);
+});
+
+test('PR tracker: an issue number on a PR URL is not a PR, so nothing', async () => {
+  const { pull_request, ...plainIssue } = myPr;
+  const w = startWorker({ [PR_PATH]: () => reply(plainIssue) });
+  assert.equal((await w.send(askPr('user1'))).status, 'gone');
 });

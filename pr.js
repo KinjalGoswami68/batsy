@@ -1,0 +1,72 @@
+// PR-page lookup for the background worker (loaded by background.js after
+// issue.js): "Your PR tracker".
+//
+// Calls per PR page, cached 1 hour:
+//   not signed in, or the header shows another author: 0 (content.js doesn't ask)
+//   header unreadable and not the author: 1 (the PR)
+//   own open PR: 2 (the PR, its timeline), 3 on PRs with 100+ events,
+//     plus the repo verdict if it isn't cached (24 hours)
+
+async function refreshPr(owner, repo, number, viewer) {
+  await checkBudget(1);
+  const base = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/issues/${number}`;
+  let issue;
+  try {
+    ({ data: issue } = await ghFetch(base));
+  } catch (e) {
+    if (e.kind === 'gone') return { fetchedAt: Date.now(), gone: true };
+    throw e;
+  }
+  if (!issue.pull_request) return { fetchedAt: Date.now(), gone: true };
+  let facts = PreflightMyPr.prFacts(issue);
+  // The timeline only for a PR the tracker may speak about: saves a call for everyone else.
+  if (PreflightMyPr.wantsTracker(facts, viewer)) {
+    await checkBudget(1);
+    facts = PreflightMyPr.prFacts(issue, (await readTimeline(base)).events);
+  }
+  return { fetchedAt: Date.now(), facts };
+}
+
+// What the tracker needs from the repo verdict (cached 24 hours), or null.
+async function repoForTracker(owner, repo) {
+  await getRepoVerdict(owner, repo, 0).catch(() => null);
+  const key = `${CACHE_PREFIXES.repo}${owner}/${repo}`.toLowerCase();
+  const { [key]: e } = await chrome.storage.local.get(key);
+  if (!e || e.gone || !e.summary) return null;
+  const s = e.summary;
+  if (e.archived) return { archived: true };
+  return { archived: false, merged: s.mergedOutside, judged: s.judgedOutside, median: s.medianDaysToMerge, evidence: e.evidence || null };
+}
+
+async function teamLogins(owner, repo) {
+  const { [teamKey(owner, repo)]: t } = await chrome.storage.local.get(teamKey(owner, repo));
+  return t ? t.logins.concat(Object.keys(t.checked || {}).filter((l) => t.checked[l])) : [];
+}
+
+// viewer: the signed-in username read from the page. It only shapes the reply:
+// it's never cached and never sent to GitHub.
+async function getPrStatus(owner, repo, number, viewer) {
+  const key = `${CACHE_PREFIXES.pr}${owner}/${repo}#${number}`.toLowerCase();
+  const { [key]: cached } = await chrome.storage.local.get(key);
+  const now = Date.now();
+  // A saved entry without the timeline is enough unless this viewer is its author.
+  const fresh = cached && now - cached.fetchedAt < CFG.issueCacheMs && (cached.gone || cached.facts.timeline || !PreflightMyPr.wantsTracker(cached.facts, viewer));
+  let entry = fresh ? cached : null;
+  if (!entry) {
+    if (!inFlight.has(key)) {
+      const job = refreshPr(owner, repo, number, viewer).then(async (e) => (await chrome.storage.local.set({ [key]: e }), e));
+      inFlight.set(key, job.finally(() => inFlight.delete(key)));
+    }
+    try {
+      entry = await inFlight.get(key);
+    } catch (e) {
+      return { status: 'error', kind: e.kind || 'internal', resetAt: e.resetAt, httpStatus: e.status };
+    }
+  }
+  if (entry.gone) return { status: 'gone' };
+  const team = await teamLogins(owner, repo);
+  if (!PreflightMyPr.wantsTracker(entry.facts, viewer, team)) return { status: 'gone' };
+  const repoInfo = await repoForTracker(owner, repo);
+  const line = PreflightMyPr.trackerLine(entry.facts, { viewer, teamLogins: team, repo: repoInfo, now: Date.now() }, CFG);
+  return line ? { status: 'ok', issue: line } : { status: 'gone' };
+}

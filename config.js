@@ -116,6 +116,18 @@
     goneCacheMs: 60 * 60 * 1000,
     // Issues change faster than repo stats, so their status is kept for 1 hour.
     issueCacheMs: 60 * 60 * 1000,
+
+    // Your PR tracker. "Normal" lasts until
+    // max(2 x the median outside merge time, trackerMinNormalDays).
+    trackerMinNormalDays: 7,
+    trackerAskDays: 14, // from here the line adds "It's fair to ask politely once."
+    trackerFollowUpWaitDays: 7, // rules 6 and 6b: a week between follow-ups
+    // Rule 7c: of the outside PRs still open after min(wait, 60) days, at most
+    // 10% merged in the next 30 days, counted over at least 10 PRs.
+    trackerMaxCheckDays: 60,
+    trackerFollowWindowDays: 30,
+    trackerMinEvidence: 10,
+    trackerVeryFewShare: 0.1,
     // Old entries still serve as a fallback while rate-limited, until this age.
     cacheKeepMs: 7 * 24 * 60 * 60 * 1000,
 

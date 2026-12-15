@@ -127,7 +127,7 @@
       'span',
       { class: 'issue', role: 'status' },
       el('span', { class: 'glyph', 'aria-hidden': 'true' }, ISSUE_GLYPHS[own ? 'own' : level]),
-      ...parts.map((p) => (typeof p === 'string' ? p : el('a', { href: p.href, target: '_top' }, p.label))),
+      ...parts.map((p) => (typeof p === 'string' ? p : p.href ? el('a', { href: p.href, target: '_top' }, p.label) : withHint(p.text, p.hint))),
     );
     if (!details.length) return [line, null];
     const panel = el('div', { class: 'panel', id: 'pf-issue-panel', hidden: '' }, el('ul', {}, ...details.map((d) => el('li', {}, d))));
@@ -147,6 +147,7 @@
    *   repo only:  {kind: 'verdict', verdict, note?}
    *   issue only: {kind: 'issue', issue: {level, parts}, note?}
    * issueView is undefined on pages that aren't a single issue.
+   * On PR pages repoView is null and issueView is the PR line, shown alone.
    * onRetry is called when "Try again" is pressed.
    * extraLink: optional {href, label, title} shown after the repo line.
    * panelState: optional {open, onToggle(open)} for the repo panel.
@@ -159,7 +160,7 @@
 
     // Reserve the final height up front (inline, so it holds before our CSS
     // arrives): data filling in later then never pushes the page down.
-    host.style.minHeight = issueView ? `${2 * LINE_HEIGHT + UNIT_EXTRA}px` : `${LINE_HEIGHT}px`;
+    host.style.minHeight = issueView && repoView ? `${2 * LINE_HEIGHT + UNIT_EXTRA}px` : `${LINE_HEIGHT}px`;
 
     const style = el('style');
     style.textContent = assets ? assets.css : '';
@@ -167,6 +168,12 @@
 
     let repoBody;
     let panel = null;
+    if (!repoView) {
+      const [prBody, prPanel] = issueView.kind === 'issue' ? issueNodes(issueView) : [messageNode(issueView, 'batsy is checking your PR…', onRetry), null];
+      const level = issueView.issue ? String(issueView.issue.level) : issueView.kind;
+      host.shadowRoot.replaceChildren(style, el('div', { class: 'line', 'data-level': level }, mark, prBody), ...(prPanel ? [prPanel] : []));
+      return;
+    }
     if (repoView.kind === 'verdict') [repoBody, panel] = verdictNodes(repoView, panelState);
     else repoBody = messageNode(repoView, 'batsy is checking this repo…', onRetry);
     const repoState = repoView.verdict ? repoView.verdict.state : repoView.kind;

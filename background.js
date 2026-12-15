@@ -2,7 +2,7 @@
 // It owns the cache and the rate-limit count. Chrome stops this worker after
 // ~30 s idle and wipes its variables, so anything that must last goes in
 // chrome.storage.local, never in a global.
-importScripts('config.js', 'lib/url.js', 'lib/prs.js', 'lib/verdict.js', 'lib/claims.js');
+importScripts('config.js', 'lib/url.js', 'lib/prs.js', 'lib/verdict.js', 'lib/claims.js', 'lib/mypr.js');
 // issue.js (the issue-page lookup) is loaded at the end, once the helpers it uses exist.
 
 const CFG = PREFLIGHT_CONFIG;
@@ -310,7 +310,8 @@ const inFlight = new Map();
 // repo v10: the fallback search (small repos) and its young outside PRs.
 // team: the assignable list (logins, kept 7 days, never shown).
 // signs: a small repo's CONTRIBUTING file and good first issue count (24 hours).
-const CACHE_PREFIXES = { repo: 'repo:v11:', issue: 'issue:v3:', team: 'team:v1:', signs: 'signs:v2:' };
+// pr: a PR's state, author and (own open PRs) timeline events, 1 hour.
+const CACHE_PREFIXES = { repo: 'repo:v11:', issue: 'issue:v3:', team: 'team:v1:', signs: 'signs:v2:', pr: 'pr:v1:' };
 
 /**
  * Cache first; otherwise one shared fetch. On failure, reply with the error
@@ -426,6 +427,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     // stays in this browser: it's never cached or sent to GitHub.
     const viewer = typeof msg.viewer === 'string' && /^[a-z0-9-]{1,39}$/i.test(msg.viewer) ? msg.viewer : null;
     work = getIssueStatus(page.owner, page.repo, page.number, viewer);
+  } else if (msg.type === 'prStatus') {
+    const page = PreflightUrl.parseGitHubUrl(`https://github.com/${msg.owner}/${msg.repo}/pull/${msg.number}`);
+    const viewer = typeof msg.viewer === 'string' && /^[a-z0-9-]{1,39}$/i.test(msg.viewer) ? msg.viewer : null;
+    if (!page || page.type !== 'pull' || !viewer) return false;
+    work = getPrStatus(page.owner, page.repo, page.number, viewer);
   } else {
     return false;
   }
@@ -446,4 +452,4 @@ async function pruneCache() {
 chrome.runtime.onStartup.addListener(pruneCache);
 chrome.runtime.onInstalled.addListener(pruneCache);
 
-importScripts('issue.js');
+importScripts('issue.js', 'pr.js');

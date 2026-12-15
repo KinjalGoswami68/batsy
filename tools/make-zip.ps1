@@ -11,7 +11,7 @@ $version = $manifest.version
 
 # Everything Chrome loads, plus the documents a user should get.
 $include = @(
-  'manifest.json', 'config.js', 'background.js', 'issue.js', 'content.js',
+  'manifest.json', 'config.js', 'background.js', 'issue.js', 'pr.js', 'content.js',
   'lib', 'ui', 'icons', 'README.md', 'PRIVACY.md', 'LICENSE'
 )
 

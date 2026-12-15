@@ -25,6 +25,7 @@
   const slots = {
     repo: { key: null, msg: null, view: null, open: false, signsAsked: null },
     issue: { key: null, msg: null, view: null },
+    pull: { key: null, msg: null, view: null },
   };
   let assets = null;
 
@@ -81,7 +82,8 @@
       clearTimeout(slow);
     }
     if (!stillHere()) return; // user moved on meanwhile
-    slot.view = view;
+    // A quiet line that fails just stays hidden: it may not have been for this user at all.
+    slot.view = slot.quiet && view && view.kind === 'message' ? null : view;
     sync();
     // The search limit resets within a minute: ask again just after it does,
     // keeping the current message (or saved result) on screen meanwhile.
@@ -130,11 +132,25 @@
     };
   }
 
+  // The PR's author as GitHub's header shows it ("user wants to merge…"), or
+  // null when the header can't be read. Only a pre-filter: every fact that
+  // changes the line comes from the API.
+  function headerAuthor() {
+    for (const box of document.querySelectorAll('[class*="summaryContainer"]')) {
+      if (!/wants to merge|merged \d+ commits? into/.test(box.textContent)) continue;
+      const a = box.querySelector('a[href^="/"]');
+      const login = a && a.getAttribute('href').slice(1);
+      if (login && /^[a-z0-9-]{1,39}$/i.test(login) && a.textContent.trim() === login) return login;
+    }
+    return null;
+  }
+
   // Point a slot at a page; only fetches when the page actually changed.
-  function aim(name, key, msg) {
+  // quiet: no placeholder while waiting (a PR line that may well be empty).
+  function aim(name, key, msg, quiet = false) {
     const slot = slots[name];
     if (slot.key === key) return;
-    Object.assign(slot, { key, msg, view: key ? { kind: 'loading' } : null, open: false });
+    Object.assign(slot, { key, msg, quiet, view: key && !quiet ? { kind: 'loading' } : null, open: false });
     if (key) fill(name);
   }
 
@@ -168,12 +184,45 @@
     return document.getElementById('repo-content-pjax-container') || document.querySelector('main');
   }
 
+  // One host on the page, healthy and in place (see sync), or null.
+  function placeHost(anchor) {
+    const hosts = [...document.querySelectorAll(`#${ROOT_ID}`)];
+    let host = hosts.shift() || null;
+    hosts.forEach((h) => h.remove());
+    if (host && (host.parentElement !== anchor || !host.shadowRoot)) {
+      host.remove();
+      host = null;
+    }
+    if (!host) {
+      host = Badge.createHost(ROOT_ID);
+      anchor.prepend(host);
+    }
+    return host;
+  }
+
+  // PR pages: the PR line alone, or nothing.
+  function syncPull(pullKey) {
+    const view = pullKey ? slots.pull.view : null;
+    if (!view) return document.querySelectorAll(`#${ROOT_ID}`).forEach((h) => h.remove());
+    const anchor = findAnchor();
+    if (anchor) Badge.render(placeHost(anchor), null, view, assets, retry);
+  }
+
   // Idempotent: makes the page match the URL, whatever state it was left in.
   // Safe to call as often as we like, which is what makes the cheap poll OK.
   function sync() {
     const page = parseGitHubUrl(location.href);
     const repoKey = page ? `${page.owner}/${page.repo}`.toLowerCase() : null;
     const issueKey = page && page.type === 'issue' ? `${repoKey}#${page.number}` : null;
+    // PR pages: only the PR line, and only when signed in. A header that shows
+    // someone else as the author costs no calls at all.
+    const isPull = !!page && page.type === 'pull';
+    const viewer = isPull ? viewerLogin() : null;
+    const author = viewer ? headerAuthor() : null;
+    const ownGuess = !!author && author.toLowerCase() === viewer.toLowerCase();
+    const pullKey = viewer && (!author || ownGuess) ? `${repoKey}!${page.number}` : null;
+    aim('pull', pullKey, pullKey && { type: 'prStatus', owner: page.owner, repo: page.repo, number: page.number, viewer }, !ownGuess);
+    if (isPull) return syncPull(pullKey);
     aim('repo', repoKey, page && { type: 'repoVerdict', owner: page.owner, repo: page.repo, openPrs: pageOpenPrs(page.owner, page.repo) });
     aim('issue', issueKey, issueKey && { type: 'issueStatus', owner: page.owner, repo: page.repo, number: page.number, viewer: viewerLogin() });
 
