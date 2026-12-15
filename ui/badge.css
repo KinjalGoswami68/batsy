@@ -135,6 +135,7 @@
 [data-level='6'] .glyph { color: var(--fgColor-attention, var(--color-attention-fg)); }
 [data-level='7'] .glyph { color: var(--fgColor-success, var(--color-success-fg)); }
 /* The viewer's own open PR: news, not a warning. */
+[data-level='who'] .glyph,
 [data-level='own'] .glyph { color: var(--fgColor-muted, var(--color-fg-muted)); }
 
 /* Issues list: link to GitHub's own filter for untaken issues. */

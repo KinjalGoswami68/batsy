@@ -1,0 +1,80 @@
+{
+ "about": "Made up: search replies about user7, the author of PR #501. here: their PRs in the repo (newest first); week: their PRs across GitHub in the last 7 days (total only).",
+ "here": {
+  "total_count": 4,
+  "incomplete_results": false,
+  "items": [
+   {
+    "number": 520,
+    "state": "open",
+    "created_at": "2026-12-10T00:00:00Z",
+    "author_association": "CONTRIBUTOR",
+    "user": {
+     "login": "user7",
+     "type": "User"
+    },
+    "pull_request": {
+     "merged_at": null
+    }
+   },
+   {
+    "number": 501,
+    "state": "open",
+    "created_at": "2026-12-01T12:00:00Z",
+    "author_association": "CONTRIBUTOR",
+    "user": {
+     "login": "user7",
+     "type": "User"
+    },
+    "pull_request": {
+     "merged_at": null
+    }
+   },
+   {
+    "number": 480,
+    "state": "closed",
+    "created_at": "2026-10-01T00:00:00Z",
+    "author_association": "CONTRIBUTOR",
+    "user": {
+     "login": "user7",
+     "type": "User"
+    },
+    "pull_request": {
+     "merged_at": "2026-10-03T00:00:00Z"
+    }
+   },
+   {
+    "number": 470,
+    "state": "open",
+    "created_at": "2026-09-01T00:00:00Z",
+    "author_association": "CONTRIBUTOR",
+    "user": {
+     "login": "user7",
+     "type": "User"
+    },
+    "pull_request": {
+     "merged_at": null
+    }
+   }
+  ]
+ },
+ "week": {
+  "total_count": 41,
+  "incomplete_results": false,
+  "items": [
+   {
+    "number": 9001,
+    "state": "open",
+    "created_at": "2026-12-14T00:00:00Z",
+    "author_association": "CONTRIBUTOR",
+    "user": {
+     "login": "user7",
+     "type": "User"
+    },
+    "pull_request": {
+     "merged_at": null
+    }
+   }
+  ]
+ }
+}

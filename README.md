@@ -110,6 +110,14 @@ Rules 6 and 7 are skipped when the repo's team couldn't be checked, because a
 hidden team member's reply could be missed. On PRs by maintainers, closed or merged PRs, and other people's PRs it shows
 nothing.
 
+### For maintainers: who opened this PR
+
+If you're on a repo's team (batsy saw you in its team list on a repo page in the
+last 7 days) and open someone else's PR, one line gives public facts about the
+author, for example "First PR to this repo. 0 merged here before. Opened 41 PRs
+across GitHub in the last 7 days." Counts only: never a label or a score. It costs
+1 request and 2 searches per PR, kept 1 hour, and is hidden if any of them fails.
+
 ## How the numbers work
 
 | Term | What it means |

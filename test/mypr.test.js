@@ -150,3 +150,28 @@ test('draft and archived still come before the conversation rules', () => {
   assert.equal(line({ ...pr, draft: true }, { now: at(4) }, ev).rule, '2');
   assert.equal(line(pr, { now: at(4), repo: { archived: true } }, ev).rule, '1');
 });
+
+// ---- Contributor context: counts only ----
+const { contextCounts, contextLine } = require('../lib/mypr.js');
+
+test('contributor context: earlier PRs here, merged ones, and PRs across GitHub this week', () => {
+  const fx = require('./fixtures/who-search.json');
+  // #520 is newer than #501 and #501 is this PR: only #480 and #470 are earlier.
+  const c = contextCounts(fx.here.items, fx.here.total_count, 501, opened, fx.week.total_count);
+  assert.deepEqual(c, { earlier: 2, merged: 1, atLeast: false, week: 41 });
+  const l = contextLine(c);
+  assert.equal(l.parts[0].text, '2 earlier PRs to this repo. 1 merged here before. Opened 41 PRs across GitHub in the last 7 days.');
+  assert.equal(l.parts[0].hint, "Public pull requests only, from GitHub's search.");
+  assert.equal(l.level, 'who');
+  const first = contextLine({ earlier: 0, merged: 0, atLeast: false, week: 1 });
+  assert.equal(first.parts[0].text, 'First PR to this repo. 0 merged here before. Opened 1 PR across GitHub in the last 7 days.');
+  assert.equal(contextLine({ earlier: 1, merged: 1, atLeast: false, week: 2 }).parts[0].text, '1 earlier PR to this repo. 1 merged here before. Opened 2 PRs across GitHub in the last 7 days.');
+  // More PRs than one search returns: "At least", and no line when none of them is older.
+  assert.match(contextLine({ earlier: 60, merged: 40, atLeast: true, week: 3 }).parts[0].text, /^At least 60 earlier PRs to this repo\. At least 40 merged here before\./);
+  assert.equal(contextLine({ earlier: 0, merged: 0, atLeast: true, week: 3 }), null);
+});
+
+test('contributor context never labels or scores anyone', () => {
+  const words = JSON.stringify([contextLine({ earlier: 0, merged: 0, atLeast: false, week: 300 }), contextLine({ earlier: 9, merged: 0, atLeast: false, week: 0 })]);
+  assert.ok(!/spam|bot|\bai\b|suspicious|score|risk|new contributor|trust/i.test(words));
+});

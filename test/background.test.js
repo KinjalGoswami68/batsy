@@ -800,3 +800,48 @@ test('PR tracker: failed checks read from the page change the line, with no new 
   assert.equal(r.issue.parts[0], 'Some checks are failing. Fixing them first usually gets a faster review.');
   assert.equal(w.calls.length, before);
 });
+
+// ---- Contributor context ----
+const whoFx = require('./fixtures/who-search.json');
+const theirPr = { ...myPr, created_at: '2026-12-01T12:00:00Z', user: { login: 'user7', type: 'User' } };
+const since7 = new Date(Date.now() - 7 * DAY).toISOString().slice(0, 10);
+const WHO_HERE = searchUrl('repo:pandas-dev/pandas is:pr author:user7', 'desc');
+const WHO_WEEK = `/search/issues?q=${encodeURIComponent(`is:pr author:user7 created:>=${since7}`)}&sort=created&order=desc&per_page=1`;
+const teamStore = () => ({ [TEAM_KEY]: { fetchedAt: Date.now(), logins: ['maint1'], full: false, checked: {} } });
+const askWho = (viewer, otherAuthor = true) => ({ ...askPr(viewer), otherAuthor });
+
+test('contributor context: not on the saved team list and another author in the header: 0 calls', async () => {
+  const w = startWorker({}, teamStore());
+  assert.equal((await w.send(askWho('someone'))).status, 'gone');
+  assert.equal(w.calls.length, 0);
+  const none = startWorker({}); // no saved team list at all
+  assert.equal((await none.send(askWho('maint1'))).status, 'gone');
+  assert.equal(none.calls.length, 0);
+});
+
+test('contributor context: on the team list, the PR + 2 searches, cached 1 hour, counts only', async () => {
+  const w = startWorker({ [PR_PATH]: () => reply(theirPr), [WHO_HERE]: searchOk(whoFx.here), [WHO_WEEK]: searchOk(whoFx.week) }, teamStore());
+  const r = await w.send(askWho('maint1'));
+  assert.equal(r.status, 'ok');
+  assert.equal(r.issue.parts[0].text, '2 earlier PRs to this repo. 1 merged here before. Opened 41 PRs across GitHub in the last 7 days.');
+  assert.deepEqual([...w.calls], [PR_PATH, WHO_HERE, WHO_WEEK]);
+  await w.send(askWho('maint1'));
+  assert.equal(w.calls.length, 3);
+  // Only counts are kept about the author; nothing about the viewer.
+  const who = Object.entries(w.store).find(([k]) => k.startsWith('who:v1:'))[1];
+  assert.deepEqual(Object.keys(who.counts).sort(), ['atLeast', 'earlier', 'merged', 'week']);
+  const { [TEAM_KEY]: saved, ...rest } = w.store;
+  assert.ok(!JSON.stringify(rest).includes('maint1')); // the viewer is only in the team list GitHub returned
+});
+
+test('contributor context: a failed search, a bot author, or the viewer\'s own PR: no line', async () => {
+  const down = () => reply({ message: 'API rate limit exceeded' }, 403, '0');
+  const failed = startWorker({ [PR_PATH]: () => reply(theirPr), [WHO_HERE]: searchOk(whoFx.here), [WHO_WEEK]: down }, teamStore());
+  assert.equal((await failed.send(askWho('maint1'))).status, 'gone');
+  const bot = startWorker({ [PR_PATH]: () => reply({ ...theirPr, user: { login: 'dependabot[bot]', type: 'Bot' } }) }, teamStore());
+  assert.equal((await bot.send(askWho('maint1'))).status, 'gone');
+  assert.deepEqual([...bot.calls], [PR_PATH]);
+  // A team member's own PR: neither the context nor the tracker.
+  const own = startWorker({ [PR_PATH]: () => reply({ ...theirPr, user: { login: 'maint1', type: 'User' } }) }, teamStore());
+  assert.equal((await own.send(askWho('maint1', false))).status, 'gone');
+});

@@ -30,7 +30,8 @@ public information about the repo or issue you're viewing:
 - only when you open the panel: whether GitHub reports a CONTRIBUTING file, and a search counting open issues labelled "good first issue" with no assignee and no linked pull request;
 - the repo's list of people who can be assigned issues (its team), and, when that list is longer than 100 people, up to 5 checks of single PR authors against it;
 - on an issue page: the issue, its timeline, and a search for pull requests that mention it;
-- on a pull request page, only when you're signed in and the page doesn't show someone else as its author: the pull request, and if it's your own open one, its timeline (comments, reviews and when it was marked ready).
+- on a pull request page, only when you're signed in and the page doesn't show someone else as its author: the pull request, and if it's your own open one, its timeline (comments, reviews and when it was marked ready);
+- on a pull request page, only when you're on that repo's team list (saved from a visit to the repo page) and didn't write the pull request: two searches that name its author's public GitHub username, counting their pull requests to this repo and their public pull requests across GitHub in the last 7 days.
 
 These requests carry **no cookies, no login and no token**. GitHub sees them the
 way it sees any visitor's request: it can see your IP address and which public
@@ -46,7 +47,10 @@ Results (verdicts and the counts behind them) and GitHub's rate-limit numbers
 are kept in your browser's extension storage (`chrome.storage.local`), on your
 computer only. Repo results are refreshed after 24 hours, and issue and pull request results after
 1 hour. A pull request result holds GitHub's public data about it, including
-its author's username and the usernames of people who commented or reviewed. Entries older than 7 days are deleted automatically.
+its author's username and the usernames of people who commented or reviewed.
+For a pull request's author, batsy keeps only three counts (earlier pull requests to
+the repo, how many were merged, pull requests opened in the last 7 days), for 1 hour,
+and never any label or judgement about them. Entries older than 7 days are deleted automatically.
 
 The team list holds the GitHub usernames GitHub returned for that repo. It is
 stored the same way, on your computer only, refreshed after 7 days, and used

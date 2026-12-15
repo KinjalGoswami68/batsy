@@ -228,14 +228,15 @@
     const repoKey = page ? `${page.owner}/${page.repo}`.toLowerCase() : null;
     const issueKey = page && page.type === 'issue' ? `${repoKey}#${page.number}` : null;
     // PR pages: only the PR line, and only when signed in. A header that shows
-    // someone else as the author costs no calls at all.
+    // someone else as the author costs no calls, unless the viewer is on the
+    // repo's saved team list (checked in the worker, from its cache).
     const isPull = !!page && page.type === 'pull';
     const viewer = isPull ? viewerLogin() : null;
     const author = viewer ? headerAuthor() : null;
     const ownGuess = !!author && author.toLowerCase() === viewer.toLowerCase();
-    const pullKey = viewer && (!author || ownGuess) ? `${repoKey}!${page.number}` : null;
+    const pullKey = viewer ? `${repoKey}!${page.number}` : null;
     const failing = pullKey && slots.pull.view ? checksFailing() : false;
-    aim('pull', pullKey, pullKey && { type: 'prStatus', owner: page.owner, repo: page.repo, number: page.number, viewer, checksFailing: failing }, !ownGuess);
+    aim('pull', pullKey, pullKey && { type: 'prStatus', owner: page.owner, repo: page.repo, number: page.number, viewer, checksFailing: failing, otherAuthor: !!author && !ownGuess }, !ownGuess);
     // The merge box loads late: ask again (from the cache, 0 calls) when it shows failed checks.
     if (pullKey && slots.pull.msg && slots.pull.msg.checksFailing !== failing) {
       slots.pull.msg = { ...slots.pull.msg, checksFailing: failing };

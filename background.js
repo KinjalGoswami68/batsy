@@ -311,7 +311,8 @@ const inFlight = new Map();
 // team: the assignable list (logins, kept 7 days, never shown).
 // signs: a small repo's CONTRIBUTING file and good first issue count (24 hours).
 // pr: a PR's state, author and (own open PRs) timeline events, 1 hour.
-const CACHE_PREFIXES = { repo: 'repo:v11:', issue: 'issue:v3:', team: 'team:v1:', signs: 'signs:v2:', pr: 'pr:v1:' };
+// who: three counts about a PR's author, for the repo's team, 1 hour.
+const CACHE_PREFIXES = { repo: 'repo:v11:', issue: 'issue:v3:', team: 'team:v1:', signs: 'signs:v2:', pr: 'pr:v1:', who: 'who:v1:' };
 
 /**
  * Cache first; otherwise one shared fetch. On failure, reply with the error
@@ -431,7 +432,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const page = PreflightUrl.parseGitHubUrl(`https://github.com/${msg.owner}/${msg.repo}/pull/${msg.number}`);
     const viewer = typeof msg.viewer === 'string' && /^[a-z0-9-]{1,39}$/i.test(msg.viewer) ? msg.viewer : null;
     if (!page || page.type !== 'pull' || !viewer) return false;
-    work = getPrStatus(page.owner, page.repo, page.number, viewer, msg.checksFailing === true);
+    work = getPrStatus(page.owner, page.repo, page.number, viewer, msg.checksFailing === true, msg.otherAuthor === true);
   } else {
     return false;
   }

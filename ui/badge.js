@@ -8,7 +8,8 @@
   // Issue levels 1-7: closed, assigned, PR open, recent claim, stale claim,
   // PRs closed without merging, free. "own": the viewer's own PR is open,
   // which is news, not a warning, so it gets a neutral mark.
-  const ISSUE_GLYPHS = { 1: '⊘', 2: '!', 3: '!', 4: '!', 5: '?', 6: '!', 7: '✓', own: '●' };
+  // "who": facts about a PR's author for maintainers; muted, never a judgement.
+  const ISSUE_GLYPHS = { 1: '⊘', 2: '!', 3: '!', 4: '!', 5: '?', 6: '!', 7: '✓', own: '●', who: 'ⓘ' };
   // Must match badge.css: .line min-height, and .unit's padding + border.
   const LINE_HEIGHT = 28;
   const UNIT_EXTRA = 2 * 4 + 2 * 1;
