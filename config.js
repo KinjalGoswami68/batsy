@@ -13,6 +13,11 @@
     earlyOpenShare: 0.5, // more than this merged: "Looks open so far"
     fallbackSampleSize: 100, // the fallback search: newest PRs of any age (100 is GitHub's max)
     staleOutsideDays: 365, // newest outside PR older than this: facts and its date, no verdict
+    // The fallback search leaves out authors the windows showed are surely not
+    // outside (bots, maintainers, the team list), most PRs first. 10 terms and a
+    // 234-character query were accepted live (Dec 2026); GitHub's documented cap is 256.
+    maxExcludedAuthors: 10,
+    maxSearchQueryLength: 250,
     // Signs of life (small repos only, fetched when the panel is opened): open
     // issues with any of these labels count as good first issues.
     goodFirstIssueLabels: ['good first issue', 'good-first-issue'],

@@ -233,6 +233,11 @@ test('search limit with a saved result: the error comes with the saved verdict',
 
 // The fallback search: newest 100 PRs of any age, only when the windows are small.
 const FALLBACK = searchUrl('repo:pandas-dev/pandas is:pr', 'desc');
+// With windows that hold bots or the team, the fallback leaves them out (same code as the worker).
+const { fallbackQuery } = require('../lib/prs.js');
+const CFG = require('../config.js');
+const PANDAS_TEAM = new Set(pandasTeam.people.map((p) => p.login.toLowerCase()));
+const fallbackUrl = (w1, w2, team = PANDAS_TEAM) => searchUrl(fallbackQuery('pandas-dev/pandas', [...w1.items, ...w2.items], team, CFG).query, 'desc');
 
 test('searches that really find nothing: the fallback runs once, then "none yet", never "0 of 0"', async () => {
   const w = startWorker({ ...pandasRoutes(), [W1]: searchOk(empty), [W2]: searchOk(empty), [WAITING]: searchOk(empty), [FALLBACK]: searchOk(empty) });
@@ -250,17 +255,39 @@ test('searches that really find nothing: the fallback runs once, then "none yet"
   assert.equal(w.store[KEY].partial, false);
 });
 
-test('fallback: not run when the windows already hold 10+ outside PRs, or when a window hit the 100 cap', async () => {
+test('fallback: not run with 10+ outside PRs; run even when a window hit the cap, leaving out bots and the team', async () => {
   const big = startWorker(pandasRoutes()); // pandas: both windows capped, 48 outside PRs
   await big.send(ask);
-  assert.ok(!big.calls.includes(FALLBACK));
-  // A capped window with few outside PRs: the newest PRs are the same ones, so no fallback.
+  assert.ok(!big.calls.some((c) => c.includes(encodeURIComponent('is:pr -author:')) || c === FALLBACK));
+  // arkor, Dec 2026: window 1 capped by 98 bot PRs, 5 outside PRs in all. The
+  // fallback now runs, without the authors that filled the windows.
   const teamOnly = { ...pandasW1, items: pandasW1.items.map((p) => ({ ...p, author_association: 'MEMBER' })) };
-  const capped = startWorker({ ...pandasRoutes(), [W1]: searchOk(teamOnly), [W2]: searchOk(teamOnly) });
+  const url = fallbackUrl(teamOnly, teamOnly);
+  assert.match(decodeURIComponent(url), /repo:pandas-dev\/pandas is:pr( -author:\S+){1,10}&/);
+  assert.ok(decodeURIComponent(url).split('&')[0].length <= CFG.maxSearchQueryLength + 10);
+  const capped = startWorker({ ...pandasRoutes(), [W1]: searchOk(teamOnly), [W2]: searchOk(teamOnly), [url]: searchOk(empty) });
   const r = await capped.send(ask);
-  assert.ok(!capped.calls.includes(FALLBACK));
+  assert.ok(capped.calls.includes(url));
   assert.equal(r.verdict.state, 'noneYet');
-  assert.equal(r.verdict.headline, 'No recent outside PRs'); // not "here yet": older PRs weren't checked
+  assert.ok(r.verdict.reasons.includes('Also checked: no PRs ever opened here came from anyone but bots and the team.'));
+});
+
+test('fallback query: bots as app/name, maintainers and the team list, most PRs first; never regulars', () => {
+  const pr = (login, assoc = 'NONE', type = 'User') => ({ user: { login, type }, author_association: assoc });
+  const items = [
+    ...Array(5).fill(pr('dependabot[bot]', 'CONTRIBUTOR', 'Bot')),
+    ...Array(3).fill(pr('lead', 'MEMBER')),
+    ...Array(2).fill(pr('Helper')), // on the team list, label CONTRIBUTOR
+    ...Array(4).fill(pr('regular1')), // an outside regular: never left out
+  ];
+  const { query, excluded } = fallbackQuery('o/r', items, new Set(['helper']), CFG);
+  assert.equal(query, 'repo:o/r is:pr -author:app/dependabot -author:lead -author:Helper');
+  assert.equal(excluded, 3);
+  // Team pending: only what GitHub labels says for sure.
+  assert.equal(fallbackQuery('o/r', items, null, CFG).query, 'repo:o/r is:pr -author:app/dependabot -author:lead');
+  // At most maxExcludedAuthors terms.
+  const many = Array.from({ length: 15 }, (_, i) => pr(`m${i}`, 'OWNER'));
+  assert.equal(fallbackQuery('o/r', many, null, CFG).excluded, CFG.maxExcludedAuthors);
 });
 
 test('fallback hitting the search limit: shown as missing, not cached for a day, retried after the reset', async () => {
@@ -279,12 +306,25 @@ test('fallback hitting the search limit: shown as missing, not cached for a day,
 test('team call failed on a small repo: the fallback PRs are kept too, so the retry recounts without searching', async () => {
   const fx = require('./fixtures/small-5.json');
   const down = () => reply({ message: 'API rate limit exceeded' }, 403, '0');
-  const routes = { ...pandasRoutes(), [W1]: searchOk(fx.w1), [W2]: searchOk(fx.w2), [WAITING]: searchOk(fx.waiting), [FALLBACK]: searchOk(fx.fallback), [TEAM]: down };
+  const routes = { ...pandasRoutes(), [W1]: searchOk(fx.w1), [W2]: searchOk(fx.w2), [WAITING]: searchOk(fx.waiting), [fallbackUrl(fx.w1, fx.w2, null)]: searchOk(fx.fallback), [TEAM]: down };
   const w = startWorker(routes);
   await w.send(ask);
   const pending = w.store[KEY].pending;
   assert.equal(pending.fallback.data.items.length, fx.fallback.items.length);
   assert.ok(pending.fallback.data.items.every((p) => Number.isInteger(p.number))); // numbers kept, so PRs aren't counted twice
+});
+
+test('renamed repo: searches use the name from the details call (search does not follow renames)', async () => {
+  const OLD = '/repos/arkorlab/arkor';
+  const [RW1, RW2, RWAIT] = searchPaths('arkorlab/fine-tuning');
+  const w = startWorker({
+    [OLD]: () => reply({ ...pandasRepo, full_name: 'arkorlab/fine-tuning' }),
+    [RW1]: searchOk(pandasW1), [RW2]: searchOk(pandasW2), [RWAIT]: searchOk(pandasWaiting),
+    [`${OLD}/assignees?per_page=100`]: () => reply(pandasTeam.people),
+  });
+  const r = await w.send({ type: 'repoVerdict', owner: 'arkorlab', repo: 'arkor', openPrs: 3 });
+  assert.equal(r.status, 'ok');
+  assert.ok(w.calls.includes(RW1) && !w.calls.some((c) => c.includes('arkorlab%2Farkor')));
 });
 
 test('collaborators-only repo: closed to outside PRs, no PR sample fetched', async () => {
@@ -493,7 +533,7 @@ test('team call failed: only that call is retried after the reset time, counts r
   assert.ok(r.verdict.reasons.some((x) => x.startsWith('Left out as team: 6 people, 25 PRs.')));
   // The saved PRs are dropped once the team is known, and the entry is small again.
   assert.equal(w2.store[KEY_G].pending, undefined);
-  assert.ok(JSON.stringify(w2.store[KEY_G]).length < 1500);
+  assert.ok(JSON.stringify(w2.store[KEY_G]).length < 1600); // about 1.5 KB
   assert.ok(!r.verdict.stats.includes('team check pending'));
   // Failing again moves the next try to the new reset time.
   const again = startWorker({ ...godotRoutes(), [GODOT_TEAM]: () => reply({}, 502) }, structuredClone(later));
@@ -643,7 +683,7 @@ test('signs of life: 1 hourly + 1 search, only when asked (panel opened), cached
     [W1]: searchOk(fx.w1),
     [W2]: searchOk(fx.w2),
     [WAITING]: searchOk(fx.waiting),
-    [FALLBACK]: searchOk(fx.fallback),
+    [fallbackUrl(fx.w1, fx.w2)]: searchOk(fx.fallback),
     [PROFILE]: () => reply({ files: { contributing: { html_url: 'https://github.com/pandas-dev/pandas/blob/main/CONTRIBUTING.md' } } }),
     [GFI]: searchOk({ total_count: 4, incomplete_results: false, items: [] }),
   };
@@ -671,7 +711,7 @@ test('signs of life failing: the parts that failed are left out, and asked again
     [W1]: searchOk(fx.w1),
     [W2]: searchOk(fx.w2),
     [WAITING]: searchOk(fx.waiting),
-    [FALLBACK]: searchOk(fx.fallback),
+    [fallbackUrl(fx.w1, fx.w2)]: searchOk(fx.fallback),
     [PROFILE]: () => reply({ message: 'Server Error' }, 502),
     [GFI]: searchOk({ total_count: 2, incomplete_results: false, items: [] }),
   };

@@ -185,8 +185,8 @@ test('real fixtures, team: godot and vscode, where team members look like outsid
   assert.equal(vscode.state, 'selective');
   assert.deepEqual(vscode.stats, ['6 of 18 merged', 'small sample', '8 still waiting']);
   const watch = vscode.answers.find((a) => a.label === 'Watch out');
-  assert.equal(watch.text, 'Most PRs here come from the team (103 of 121). Those are not counted. Based on only 18 outside PRs.');
-  assert.match(watch.parts[0].hint, /^Team: people who can be assigned issues here./); // hover on the team sentence only
+  assert.equal(watch.text, 'Only 18 of the 200 PRs checked came from outside. The rest came from the team (167) and bots (15). Based on only 18 outside PRs.');
+  assert.match(watch.parts[0].hint, /Team: people who can be assigned issues here\./); // hover on the team sentence only
   assert.equal(watch.parts[1].hint, undefined);
   assert.ok(vscode.reasons.includes('Left out as team: 21 people, 103 PRs. Regulars (3+ PRs each): 5 of 7 merged. Everyone else: 1 of 11 merged.'));
 });
@@ -618,7 +618,7 @@ function smallVerdict(key, { fallback, pushedAt, now: at } = {}) {
   const now = at || Date.parse(fx.fetched_at);
   const d = searchDates(CFG, Date.parse(fx.fetched_at));
   const windows = [{ ...d.windows[0], data: fx.w1 }, { ...d.windows[1], data: fx.w2 }];
-  const entry = summarizeSearches(windows, fx.waiting, CFG, Date.parse(fx.fetched_at), { logins: ['maintainer1'] }, fallback || { data: fx.fallback });
+  const entry = summarizeSearches(windows, fx.waiting, CFG, Date.parse(fx.fetched_at), { logins: fx.team || ['maintainer1'] }, fallback || { data: fx.fallback, excluded: fx.fallbackExcluded || 0 });
   return computeVerdict({ archived: false, pushedAt: pushedAt === undefined ? now - 3 * DAY : pushedAt, ...entry }, CFG, now);
 }
 
@@ -638,6 +638,21 @@ test('small repo, 5 outside PRs (made up): an early read, the date, and the youn
   assert.ok(v.reasons.includes('1 merged PR in the PRs checked came from bots (not counted as outside).'));
   // Never a percentage or an out-of-10 line under 10 PRs.
   assert.ok(!/%|Out of 10/.test(JSON.stringify(v)));
+});
+
+test('arkor (real replies, anonymised): bots and the team left out of the fallback, so #212 is counted', () => {
+  const v = smallVerdict('arkor-small');
+  // Window 1 held 98 dependabot PRs and 2 team PRs: before the fix the fallback
+  // returned the same bot PRs and the panel said "Only 5 outside PRs so far".
+  assert.deepEqual(v.stats.slice(0, 2), ['8 of 16 merged', 'small sample']);
+  const watch = v.answers.find((a) => a.label === 'Watch out');
+  assert.equal(watch.parts[0].text, 'Only 5 of the 111 PRs checked came from outside. The rest came from the team (8) and bots (98).');
+  assert.ok(v.reasons.includes('Also checked: the newest 100 of 137 PRs not from bots or the team, back to April 2026.'));
+  // #212 (opened 4 Aug, merged, before both windows) is one of the 8 merged.
+  const fx = require('./fixtures/arkor-small.json');
+  const without = { ...fx.fallback, items: fx.fallback.items.filter((p) => p.number !== 212) };
+  assert.deepEqual(smallVerdict('arkor-small', { fallback: { data: without, excluded: 2 } }).stats[0], '7 of 15 merged');
+  assert.ok(!/maintainer/i.test(watch.text)); // one group, "the team"
 });
 
 test('small repo, 2 outside PRs (made up): facts only, no leaning', () => {

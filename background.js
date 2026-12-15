@@ -113,8 +113,10 @@ async function searchPullRequests(query, order, perPage = CFG.prSampleSize) {
 //      wait is always seen
 // Younger PRs haven't had a fair chance yet. A failed search becomes {error}
 // so the others are still shown; only if both windows fail is it an error.
-async function samplePrs(owner, repo, now) {
-  const base = `repo:${owner}/${repo} is:pr`;
+// full: the repo's current name from its details, so a renamed repo's
+// searches work (search doesn't follow renames: HTTP 422).
+async function samplePrs(full, now) {
+  const base = `repo:${full} is:pr`;
   const dates = PreflightPrs.searchDates(CFG, now);
   const run = async (query, order, perPage) => {
     try {
@@ -135,13 +137,12 @@ async function samplePrs(owner, repo, now) {
   return { found, waiting: waiting.error ? waiting : waiting.data, run };
 }
 
-// The fallback search: the newest PRs of any age, no far limit. Only when the
-// windows held fewer than minOutsidePrs outside PRs, both loaded, and neither
-// hit GitHub's cap (then the newest PRs are the same ones, so it adds nothing).
-// Any age, so an outside PR opened last week isn't missed; only 30+ day old ones
-// are judged.
+// The fallback search: the newest PRs of any age, no far limit, leaving out
+// bots and the team (see fallbackQuery). Only when the windows held fewer than
+// minOutsidePrs outside PRs and both loaded. Any age, so an outside PR opened
+// last week isn't missed; only 30+ day old ones are judged.
 function needsFallback(found, sample) {
-  if (found.some((w) => w.error || w.data.total_count > w.data.items.length)) return false;
+  if (found.some((w) => w.error)) return false;
   return PreflightPrs.countedOutside(sample.summary, !!sample.team.error) < CFG.minOutsidePrs;
 }
 
@@ -260,14 +261,16 @@ async function refreshRepo(owner, repo, needOpenCount) {
     if (details.archived || prsLocked) {
       sample = { summary: PreflightPrs.summarizePrs([], CFG, now), windows: [], waiting: null, team: null };
     } else {
-      const { found, waiting, run } = await samplePrs(owner, repo, now);
+      const full = details.full_name || `${owner}/${repo}`;
+      const { found, waiting, run } = await samplePrs(full, now);
       const prs = found.flatMap((w) => (w.data ? w.data.items : []));
       const team = await getTeam(base, teamKey(owner, repo), prs, now);
       // Only the counts the panel prints are kept (cached for a day, so small).
       sample = PreflightPrs.summarizeSearches(found, waiting, CFG, now, team);
       let fallback = null;
       if (needsFallback(found, sample)) {
-        fallback = await run(`repo:${owner}/${repo} is:pr`, 'desc', CFG.fallbackSampleSize);
+        const { query, excluded } = PreflightPrs.fallbackQuery(full, prs, team.logins ? new Set(team.logins) : null, CFG);
+        fallback = { ...(await run(query, 'desc', CFG.fallbackSampleSize)), excluded };
         sample = PreflightPrs.summarizeSearches(found, waiting, CFG, now, team, fallback);
       }
       // Team unknown: keep a trimmed copy of the PRs, so a later retry of
@@ -276,7 +279,7 @@ async function refreshRepo(owner, repo, needOpenCount) {
         sample.pending = {
           found: found.map((w) => (w.data ? { ...w, data: trimReply(w.data) } : w)),
           waiting: waiting.error ? waiting : trimReply(waiting),
-          fallback: fallback && fallback.data ? { data: trimReply(fallback.data) } : fallback,
+          fallback: fallback && fallback.data ? { ...fallback, data: trimReply(fallback.data) } : fallback,
         };
       }
     }
