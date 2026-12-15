@@ -791,3 +791,12 @@ test('PR tracker: an issue number on a PR URL is not a PR, so nothing', async ()
   const w = startWorker({ [PR_PATH]: () => reply(plainIssue) });
   assert.equal((await w.send(askPr('user1'))).status, 'gone');
 });
+
+test('PR tracker: failed checks read from the page change the line, with no new call', async () => {
+  const w = startWorker({ ...pandasRoutes(), [PR_PATH]: () => reply(myPr), [PR_TIMELINE]: () => reply([]) });
+  await w.send(askPr('user1'));
+  const before = w.calls.length;
+  const r = await w.send({ ...askPr('user1'), checksFailing: true });
+  assert.equal(r.issue.parts[0], 'Some checks are failing. Fixing them first usually gets a faster review.');
+  assert.equal(w.calls.length, before);
+});

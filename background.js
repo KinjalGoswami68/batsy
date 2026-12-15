@@ -431,7 +431,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const page = PreflightUrl.parseGitHubUrl(`https://github.com/${msg.owner}/${msg.repo}/pull/${msg.number}`);
     const viewer = typeof msg.viewer === 'string' && /^[a-z0-9-]{1,39}$/i.test(msg.viewer) ? msg.viewer : null;
     if (!page || page.type !== 'pull' || !viewer) return false;
-    work = getPrStatus(page.owner, page.repo, page.number, viewer);
+    work = getPrStatus(page.owner, page.repo, page.number, viewer, msg.checksFailing === true);
   } else {
     return false;
   }

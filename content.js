@@ -145,6 +145,19 @@
     return null;
   }
 
+  // GitHub's merge box saying checks failed (rule 5). Only these exact
+  // headings count, so a comment quoting them can't trigger it; not found
+  // means no claim at all. Read at most every 5 s: PR pages can be big.
+  const FAILED_CHECKS = /^(Some checks were not successful|All checks have failed)$/;
+  let checksSeen = { at: 0, failing: false };
+  function checksFailing() {
+    if (Date.now() - checksSeen.at < 5000) return checksSeen.failing;
+    const main = document.querySelector('main');
+    const failing = !!main && [...main.querySelectorAll('h2, h3, h4, strong, span')].some((n) => n.childElementCount === 0 && FAILED_CHECKS.test(n.textContent.trim()));
+    checksSeen = { at: Date.now(), failing };
+    return failing;
+  }
+
   // Point a slot at a page; only fetches when the page actually changed.
   // quiet: no placeholder while waiting (a PR line that may well be empty).
   function aim(name, key, msg, quiet = false) {
@@ -221,7 +234,13 @@
     const author = viewer ? headerAuthor() : null;
     const ownGuess = !!author && author.toLowerCase() === viewer.toLowerCase();
     const pullKey = viewer && (!author || ownGuess) ? `${repoKey}!${page.number}` : null;
-    aim('pull', pullKey, pullKey && { type: 'prStatus', owner: page.owner, repo: page.repo, number: page.number, viewer }, !ownGuess);
+    const failing = pullKey && slots.pull.view ? checksFailing() : false;
+    aim('pull', pullKey, pullKey && { type: 'prStatus', owner: page.owner, repo: page.repo, number: page.number, viewer, checksFailing: failing }, !ownGuess);
+    // The merge box loads late: ask again (from the cache, 0 calls) when it shows failed checks.
+    if (pullKey && slots.pull.msg && slots.pull.msg.checksFailing !== failing) {
+      slots.pull.msg = { ...slots.pull.msg, checksFailing: failing };
+      fill('pull');
+    }
     if (isPull) return syncPull(pullKey);
     aim('repo', repoKey, page && { type: 'repoVerdict', owner: page.owner, repo: page.repo, openPrs: pageOpenPrs(page.owner, page.repo) });
     aim('issue', issueKey, issueKey && { type: 'issueStatus', owner: page.owner, repo: page.repo, number: page.number, viewer: viewerLogin() });

@@ -87,3 +87,66 @@ test('timeline facts: the live review shape (anonymised pandas timeline)', () =>
   assert.equal(f.timeline, true);
   assert.equal(prFacts(pr).timeline, false);
 });
+
+// ---- Step B: rules 3-6b ----
+// Review states "approved" (seen live) and "changes_requested" (assumed,
+// compared case-insensitively): the changes_requested tests rest on that assumption.
+const iso = (days) => new Date(at(days)).toISOString();
+const review = (login, assoc, days, state) => ({ event: 'reviewed', user: { login, type: 'User' }, author_association: assoc, submitted_at: iso(days), state });
+const comment = (login, assoc, days) => ({ event: 'commented', user: { login, type: 'User' }, author_association: assoc, created_at: iso(days) });
+
+test('rule 3: latest maintainer review asks for changes, and the user has not commented since', () => {
+  const ev = [review('user2', 'MEMBER', 1, 'CHANGES_REQUESTED')];
+  const l = line(pr, { now: at(5) }, ev);
+  assert.equal(l.rule, '3');
+  assert.equal(text(l), "A maintainer asked for changes 4 days ago. Once you've pushed fixes, reply to their comments so they know.");
+  // The user replied since: falls through (here to rule 6).
+  assert.equal(line(pr, { now: at(5) }, [...ev, comment('user1', 'CONTRIBUTOR', 2)]).rule, '6');
+  // A non-maintainer's review doesn't count.
+  assert.equal(line(pr, { now: at(5) }, [review('user3', 'NONE', 1, 'changes_requested')]).rule, '7a');
+  // A team-list member with a plain association does.
+  assert.equal(line(pr, { now: at(5), teamLogins: ['user3'] }, [review('user3', 'CONTRIBUTOR', 1, 'changes_requested')]).rule, '3');
+});
+
+test('rule 4: latest maintainer review approves; from 14 days a polite nudge', () => {
+  assert.equal(text(line(pr, { now: at(4) }, [review('user2', 'OWNER', 1, 'approved')])), 'A maintainer approved this 3 days ago. Merging is up to them now.');
+  assert.equal(
+    text(line(pr, { now: at(17) }, [review('user2', 'OWNER', 1, 'approved')])),
+    "A maintainer approved this 16 days ago. Merging is up to them now. It's fair to ask politely if anything else is needed.",
+  );
+  // A later "changes requested" wins over an earlier approval; "commented" reviews decide nothing.
+  const ev = [review('user2', 'MEMBER', 1, 'approved'), review('user2', 'MEMBER', 2, 'changes_requested'), review('user2', 'MEMBER', 3, 'commented')];
+  assert.equal(line(pr, { now: at(4) }, ev).rule, '3');
+});
+
+test('rule 5: checks failing, only when the page said so', () => {
+  assert.equal(text(line(pr, { now: at(4), checksFailing: true })), 'Some checks are failing. Fixing them first usually gets a faster review.');
+  assert.equal(line(pr, { now: at(4), checksFailing: null }).rule, '7a'); // not found: no claim
+});
+
+test('rule 6: last comment under 7 days old with no maintainer reply since', () => {
+  assert.equal(text(line(pr, { now: at(6) }, [comment('user1', 'CONTRIBUTOR', 1)])), 'You last commented 5 days ago. Give it at least a week before asking again.');
+  // A maintainer replied after it: no rule 6.
+  assert.equal(line(pr, { now: at(6) }, [comment('user1', 'CONTRIBUTOR', 1), comment('user2', 'MEMBER', 2)]).rule, '7a');
+});
+
+test('rule 6b: 2+ comments since the last maintainer reply, newest over 7 days old', () => {
+  const ev = [comment('user2', 'MEMBER', 0), comment('user1', 'CONTRIBUTOR', 1), comment('user1', 'CONTRIBUTOR', 3), comment('user1', 'CONTRIBUTOR', 5), comment('user1', 'CONTRIBUTOR', 6)];
+  const l = line(pr, { now: at(20) }, ev);
+  assert.equal(l.rule, '6b');
+  assert.equal(text(l), "You've commented 4 times and no maintainer has replied yet. Try another channel the project lists, or move on.");
+  // One comment only: timing instead.
+  assert.equal(line(pr, { now: at(20) }, [comment('user1', 'CONTRIBUTOR', 6)]).rule, '7b');
+});
+
+test('rules 6 and 6b are skipped while the team check is pending', () => {
+  assert.equal(line(pr, { now: at(6), teamPending: true }, [comment('user1', 'CONTRIBUTOR', 1)]).rule, '7a');
+  const ev = [comment('user1', 'CONTRIBUTOR', 1), comment('user1', 'CONTRIBUTOR', 3)];
+  assert.equal(line(pr, { now: at(20), teamPending: true }, ev).rule, '7b');
+});
+
+test('draft and archived still come before the conversation rules', () => {
+  const ev = [review('user2', 'MEMBER', 1, 'approved')];
+  assert.equal(line({ ...pr, draft: true }, { now: at(4) }, ev).rule, '2');
+  assert.equal(line(pr, { now: at(4), repo: { archived: true } }, ev).rule, '1');
+});

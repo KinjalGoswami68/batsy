@@ -5,6 +5,7 @@
 //   not signed in, or the header shows another author: 0 (content.js doesn't ask)
 //   header unreadable and not the author: 1 (the PR)
 //   own open PR: 2 (the PR, its timeline), 3 on PRs with 100+ events,
+//     0 searches,
 //     plus the repo verdict if it isn't cached (24 hours)
 
 async function refreshPr(owner, repo, number, viewer) {
@@ -35,7 +36,8 @@ async function repoForTracker(owner, repo) {
   if (!e || e.gone || !e.summary) return null;
   const s = e.summary;
   if (e.archived) return { archived: true };
-  return { archived: false, merged: s.mergedOutside, judged: s.judgedOutside, median: s.medianDaysToMerge, evidence: e.evidence || null };
+  const teamPending = !!(e.team && e.team.error);
+  return { archived: false, teamPending, merged: s.mergedOutside, judged: s.judgedOutside, median: s.medianDaysToMerge, evidence: e.evidence || null };
 }
 
 async function teamLogins(owner, repo) {
@@ -45,7 +47,8 @@ async function teamLogins(owner, repo) {
 
 // viewer: the signed-in username read from the page. It only shapes the reply:
 // it's never cached and never sent to GitHub.
-async function getPrStatus(owner, repo, number, viewer) {
+// checksFailing: true only when the page's merge box says checks failed.
+async function getPrStatus(owner, repo, number, viewer, checksFailing = null) {
   const key = `${CACHE_PREFIXES.pr}${owner}/${repo}#${number}`.toLowerCase();
   const { [key]: cached } = await chrome.storage.local.get(key);
   const now = Date.now();
@@ -67,6 +70,7 @@ async function getPrStatus(owner, repo, number, viewer) {
   const team = await teamLogins(owner, repo);
   if (!PreflightMyPr.wantsTracker(entry.facts, viewer, team)) return { status: 'gone' };
   const repoInfo = await repoForTracker(owner, repo);
-  const line = PreflightMyPr.trackerLine(entry.facts, { viewer, teamLogins: team, repo: repoInfo, now: Date.now() }, CFG);
+  const ctx = { viewer, teamLogins: team, teamPending: !repoInfo || repoInfo.teamPending, checksFailing, repo: repoInfo, now: Date.now() };
+  const line = PreflightMyPr.trackerLine(entry.facts, ctx, CFG);
   return line ? { status: 'ok', issue: line } : { status: 'gone' };
 }
