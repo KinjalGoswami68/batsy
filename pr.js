@@ -8,7 +8,9 @@
 //     0 searches,
 //     plus the repo verdict if it isn't cached (24 hours)
 //   contributor context (viewer on the saved team list, not the author):
-//     the PR (shared with the above) + 2 searches, cached 1 hour
+//     the PR (shared with the above) + 2 searches, cached 1 hour; 0 searches
+//     when the PR is merged or closed, or its author is a maintainer or on the team
+//   merged PR (the header says "merged N commits into"): 0 (content.js doesn't ask)
 
 // The author's public PR counts. Only the counts are kept, 1 hour.
 async function getContext(owner, repo, number, facts) {
@@ -96,6 +98,8 @@ async function getPrStatus(owner, repo, number, viewer, checksFailing = null, ot
   if (entry.gone) return { status: 'gone' };
   const own = entry.facts.author && entry.facts.author.toLowerCase() === viewer.toLowerCase();
   if (onTeam && !own) {
+    // Merged, closed, or the author is on the team: no line and no searches.
+    if (!PreflightMyPr.wantsContext(entry.facts, viewer, team)) return { status: 'gone' };
     const counts = await getContext(owner, repo, number, entry.facts);
     const line = counts && PreflightMyPr.contextLine(counts);
     return line ? { status: 'ok', issue: line } : { status: 'gone' };

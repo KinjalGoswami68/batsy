@@ -118,10 +118,13 @@ nothing.
 ### For maintainers: who opened this PR
 
 If you're on a repo's team (batsy saw you in its team list on a repo page in the
-last 7 days) and open someone else's PR, one line gives public facts about the
+last 7 days) and open an open PR from outside the team, one line gives public facts about the
 author, for example "First PR to this repo. 0 merged here before. Opened 41 PRs
 across GitHub in the last 7 days." Counts only: never a label or a score. It costs
 1 request and 2 searches per PR, kept 1 hour, and is hidden if any of them fails.
+Nothing shows on merged or closed PRs (the 7-day count would describe today,
+not when the PR was made), or when the author is a maintainer or on the team
+list; those cost no searches.
 
 ## How the numbers work
 

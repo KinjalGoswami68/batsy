@@ -11,7 +11,7 @@
   const ROOT_ID = 'preflight-root';
   const POLL_MS = 500;
   const CFG = globalThis.PREFLIGHT_CONFIG;
-  const { parseGitHubUrl, findOpenPrCount } = globalThis.PreflightUrl;
+  const { parseGitHubUrl, findOpenPrCount, readPrHeader } = globalThis.PreflightUrl;
   const { describeError, retryDelay, ago } = globalThis.PreflightVerdict;
   const Badge = globalThis.PreflightBadge;
   // Up to two worker fetches back to back, plus slack: past this, something is
@@ -132,17 +132,16 @@
     };
   }
 
-  // The PR's author as GitHub's header shows it ("user wants to merge…"), or
-  // null when the header can't be read. Only a pre-filter: every fact that
-  // changes the line comes from the API.
-  function headerAuthor() {
+  // What GitHub's PR header shows (see readPrHeader), or {} when it can't be
+  // read. Only a pre-filter: every fact that changes the line comes from the API.
+  function readHeader() {
     for (const box of document.querySelectorAll('[class*="summaryContainer"]')) {
-      if (!/wants to merge|merged \d+ commits? into/.test(box.textContent)) continue;
       const a = box.querySelector('a[href^="/"]');
-      const login = a && a.getAttribute('href').slice(1);
-      if (login && /^[a-z0-9-]{1,39}$/i.test(login) && a.textContent.trim() === login) return login;
+      // A merged PR needs no call at all: neither line shows there.
+      const head = readPrHeader(box.textContent, a && a.getAttribute('href'), a && a.textContent);
+      if (head) return head;
     }
-    return null;
+    return {};
   }
 
   // GitHub's merge box saying checks failed (rule 5). Only these exact
@@ -232,9 +231,10 @@
     // repo's saved team list (checked in the worker, from its cache).
     const isPull = !!page && page.type === 'pull';
     const viewer = isPull ? viewerLogin() : null;
-    const author = viewer ? headerAuthor() : null;
+    const head = viewer ? readHeader() : {};
+    const author = head.author || null;
     const ownGuess = !!author && author.toLowerCase() === viewer.toLowerCase();
-    const pullKey = viewer ? `${repoKey}!${page.number}` : null;
+    const pullKey = viewer && !head.merged ? `${repoKey}!${page.number}` : null;
     const failing = pullKey && slots.pull.view ? checksFailing() : false;
     aim('pull', pullKey, pullKey && { type: 'prStatus', owner: page.owner, repo: page.repo, number: page.number, viewer, checksFailing: failing, otherAuthor: !!author && !ownGuess }, !ownGuess);
     // The merge box loads late: ask again (from the cache, 0 calls) when it shows failed checks.

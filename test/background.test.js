@@ -845,3 +845,24 @@ test('contributor context: a failed search, a bot author, or the viewer\'s own P
   const own = startWorker({ [PR_PATH]: () => reply({ ...theirPr, user: { login: 'maint1', type: 'User' } }) }, teamStore());
   assert.equal((await own.send(askWho('maint1', false))).status, 'gone');
 });
+
+test('contributor context: merged, closed, or a maintainer\'s PR: the PR call only, 0 searches', async () => {
+  const cases = [
+    { ...theirPr, state: 'closed', pull_request: { ...theirPr.pull_request, merged_at: '2026-12-10T00:00:00Z' } },
+    { ...theirPr, state: 'closed' },
+    { ...theirPr, author_association: 'OWNER' },
+    { ...theirPr, author_association: 'MEMBER' },
+    { ...theirPr, author_association: 'COLLABORATOR' },
+  ];
+  for (const pr of cases) {
+    const w = startWorker({ [PR_PATH]: () => reply(pr), [WHO_HERE]: searchOk(whoFx.here), [WHO_WEEK]: searchOk(whoFx.week) }, teamStore());
+    assert.equal((await w.send(askWho('maint1'))).status, 'gone');
+    assert.deepEqual([...w.calls], [PR_PATH]);
+  }
+  // On the saved team list but GitHub calls them CONTRIBUTOR (a hidden org member).
+  const store = teamStore();
+  store[TEAM_KEY].logins.push('user7');
+  const w = startWorker({ [PR_PATH]: () => reply(theirPr), [WHO_HERE]: searchOk(whoFx.here), [WHO_WEEK]: searchOk(whoFx.week) }, store);
+  assert.equal((await w.send(askWho('maint1'))).status, 'gone');
+  assert.deepEqual([...w.calls], [PR_PATH]);
+});

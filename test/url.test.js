@@ -69,3 +69,14 @@ test('open PR count from the page data GitHub embeds (real flask page, Dec 2026)
   assert.equal(findOpenPrCount({}, 'pallets', 'flask'), null);
   assert.equal(findOpenPrCount({ a: { id: 'pull-requests', href: '/pallets/flask/pulls', count: '3' } }, 'pallets', 'flask'), null);
 });
+
+test('PR header: the author from "wants to merge", never the person who merged', () => {
+  const { readPrHeader } = require('../lib/url.js');
+  assert.deepEqual(readPrHeader('user1 wants to merge 4 commits into main from user1:fix', '/user1', 'user1'), { author: 'user1' });
+  // Merged: the first link is whoever merged it, so no author at all.
+  assert.deepEqual(readPrHeader('KinjalGoswami68 merged 4 commits into main from user1:fix', '/KinjalGoswami68', 'KinjalGoswami68'), { merged: true });
+  assert.deepEqual(readPrHeader('user2 merged 1 commit into main from user1:fix', '/user2', 'user2'), { merged: true });
+  assert.equal(readPrHeader('Some other box', '/user1', 'user1'), null);
+  assert.equal(readPrHeader('user1 wants to merge 4 commits into main', '/user1', 'someone else'), null);
+  assert.equal(readPrHeader('user1 wants to merge 4 commits into main', '/orgs/x/teams', 'x'), null);
+});

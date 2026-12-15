@@ -238,3 +238,14 @@ test('7d needs a wait over trackerLongWaitDays and too little 7c evidence; else 
   const plenty = [...Array(10).fill([200, 'o', null]), [200, 'm', 80], [200, 'm', 85]];
   assert.equal(botsLine(mine, { repo: { ...botsFx.repo, evidence: plenty } }).rule, '7b');
 });
+
+test('contributor context only on open PRs from outside', () => {
+  const { wantsContext } = require('../lib/mypr.js');
+  const pr = { ...require('./fixtures/mypr-pr.json'), user: { login: 'user7', type: 'User' }, author_association: 'CONTRIBUTOR' };
+  assert.equal(wantsContext(prFacts(pr), 'maint1', ['maint1']), true);
+  assert.equal(wantsContext(prFacts({ ...pr, state: 'closed', pull_request: { merged_at: '2026-12-10T00:00:00Z' } }), 'maint1', ['maint1']), false);
+  assert.equal(wantsContext(prFacts({ ...pr, state: 'closed' }), 'maint1', ['maint1']), false);
+  for (const role of ['OWNER', 'MEMBER', 'COLLABORATOR']) assert.equal(wantsContext(prFacts({ ...pr, author_association: role }), 'maint1', ['maint1']), false);
+  assert.equal(wantsContext(prFacts(pr), 'maint1', ['maint1', 'user7']), false); // on the saved team list
+  assert.equal(wantsContext(prFacts(pr), 'user7', ['user7']), false); // the viewer's own PR
+});
