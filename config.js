@@ -10,6 +10,8 @@
     minOutsidePrs: 10, // at or above: a full verdict. Below: the small-repo grades
     // Small repos (fewer than minOutsidePrs outside PRs, even after the fallback search):
     earlyReadMin: 3, // 3 to 9: an early read ("Looks open so far"); 1 or 2: facts only
+    mostMergedShare: 0.6, // Open state: above this, "Most outside PRs here get merged"; else "About half"
+    recentNoneMin: 3, // fallback used and the windows hold this many outside PRs, none merged: "Maybe"
     earlyOpenShare: 0.5, // more than this merged: "Looks open so far"
     fallbackSampleSize: 100, // the fallback search: newest PRs of any age (100 is GitHub's max)
     staleOutsideDays: 365, // newest outside PR older than this: facts and its date, no verdict

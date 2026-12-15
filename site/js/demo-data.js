@@ -45,7 +45,7 @@ window.BATSY_DEMO = {
           "Opened 30 Sep–13 Nov: 17 of 18 merged.",
           "Opened 16 Aug–29 Sep: 1 of 1 merged.",
           "Last outside PR merged 2 days ago.",
-          "1 PR has been open for more than 30 days; none is from a non-maintainer.",
+          "1 PR has been open for more than 30 days; none is from outside.",
           "Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
         ],
         "hints": {
@@ -86,7 +86,7 @@ window.BATSY_DEMO = {
           "Opened 9–13 Nov (newest 100 of 944): 8 of 33 merged, 12 waiting.",
           "Opened 27–29 Sep (newest 100 of 842): 10 of 15 merged, 2 waiting.",
           "Last outside PR merged 9 days ago.",
-          "134 PRs have been open for more than 30 days; of the oldest 100 checked, 74 are from non-maintainers, the longest waiting 19 months. The repo has 349 open PRs in total.",
+          "134 PRs have been open for more than 30 days; of the oldest 100 checked, 74 are from outside, the longest waiting 19 months. The repo has 349 open PRs in total.",
           "4 of these were closed within an hour of opening.",
           "5 merged PRs in these windows came from bots (not counted as outside).",
           "Regulars (3+ PRs each): 1 of 7 merged. Everyone else: 17 of 41 merged."
@@ -136,7 +136,7 @@ window.BATSY_DEMO = {
           "Opened 10–13 Nov (newest 100 of 901): 18 of 52 merged, 19 waiting.",
           "Opened 26–29 Sep (newest 100 of 976): 18 of 51 merged, 20 waiting.",
           "Last outside PR merged today.",
-          "4,732 PRs have been open for more than 30 days; of the oldest 100 checked, 66 are from non-maintainers, the longest waiting 7 years.",
+          "4,732 PRs have been open for more than 30 days; of the oldest 100 checked, 66 are from outside, the longest waiting 7 years.",
           "14 of these were closed within an hour of opening; 8 were labelled spam.",
           "Left out as team: 6 people, 25 PRs. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged."
         ],
@@ -190,7 +190,7 @@ window.BATSY_DEMO = {
         "reasons": [
           "Opened 22 Oct–13 Nov (newest 100 of 252): 0 of 28 merged.",
           "Opened 25 Aug–29 Sep (newest 100 of 118): 0 of 79 merged, 2 waiting.",
-          "42 PRs have been open for more than 30 days; 38 are from non-maintainers, typically waiting 9 months, the longest 3 years. The repo has 44 open PRs in total.",
+          "42 PRs have been open for more than 30 days; 38 are from outside, typically waiting 9 months, the longest 3 years. The repo has 44 open PRs in total.",
           "30 of these were closed within an hour of opening; 6 were labelled maybe-ai.",
           "39 merged PRs in these windows came from bots (not counted as outside)."
         ],
@@ -340,7 +340,7 @@ window.BATSY_DEMO = {
           "Opened 30 Sep–13 Nov: 17 of 18 merged.",
           "Opened 16 Aug–29 Sep: 1 of 1 merged.",
           "Last outside PR merged 2 days ago.",
-          "1 PR has been open for more than 30 days; none is from a non-maintainer.",
+          "1 PR has been open for more than 30 days; none is from outside.",
           "Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
         ],
         "hints": {

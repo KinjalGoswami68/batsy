@@ -118,7 +118,7 @@ test('real fixtures, windows: pandas (both windows over GitHub\'s 100 cap, waiti
     'Opened 27–29 Sep (newest 100 of 842): 10 of 15 merged, 2 waiting.',
     'Last outside PR merged 9 days ago.',
     // GitHub's total first, then what the 100 checked show.
-    '134 PRs have been open for more than 30 days; of the oldest 100 checked, 74 are from non-maintainers, the longest waiting 19 months. The repo has 349 open PRs in total.',
+    '134 PRs have been open for more than 30 days; of the oldest 100 checked, 74 are from outside, the longest waiting 19 months. The repo has 349 open PRs in total.',
     '4 of these were closed within an hour of opening.',
     '5 merged PRs in these windows came from bots (not counted as outside).',
     // 31 assignable people, none of them among these authors.
@@ -144,7 +144,7 @@ test('real fixtures, windows: apap (everything fits, one team member left out)',
     'Opened 16 Aug–29 Sep: 1 of 1 merged.',
     'Last outside PR merged 2 days ago.',
     // That one PR is the team member's.
-    '1 PR has been open for more than 30 days; none is from a non-maintainer.',
+    '1 PR has been open for more than 30 days; none is from outside.',
     'Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.',
   ]);
   // The team caveat is hover text on the team line.
@@ -167,7 +167,7 @@ test('real fixtures, windows: fastapi (long waits are said in the line itself)',
     '30 of 107 were closed within an hour of opening. 6 closed PRs were labelled maybe-ai.',
   ]);
   assert.deepEqual(v.reasons.slice(0, 2), ['Opened 22 Oct–13 Nov (newest 100 of 252): 0 of 28 merged.', 'Opened 25 Aug–29 Sep (newest 100 of 118): 0 of 79 merged, 2 waiting.']);
-  assert.equal(v.reasons[2], '42 PRs have been open for more than 30 days; 38 are from non-maintainers, typically waiting 9 months, the longest 3 years. The repo has 44 open PRs in total.');
+  assert.equal(v.reasons[2], '42 PRs have been open for more than 30 days; 38 are from outside, typically waiting 9 months, the longest 3 years. The repo has 44 open PRs in total.');
   assert.ok(!v.reasons.some((r) => r.startsWith('Merged ones'))); // nothing merged, no time line
   // Nothing merged and no team left out: splitting the zeros says nothing.
   assert.ok(!v.reasons.some((r) => /Regulars|Left out/.test(r)));
@@ -185,7 +185,7 @@ test('real fixtures, team: godot and vscode, where team members look like outsid
   assert.equal(vscode.state, 'selective');
   assert.deepEqual(vscode.stats, ['6 of 18 merged', 'small sample', '8 still waiting']);
   const watch = vscode.answers.find((a) => a.label === 'Watch out');
-  assert.equal(watch.text, 'Only 18 of the 200 PRs checked came from outside. The rest came from the team (167) and bots (15). Based on only 18 outside PRs.');
+  assert.equal(watch.text, 'Of the 200 PRs opened 30 to 120 days ago, only 18 came from outside. The rest came from the team (167) and bots (15). Based on only 18 outside PRs.');
   assert.match(watch.parts[0].hint, /Team: people who can be assigned issues here\./); // hover on the team sentence only
   assert.equal(watch.parts[1].hint, undefined);
   assert.ok(vscode.reasons.includes('Left out as team: 21 people, 103 PRs. Regulars (3+ PRs each): 5 of 7 merged. Everyone else: 1 of 11 merged.'));
@@ -543,7 +543,7 @@ test('no outside PRs in the windows: plain words, never "0 of 0"', () => {
   assert.equal(none.headline, 'No recent outside PRs');
   assert.equal(none.answers[0].text, "Can't say yet. No outside PR was opened here 30 to 120 days ago.");
   assert.deepEqual(none.reasons, [
-    'Opened 26 Sep–9 Nov: no PRs from non-maintainers.',
+    'Opened 26 Sep–9 Nov: no outside PRs.',
     'Opened 12 Aug–25 Sep: no pull requests.',
     'No PR has been left open for more than 30 days. The repo has 12 open PRs in total.',
   ]);
@@ -646,13 +646,29 @@ test('arkor (real replies, anonymised): bots and the team left out of the fallba
   // returned the same bot PRs and the panel said "Only 5 outside PRs so far".
   assert.deepEqual(v.stats.slice(0, 2), ['8 of 16 merged', 'small sample']);
   const watch = v.answers.find((a) => a.label === 'Watch out');
-  assert.equal(watch.parts[0].text, 'Only 5 of the 111 PRs checked came from outside. The rest came from the team (8) and bots (98).');
+  assert.equal(watch.parts[0].text, 'Of the 111 PRs opened 30 to 120 days ago, only 5 came from outside. The rest came from the team (8) and bots (98).');
   assert.ok(v.reasons.includes('Also checked: the newest 100 of 137 PRs not from bots or the team, back to April 2026.'));
   // #212 (opened 4 Aug, merged, before both windows) is one of the 8 merged.
   const fx = require('./fixtures/arkor-small.json');
   const without = { ...fx.fallback, items: fx.fallback.items.filter((p) => p.number !== 212) };
   assert.deepEqual(smallVerdict('arkor-small', { fallback: { data: without, excluded: 2 } }).stats[0], '7 of 15 merged');
-  assert.ok(!/maintainer/i.test(watch.text)); // one group, "the team"
+  assert.ok(!/maintainer/i.test(JSON.stringify(v))); // one group, "the team"; "outside", never "non-maintainers"
+  assert.equal(watch.parts[1].text, 'Based on only 16 outside PRs, back to April 2026.');
+  // Recent trend: all 8 merges are older than the windows, which hold 5 outside PRs, none merged.
+  assert.equal(v.answers[0].text, 'Maybe. Older outside PRs got merged, but none of the 5 opened in the last 4 months.');
+  // The 5 judged open PRs are the 5 the still-open search found: said once.
+  assert.deepEqual(v.stats, ['8 of 16 merged', 'small sample', '5 open for months']);
+});
+
+test('"Most" only above mostMergedShare; 50% to 60% merged is "about half"', () => {
+  const fx = require('./fixtures/arkor-small.json');
+  const now = Date.parse(fx.fetched_at);
+  const d = searchDates(CFG, now);
+  const entry = summarizeSearches([{ ...d.windows[0], data: fx.w1 }, { ...d.windows[1], data: fx.w2 }], fx.waiting, CFG, now, { logins: fx.team }, { data: fx.fallback, excluded: 2 });
+  const answer = (cfg) => computeVerdict({ archived: false, pushedAt: now, ...entry }, cfg, now).answers[0].text;
+  const noTrend = { ...CFG, recentNoneMin: 99 }; // 8 of 16 merged, trend rule off
+  assert.equal(answer(noTrend), 'Yes. About half of the outside PRs here get merged.');
+  assert.equal(answer({ ...noTrend, mostMergedShare: 0.49 }), 'Yes. Most outside PRs here get merged.');
 });
 
 test('small repo, 2 outside PRs (made up): facts only, no leaning', () => {
