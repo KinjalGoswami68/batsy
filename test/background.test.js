@@ -633,3 +633,55 @@ test('issue requests with a bad number are refused', async () => {
   assert.equal(await w.send({ ...askIssue, number: 'abc' }), 'ignored');
   assert.equal(w.calls.length, 0);
 });
+
+test('signs of life: 1 hourly + 1 search, only when asked (panel opened), cached 24 hours', async () => {
+  const fx = require('./fixtures/small-5.json');
+  const PROFILE = `${PANDAS}/community/profile`;
+  const GFI = `/search/issues?q=${encodeURIComponent('repo:pandas-dev/pandas is:issue is:open label:"good first issue","good-first-issue"')}&per_page=1`;
+  const routes = {
+    ...pandasRoutes(),
+    [W1]: searchOk(fx.w1),
+    [W2]: searchOk(fx.w2),
+    [WAITING]: searchOk(fx.waiting),
+    [FALLBACK]: searchOk(fx.fallback),
+    [PROFILE]: () => reply({ files: { contributing: { html_url: 'https://github.com/pandas-dev/pandas/blob/main/CONTRIBUTING.md' } } }),
+    [GFI]: searchOk({ total_count: 4, incomplete_results: false, items: [] }),
+  };
+  const w = startWorker(routes);
+  const first = await w.send(ask);
+  assert.equal(first.verdict.state, 'earlyOpen');
+  assert.equal(first.verdict.wantsSigns, true);
+  assert.ok(!w.calls.includes(PROFILE) && !w.calls.includes(GFI)); // the line alone costs nothing extra
+  const before = w.calls.length;
+  const opened = await w.send({ ...ask, signs: true });
+  assert.deepEqual([...w.calls.slice(before)], [PROFILE, GFI]);
+  assert.equal(opened.verdict.answers.find((a) => a.label === 'Signs of life').text.split(' · ').slice(1).join(' · '), 'has a CONTRIBUTING guide · 4 open good first issues.');
+  assert.equal(opened.verdict.wantsSigns, false);
+  const again = w.calls.length;
+  await w.send({ ...ask, signs: true });
+  assert.equal(w.calls.length, again); // cached
+});
+
+test('signs of life failing: the parts that failed are left out, and asked again next time', async () => {
+  const fx = require('./fixtures/small-5.json');
+  const PROFILE = `${PANDAS}/community/profile`;
+  const GFI = `/search/issues?q=${encodeURIComponent('repo:pandas-dev/pandas is:issue is:open label:"good first issue","good-first-issue"')}&per_page=1`;
+  const routes = {
+    ...pandasRoutes(),
+    [W1]: searchOk(fx.w1),
+    [W2]: searchOk(fx.w2),
+    [WAITING]: searchOk(fx.waiting),
+    [FALLBACK]: searchOk(fx.fallback),
+    [PROFILE]: () => reply({ message: 'Server Error' }, 502),
+    [GFI]: searchOk({ total_count: 2, incomplete_results: false, items: [] }),
+  };
+  const w = startWorker(routes);
+  await w.send(ask);
+  const r = await w.send({ ...ask, signs: true });
+  assert.equal(r.status, 'ok');
+  assert.ok(!r.verdict.answers.find((a) => a.label === 'Signs of life').text.includes('CONTRIBUTING'));
+  assert.equal(w.store['signs:v1:pandas-dev/pandas'].partial, true);
+  const before = w.calls.length;
+  await w.send({ ...ask, signs: true });
+  assert.ok(w.calls.slice(before).includes(PROFILE)); // not cached as if it were an answer
+});

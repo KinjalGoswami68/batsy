@@ -59,6 +59,7 @@ questions in plain words, leaving out any it has nothing to say about:
 - "Worth your time?": Yes, Maybe, Probably not, No, Only if you can wait, or Can't tell yet, with one reason.
 - "Past record": what happened to other people's outside PRs, for example "Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed." It describes the past and doesn't predict your PR.
 - "How long": how long merged PRs typically took, and how long open ones have waited when that's very long.
+- "Signs of life" (small repos only): when code was last pushed, and, once you open the panel, whether there's a CONTRIBUTING guide and how many good first issues are open. Only what's found is mentioned.
 - "Watch out": at most two things that matter most for this repo, such as the team writing most of the PRs, many PRs closed within an hour, spam or AI labels, a small sample, or a team check that is still pending.
 - "Next step": always one.
 
@@ -153,7 +154,8 @@ requests per minute, per internet connection. For each repo, once a day, batsy
 uses 1 API request plus 3 searches, and 1 more request once a week for the team
 list. On repos whose team list is longer than 100 people, it also checks up to 5
 regular authors one by one (1 request each). Small repos (fewer than 10 outside
-PRs in the two samples) get 1 more search reaching further back. It keeps 2 searches spare, so 2 new repos a
+PRs in the two samples) get 1 more search reaching further back, and, only if you open
+the panel, 1 request and 1 search for signs of life (a CONTRIBUTING file, good first issues). It keeps 2 searches spare, so 2 new repos a
 minute load in full; a third shows what it got and fills in the rest on its own
 after the limit resets. Repos you opened in the last day cost nothing. Issues use 1 to
 4 per issue per hour. Before it reaches the limit it stops and tells you when the

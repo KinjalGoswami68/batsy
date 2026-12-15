@@ -626,7 +626,9 @@ test('small repo, 5 outside PRs (made up): an early read, the date, and the youn
   assert.deepEqual(v.answers.map((a) => a.text), [
     "Probably, but it's early. 4 of the 5 outside PRs here were merged.",
     'Of 5 outside PRs opened since March 2025, 4 were merged and 1 was closed. 1 more, opened in the last 30 days, is still open.',
+    'code pushed 3 days ago.', // signs of life: only the free part until the panel is opened
   ]);
+  assert.equal(v.wantsSigns, true);
   assert.ok(v.reasons.includes('Also checked: all 10 PRs ever opened here, since March 2025.'));
   assert.ok(v.reasons.includes('1 merged PR in the PRs checked came from bots (not counted as outside).'));
   // Never a percentage or an out-of-10 line under 10 PRs.
@@ -648,7 +650,10 @@ test('small repo, no outside PRs at all (made up): "you\'d be the first", only w
   assert.equal(v.state, 'noneYet');
   assert.equal(v.headline, 'No outside PRs here yet');
   assert.deepEqual(v.stats, []);
-  assert.deepEqual(v.answers, [{ label: 'Worth your time?', text: "No outside PR has been opened here yet. You'd be the first." }]);
+  assert.deepEqual(v.answers, [
+    { label: 'Worth your time?', text: "No outside PR has been opened here yet. You'd be the first." },
+    { label: 'Signs of life', text: 'code pushed 3 days ago.' },
+  ]);
   assert.equal(v.nextStep, NEXT_STEPS.noneYet);
   // The fallback hit its cap: it can only say what the newest PRs show.
   const fx = require('./fixtures/small-0.json');
@@ -700,4 +705,34 @@ test('early-read leanings: more than half merged, none merged and mostly closed,
   assert.equal(verdictFor(prs(2, 1)).state, 'few');
   assert.equal(verdictFor(prs(3, 1)).state, 'earlyMixed'); // earlyReadMin is 3
   assert.deepEqual([CFG.earlyReadMin, CFG.minOutsidePrs, CFG.earlyOpenShare], [3, 10, 0.5]);
+});
+
+test('signs of life: shown for the small cases, filled in after the panel opens, next step uses them', () => {
+  const fx = require('./fixtures/small-5.json');
+  const now = Date.parse(fx.fetched_at);
+  const d = searchDates(CFG, now);
+  const base = (key) => {
+    const f = require(`./fixtures/${key}.json`);
+    return { archived: false, pushedAt: now - 3 * DAY, ...summarizeSearches([{ ...d.windows[0], data: f.w1 }, { ...d.windows[1], data: f.w2 }], f.waiting, CFG, now, { logins: ['maintainer1'] }, { data: f.fallback }) };
+  };
+  const signsLine = (v) => v.answers.find((a) => a.label === 'Signs of life');
+  const open = computeVerdict({ ...base('small-5'), signs: { contributing: true, goodFirstIssues: 4 } }, CFG, now);
+  assert.equal(signsLine(open).text, 'code pushed 3 days ago · has a CONTRIBUTING guide · 4 open good first issues.');
+  assert.equal(open.nextStep, "Read the CONTRIBUTING guide, then pick an issue and check it's free.");
+  assert.equal(open.wantsSigns, false); // already loaded: don't ask again
+  // Only what was found is said. Built on an assumption: GitHub's community
+  // profile can miss an org-wide CONTRIBUTING guide (apap reported none on
+  // 15 Dec 2026), and the OR label search was only checked on a repo with 0 such
+  // issues, so neither "no guide" nor "no good first issues" is ever claimed.
+  const nothing = computeVerdict({ ...base('small-5'), signs: { contributing: false, goodFirstIssues: 0 } }, CFG, now);
+  assert.equal(signsLine(nothing).text, 'code pushed 3 days ago.');
+  assert.equal(nothing.nextStep, NEXT_STEPS.earlyOpen);
+  // None yet: the good first issues become the next step.
+  const none = computeVerdict({ ...base('small-0'), signs: { contributing: false, goodFirstIssues: 3 } }, CFG, now);
+  assert.equal(none.nextStep, 'Start with one of the 3 good first issues, and comment first so a maintainer knows.');
+  const one = computeVerdict({ ...base('small-0'), signs: { goodFirstIssues: 1 } }, CFG, now);
+  assert.equal(one.nextStep, 'Start with the open good first issue, and comment first so a maintainer knows.');
+  // Full verdicts never ask for signs.
+  assert.equal(windowsVerdict('pandas', 349).wantsSigns, false);
+  assert.ok(!windowsVerdict('pandas', 349).answers.some((a) => a.label === 'Signs of life'));
 });

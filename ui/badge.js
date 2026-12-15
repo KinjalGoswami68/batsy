@@ -50,7 +50,9 @@
     return (a.parts || [a]).flatMap((p, i) => [i ? ' ' : null, withHint(p.text, p.hint)]).filter((x) => x !== null);
   }
 
-  function verdictNodes(view) {
+  // panelState: {open, onToggle}. The panel stays open when the view is redrawn
+  // (signs of life arriving after it was opened).
+  function verdictNodes(view, panelState = {}) {
     const v = view.verdict;
     const hints = v.hints || {};
     const line = [v.headline, ...v.stats].join(' · ');
@@ -65,7 +67,7 @@
       {
         class: 'summary',
         type: 'button',
-        'aria-expanded': 'false',
+        'aria-expanded': String(!!panelState.open),
         'aria-controls': 'pf-panel',
         'aria-label': `batsy: ${line}. ${statHints.map((h) => `${h} `).join('')}Show details`,
         ...(explains ? { 'aria-describedby': 'pf-outside-def' } : {}),
@@ -78,7 +80,7 @@
     );
     const panel = el(
       'div',
-      { class: 'panel', id: 'pf-panel', hidden: '' },
+      { class: 'panel', id: 'pf-panel', ...(panelState.open ? {} : { hidden: '' }) },
       explains ? el('p', { class: 'definition' }, definition) : null,
       ...(v.answers || []).map((a) => el('p', { class: 'answer' }, el('strong', {}, `${a.label} `), ...answerText(a))),
       el('p', { class: 'answer' }, el('strong', {}, 'Next step: '), v.nextStep),
@@ -93,6 +95,7 @@
       const open = summary.getAttribute('aria-expanded') !== 'true';
       summary.setAttribute('aria-expanded', String(open));
       panel.hidden = !open;
+      if (panelState.onToggle) panelState.onToggle(open);
     });
     return [summary, panel];
   }
@@ -144,9 +147,10 @@
    * issueView is undefined on pages that aren't a single issue.
    * onRetry is called when "Try again" is pressed.
    * extraLink: optional {href, label, title} shown after the repo line.
+   * panelState: optional {open, onToggle(open)} for the repo panel.
    * Skips work if nothing changed, because content.js calls this every 500 ms.
    */
-  function render(host, repoView, issueView, assets, onRetry, extraLink = null) {
+  function render(host, repoView, issueView, assets, onRetry, extraLink = null, panelState = {}) {
     const extraKey = extraLink ? extraLink.href : null;
     if (host.__pfRepo === repoView && host.__pfIssue === issueView && host.__pfAssets === assets && host.__pfExtra === extraKey) return;
     Object.assign(host, { __pfRepo: repoView, __pfIssue: issueView, __pfAssets: assets, __pfExtra: extraKey });
@@ -161,7 +165,7 @@
 
     let repoBody;
     let panel = null;
-    if (repoView.kind === 'verdict') [repoBody, panel] = verdictNodes(repoView);
+    if (repoView.kind === 'verdict') [repoBody, panel] = verdictNodes(repoView, panelState);
     else repoBody = messageNode(repoView, 'batsy is checking this repo…', onRetry);
     const repoState = repoView.verdict ? repoView.verdict.state : repoView.kind;
 

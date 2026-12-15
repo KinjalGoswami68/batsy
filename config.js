@@ -13,6 +13,9 @@
     earlyOpenShare: 0.5, // more than this merged: "Looks open so far"
     fallbackSampleSize: 100, // the fallback search: newest PRs of any age (100 is GitHub's max)
     staleOutsideDays: 365, // newest outside PR older than this: facts and its date, no verdict
+    // Signs of life (small repos only, fetched when the panel is opened): open
+    // issues with any of these labels count as good first issues.
+    goodFirstIssueLabels: ['good first issue', 'good-first-issue'],
     quietDays: 180, // no outsider merge for this long: "Quiet lately"
 
     // One API page; 100 is GitHub's maximum per_page.

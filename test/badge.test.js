@@ -118,3 +118,23 @@ test('the badge code never uses an HTML-parsing API', () => {
     assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write|DOMParser|createContextualFragment/.test(src), f);
   }
 });
+
+test('panel: stays open when the verdict is redrawn, and reports opening', () => {
+  globalThis.document = { createElement: (tag) => new FakeNode(tag) };
+  try {
+    const Badge = require('../ui/badge.js');
+    const verdict = computeVerdict({ archived: false, prsLocked: true, summary: summarizePrs([], CFG, Date.now()) }, CFG, Date.now());
+    const host = Badge.createHost('preflight-root');
+    Badge.render(host, { kind: 'verdict', verdict }, undefined, null, () => {}, null, { open: true });
+    const nodes = [...host.shadowRoot.walk()];
+    const panel = nodes.find((n) => n.attributes.id === 'pf-panel');
+    const button = nodes.find((n) => n.tagName === 'BUTTON');
+    assert.equal(panel.getAttribute('hidden'), null); // open
+    assert.equal(button.getAttribute('aria-expanded'), 'true');
+    Badge.render(host, { kind: 'verdict', verdict: { ...verdict } }, undefined, null, () => {});
+    const closed = [...host.shadowRoot.walk()].find((n) => n.attributes.id === 'pf-panel');
+    assert.equal(closed.getAttribute('hidden'), ''); // closed by default
+  } finally {
+    delete globalThis.document;
+  }
+});

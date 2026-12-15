@@ -23,7 +23,7 @@
   // its current view. Kept here so GitHub wiping and us redrawing the badge
   // never costs another request. view === null: nothing to show.
   const slots = {
-    repo: { key: null, msg: null, view: null },
+    repo: { key: null, msg: null, view: null, open: false, signsAsked: null },
     issue: { key: null, msg: null, view: null },
   };
   let assets = null;
@@ -134,8 +134,21 @@
   function aim(name, key, msg) {
     const slot = slots[name];
     if (slot.key === key) return;
-    Object.assign(slot, { key, msg, view: key ? { kind: 'loading' } : null });
+    Object.assign(slot, { key, msg, view: key ? { kind: 'loading' } : null, open: false });
     if (key) fill(name);
+  }
+
+  // Small repos: signs of life cost 2 more calls, so they're fetched only when
+  // someone opens the panel, once per repo. The verdict comes back with them and
+  // is redrawn with the panel still open.
+  function onPanelToggle(open) {
+    const slot = slots.repo;
+    slot.open = open;
+    const v = slot.view;
+    if (!open || !v || v.kind !== 'verdict' || !v.verdict.wantsSigns || slot.signsAsked === slot.key) return;
+    slot.signsAsked = slot.key;
+    slot.msg = { ...slot.msg, signs: true };
+    fill('repo');
   }
 
   // "Try again": back to the placeholder (same height, so no page shift) and ask again.
@@ -188,7 +201,7 @@
     }
     // undefined = not an issue page; null = issue page but nothing to say (e.g. it's a PR).
     const extraLink = page.type === 'issues' ? untakenIssuesLink(page) : null;
-    Badge.render(host, slots.repo.view, issueKey ? slots.issue.view : undefined, assets, retry, extraLink);
+    Badge.render(host, slots.repo.view, issueKey ? slots.issue.view : undefined, assets, retry, extraLink, { open: slots.repo.open, onToggle: onPanelToggle });
   }
 
   ask({ type: 'assets' }, CFG.uiWaitMs)

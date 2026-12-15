@@ -304,7 +304,8 @@ const inFlight = new Map();
 // ignored (and pruned) instead of breaking the code that reads them.
 // repo v10: the fallback search (small repos) and its young outside PRs.
 // team: the assignable list (logins, kept 7 days, never shown).
-const CACHE_PREFIXES = { repo: 'repo:v10:', issue: 'issue:v3:', team: 'team:v1:' };
+// signs: a small repo's CONTRIBUTING file and good first issue count (24 hours).
+const CACHE_PREFIXES = { repo: 'repo:v10:', issue: 'issue:v3:', team: 'team:v1:', signs: 'signs:v1:' };
 
 /**
  * Cache first; otherwise one shared fetch. On failure, reply with the error
@@ -334,16 +335,46 @@ async function cachedLookup(key, maxAgeMs, refresh, toReply) {
 
 // pageOpenPrs: the open PR count the content script read from the page, or
 // null. Only when it's missing does a refresh spend a call on counting.
-async function getRepoVerdict(owner, repo, pageOpenPrs) {
+// Signs of life for small repos, only when the panel is opened: whether GitHub
+// reports a CONTRIBUTING file (1 hourly call) and how many open good first
+// issues there are (1 search). Kept 24 hours; a part that failed is just left
+// out, and asked again next time.
+async function getSigns(owner, repo) {
+  const key = `${CACHE_PREFIXES.signs}${owner}/${repo}`.toLowerCase();
+  const { [key]: cached } = await chrome.storage.local.get(key);
+  if (cached && !cached.partial && Date.now() - cached.fetchedAt < CFG.repoCacheMs) return cached;
+  const signs = { fetchedAt: Date.now(), partial: false };
+  try {
+    await checkBudget(1);
+    const { data } = await ghFetch(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/community/profile`);
+    signs.contributing = !!(data.files && data.files.contributing);
+  } catch {
+    signs.partial = true;
+  }
+  try {
+    await checkBudget(1, 'rateSearch');
+    const labels = CFG.goodFirstIssueLabels.map((l) => `"${l}"`).join(',');
+    const q = encodeURIComponent(`repo:${owner}/${repo} is:issue is:open label:${labels}`);
+    signs.goodFirstIssues = (await ghFetch(`/search/issues?q=${q}&per_page=1`)).data.total_count;
+  } catch {
+    signs.partial = true;
+  }
+  await chrome.storage.local.set({ [key]: signs });
+  return signs;
+}
+
+// withSigns: the panel was opened on a small repo (see getSigns).
+async function getRepoVerdict(owner, repo, pageOpenPrs, withSigns = false) {
   const key = `${CACHE_PREFIXES.repo}${owner}/${repo}`.toLowerCase();
   await retryTeam(key, owner, repo);
+  const signs = withSigns ? await getSigns(owner, repo) : undefined;
   return cachedLookup(key, CFG.repoCacheMs, () => refreshRepo(owner, repo, pageOpenPrs === null), (entry, now) =>
     entry.gone
       ? { status: 'gone' }
       : {
           status: 'ok',
           fetchedAt: entry.fetchedAt,
-          verdict: PreflightVerdict.computeVerdict(entry, CFG, now, pageOpenPrs !== null ? pageOpenPrs : entry.openPrs),
+          verdict: PreflightVerdict.computeVerdict(signs ? { ...entry, signs } : entry, CFG, now, pageOpenPrs !== null ? pageOpenPrs : entry.openPrs),
         },
   );
 }
@@ -375,7 +406,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const page = PreflightUrl.parseGitHubUrl(`https://github.com/${msg.owner}/${msg.repo}`);
     if (!page) return false;
     const openPrs = Number.isInteger(msg.openPrs) && msg.openPrs >= 0 ? msg.openPrs : null;
-    work = getRepoVerdict(page.owner, page.repo, openPrs);
+    work = getRepoVerdict(page.owner, page.repo, openPrs, msg.signs === true);
   } else if (msg.type === 'issueStatus') {
     const page = PreflightUrl.parseGitHubUrl(`https://github.com/${msg.owner}/${msg.repo}/issues/${msg.number}`);
     if (!page || page.type !== 'issue') return false;
