@@ -183,14 +183,24 @@ const botsLine = (events = botsFx.events, ctx = {}) =>
   trackerLine(prFacts(botsFx.pr, events), { viewer: 'user1', teamLogins: [], repo: botsFx.repo, now: botsNow, ...ctx }, CFG);
 const human = (login, assoc, iso) => ({ event: 'commented', user: { login, type: 'User' }, author_association: assoc, created_at: iso });
 
-test('review bots: the user has not replied to them, so the next move is theirs (counts bots, not comments)', () => {
+test('review bots: the user has not replied to them, so the next move is theirs (counts bots that reviewed, not comments)', () => {
   const l = botsLine();
   assert.equal(l.rule, 'bots');
-  assert.equal(text(l), "5 review bots commented on this PR and there's no reply from you. Check what they flagged before you ask a maintainer.");
+  // 5 bots in the fixture, but bot4 only left plain comments: 4 reviewed.
+  assert.equal(text(l), "4 review bots commented on this PR and there's no reply from you. Check what they flagged before you ask a maintainer.");
   const one = botsLine(botsFx.events.filter((e) => e.user.login === 'bot1[bot]'));
   assert.equal(text(one), "1 review bot commented on this PR and there's no reply from you. Check what they flagged before you ask a maintainer.");
   // Comes after failing checks, before rule 6.
   assert.equal(botsLine(undefined, { checksFailing: true }).rule, '5');
+});
+
+test('a welcome bot\'s plain comment, or bot approvals only: the normal timing line', () => {
+  const welcome = [{ event: 'commented', user: { login: 'welcome[bot]', type: 'Bot' }, author_association: 'NONE', created_at: '2026-08-12T10:05:00Z' }];
+  const w = botsLine(welcome);
+  assert.equal(w.rule, '7d');
+  assert.equal(text(w), "You've waited 125 days. Merged ones here took less than a day. No maintainer has commented yet. Ask once whether it's still wanted.");
+  const approvals = ['bot1[bot]', 'bot2[bot]'].map((login) => ({ event: 'reviewed', user: { login, type: 'Bot' }, author_association: 'NONE', state: 'APPROVED', submitted_at: '2026-08-12T11:00:00Z' }));
+  assert.equal(botsLine(approvals).rule, '7d');
 });
 
 test('review bots: once the user has commented after them, the timing rules take over', () => {

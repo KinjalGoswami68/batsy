@@ -97,8 +97,9 @@ first of these that applies:
 3. A maintainer asked for changes and you haven't replied since.
 4. A maintainer approved it. Merging is up to them (from 14 days, it's fair to ask).
 5. GitHub's merge box on the page says checks failed.
-6. Review bots commented and you haven't replied since: check what they flagged
-   before you ask a maintainer. Bots never count as a maintainer's reply.
+6. Review bots submitted reviews (not approvals) and you haven't replied since:
+   check what they flagged before you ask a maintainer. Plain bot comments, like
+   welcome or CLA messages, don't count. Bots never count as a maintainer's reply.
 7. You commented less than a week ago and no maintainer has replied: give it a week.
 8. You've commented twice or more since a maintainer last replied, over a week ago:
    try another channel the project lists, or move on.
