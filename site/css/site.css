@@ -733,6 +733,7 @@ main,
 }
 
 [data-state='selective'] .b-glyph,
+[data-state='notLately'] .b-glyph,
 [data-state='slow'] .b-glyph,
 [data-level='2'] .b-glyph,
 [data-level='3'] .b-glyph,

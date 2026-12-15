@@ -95,6 +95,7 @@
 }
 [data-state='open'] .glyph { color: var(--fgColor-success, var(--color-success-fg)); }
 [data-state='selective'] .glyph,
+[data-state='notLately'] .glyph,
 [data-state='slow'] .glyph { color: var(--fgColor-attention, var(--color-attention-fg)); }
 [data-state='hard'] .glyph,
 [data-state='locked'] .glyph,

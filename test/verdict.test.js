@@ -644,7 +644,7 @@ test('arkor (real replies, anonymised): bots and the team left out of the fallba
   const v = smallVerdict('arkor-small');
   // Window 1 held 98 dependabot PRs and 2 team PRs: before the fix the fallback
   // returned the same bot PRs and the panel said "Only 5 outside PRs so far".
-  assert.deepEqual(v.stats.slice(0, 2), ['8 of 16 merged', 'small sample']);
+  assert.deepEqual(v.stats.slice(0, 1), ['8 of 16 merged']);
   const watch = v.answers.find((a) => a.label === 'Watch out');
   assert.equal(watch.parts[0].text, 'Of the 111 PRs opened 30 to 120 days ago, only 5 came from outside. The rest came from the team (8) and bots (98).');
   assert.ok(v.reasons.includes('Also checked: the newest 100 of 137 PRs not from bots or the team, back to April 2026.'));
@@ -656,8 +656,10 @@ test('arkor (real replies, anonymised): bots and the team left out of the fallba
   assert.equal(watch.parts[1].text, 'Based on only 16 outside PRs, back to April 2026.');
   // Recent trend: all 8 merges are older than the windows, which hold 5 outside PRs, none merged.
   assert.equal(v.answers[0].text, 'Maybe. Older outside PRs got merged, but none of the 5 opened in the last 4 months.');
-  // The 5 judged open PRs are the 5 the still-open search found: said once.
-  assert.deepEqual(v.stats, ['8 of 16 merged', 'small sample', '5 open for months']);
+  // ...and the headline steps down with it, so the two never disagree.
+  assert.equal(v.state, 'notLately');
+  assert.deepEqual([v.headline, ...v.stats].join(' · '), 'Open in the past, not lately · 8 of 16 merged · none of the last 5');
+  assert.equal(v.nextStep, 'Ask in an issue whether outside PRs are still welcome before you start.');
 });
 
 test('"Most" only above mostMergedShare; 50% to 60% merged is "about half"', () => {

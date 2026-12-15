@@ -41,6 +41,7 @@ batsy isn't in the Chrome Web Store yet. To install it:
 | ✓ Open to outside PRs | At least half of recent outside PRs were merged. |
 | ◐ Selective about outside PRs | Some get merged (20 to 50%). |
 | ✕ Hard to get a PR merged here | Fewer than 1 in 5 get merged. |
+| ◐ Open in the past, not lately | Older outside PRs got merged, but none of the 3 or more opened in the last 4 months. |
 | ◷ Slow to review | Most recent outside PRs are still waiting for a decision. |
 | ◌ Quiet lately | No outside PR has been merged for 6 months, or there are too few recent outside PRs to judge and no code has been pushed for 6 months. |
 | ⊗ Closed to outside PRs | The repo's settings let only collaborators open PRs. |
