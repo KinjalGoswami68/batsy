@@ -1,0 +1,106 @@
+{
+ "about": "Made up: 4 PRs ever, all from the team, first one January 2026.",
+ "fetched_at": "2026-12-14T12:00:00Z",
+ "w1": {
+  "total_count": 1,
+  "incomplete_results": false,
+  "items": [
+   {
+    "number": 3,
+    "state": "closed",
+    "draft": false,
+    "created_at": "2026-10-06T09:00:00Z",
+    "closed_at": "2026-10-07T09:00:00Z",
+    "author_association": "MEMBER",
+    "user": {
+     "login": "maintainer1",
+     "type": "User"
+    },
+    "labels": [],
+    "pull_request": {
+     "merged_at": "2026-10-07T09:00:00Z"
+    }
+   }
+  ]
+ },
+ "w2": {
+  "total_count": 0,
+  "incomplete_results": false,
+  "items": []
+ },
+ "waiting": {
+  "total_count": 0,
+  "incomplete_results": false,
+  "items": []
+ },
+ "fallback": {
+  "total_count": 4,
+  "incomplete_results": false,
+  "items": [
+   {
+    "number": 4,
+    "state": "closed",
+    "draft": false,
+    "created_at": "2026-12-01T09:00:00Z",
+    "closed_at": "2026-12-02T09:00:00Z",
+    "author_association": "MEMBER",
+    "user": {
+     "login": "maintainer1",
+     "type": "User"
+    },
+    "labels": [],
+    "pull_request": {
+     "merged_at": "2026-12-02T09:00:00Z"
+    }
+   },
+   {
+    "number": 3,
+    "state": "closed",
+    "draft": false,
+    "created_at": "2026-10-06T09:00:00Z",
+    "closed_at": "2026-10-07T09:00:00Z",
+    "author_association": "MEMBER",
+    "user": {
+     "login": "maintainer1",
+     "type": "User"
+    },
+    "labels": [],
+    "pull_request": {
+     "merged_at": "2026-10-07T09:00:00Z"
+    }
+   },
+   {
+    "number": 2,
+    "state": "closed",
+    "draft": false,
+    "created_at": "2026-05-05T09:00:00Z",
+    "closed_at": "2026-05-06T09:00:00Z",
+    "author_association": "MEMBER",
+    "user": {
+     "login": "maintainer1",
+     "type": "User"
+    },
+    "labels": [],
+    "pull_request": {
+     "merged_at": "2026-05-06T09:00:00Z"
+    }
+   },
+   {
+    "number": 1,
+    "state": "closed",
+    "draft": false,
+    "created_at": "2026-01-12T09:00:00Z",
+    "closed_at": "2026-01-13T09:00:00Z",
+    "author_association": "MEMBER",
+    "user": {
+     "login": "maintainer1",
+     "type": "User"
+    },
+    "labels": [],
+    "pull_request": {
+     "merged_at": "2026-01-13T09:00:00Z"
+    }
+   }
+  ]
+ }
+}

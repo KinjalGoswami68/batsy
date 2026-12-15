@@ -24,7 +24,8 @@ window.BATSY_DEMO = {
           },
           {
             "label": "Past record",
-            "text": "Out of 10 outside PRs, about 9 got merged, 1 was closed."
+            "text": "Out of 10 outside PRs, about 9 got merged, 1 was closed.",
+            "hint": "Outside PRs opened 30 to 120 days ago."
           },
           {
             "label": "How long",
@@ -73,7 +74,8 @@ window.BATSY_DEMO = {
           },
           {
             "label": "Past record",
-            "text": "Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed."
+            "text": "Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed.",
+            "hint": "Outside PRs opened 30 to 120 days ago."
           },
           {
             "label": "How long",
@@ -113,7 +115,8 @@ window.BATSY_DEMO = {
           },
           {
             "label": "Past record",
-            "text": "Out of 10 outside PRs, about 3 got merged, 4 are still waiting after a month, 3 were closed."
+            "text": "Out of 10 outside PRs, about 3 got merged, 4 are still waiting after a month, 3 were closed.",
+            "hint": "Outside PRs opened 30 to 120 days ago."
           },
           {
             "label": "How long",
@@ -164,7 +167,8 @@ window.BATSY_DEMO = {
           },
           {
             "label": "Past record",
-            "text": "105 were closed, 2 are still waiting."
+            "text": "105 were closed, 2 are still waiting.",
+            "hint": "Outside PRs opened 30 to 120 days ago."
           },
           {
             "label": "How long",
@@ -315,7 +319,8 @@ window.BATSY_DEMO = {
           },
           {
             "label": "Past record",
-            "text": "Out of 10 outside PRs, about 9 got merged, 1 was closed."
+            "text": "Out of 10 outside PRs, about 9 got merged, 1 was closed.",
+            "hint": "Outside PRs opened 30 to 120 days ago."
           },
           {
             "label": "How long",

@@ -749,7 +749,11 @@ main,
 }
 
 [data-state='quiet'] .b-glyph,
-[data-state='notEnough'] .b-glyph,
+[data-state^='early'] .b-glyph,
+[data-state='few'] .b-glyph,
+[data-state='noneYet'] .b-glyph,
+[data-state='stale'] .b-glyph,
+[data-state='partial'] .b-glyph,
 [data-level='1'] .b-glyph,
 [data-level='own'] .b-glyph {
   color: var(--gh-muted);

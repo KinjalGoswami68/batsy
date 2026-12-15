@@ -4,7 +4,7 @@
   'use strict';
 
   const OUTSIDE_TIP = "Pull requests from people who aren't maintainers of this repo.";
-  const GLYPHS = { open: '✓', selective: '◐', hard: '✕', slow: '◷', quiet: '◌', archived: '⊘', locked: '⊗', notEnough: '?' };
+  const GLYPHS = { open: '✓', selective: '◐', hard: '✕', slow: '◷', quiet: '◌', archived: '⊘', locked: '⊗', earlyOpen: '✓', earlyHard: '✕', earlyMixed: '◐', few: '?', noneYet: '○', stale: '◌', partial: '?' };
   // Issue levels 1-7: closed, assigned, PR open, recent claim, stale claim,
   // PRs closed without merging, free. "own": the viewer's own PR is open,
   // which is news, not a warning, so it gets a neutral mark.
@@ -32,9 +32,10 @@
 
   // Wraps the words "outside PRs" in a span carrying the explanation tooltip.
   function headlineNode(text) {
-    const i = text.indexOf('outside PRs');
-    if (i < 0) return el('span', { class: 'headline' }, text);
-    return el('span', { class: 'headline' }, text.slice(0, i), el('span', { class: 'tip', title: OUTSIDE_TIP }, 'outside PRs'), text.slice(i + 11));
+    const hit = /outside PRs?/.exec(text);
+    if (!hit) return el('span', { class: 'headline' }, text);
+    const end = hit.index + hit[0].length;
+    return el('span', { class: 'headline' }, text.slice(0, hit.index), el('span', { class: 'tip', title: OUTSIDE_TIP }, hit[0]), text.slice(end));
   }
 
   // A line or tag with hover text (mouse) and the same words for screen
@@ -57,7 +58,7 @@
     // "Outside PRs" is explained three ways (rule 9): a hover tooltip for mouse
     // users, a description screen readers announce with the button, and the
     // first line of the panel, which keyboard users open with Enter.
-    const explains = v.headline.includes('outside PRs');
+    const explains = /outside PRs?/.test(v.headline);
     const definition = `Outside PRs: ${OUTSIDE_TIP.charAt(0).toLowerCase()}${OUTSIDE_TIP.slice(1)}`;
     const summary = el(
       'button',

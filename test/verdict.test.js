@@ -126,7 +126,8 @@ test('real fixtures, windows: pandas (both windows over GitHub\'s 100 cap, waiti
   ]);
   assert.deepEqual(v.answers, [
     { label: 'Worth your time?', text: 'Maybe. Some outside PRs get merged, but more do not.' },
-    { label: 'Past record', text: 'Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed.' },
+    // How far back the counts go is hover text, so the panel stays short.
+    { label: 'Past record', text: 'Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed.', hint: 'Outside PRs opened 30 to 120 days ago.' },
     { label: 'How long', text: 'Merged ones take about 2 days.' },
   ]); // nothing stands out, so no "Watch out"
   // No footnote: "(newest 100 of 944)" says it. No team left out, so no hover text.
@@ -219,11 +220,11 @@ test('team check pending, regulars wrote under half (godot, pandas): counts as t
   assert.deepEqual(pandas.stats, ['18 of 48 merged', '14 still waiting', 'team check pending']);
 });
 
-test('team check pending on a small repo (apap): everyone else may be too few to judge', () => {
+test('team check pending on a small repo (apap), windows only: an early read, never a dead end', () => {
   const v = windowsVerdict('apap', null, { fail: pendingTeam(null) });
-  // Regulars wrote 15 of 22, leaving 7: under the 10 needed for a verdict.
-  assert.equal(v.state, 'notEnough');
-  assert.deepEqual(v.stats, ['6 of 7 merged', 'small sample', 'team check pending']);
+  // Regulars wrote 15 of 22, leaving 7: under the 10 needed for a full verdict.
+  assert.equal(v.state, 'earlyOpen');
+  assert.deepEqual(v.stats, ['6 of 7 merged', 'early read', 'team check pending']);
   assert.equal(v.reasons.at(-1), 'Regulars (3+ PRs each): 15 of 15 merged. Everyone else: 6 of 7 merged.');
 });
 
@@ -260,7 +261,7 @@ test('slow thresholds: merges over 30 days and waits over 90 days go on the line
 test('small sample: said on the line below 30 judged PRs, not at 30', () => {
   assert.deepEqual(verdictFor(prs(29, 10)).stats, ['10 of 29 merged', 'small sample']);
   assert.deepEqual(verdictFor(prs(30, 10)).stats, ['10 of 30 merged']);
-  assert.deepEqual(verdictFor(prs(5, 1)).stats, ['1 of 5 merged', 'small sample']); // "not enough" keeps it too
+  assert.deepEqual(verdictFor(prs(5, 1)).stats, ['1 of 5 merged', 'early read']); // under 10: "early read" says it instead
 });
 
 test('past record: past tense, out of 10, adding up to 10, "fewer than 1" for small parts', () => {
@@ -273,8 +274,8 @@ test('past record: past tense, out of 10, adding up to 10, "fewer than 1" for sm
   assert.equal(chances([...prs(11, 0), ...openPrs(1, 40)]), '11 were closed, 1 is still waiting.');
   // 4 / 3 / 3 from 14 / 10 / 9 of 33: the biggest remainders get the spare tenths.
   assert.equal(chances([...prs(23, 14), ...openPrs(10, 40)]), 'Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed.');
-  // Too few to judge: no odds at all.
-  assert.equal(chances(prs(9, 5)), undefined);
+  // Under 10: the real counts and how far back, never "out of 10".
+  assert.equal(chances(prs(9, 5)), 'Of 9 outside PRs opened 30 to 120 days ago, 5 were merged and 4 were closed.');
 });
 
 test('worth your time: one answer per state, plus the slow-merge case', () => {
@@ -287,7 +288,7 @@ test('worth your time: one answer per state, plus the slow-merge case', () => {
   assert.equal(worth([...prs(4, 2), ...openPrs(6, 40)]), 'Only if you can wait. Most outside PRs are still waiting for a review after a month.');
   assert.equal(worth(prs(20, 15, { daysAgo: 200 })), 'Probably not. No outside PR has been merged in over 6 months.');
   assert.equal(worth(prs(3, 1), { pushedAt: NOW - 181 * DAY }), 'Probably not. The last code change was pushed 6 months ago.');
-  assert.equal(worth(prs(5, 1)), "Can't tell yet. There are too few outside PRs to go on."); // "Maybe" means Selective only
+  assert.equal(worth(prs(5, 1)), "Can't say yet. 1 of the 5 outside PRs here was merged."); // "Maybe" means Selective only
   // Archived and locked: the answer is all there is.
   assert.deepEqual(verdictFor(prs(20, 15), { archived: true }).answers, [{ label: 'Worth your time?', text: 'No. The repo is archived, so nothing can be merged.' }]);
   assert.deepEqual(verdictFor(prs(20, 15), { prsLocked: true }).answers, [{ label: 'Worth your time?', text: 'No. Only collaborators can open pull requests here.' }]);
@@ -368,7 +369,7 @@ test('real fixture: flask repo settings say only collaborators can open PRs', ()
 test('real fixture: fastapi newest-100 list covers only 24 days, so none is old enough to judge', () => {
   const s = summarizePrs(require('./fixtures/fastapi-pulls-all.json'), CFG, FIXTURE_NOW);
   assert.equal(s.judgedOutside, 0); // why the search sample (PRs opened 30+ days ago) is needed
-  assert.equal(computeVerdict({ archived: false, summary: s }, CFG, FIXTURE_NOW).state, 'notEnough');
+  assert.equal(computeVerdict({ archived: false, summary: s }, CFG, FIXTURE_NOW).state, 'noneYet');
   assert.equal(s.rejectLabel, null); // its labels are topics, so no label line
 });
 
@@ -385,7 +386,7 @@ test('every state', () => {
   assert.equal(verdictFor(prs(20, 9)).state, 'selective');
   assert.equal(verdictFor(prs(20, 4)).state, 'selective'); // exactly 20%
   assert.equal(verdictFor(prs(20, 3)).state, 'hard');
-  assert.equal(verdictFor(prs(9, 9)).state, 'notEnough');
+  assert.equal(verdictFor(prs(9, 9)).state, 'earlyOpen'); // under 10: an early read
   assert.equal(verdictFor(prs(20, 15, { daysAgo: 200 })).state, 'quiet');
   assert.equal(verdictFor(prs(20, 15), { archived: true }).state, 'archived');
   assert.equal(verdictFor(prs(20, 15), { prsLocked: true }).state, 'locked');
@@ -397,7 +398,7 @@ test('every state', () => {
 
 test('maintainer and bot PRs do not count towards the sample', () => {
   const list = [...prs(5, 5), ...prs(30, 30, { assoc: 'MEMBER' })];
-  assert.equal(verdictFor(list).state, 'notEnough');
+  assert.equal(verdictFor(list).state, 'earlyOpen'); // 5 outside PRs, not 35
 });
 
 test('rejecting everything recently is "hard", not "quiet"', () => {
@@ -405,14 +406,14 @@ test('rejecting everything recently is "hard", not "quiet"', () => {
   assert.equal(verdictFor(prs(30, 0, { daysAgo: 400 })).state, 'quiet');
 });
 
-test('too few PRs and no push for over 180 days: quiet, not "not enough"', () => {
+test('too few PRs and no push for over 180 days: quiet, not an early read', () => {
   const quiet = verdictFor(prs(3, 1), { pushedAt: NOW - 181 * DAY });
   assert.equal(quiet.state, 'quiet');
   assert.equal(quiet.headline, 'Quiet lately');
   assert.equal(quiet.reasons[0], 'The last code change was pushed 6 months ago.');
   assert.equal(quiet.nextStep, NEXT_STEPS.quiet);
-  assert.equal(verdictFor(prs(3, 1), { pushedAt: NOW - 180 * DAY }).state, 'notEnough');
-  assert.equal(verdictFor(prs(3, 1), { pushedAt: null }).state, 'notEnough'); // unknown push date: no guess
+  assert.equal(verdictFor(prs(3, 1), { pushedAt: NOW - 180 * DAY }).state, 'earlyMixed');
+  assert.equal(verdictFor(prs(3, 1), { pushedAt: null }).state, 'earlyMixed'); // unknown push date: no guess
   assert.equal(verdictFor(prs(3, 1), { pushedAt: NOW - 400 * DAY, archived: true }).state, 'archived'); // archived still wins
 });
 
@@ -496,7 +497,7 @@ test('at most 8 reasons, and every state has a next step', () => {
   assert.equal(many.reasons.length, 8);
   assert.match(many.reasons[0], /^Missing: /); // the gap is never the one dropped
   assert.ok(!many.reasons.some((r) => r.startsWith('Merged PRs came from')));
-  for (const state of ['open', 'selective', 'hard', 'slow', 'quiet', 'archived', 'locked', 'notEnough']) {
+  for (const state of ['open', 'selective', 'hard', 'slow', 'quiet', 'archived', 'locked', 'earlyOpen', 'earlyHard', 'earlyMixed', 'few', 'noneYet', 'stale', 'partial']) {
     assert.ok(NEXT_STEPS[state], state);
   }
 });
@@ -531,8 +532,11 @@ test('no outside PRs in the windows: plain words, never "0 of 0"', () => {
   const member = { state: 'closed', author_association: 'MEMBER', user: { login: 'lead', type: 'User' }, created_at: '2026-10-01T00:00:00Z', closed_at: '2026-10-02T00:00:00Z', merged_at: '2026-10-02T00:00:00Z' };
   const entry = summarizeSearches([{ ...d.windows[0], data: reply([member]) }, { ...d.windows[1], data: reply([]) }], reply([]), CFG, now);
   const none = computeVerdict({ archived: false, ...entry }, CFG, now, 12);
-  assert.equal(none.state, 'notEnough');
+  assert.equal(none.state, 'noneYet');
   assert.deepEqual(none.stats, []);
+  // No fallback search here, so it can't say "you'd be the first".
+  assert.equal(none.headline, 'No recent outside PRs');
+  assert.equal(none.answers[0].text, "Can't say yet. No outside PR was opened here 30 to 120 days ago.");
   assert.deepEqual(none.reasons, [
     'Opened 26 Sep–9 Nov: no PRs from non-maintainers.',
     'Opened 12 Aug–25 Sep: no pull requests.',
@@ -541,7 +545,7 @@ test('no outside PRs in the windows: plain words, never "0 of 0"', () => {
   assert.ok(!JSON.stringify(none).includes('0 of 0'));
   // With at least one outside PR, the count is shown.
   const one = computeVerdict({ archived: false, summary: { ...summary([]), judgedOutside: 1, mergedOutside: 0, lastOutsideCloseAt: NOW } }, CFG, NOW);
-  assert.deepEqual(one.stats, ['0 of 1 merged', 'small sample']);
+  assert.deepEqual(one.stats, ['1 closed']); // 1 or 2: facts only
 });
 
 test('regular contributors: real fixture apap, where 6 people wrote most of the sample', () => {
@@ -599,4 +603,101 @@ test('team: case-insensitive, and its PRs leave every count, the waiting ones to
   const { regularsToCheck } = require('../lib/prs.js');
   const regs = [...prs(3, 1).map(by('Ann')), ...prs(4, 1).map(by('Core-Dev')), ...prs(5, 1).map(by('bo'))];
   assert.deepEqual(regularsToCheck(regs, CFG, NOW, new Set(['core-dev'])), ['bo', 'ann']);
+});
+
+// ---- Small repos: the fallback search and the grades below 10 ----
+// Made-up search replies (test/fixtures/small-*.json, written by hand with
+// anonymised names): the two windows, the still-open search and the fallback.
+function smallVerdict(key, { fallback, pushedAt, now: at } = {}) {
+  const fx = require(`./fixtures/${key}.json`);
+  const now = at || Date.parse(fx.fetched_at);
+  const d = searchDates(CFG, Date.parse(fx.fetched_at));
+  const windows = [{ ...d.windows[0], data: fx.w1 }, { ...d.windows[1], data: fx.w2 }];
+  const entry = summarizeSearches(windows, fx.waiting, CFG, Date.parse(fx.fetched_at), { logins: ['maintainer1'] }, fallback || { data: fx.fallback });
+  return computeVerdict({ archived: false, pushedAt: pushedAt === undefined ? now - 3 * DAY : pushedAt, ...entry }, CFG, now);
+}
+
+test('small repo, 5 outside PRs (made up): an early read, the date, and the young one only reported', () => {
+  const v = smallVerdict('small-5');
+  assert.equal(v.state, 'earlyOpen');
+  assert.equal(v.headline, 'Looks open so far');
+  assert.deepEqual(v.stats, ['4 of 5 merged', 'early read']);
+  assert.equal(v.hints['early read'], 'Based on only 5 outside PRs, opened since March 2025. One more PR either way could change this.');
+  assert.deepEqual(v.answers.map((a) => a.text), [
+    "Probably, but it's early. 4 of the 5 outside PRs here were merged.",
+    'Of 5 outside PRs opened since March 2025, 4 were merged and 1 was closed. 1 more, opened in the last 30 days, is still open.',
+  ]);
+  assert.ok(v.reasons.includes('Also checked: all 10 PRs ever opened here, since March 2025.'));
+  assert.ok(v.reasons.includes('1 merged PR in the PRs checked came from bots (not counted as outside).'));
+  // Never a percentage or an out-of-10 line under 10 PRs.
+  assert.ok(!/%|Out of 10/.test(JSON.stringify(v)));
+});
+
+test('small repo, 2 outside PRs (made up): facts only, no leaning', () => {
+  const v = smallVerdict('small-2');
+  assert.equal(v.state, 'few');
+  assert.deepEqual([v.headline, ...v.stats].join(' · '), 'Only 2 outside PRs so far · 1 merged · 1 closed');
+  assert.equal(v.answers[0].text, "Can't say yet. Only 2 outside PRs were opened here since February 2026.");
+  assert.equal(v.answers[1].text, 'Of 2 outside PRs opened since February 2026, 1 was merged and 1 was closed.');
+  assert.equal(v.nextStep, NEXT_STEPS.few);
+  assert.ok(!/early|so far ·.*merged ·.*early|Probably/.test(v.answers[0].text));
+});
+
+test('small repo, no outside PRs at all (made up): "you\'d be the first", only when every PR was checked', () => {
+  const v = smallVerdict('small-0');
+  assert.equal(v.state, 'noneYet');
+  assert.equal(v.headline, 'No outside PRs here yet');
+  assert.deepEqual(v.stats, []);
+  assert.deepEqual(v.answers, [{ label: 'Worth your time?', text: "No outside PR has been opened here yet. You'd be the first." }]);
+  assert.equal(v.nextStep, NEXT_STEPS.noneYet);
+  // The fallback hit its cap: it can only say what the newest PRs show.
+  const fx = require('./fixtures/small-0.json');
+  const capped = smallVerdict('small-0', { fallback: { data: { ...fx.fallback, total_count: 250 } } });
+  assert.equal(capped.headline, 'No recent outside PRs');
+  assert.equal(capped.answers[0].text, "Can't say yet. None of the newest 4 PRs here, back to January 2026, came from outside.");
+});
+
+test('an outside PR opened last week is seen: no "you\'d be the first" (fallback has no 30-day cut)', () => {
+  const fx = require('./fixtures/small-0.json');
+  const young = { ...fx.fallback.items[0], number: 9, author_association: 'NONE', user: { login: 'user1', type: 'User' }, state: 'open', closed_at: null, created_at: '2026-12-07T09:00:00Z', pull_request: { merged_at: null } };
+  const v = smallVerdict('small-0', { fallback: { data: { ...fx.fallback, total_count: 5, items: [young, ...fx.fallback.items] } } });
+  assert.equal(v.state, 'few');
+  assert.equal([v.headline, ...v.stats].join(' · '), 'Only 1 outside PR so far · 1 opened in the last 30 days');
+  assert.equal(v.answers[1].text, '1 outside PR was opened in the last 30 days and is still open.');
+});
+
+test('stale: the newest outside PR is over 12 months old, so facts and its date, no verdict', () => {
+  // small-5 seen 2 years later: its newest outside PR (4 Dec 2026) is then old.
+  const later = Date.parse('2028-12-20T12:00:00Z');
+  const v = smallVerdict('small-5', { now: later, pushedAt: later - 3 * DAY });
+  assert.equal(v.state, 'stale');
+  assert.equal([v.headline, ...v.stats].join(' · '), 'No recent outside PRs · last one opened December 2026');
+  assert.equal(v.answers[0].text, "Can't say yet. The last outside PR was opened in December 2026.");
+  assert.ok(!v.stats.some((x) => /merged/.test(x))); // no leaning on the line
+  assert.equal(CFG.staleOutsideDays, 365);
+});
+
+test('fallback search failing: no leaning and no "you\'d be the first", the gap is named', () => {
+  const resetAt = Date.parse('2026-12-14T12:00:40Z');
+  const v = smallVerdict('small-0', { fallback: { error: 'searchLimited', resetAt } });
+  assert.equal(v.state, 'partial');
+  assert.equal(v.headline, 'Only part of the data loaded');
+  assert.ok(v.stats.includes('some data missing'));
+  assert.match(v.reasons[0], /^Missing: older PRs\. GitHub's free search limit was used up\. batsy will try again on its own /);
+  assert.equal(v.retryAt, resetAt);
+  assert.ok(!JSON.stringify(v).includes('first'));
+});
+
+test('early-read leanings: more than half merged, none merged and mostly closed, or mixed', () => {
+  assert.equal(verdictFor(prs(5, 3)).state, 'earlyOpen');
+  assert.equal(verdictFor(prs(4, 2)).state, 'earlyMixed'); // exactly half is not "most"
+  assert.equal(verdictFor(prs(4, 0)).state, 'earlyHard');
+  const waiting = verdictFor([...prs(1, 0), ...openPrs(3, 40)]);
+  assert.equal(waiting.state, 'earlyMixed'); // all still waiting isn't a rejection
+  assert.equal(waiting.answers[0].text, "Can't say yet. None of the 4 outside PRs here has been merged yet.");
+  assert.ok(waiting.answers.some((a) => a.text.includes('Most are still waiting for a review.')));
+  assert.equal(verdictFor(prs(4, 0)).answers[0].text, "Probably not, but it's early. None of the 4 outside PRs here was merged.");
+  assert.equal(verdictFor(prs(2, 1)).state, 'few');
+  assert.equal(verdictFor(prs(3, 1)).state, 'earlyMixed'); // earlyReadMin is 3
+  assert.deepEqual([CFG.earlyReadMin, CFG.minOutsidePrs, CFG.earlyOpenShare], [3, 10, 0.5]);
 });

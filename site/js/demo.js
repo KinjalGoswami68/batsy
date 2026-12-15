@@ -11,7 +11,7 @@
   if (!data || !switcher || !mock) return;
 
   // Same glyphs as the extension (ui/badge.js).
-  const GLYPHS = { open: '✓', selective: '◐', hard: '✕', slow: '◷', quiet: '◌', archived: '⊘', locked: '⊗', notEnough: '?' };
+  const GLYPHS = { open: '✓', selective: '◐', hard: '✕', slow: '◷', quiet: '◌', archived: '⊘', locked: '⊗', earlyOpen: '✓', earlyHard: '✕', earlyMixed: '◐', few: '?', noneYet: '○', stale: '◌', partial: '?' };
   const ISSUE_GLYPHS = { 1: '⊘', 2: '!', 3: '!', 4: '!', 5: '?', 6: '!', 7: '✓', own: '●' };
   const OUTSIDE_TIP = "Pull requests from people who aren't maintainers of this repo.";
 

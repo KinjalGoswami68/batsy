@@ -99,8 +99,13 @@
 [data-state='hard'] .glyph,
 [data-state='locked'] .glyph,
 [data-state='archived'] .glyph { color: var(--fgColor-danger, var(--color-danger-fg)); }
+/* Small repos: muted even when they lean open, so 5 PRs never look like a firm verdict. */
 [data-state='quiet'] .glyph,
-[data-state='notEnough'] .glyph { color: var(--fgColor-muted, var(--color-fg-muted)); }
+[data-state^='early'] .glyph,
+[data-state='few'] .glyph,
+[data-state='noneYet'] .glyph,
+[data-state='stale'] .glyph,
+[data-state='partial'] .glyph { color: var(--fgColor-muted, var(--color-fg-muted)); }
 
 /* Issue pages: the issue line leads, in larger text. */
 .issue {

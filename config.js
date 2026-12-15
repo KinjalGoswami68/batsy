@@ -7,7 +7,12 @@
     // Verdict thresholds, applied to outsider PRs only.
     openMergeRate: 0.5, // at or above: "Open to outside PRs"
     selectiveMergeRate: 0.2, // at or above (and below open): "Selective"
-    minOutsidePrs: 10, // fewer than this: "Not enough outside PRs to judge"
+    minOutsidePrs: 10, // at or above: a full verdict. Below: the small-repo grades
+    // Small repos (fewer than minOutsidePrs outside PRs, even after the fallback search):
+    earlyReadMin: 3, // 3 to 9: an early read ("Looks open so far"); 1 or 2: facts only
+    earlyOpenShare: 0.5, // more than this merged: "Looks open so far"
+    fallbackSampleSize: 100, // the fallback search: newest PRs of any age (100 is GitHub's max)
+    staleOutsideDays: 365, // newest outside PR older than this: facts and its date, no verdict
     quietDays: 180, // no outsider merge for this long: "Quiet lately"
 
     // One API page; 100 is GitHub's maximum per_page.

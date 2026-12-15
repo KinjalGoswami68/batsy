@@ -45,7 +45,10 @@ batsy isn't in the Chrome Web Store yet. To install it:
 | ◌ Quiet lately | No outside PR has been merged for 6 months, or there are too few recent outside PRs to judge and no code has been pushed for 6 months. |
 | ⊗ Closed to outside PRs | The repo's settings let only collaborators open PRs. |
 | ⊘ Archived | The repo is read-only. |
-| ? Not enough outside PRs to judge | Fewer than 10 to go on. |
+| ✓ ✕ ◐ Looks open so far, Looks hard so far, Mixed so far | An early read from 3 to 9 outside PRs, tagged "early read". More than half merged is "open so far"; none merged (with most closed) is "hard so far". |
+| ? Only 2 outside PRs so far | 1 or 2 outside PRs: what happened to them, with no leaning. |
+| ○ No outside PRs here yet | None found among every PR the repo has had. You'd be the first. |
+| ◌ No recent outside PRs | The newest outside PR is over a year old. Only the facts and its date. |
 
 Most lines show their evidence, for example "Selective about outside PRs · 15 of 45
 merged · 17 still waiting". Archived and Closed show only the headline.
@@ -88,7 +91,8 @@ applies:
 | Sample | PRs opened 30 to 120 days ago, in two windows: 30 to 75 days ago and 75 to 120 days ago. Each window holds at most its 100 newest PRs (GitHub's limit per search); the panel says when a window had more. The verdict and "m of n merged" use both windows together. |
 | Still waiting | Outside PRs in the two windows that are still open (not drafts). They count as not merged. Every count on the line comes from the windows, so the numbers add up. |
 | Long-open PRs | A separate search counts every PR still open after 30 days, however old (GitHub's total), then checks the oldest 100 and says how many are from non-maintainers and how long they've waited. |
-| Small sample | Added to the line when fewer than 30 outside PRs were judged. |
+| Small sample | Added to the line when 10 to 29 outside PRs were judged. |
+| Small repos | When the two windows hold fewer than 10 outside PRs (and neither hit the 100 cap), one more search fetches the repo's newest 100 PRs of any age, with no far limit. Only PRs 30+ days old are judged; younger ones are just reported. Below 10 there's never a percentage or an "out of 10" line, and the panel always says how far back the PRs go ("since March 2025"). |
 | Past record | The same counts as the line, scaled to 10 and rounded so the parts add up to 10. A part that isn't zero but rounds to zero says "fewer than 1". When nothing was merged it gives the real counts instead ("105 were closed, 2 are still waiting"). Shown only when there are at least 10 outside PRs. |
 | Clearly slow | Said in the line itself when merged PRs typically took 30 days or more ("typically 45 days to merge"), or when at least 5 outside PRs have been open over 30 days and they've typically waited 90 days or more ("38 open for months"). |
 
@@ -148,7 +152,8 @@ Without signing in, GitHub allows 60 API requests per hour and 10 search
 requests per minute, per internet connection. For each repo, once a day, batsy
 uses 1 API request plus 3 searches, and 1 more request once a week for the team
 list. On repos whose team list is longer than 100 people, it also checks up to 5
-regular authors one by one (1 request each). It keeps 2 searches spare, so 2 new repos a
+regular authors one by one (1 request each). Small repos (fewer than 10 outside
+PRs in the two samples) get 1 more search reaching further back. It keeps 2 searches spare, so 2 new repos a
 minute load in full; a third shows what it got and fills in the rest on its own
 after the limit resets. Repos you opened in the last day cost nothing. Issues use 1 to
 4 per issue per hour. Before it reaches the limit it stops and tells you when the

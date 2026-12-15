@@ -87,7 +87,7 @@ async function hasBudget(calls, key) {
 // No fallback on purpose. The old one (the newest-100 pulls list) held only
 // PRs too young to judge on busy repos, so every search failure came out as
 // "not enough PRs · 0 of 0" and was cached for a day.
-async function searchPullRequests(query, order) {
+async function searchPullRequests(query, order, perPage = CFG.prSampleSize) {
   const limited = (resetAt) => new ApiError('searchLimited', { resetAt });
   try {
     await checkBudget(1, 'rateSearch');
@@ -96,7 +96,7 @@ async function searchPullRequests(query, order) {
   }
   let data;
   try {
-    ({ data } = await ghFetch(`/search/issues?q=${encodeURIComponent(query)}&sort=created&order=${order}&per_page=${CFG.prSampleSize}`));
+    ({ data } = await ghFetch(`/search/issues?q=${encodeURIComponent(query)}&sort=created&order=${order}&per_page=${perPage}`));
   } catch (e) {
     throw e.kind === 'rateLimited' ? limited(e.resetAt) : e;
   }
@@ -116,9 +116,9 @@ async function searchPullRequests(query, order) {
 async function samplePrs(owner, repo, now) {
   const base = `repo:${owner}/${repo} is:pr`;
   const dates = PreflightPrs.searchDates(CFG, now);
-  const run = async (query, order) => {
+  const run = async (query, order, perPage) => {
     try {
-      return { data: await searchPullRequests(query, order) };
+      return { data: await searchPullRequests(query, order, perPage) };
     } catch (e) {
       if (!(e instanceof ApiError)) throw e;
       return { error: e.kind, resetAt: e.resetAt, status: e.status };
@@ -132,7 +132,17 @@ async function samplePrs(owner, repo, now) {
     throw new ApiError(e.error, { resetAt: e.resetAt, status: e.status });
   }
   const waiting = await run(`${base} is:open draft:false created:<${dates.waitingBefore}`, 'asc');
-  return { found, waiting: waiting.error ? waiting : waiting.data };
+  return { found, waiting: waiting.error ? waiting : waiting.data, run };
+}
+
+// The fallback search: the newest PRs of any age, no far limit. Only when the
+// windows held fewer than minOutsidePrs outside PRs, both loaded, and neither
+// hit GitHub's cap (then the newest PRs are the same ones, so it adds nothing).
+// Any age, so an outside PR opened last week isn't missed; only 30+ day old ones
+// are judged.
+function needsFallback(found, sample) {
+  if (found.some((w) => w.error || w.data.total_count > w.data.items.length)) return false;
+  return PreflightPrs.countedOutside(sample.summary, !!sample.team.error) < CFG.minOutsidePrs;
 }
 
 // When to try a failed team call again: when GitHub's hourly limit resets, from
@@ -201,6 +211,7 @@ function trimReply(data) {
   return {
     total_count: data.total_count,
     items: data.items.map((p) => ({
+      number: p.number,
       user: p.user ? { login: p.user.login, type: p.user.type } : null,
       author_association: p.author_association,
       state: p.state,
@@ -222,13 +233,13 @@ async function retryTeam(key, owner, repo) {
   const jobKey = `${key}#team`;
   if (!inFlight.has(jobKey)) {
     const job = (async () => {
-      const { found, waiting } = entry.pending;
+      const { found, waiting, fallback } = entry.pending;
       const prs = found.flatMap((w) => (w.data ? w.data.items : []));
       const base = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
       const team = await getTeam(base, teamKey(owner, repo), prs, now);
       if (team.error) return chrome.storage.local.set({ [key]: { ...entry, team: { error: team.error, status: team.status, retryAt: team.retryAt } } });
       const { pending, ...rest } = entry; // the saved PRs go once the team is known
-      return chrome.storage.local.set({ [key]: { ...rest, ...PreflightPrs.summarizeSearches(found, waiting, CFG, entry.fetchedAt, team) } });
+      return chrome.storage.local.set({ [key]: { ...rest, ...PreflightPrs.summarizeSearches(found, waiting, CFG, entry.fetchedAt, team, fallback || null) } });
     })();
     inFlight.set(jobKey, job.finally(() => inFlight.delete(jobKey)));
   }
@@ -249,15 +260,24 @@ async function refreshRepo(owner, repo, needOpenCount) {
     if (details.archived || prsLocked) {
       sample = { summary: PreflightPrs.summarizePrs([], CFG, now), windows: [], waiting: null, team: null };
     } else {
-      const { found, waiting } = await samplePrs(owner, repo, now);
+      const { found, waiting, run } = await samplePrs(owner, repo, now);
       const prs = found.flatMap((w) => (w.data ? w.data.items : []));
       const team = await getTeam(base, teamKey(owner, repo), prs, now);
       // Only the counts the panel prints are kept (cached for a day, so small).
       sample = PreflightPrs.summarizeSearches(found, waiting, CFG, now, team);
+      let fallback = null;
+      if (needsFallback(found, sample)) {
+        fallback = await run(`repo:${owner}/${repo} is:pr`, 'desc', CFG.fallbackSampleSize);
+        sample = PreflightPrs.summarizeSearches(found, waiting, CFG, now, team, fallback);
+      }
       // Team unknown: keep a trimmed copy of the PRs, so a later retry of
       // that one call can recompute the counts without searching again.
       if (team.error) {
-        sample.pending = { found: found.map((w) => (w.data ? { ...w, data: trimReply(w.data) } : w)), waiting: waiting.error ? waiting : trimReply(waiting) };
+        sample.pending = {
+          found: found.map((w) => (w.data ? { ...w, data: trimReply(w.data) } : w)),
+          waiting: waiting.error ? waiting : trimReply(waiting),
+          fallback: fallback && fallback.data ? { data: trimReply(fallback.data) } : fallback,
+        };
       }
     }
     entry = {
@@ -267,7 +287,7 @@ async function refreshRepo(owner, repo, needOpenCount) {
       pushedAt: Date.parse(details.pushed_at) || null,
       ...sample,
       // A search failed: show what the others found, but don't keep it for a day.
-      partial: [...sample.windows, sample.waiting].some((p) => p && p.error),
+      partial: [...sample.windows, sample.waiting, sample.fallback].some((p) => p && p.error),
       openPrs: needOpenCount && !details.archived ? await countOpenPrs(base) : null,
     };
   } catch (e) {
@@ -282,9 +302,9 @@ const inFlight = new Map();
 
 // Bump a version whenever a cached shape changes, so old entries are
 // ignored (and pruned) instead of breaking the code that reads them.
-// repo v9: counts for everyone but the regulars, team retry time, no description.
+// repo v10: the fallback search (small repos) and its young outside PRs.
 // team: the assignable list (logins, kept 7 days, never shown).
-const CACHE_PREFIXES = { repo: 'repo:v9:', issue: 'issue:v3:', team: 'team:v1:' };
+const CACHE_PREFIXES = { repo: 'repo:v10:', issue: 'issue:v3:', team: 'team:v1:' };
 
 /**
  * Cache first; otherwise one shared fetch. On failure, reply with the error
