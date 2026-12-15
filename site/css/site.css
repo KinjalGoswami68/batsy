@@ -883,6 +883,10 @@ main,
   font: 400 1.55rem/1.2 var(--serif);
 }
 
+.reads + .lede {
+  margin-top: 48px;
+}
+
 .reads .meta {
   margin: 0 0 20px;
 }
