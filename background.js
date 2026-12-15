@@ -308,7 +308,7 @@ const inFlight = new Map();
 // repo v10: the fallback search (small repos) and its young outside PRs.
 // team: the assignable list (logins, kept 7 days, never shown).
 // signs: a small repo's CONTRIBUTING file and good first issue count (24 hours).
-const CACHE_PREFIXES = { repo: 'repo:v11:', issue: 'issue:v3:', team: 'team:v1:', signs: 'signs:v1:' };
+const CACHE_PREFIXES = { repo: 'repo:v11:', issue: 'issue:v3:', team: 'team:v1:', signs: 'signs:v2:' };
 
 /**
  * Cache first; otherwise one shared fetch. On failure, reply with the error
@@ -359,9 +359,12 @@ async function getSigns(owner, repo) {
   }
   try {
     await checkBudget(1, 'rateSearch');
+    // Good first issues nobody has taken (no assignee, no linked PR): the
+    // panel links to the same filter on GitHub's own issue list.
     const labels = CFG.goodFirstIssueLabels.map((l) => `"${l}"`).join(',');
-    const q = encodeURIComponent(`repo:${owner}/${repo} is:issue is:open label:${labels}`);
-    signs.goodFirstIssues = (await ghFetch(`/search/issues?q=${q}&per_page=1`)).data.total_count;
+    const filter = `is:issue is:open no:assignee -linked:pr label:${labels}`;
+    signs.goodFirstIssues = (await ghFetch(`/search/issues?q=${encodeURIComponent(`repo:${owner}/${repo} ${filter}`)}&per_page=1`)).data.total_count;
+    signs.startUrl = `https://github.com/${owner}/${repo}/issues?q=${encodeURIComponent(filter)}`;
   } catch {
     signs.partial = true;
   }

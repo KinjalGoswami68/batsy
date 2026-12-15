@@ -677,7 +677,7 @@ test('issue requests with a bad number are refused', async () => {
 test('signs of life: 1 hourly + 1 search, only when asked (panel opened), cached 24 hours', async () => {
   const fx = require('./fixtures/small-5.json');
   const PROFILE = `${PANDAS}/community/profile`;
-  const GFI = `/search/issues?q=${encodeURIComponent('repo:pandas-dev/pandas is:issue is:open label:"good first issue","good-first-issue"')}&per_page=1`;
+  const GFI = `/search/issues?q=${encodeURIComponent('repo:pandas-dev/pandas is:issue is:open no:assignee -linked:pr label:"good first issue","good-first-issue"')}&per_page=1`;
   const routes = {
     ...pandasRoutes(),
     [W1]: searchOk(fx.w1),
@@ -695,7 +695,10 @@ test('signs of life: 1 hourly + 1 search, only when asked (panel opened), cached
   const before = w.calls.length;
   const opened = await w.send({ ...ask, signs: true });
   assert.deepEqual([...w.calls.slice(before)], [PROFILE, GFI]);
-  assert.equal(opened.verdict.answers.find((a) => a.label === 'Activity').text.split(' · ').slice(1).join(' · '), 'CONTRIBUTING guide available · 4 open good first issues.');
+  assert.equal(opened.verdict.answers.find((a) => a.label === 'Activity').text.split(' · ').slice(1).join(' · '), 'CONTRIBUTING guide available.');
+  const start = opened.verdict.answers.find((a) => a.label === 'Where to start');
+  assert.equal(start.text, '4 good first issues nobody has taken.');
+  assert.equal(start.parts[0].href, `https://github.com/pandas-dev/pandas/issues?q=${encodeURIComponent('is:issue is:open no:assignee -linked:pr label:"good first issue","good-first-issue"')}`);
   assert.equal(opened.verdict.wantsSigns, false);
   assert.equal(opened.verdict.answers.find((a) => a.label === 'Activity').parts.find((p) => p.href).href, 'https://github.com/pandas-dev/pandas/blob/main/CONTRIBUTING.md');
   const again = w.calls.length;
@@ -706,7 +709,7 @@ test('signs of life: 1 hourly + 1 search, only when asked (panel opened), cached
 test('signs of life failing: the parts that failed are left out, and asked again next time', async () => {
   const fx = require('./fixtures/small-5.json');
   const PROFILE = `${PANDAS}/community/profile`;
-  const GFI = `/search/issues?q=${encodeURIComponent('repo:pandas-dev/pandas is:issue is:open label:"good first issue","good-first-issue"')}&per_page=1`;
+  const GFI = `/search/issues?q=${encodeURIComponent('repo:pandas-dev/pandas is:issue is:open no:assignee -linked:pr label:"good first issue","good-first-issue"')}&per_page=1`;
   const routes = {
     ...pandasRoutes(),
     [W1]: searchOk(fx.w1),
@@ -721,7 +724,7 @@ test('signs of life failing: the parts that failed are left out, and asked again
   const r = await w.send({ ...ask, signs: true });
   assert.equal(r.status, 'ok');
   assert.ok(!r.verdict.answers.find((a) => a.label === 'Activity').text.includes('CONTRIBUTING'));
-  assert.equal(w.store['signs:v1:pandas-dev/pandas'].partial, true);
+  assert.equal(w.store['signs:v2:pandas-dev/pandas'].partial, true);
   const before = w.calls.length;
   await w.send({ ...ask, signs: true });
   assert.ok(w.calls.slice(before).includes(PROFILE)); // not cached as if it were an answer

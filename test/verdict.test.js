@@ -757,7 +757,10 @@ test('activity: shown on every repo, filled in after the panel opens, next step 
   };
   const signsLine = (v) => v.answers.find((a) => a.label === 'Activity');
   const open = computeVerdict({ ...base('small-5'), signs: { contributing: true, goodFirstIssues: 4 } }, CFG, now);
-  assert.equal(signsLine(open).text, 'last push 3 days ago · CONTRIBUTING guide available · 4 open good first issues.');
+  assert.equal(signsLine(open).text, 'last push 3 days ago · CONTRIBUTING guide available.');
+  assert.equal(open.answers.find((a) => a.label === 'Where to start').text, '4 good first issues nobody has taken.');
+  const oneFree = computeVerdict({ ...base('small-5'), signs: { goodFirstIssues: 1 } }, CFG, now);
+  assert.equal(oneFree.answers.find((a) => a.label === 'Where to start').text, '1 good first issue nobody has taken.');
   assert.equal(open.nextStep, "Read the CONTRIBUTING guide, then pick an issue and check it's free.");
   assert.equal(open.wantsSigns, false); // already loaded: don't ask again
   // Only what was found is said. Built on an assumption: GitHub's community
@@ -766,12 +769,13 @@ test('activity: shown on every repo, filled in after the panel opens, next step 
   // issues, so neither "no guide" nor "no good first issues" is ever claimed.
   const nothing = computeVerdict({ ...base('small-5'), signs: { contributing: false, goodFirstIssues: 0 } }, CFG, now);
   assert.equal(signsLine(nothing).text, 'last push 3 days ago.');
+  assert.ok(!nothing.answers.some((a) => a.label === 'Where to start')); // 0: no line
   assert.equal(nothing.nextStep, NEXT_STEPS.earlyOpen);
   // None yet: the good first issues become the next step.
   const none = computeVerdict({ ...base('small-0'), signs: { contributing: false, goodFirstIssues: 3 } }, CFG, now);
-  assert.equal(none.nextStep, 'Start with one of the 3 good first issues, and comment first so a maintainer knows.');
+  assert.equal(none.nextStep, 'Start with one of the 3 good first issues nobody has taken, and comment first so a maintainer knows.');
   const one = computeVerdict({ ...base('small-0'), signs: { goodFirstIssues: 1 } }, CFG, now);
-  assert.equal(one.nextStep, 'Start with the open good first issue, and comment first so a maintainer knows.');
+  assert.equal(one.nextStep, 'Start with the good first issue nobody has taken, and comment first so a maintainer knows.');
   // Every repo asks for them when the panel opens, not only small ones.
   assert.equal(windowsVerdict('pandas', 349).wantsSigns, true);
   // The guide is a link when GitHub gave its address; the dots stay outside the link.
