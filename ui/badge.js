@@ -87,7 +87,7 @@
       // <details> opens with Enter or Space and tells screen readers whether
       // it's open, with no script of ours. Closed by default.
       v.reasons.length
-        ? el('details', { class: 'numbers' }, el('summary', {}, 'Show the numbers'), el('ul', {}, ...v.reasons.map((r) => el('li', {}, withHint(r, hints[r])))))
+        ? el('details', { class: 'numbers' }, el('summary', {}, 'Details'), el('ul', {}, ...v.reasons.map((r) => el('li', {}, withHint(r, hints[r])))))
         : null,
       view.note ? el('p', { class: 'note' }, view.note) : null,
     );

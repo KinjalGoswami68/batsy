@@ -308,7 +308,7 @@ const inFlight = new Map();
 // repo v10: the fallback search (small repos) and its young outside PRs.
 // team: the assignable list (logins, kept 7 days, never shown).
 // signs: a small repo's CONTRIBUTING file and good first issue count (24 hours).
-const CACHE_PREFIXES = { repo: 'repo:v10:', issue: 'issue:v3:', team: 'team:v1:', signs: 'signs:v1:' };
+const CACHE_PREFIXES = { repo: 'repo:v11:', issue: 'issue:v3:', team: 'team:v1:', signs: 'signs:v1:' };
 
 /**
  * Cache first; otherwise one shared fetch. On failure, reply with the error
@@ -338,7 +338,7 @@ async function cachedLookup(key, maxAgeMs, refresh, toReply) {
 
 // pageOpenPrs: the open PR count the content script read from the page, or
 // null. Only when it's missing does a refresh spend a call on counting.
-// Signs of life for small repos, only when the panel is opened: whether GitHub
+// Activity for small repos, only when the panel is opened: whether GitHub
 // reports a CONTRIBUTING file (1 hourly call) and how many open good first
 // issues there are (1 search). Kept 24 hours; a part that failed is just left
 // out, and asked again next time.

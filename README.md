@@ -46,9 +46,9 @@ batsy isn't in the Chrome Web Store yet. To install it:
 | ◌ Quiet lately | No outside PR has been merged for 6 months, or there are too few recent outside PRs to judge and no code has been pushed for 6 months. |
 | ⊗ Closed to outside PRs | The repo's settings let only collaborators open PRs. |
 | ⊘ Archived | The repo is read-only. |
-| ✓ ✕ ◐ Looks open so far, Looks hard so far, Mixed so far | An early read from 3 to 9 outside PRs, tagged "early read". More than half merged is "open so far"; none merged (with most closed) is "hard so far". |
+| ✓ ✕ ◐ Mostly merged so far, None merged so far, Mixed results so far | An early read from 3 to 9 outside PRs, tagged "limited data". More than half merged is "Mostly merged so far"; none merged (with most closed) is "None merged so far". |
 | ? Only 2 outside PRs so far | 1 or 2 outside PRs: what happened to them, with no leaning. |
-| ○ No outside PRs here yet | None found among every PR the repo has had. You'd be the first. |
+| ○ No outside PRs here yet | None found among every PR the repo has had. |
 | ◌ No recent outside PRs | The newest outside PR is over a year old. Only the facts and its date. |
 | ? Not judged yet | A small repo whose team list couldn't be fetched yet. Only the facts until batsy retries the team check. |
 
@@ -59,14 +59,14 @@ Click the line, or press Enter on it, to open the panel. It answers a few
 questions in plain words, leaving out any it has nothing to say about:
 
 - "Worth your time?": Yes, Maybe, Probably not, No, Only if you can wait, or Can't tell yet, with one reason.
-- "Past record": what happened to other people's outside PRs, for example "Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed." It describes the past and doesn't predict your PR.
-- "How long": how long merged PRs typically took, and how long open ones have waited when that's very long.
-- "Signs of life" (small repos only): when code was last pushed, and, once you open the panel, whether there's a CONTRIBUTING guide and how many good first issues are open. Only what's found is mentioned.
-- "Watch out": at most two things that matter most for this repo, such as the team writing most of the PRs, many PRs closed within an hour, spam or AI labels, a small sample, or a team check that is still pending.
+- "Track record": what happened to other people's outside PRs, for example "Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed." It describes the past and doesn't predict your PR.
+- "Wait time": how long merged PRs typically took, and how long open ones have waited when that's very long.
+- "Activity" (small repos only): when code was last pushed, and, once you open the panel, whether there's a CONTRIBUTING guide and how many good first issues are open. Only what's found is mentioned.
+- "Note": at most two things that matter most for this repo, such as the team writing most of the PRs, many PRs closed within an hour, spam or AI labels, a small sample, or a team check that is still pending.
 - "Next step": always one.
 
 The counts behind these (each window, long-open PRs, bots, regulars and team)
-are under "Show the numbers", closed until you open it.
+are under "Details", closed until you open it.
 
 On the issues list there's also a link, "Show issues nobody has taken". It
 opens GitHub's own search for open issues with no assignee and no linked PR.
@@ -96,7 +96,7 @@ applies:
 | Long-open PRs | A separate search counts every PR still open after 30 days, however old (GitHub's total), then checks the oldest 100 and says how many are from outside and how long they've waited. |
 | Small sample | Added to the line when 10 to 29 outside PRs were judged. |
 | Small repos | When the two windows hold fewer than 10 outside PRs (and neither hit the 100 cap), one more search fetches the repo's newest 100 PRs of any age, with no far limit. Only PRs 30+ days old are judged; younger ones are just reported. Below 10 there's never a percentage or an "out of 10" line, and the panel always says how far back the PRs go ("since March 2025"). |
-| Past record | The same counts as the line, scaled to 10 and rounded so the parts add up to 10. A part that isn't zero but rounds to zero says "fewer than 1". When nothing was merged it gives the real counts instead ("105 were closed, 2 are still waiting"). Shown only when there are at least 10 outside PRs. |
+| Track record | The same counts as the line, scaled to 10 and rounded so the parts add up to 10. A part that isn't zero but rounds to zero says "fewer than 1". When nothing was merged it gives the real counts instead ("105 were closed, 2 are still waiting"). Shown only when there are at least 10 outside PRs. |
 | Clearly slow | Said in the line itself when merged PRs typically took 30 days or more ("typically 45 days to merge"), or when at least 5 outside PRs have been open over 30 days and they've typically waited 90 days or more ("38 open for months"). |
 
 Why 30 days: a PR that is still open after two weeks is normal, and after a

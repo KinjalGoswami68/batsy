@@ -79,18 +79,18 @@ test('panel: answer lines first, then the next step, then the numbers behind a c
     const panel = [...host.shadowRoot.walk()].find((n) => n.attributes.id === 'pf-panel');
     const kids = panel.childNodes;
     const labels = kids.filter((n) => n.attributes.class === 'answer').map((p) => p.childNodes[0].textContent.trim());
-    assert.deepEqual(labels.slice(0, 2), ['Worth your time?', 'Past record:']);
+    assert.deepEqual(labels.slice(0, 2), ['Worth your time?', 'Track record:']);
     assert.equal(labels.at(-1), 'Next step:');
-    assert.ok(labels.includes('Watch out:')); // pending team is always worth a warning
+    assert.ok(labels.includes('Note:')); // pending team is always worth a warning
     // A native <details>: Enter and Space open it, screen readers hear open/closed.
     const details = kids.at(-1);
     assert.equal(details.tagName, 'DETAILS');
     assert.equal(details.getAttribute('open'), null); // closed by default
     assert.equal(details.childNodes[0].tagName, 'SUMMARY');
-    assert.equal(details.childNodes[0].textContent, 'Show the numbers');
+    assert.equal(details.childNodes[0].textContent, 'Details');
     assert.equal(details.childNodes[1].childNodes.length, verdict.reasons.length);
     // The warning's hover text sits on its own sentence.
-    const watch = kids.find((n) => n.attributes.class === 'answer' && n.childNodes[0].textContent.startsWith('Watch out'));
+    const watch = kids.find((n) => n.attributes.class === 'answer' && n.childNodes[0].textContent.startsWith('Note'));
     assert.match([...watch.walk()].find((n) => n.attributes.title).attributes.title, /^batsy couldn't check yet/);
   } finally {
     delete globalThis.document;

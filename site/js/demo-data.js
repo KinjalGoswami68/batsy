@@ -23,16 +23,16 @@ window.BATSY_DEMO = {
             "text": "Yes. Most outside PRs here get merged."
           },
           {
-            "label": "Past record",
+            "label": "Track record",
             "text": "Out of 10 outside PRs, about 9 got merged, 1 was closed.",
             "hint": "Outside PRs opened 30 to 120 days ago."
           },
           {
-            "label": "How long",
+            "label": "Wait time",
             "text": "Merged ones take about 9 days."
           },
           {
-            "label": "Watch out",
+            "label": "Note",
             "text": "Based on only 19 outside PRs.",
             "parts": [
               {
@@ -73,12 +73,12 @@ window.BATSY_DEMO = {
             "text": "Maybe. Some outside PRs get merged, but more do not."
           },
           {
-            "label": "Past record",
+            "label": "Track record",
             "text": "Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed.",
             "hint": "Outside PRs opened 30 to 120 days ago."
           },
           {
-            "label": "How long",
+            "label": "Wait time",
             "text": "Merged ones take about 2 days."
           }
         ],
@@ -114,16 +114,16 @@ window.BATSY_DEMO = {
             "text": "Maybe. Some outside PRs get merged, but more do not."
           },
           {
-            "label": "Past record",
+            "label": "Track record",
             "text": "Out of 10 outside PRs, about 3 got merged, 4 are still waiting after a month, 3 were closed.",
             "hint": "Outside PRs opened 30 to 120 days ago."
           },
           {
-            "label": "How long",
+            "label": "Wait time",
             "text": "Merged ones take about 6 days."
           },
           {
-            "label": "Watch out",
+            "label": "Note",
             "text": "8 closed PRs were labelled spam.",
             "parts": [
               {
@@ -166,16 +166,16 @@ window.BATSY_DEMO = {
             "text": "No. None of the 107 outside PRs checked was merged."
           },
           {
-            "label": "Past record",
+            "label": "Track record",
             "text": "105 were closed, 2 are still waiting.",
             "hint": "Outside PRs opened 30 to 120 days ago."
           },
           {
-            "label": "How long",
+            "label": "Wait time",
             "text": "Open ones have typically waited 9 months."
           },
           {
-            "label": "Watch out",
+            "label": "Note",
             "text": "30 of 107 were closed within an hour of opening. 6 closed PRs were labelled maybe-ai.",
             "parts": [
               {
@@ -318,16 +318,16 @@ window.BATSY_DEMO = {
             "text": "Yes. Most outside PRs here get merged."
           },
           {
-            "label": "Past record",
+            "label": "Track record",
             "text": "Out of 10 outside PRs, about 9 got merged, 1 was closed.",
             "hint": "Outside PRs opened 30 to 120 days ago."
           },
           {
-            "label": "How long",
+            "label": "Wait time",
             "text": "Merged ones take about 9 days."
           },
           {
-            "label": "Watch out",
+            "label": "Note",
             "text": "Based on only 19 outside PRs.",
             "parts": [
               {

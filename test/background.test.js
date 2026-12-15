@@ -94,7 +94,7 @@ const pandasRoutes = () => ({
 });
 // openPrs: the count the content script read from the page.
 const ask = { type: 'repoVerdict', owner: 'pandas-dev', repo: 'pandas', openPrs: 349 };
-const KEY = 'repo:v10:pandas-dev/pandas';
+const KEY = 'repo:v11:pandas-dev/pandas';
 const TEAM_KEY = 'team:v1:pandas-dev/pandas';
 
 test('first visit: 2 hourly calls + 3 searches; repeat visit: 0', async () => {
@@ -246,7 +246,7 @@ test('searches that really find nothing: the fallback runs once, then "none yet"
   assert.equal(r.verdict.state, 'noneYet');
   assert.deepEqual([...r.verdict.stats], []);
   assert.ok(!JSON.stringify(r.verdict).includes('0 of 0'));
-  assert.equal(r.verdict.answers[0].text, "No outside PR has been opened here yet. You'd be the first.");
+  assert.equal(r.verdict.answers[0].text, "No outside PR has been opened here yet.");
   assert.match(r.verdict.reasons[0], /^Opened \d+ [A-Z][a-z]{2}–\d+ [A-Z][a-z]{2}: no pull requests\.$/);
   assert.equal(r.verdict.reasons[2], 'Also checked: this repo has never had a pull request.');
   // 2 hourly (repo, team) + 4 searches: the fallback is the only extra call.
@@ -462,7 +462,7 @@ test('team: left out of the rate, shown as counts only, never names', async () =
   assert.match(r.verdict.hints[teamLine], /^Team: people who can be assigned issues here\. Some can't be seen without signing in/);
   // No login reaches the panel or the 24-hour repo entry; only the team entry
   // (kept in this browser) holds them.
-  const shown = JSON.stringify(r.verdict) + JSON.stringify(w.store['repo:v10:godotengine/godot']);
+  const shown = JSON.stringify(r.verdict) + JSON.stringify(w.store['repo:v11:godotengine/godot']);
   assert.ok(!/user\d+/.test(shown));
   assert.equal(w.store['team:v1:godotengine/godot'].logins.length, 97);
 });
@@ -507,7 +507,7 @@ test('hourly limit spent before the team call: retried at the reset time GitHub 
   w.store.rate = { remaining: 3, resetAt };
   await w.send(askGodot);
   assert.ok(!w.calls.includes(GODOT_TEAM));
-  const KEY_G = 'repo:v10:godotengine/godot';
+  const KEY_G = 'repo:v11:godotengine/godot';
   assert.equal(w.store[KEY_G].team.error, 'rateLimited');
   assert.ok(w.store[KEY_G].team.retryAt > Date.now());
 });
@@ -515,7 +515,7 @@ test('hourly limit spent before the team call: retried at the reset time GitHub 
 test('team call failed: only that call is retried after the reset time, counts recomputed, no new searches', async () => {
   const failed = startWorker({ ...godotRoutes(), [GODOT_TEAM]: () => reply({}, 502) });
   await failed.send(askGodot);
-  const KEY_G = 'repo:v10:godotengine/godot';
+  const KEY_G = 'repo:v11:godotengine/godot';
   assert.ok(failed.store[KEY_G].pending); // the trimmed PRs, kept for the retry
   // Before the reset time: nothing is fetched.
   const soon = structuredClone(failed.store);
@@ -568,7 +568,7 @@ test('team list longer than one page: up to 5 regulars are asked about one by on
   assert.match(r.verdict.reasons.find((x) => x.startsWith('Left out as team')), new RegExp(`^Left out as team: ${found} (person|people),`));
   // Answers are kept with the list: the next refresh asks only new people.
   const store = structuredClone(w.store);
-  store['repo:v10:godotengine/godot'].fetchedAt -= 2 * DAY;
+  store['repo:v11:godotengine/godot'].fetchedAt -= 2 * DAY;
   const before = asked.splice(0);
   const w2 = startWorker(new Proxy(routes, { get: (t, p) => (typeof p === 'string' && p.includes('/assignees/') ? () => { asked.push(p); return reply({}, 404); } : t[p]) }), store);
   await w2.send(askGodot);
@@ -695,7 +695,7 @@ test('signs of life: 1 hourly + 1 search, only when asked (panel opened), cached
   const before = w.calls.length;
   const opened = await w.send({ ...ask, signs: true });
   assert.deepEqual([...w.calls.slice(before)], [PROFILE, GFI]);
-  assert.equal(opened.verdict.answers.find((a) => a.label === 'Signs of life').text.split(' · ').slice(1).join(' · '), 'has a CONTRIBUTING guide · 4 open good first issues.');
+  assert.equal(opened.verdict.answers.find((a) => a.label === 'Activity').text.split(' · ').slice(1).join(' · '), 'CONTRIBUTING guide available · 4 open good first issues.');
   assert.equal(opened.verdict.wantsSigns, false);
   const again = w.calls.length;
   await w.send({ ...ask, signs: true });
@@ -719,7 +719,7 @@ test('signs of life failing: the parts that failed are left out, and asked again
   await w.send(ask);
   const r = await w.send({ ...ask, signs: true });
   assert.equal(r.status, 'ok');
-  assert.ok(!r.verdict.answers.find((a) => a.label === 'Signs of life').text.includes('CONTRIBUTING'));
+  assert.ok(!r.verdict.answers.find((a) => a.label === 'Activity').text.includes('CONTRIBUTING'));
   assert.equal(w.store['signs:v1:pandas-dev/pandas'].partial, true);
   const before = w.calls.length;
   await w.send({ ...ask, signs: true });

@@ -56,7 +56,7 @@
       'div',
       { class: 'b-panel', id: panelId },
       verdict.headline.includes('outside PRs') ? el('p', { class: 'b-definition' }, `Outside PRs: ${OUTSIDE_TIP.charAt(0).toLowerCase()}${OUTSIDE_TIP.slice(1)}`) : null,
-      // Same lines, hover text and "Show the numbers" toggle as the extension.
+      // Same lines, hover text and "Details" toggle as the extension.
       ...(verdict.answers || []).map((a) =>
         el('p', {}, el('strong', {}, `${a.label}${a.label.endsWith('?') ? '' : ':'} `), ...(a.parts || [a]).flatMap((p, i) => [i ? ' ' : null, p.hint ? el('span', { class: 'b-tip', title: p.hint }, p.text) : p.text])),
       ),
@@ -65,7 +65,7 @@
         ? el(
             'details',
             { class: 'b-numbers' },
-            el('summary', {}, 'Show the numbers'),
+            el('summary', {}, 'Details'),
             el('ul', {}, ...verdict.reasons.map((r) => el('li', {}, hints[r] ? el('span', { class: 'b-tip', title: hints[r] }, r) : r))),
           )
         : null,

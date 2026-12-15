@@ -9,10 +9,10 @@
     selectiveMergeRate: 0.2, // at or above (and below open): "Selective"
     minOutsidePrs: 10, // at or above: a full verdict. Below: the small-repo grades
     // Small repos (fewer than minOutsidePrs outside PRs, even after the fallback search):
-    earlyReadMin: 3, // 3 to 9: an early read ("Looks open so far"); 1 or 2: facts only
+    earlyReadMin: 3, // 3 to 9: an early read ("Mostly merged so far"); 1 or 2: facts only
     mostMergedShare: 0.6, // Open state: above this, "Most outside PRs here get merged"; else "About half"
     recentNoneMin: 3, // fallback used and the windows hold this many outside PRs, none merged: "Maybe"
-    earlyOpenShare: 0.5, // more than this merged: "Looks open so far"
+    earlyOpenShare: 0.5, // more than this merged: "Mostly merged so far"
     fallbackSampleSize: 100, // the fallback search: newest PRs of any age (100 is GitHub's max)
     staleOutsideDays: 365, // newest outside PR older than this: facts and its date, no verdict
     // The fallback search leaves out authors the windows showed are surely not
@@ -20,7 +20,7 @@
     // 234-character query were accepted live (Dec 2026); GitHub's documented cap is 256.
     maxExcludedAuthors: 10,
     maxSearchQueryLength: 250,
-    // Signs of life (small repos only, fetched when the panel is opened): open
+    // Activity (small repos only, fetched when the panel is opened): open
     // issues with any of these labels count as good first issues.
     goodFirstIssueLabels: ['good first issue', 'good-first-issue'],
     quietDays: 180, // no outsider merge for this long: "Quiet lately"
@@ -73,10 +73,10 @@
     maxTeamChecks: 5,
     // Fewer judged PRs than this: the line adds "small sample".
     smallSample: 30,
-    // "Watch out" names quick closes when at least this share of the judged
+    // "Note" names quick closes when at least this share of the judged
     // outside PRs was closed within quickCloseMinutes (fastapi: 30 of 107).
     quickCloseWarnShare: 0.25,
-    // "Watch out" shows at most this many things, most important first.
+    // "Note" shows at most this many things, most important first.
     maxWatchOuts: 2,
     // A label on unmerged outsider PRs is reported ("10 of these were labelled
     // rejected AI.") if its name contains one of these as a whole word

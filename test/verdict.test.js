@@ -127,9 +127,9 @@ test('real fixtures, windows: pandas (both windows over GitHub\'s 100 cap, waiti
   assert.deepEqual(v.answers, [
     { label: 'Worth your time?', text: 'Maybe. Some outside PRs get merged, but more do not.' },
     // How far back the counts go is hover text, so the panel stays short.
-    { label: 'Past record', text: 'Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed.', hint: 'Outside PRs opened 30 to 120 days ago.' },
-    { label: 'How long', text: 'Merged ones take about 2 days.' },
-  ]); // nothing stands out, so no "Watch out"
+    { label: 'Track record', text: 'Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed.', hint: 'Outside PRs opened 30 to 120 days ago.' },
+    { label: 'Wait time', text: 'Merged ones take about 2 days.' },
+  ]); // nothing stands out, so no "Note"
   // No footnote: "(newest 100 of 944)" says it. No team left out, so no hover text.
   assert.equal(v.footnote, undefined);
   assert.deepEqual(v.hints, {});
@@ -178,13 +178,13 @@ test('real fixtures, team: godot and vscode, where team members look like outsid
   const godot = windowsVerdict('godot', 100);
   assert.deepEqual(godot.stats, ['36 of 103 merged', '39 still waiting']);
   assert.ok(godot.reasons.includes('Left out as team: 6 people, 25 PRs. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.'));
-  // The team wrote 25 of godot's 128: under half, so "Watch out" doesn't mention it.
-  assert.deepEqual(godot.answers.at(-1), { label: 'Watch out', text: '8 closed PRs were labelled spam.', parts: [{ text: '8 closed PRs were labelled spam.' }] });
+  // The team wrote 25 of godot's 128: under half, so "Note" doesn't mention it.
+  assert.deepEqual(godot.answers.at(-1), { label: 'Note', text: '8 closed PRs were labelled spam.', parts: [{ text: '8 closed PRs were labelled spam.' }] });
   // vscode: 103 of its 121 "outside" PRs came from 21 assignable people.
   const vscode = windowsVerdict('vscode', 100);
   assert.equal(vscode.state, 'selective');
   assert.deepEqual(vscode.stats, ['6 of 18 merged', 'small sample', '8 still waiting']);
-  const watch = vscode.answers.find((a) => a.label === 'Watch out');
+  const watch = vscode.answers.find((a) => a.label === 'Note');
   assert.equal(watch.text, 'Of the 200 PRs opened 30 to 120 days ago, only 18 came from outside. The rest came from the team (167) and bots (15). Based on only 18 outside PRs.');
   assert.match(watch.parts[0].hint, /Team: people who can be assigned issues here\./); // hover on the team sentence only
   assert.equal(watch.parts[1].hint, undefined);
@@ -201,7 +201,7 @@ test('team check pending, regulars wrote most PRs (vscode): the verdict rests on
   assert.equal(v.state, 'selective');
   assert.deepEqual(v.stats, ['8 of 20 merged', 'small sample', '8 still waiting', 'team check pending']);
   assert.equal(v.answers[1].text, 'Not counting regulars: Out of 10 outside PRs, about 4 got merged, 4 are still waiting after a month, 2 were closed.');
-  const watch = v.answers.find((a) => a.label === 'Watch out');
+  const watch = v.answers.find((a) => a.label === 'Note');
   assert.equal(watch.parts[0].text, 'Team not checked yet, so regulars are left out of these numbers.'); // pending comes first
   assert.match(watch.parts[0].hint, /It will try again when you open this repo after .+.$/);
   // The window lines count the same people, so they add up to the line.
@@ -266,11 +266,11 @@ test('slow thresholds: merges over 30 days and waits over 90 days go on the line
 test('small sample: said on the line below 30 judged PRs, not at 30', () => {
   assert.deepEqual(verdictFor(prs(29, 10)).stats, ['10 of 29 merged', 'small sample']);
   assert.deepEqual(verdictFor(prs(30, 10)).stats, ['10 of 30 merged']);
-  assert.deepEqual(verdictFor(prs(5, 1)).stats, ['1 of 5 merged', 'early read']); // under 10: "early read" says it instead
+  assert.deepEqual(verdictFor(prs(5, 1)).stats, ['1 of 5 merged', 'limited data']); // under 10: "limited data" says it instead
 });
 
 test('past record: past tense, out of 10, adding up to 10, "fewer than 1" for small parts', () => {
-  const chances = (list) => verdictFor(list).answers.find((a) => a.label === 'Past record')?.text;
+  const chances = (list) => verdictFor(list).answers.find((a) => a.label === 'Track record')?.text;
   assert.equal(chances(prs(40, 16)), 'Out of 10 outside PRs, about 4 got merged, 6 were closed.'); // no waiting: left out
   assert.equal(chances(prs(40, 40)), 'Out of 10 outside PRs, about 10 got merged.');
   assert.equal(chances(prs(100, 2)), 'Out of 10 outside PRs, fewer than 1 got merged, about 10 were closed.');
@@ -300,7 +300,7 @@ test('worth your time: one answer per state, plus the slow-merge case', () => {
 });
 
 test('watch out: at most two, in order of what matters most', () => {
-  const watch = (list) => verdictFor(list).answers.find((a) => a.label === 'Watch out')?.text;
+  const watch = (list) => verdictFor(list).answers.find((a) => a.label === 'Note')?.text;
   assert.equal(watch(prs(40, 20)), undefined); // nothing stands out: no line
   assert.equal(watch(prs(20, 10)), 'Based on only 20 outside PRs.');
   // Quick closes (10 of 20) come before the small sample.
@@ -453,12 +453,12 @@ test('period wording', () => {
 test('typical time to merge needs at least 5 merged PRs', () => {
   const four = verdictFor(prs(10, 4));
   assert.deepEqual(four.stats, ['4 of 10 merged', 'small sample']);
-  assert.ok(!four.answers.some((a) => a.label === 'How long')); // no time from 4
+  assert.ok(!four.answers.some((a) => a.label === 'Wait time')); // no time from 4
   assert.equal(four.reasons[0], 'Last outside PR merged 30 days ago.');
   const five = verdictFor(prs(10, 5));
   assert.deepEqual(five.stats, ['5 of 10 merged', 'small sample']);
-  assert.deepEqual(five.answers.find((a) => a.label === 'How long'), { label: 'How long', text: 'Merged ones take about 4 days.' });
-  assert.ok(!five.reasons.some((r) => r.startsWith('Merged ones'))); // said once, in "How long"
+  assert.deepEqual(five.answers.find((a) => a.label === 'Wait time'), { label: 'Wait time', text: 'Merged ones take about 4 days.' });
+  assert.ok(!five.reasons.some((r) => r.startsWith('Merged ones'))); // said once, in "Wait time"
 });
 
 test('quick closes: stated as a fact; when most of the sample, the next step changes', () => {
@@ -539,7 +539,7 @@ test('no outside PRs in the windows: plain words, never "0 of 0"', () => {
   const none = computeVerdict({ archived: false, ...entry }, CFG, now, 12);
   assert.equal(none.state, 'noneYet');
   assert.deepEqual(none.stats, []);
-  // No fallback search here, so it can't say "you'd be the first".
+  // No fallback search here, so it can't say "no outside PR has been opened here yet".
   assert.equal(none.headline, 'No recent outside PRs');
   assert.equal(none.answers[0].text, "Can't say yet. No outside PR was opened here 30 to 120 days ago.");
   assert.deepEqual(none.reasons, [
@@ -625,13 +625,13 @@ function smallVerdict(key, { fallback, pushedAt, now: at } = {}) {
 test('small repo, 5 outside PRs (made up): an early read, the date, and the young one only reported', () => {
   const v = smallVerdict('small-5');
   assert.equal(v.state, 'earlyOpen');
-  assert.equal(v.headline, 'Looks open so far');
-  assert.deepEqual(v.stats, ['4 of 5 merged', 'early read']);
-  assert.equal(v.hints['early read'], 'Based on only 5 outside PRs, opened since March 2025. One more PR either way could change this.');
+  assert.equal(v.headline, 'Mostly merged so far');
+  assert.deepEqual(v.stats, ['4 of 5 merged', 'limited data']);
+  assert.equal(v.hints['limited data'], 'Based on only 5 outside PRs, opened since March 2025. One more PR either way could change this.');
   assert.deepEqual(v.answers.map((a) => a.text), [
-    "Probably, but it's early. 4 of the 5 outside PRs here were merged.",
+    "Probably. Limited data: 4 of the 5 outside PRs here were merged.",
     'Of 5 outside PRs opened since March 2025, 4 were merged and 1 was closed. 1 more, opened in the last 30 days, is still open.',
-    'code pushed 3 days ago.', // signs of life: only the free part until the panel is opened
+    'last push 3 days ago.', // signs of life: only the free part until the panel is opened
   ]);
   assert.equal(v.wantsSigns, true);
   assert.ok(v.reasons.includes('Also checked: all 10 PRs ever opened here, since March 2025.'));
@@ -645,7 +645,7 @@ test('arkor (real replies, anonymised): bots and the team left out of the fallba
   // Window 1 held 98 dependabot PRs and 2 team PRs: before the fix the fallback
   // returned the same bot PRs and the panel said "Only 5 outside PRs so far".
   assert.deepEqual(v.stats.slice(0, 1), ['8 of 16 merged']);
-  const watch = v.answers.find((a) => a.label === 'Watch out');
+  const watch = v.answers.find((a) => a.label === 'Note');
   assert.equal(watch.parts[0].text, 'Of the 111 PRs opened 30 to 120 days ago, only 5 came from outside. The rest came from the team (8) and bots (98).');
   assert.ok(v.reasons.includes('Also checked: the newest 100 of 137 PRs not from bots or the team, back to April 2026.'));
   // #212 (opened 4 Aug, merged, before both windows) is one of the 8 merged.
@@ -683,14 +683,14 @@ test('small repo, 2 outside PRs (made up): facts only, no leaning', () => {
   assert.ok(!/early|so far ·.*merged ·.*early|Probably/.test(v.answers[0].text));
 });
 
-test('small repo, no outside PRs at all (made up): "you\'d be the first", only when every PR was checked', () => {
+test('small repo, no outside PRs at all (made up): "no outside PR has been opened here yet", only when every PR was checked', () => {
   const v = smallVerdict('small-0');
   assert.equal(v.state, 'noneYet');
   assert.equal(v.headline, 'No outside PRs here yet');
   assert.deepEqual(v.stats, []);
   assert.deepEqual(v.answers, [
-    { label: 'Worth your time?', text: "No outside PR has been opened here yet. You'd be the first." },
-    { label: 'Signs of life', text: 'code pushed 3 days ago.' },
+    { label: 'Worth your time?', text: "No outside PR has been opened here yet." },
+    { label: 'Activity', text: 'last push 3 days ago.' },
   ]);
   assert.equal(v.nextStep, NEXT_STEPS.noneYet);
   // The fallback hit its cap: it can only say what the newest PRs show.
@@ -700,7 +700,7 @@ test('small repo, no outside PRs at all (made up): "you\'d be the first", only w
   assert.equal(capped.answers[0].text, "Can't say yet. None of the newest 4 PRs here, back to January 2026, came from outside.");
 });
 
-test('an outside PR opened last week is seen: no "you\'d be the first" (fallback has no 30-day cut)', () => {
+test('an outside PR opened last week is seen: no "no outside PR has been opened here yet" (fallback has no 30-day cut)', () => {
   const fx = require('./fixtures/small-0.json');
   const young = { ...fx.fallback.items[0], number: 9, author_association: 'NONE', user: { login: 'user1', type: 'User' }, state: 'open', closed_at: null, created_at: '2026-12-07T09:00:00Z', pull_request: { merged_at: null } };
   const v = smallVerdict('small-0', { fallback: { data: { ...fx.fallback, total_count: 5, items: [young, ...fx.fallback.items] } } });
@@ -720,7 +720,7 @@ test('stale: the newest outside PR is over 12 months old, so facts and its date,
   assert.equal(CFG.staleOutsideDays, 365);
 });
 
-test('fallback search failing: no leaning and no "you\'d be the first", the gap is named', () => {
+test('fallback search failing: no leaning and no "no outside PR has been opened here yet", the gap is named', () => {
   const resetAt = Date.parse('2026-12-14T12:00:40Z');
   const v = smallVerdict('small-0', { fallback: { error: 'searchLimited', resetAt } });
   assert.equal(v.state, 'partial');
@@ -739,7 +739,7 @@ test('early-read leanings: more than half merged, none merged and mostly closed,
   assert.equal(waiting.state, 'earlyMixed'); // all still waiting isn't a rejection
   assert.equal(waiting.answers[0].text, "Can't say yet. None of the 4 outside PRs here has been merged yet.");
   assert.ok(waiting.answers.some((a) => a.text.includes('Most are still waiting for a review.')));
-  assert.equal(verdictFor(prs(4, 0)).answers[0].text, "Probably not, but it's early. None of the 4 outside PRs here was merged.");
+  assert.equal(verdictFor(prs(4, 0)).answers[0].text, "Probably not. Limited data: None of the 4 outside PRs here was merged.");
   assert.equal(verdictFor(prs(2, 1)).state, 'few');
   assert.equal(verdictFor(prs(3, 1)).state, 'earlyMixed'); // earlyReadMin is 3
   assert.deepEqual([CFG.earlyReadMin, CFG.minOutsidePrs, CFG.earlyOpenShare], [3, 10, 0.5]);
@@ -753,9 +753,9 @@ test('signs of life: shown for the small cases, filled in after the panel opens,
     const f = require(`./fixtures/${key}.json`);
     return { archived: false, pushedAt: now - 3 * DAY, ...summarizeSearches([{ ...d.windows[0], data: f.w1 }, { ...d.windows[1], data: f.w2 }], f.waiting, CFG, now, { logins: ['maintainer1'] }, { data: f.fallback }) };
   };
-  const signsLine = (v) => v.answers.find((a) => a.label === 'Signs of life');
+  const signsLine = (v) => v.answers.find((a) => a.label === 'Activity');
   const open = computeVerdict({ ...base('small-5'), signs: { contributing: true, goodFirstIssues: 4 } }, CFG, now);
-  assert.equal(signsLine(open).text, 'code pushed 3 days ago · has a CONTRIBUTING guide · 4 open good first issues.');
+  assert.equal(signsLine(open).text, 'last push 3 days ago · CONTRIBUTING guide available · 4 open good first issues.');
   assert.equal(open.nextStep, "Read the CONTRIBUTING guide, then pick an issue and check it's free.");
   assert.equal(open.wantsSigns, false); // already loaded: don't ask again
   // Only what was found is said. Built on an assumption: GitHub's community
@@ -763,7 +763,7 @@ test('signs of life: shown for the small cases, filled in after the panel opens,
   // 15 Dec 2026), and the OR label search was only checked on a repo with 0 such
   // issues, so neither "no guide" nor "no good first issues" is ever claimed.
   const nothing = computeVerdict({ ...base('small-5'), signs: { contributing: false, goodFirstIssues: 0 } }, CFG, now);
-  assert.equal(signsLine(nothing).text, 'code pushed 3 days ago.');
+  assert.equal(signsLine(nothing).text, 'last push 3 days ago.');
   assert.equal(nothing.nextStep, NEXT_STEPS.earlyOpen);
   // None yet: the good first issues become the next step.
   const none = computeVerdict({ ...base('small-0'), signs: { contributing: false, goodFirstIssues: 3 } }, CFG, now);
@@ -772,5 +772,5 @@ test('signs of life: shown for the small cases, filled in after the panel opens,
   assert.equal(one.nextStep, 'Start with the open good first issue, and comment first so a maintainer knows.');
   // Full verdicts never ask for signs.
   assert.equal(windowsVerdict('pandas', 349).wantsSigns, false);
-  assert.ok(!windowsVerdict('pandas', 349).answers.some((a) => a.label === 'Signs of life'));
+  assert.ok(!windowsVerdict('pandas', 349).answers.some((a) => a.label === 'Activity'));
 });
