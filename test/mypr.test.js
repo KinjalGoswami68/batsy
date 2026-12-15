@@ -60,7 +60,7 @@ test('rule 7c: very few merged after this long, only once the wait reaches N', (
   // Under N it stays "Still normal", whatever the evidence.
   assert.equal(line(pr, { now: at(5), repo: { ...repo, evidence } }).rule, '7a');
   // Too few PRs to count, or more than 10% merged: back to 7b.
-  assert.equal(veryFew(evidence.slice(5), 70, CFG), null);
+  assert.equal(veryFew(evidence.slice(5), 70, CFG), false); // too few to tell
   assert.equal(veryFew([...evidence, [100, 'm', 75], [100, 'm', 75]], 70, CFG), null);
 });
 
@@ -82,7 +82,7 @@ test('rules 8a-8d: too few merges, none merged, repo data missing', () => {
 test('timeline facts: the live review shape (anonymised pandas timeline)', () => {
   const { events } = require('./fixtures/pr-timeline-approved.json');
   const f = prFacts(pr, events);
-  assert.deepEqual(f.reviews, [{ login: 'user1', assoc: 'MEMBER', at: Date.parse('2022-01-12T04:39:44Z'), state: 'approved' }]);
+  assert.deepEqual(f.reviews, [{ login: 'user1', assoc: 'MEMBER', at: Date.parse('2022-01-12T04:39:44Z'), state: 'approved', bot: false }]);
   assert.equal(f.comments.length, 1);
   assert.equal(f.timeline, true);
   assert.equal(prFacts(pr).timeline, false);
@@ -174,4 +174,57 @@ test('contributor context: earlier PRs here, merged ones, and PRs across GitHub 
 test('contributor context never labels or scores anyone', () => {
   const words = JSON.stringify([contextLine({ earlier: 0, merged: 0, atLeast: false, week: 300 }), contextLine({ earlier: 9, merged: 0, atLeast: false, week: 0 })]);
   assert.ok(!/spam|bot|\bai\b|suspicious|score|risk|new contributor|trust/i.test(words));
+});
+
+// ---- Review bots and very long waits ----
+const botsFx = require('./fixtures/mypr-bots.json');
+const botsNow = Date.parse(botsFx.fetched_at);
+const botsLine = (events = botsFx.events, ctx = {}) =>
+  trackerLine(prFacts(botsFx.pr, events), { viewer: 'user1', teamLogins: [], repo: botsFx.repo, now: botsNow, ...ctx }, CFG);
+const human = (login, assoc, iso) => ({ event: 'commented', user: { login, type: 'User' }, author_association: assoc, created_at: iso });
+
+test('review bots: the user has not replied to them, so the next move is theirs (counts bots, not comments)', () => {
+  const l = botsLine();
+  assert.equal(l.rule, 'bots');
+  assert.equal(text(l), "5 review bots commented on this PR and there's no reply from you. Check what they flagged before you ask a maintainer.");
+  const one = botsLine(botsFx.events.filter((e) => e.user.login === 'bot1[bot]'));
+  assert.equal(text(one), "1 review bot commented on this PR and there's no reply from you. Check what they flagged before you ask a maintainer.");
+  // Comes after failing checks, before rule 6.
+  assert.equal(botsLine(undefined, { checksFailing: true }).rule, '5');
+});
+
+test('review bots: once the user has commented after them, the timing rules take over', () => {
+  const replied = [...botsFx.events, human('user1', 'CONTRIBUTOR', '2026-08-13T10:00:00Z')];
+  const l = botsLine(replied);
+  assert.equal(l.rule, '7d');
+  assert.equal(text(l), "You've waited 125 days. Merged ones here took less than a day. No maintainer has commented yet. Ask once whether it's still wanted.");
+});
+
+test("bots are never a maintainer's reply, even with a MEMBER association", () => {
+  const memberBot = { login: 'bot9[bot]', type: 'Bot' };
+  const mine = human('user1', 'CONTRIBUTOR', '2026-12-12T10:00:00Z');
+  // A bot "approval" is not rule 4, and a bot comment after the user's isn't a reply (rule 6 holds).
+  const approve = { event: 'reviewed', user: memberBot, author_association: 'MEMBER', state: 'approved', submitted_at: '2026-12-11T10:00:00Z' };
+  assert.equal(botsLine([approve, mine]).rule, '6');
+  // A bot comment never counts as "a maintainer commented" in 7d.
+  const botNote = { event: 'commented', user: memberBot, author_association: 'MEMBER', created_at: '2026-08-12T11:00:00Z' };
+  assert.match(text(botsLine([botNote, human('user1', 'CONTRIBUTOR', '2026-08-13T10:00:00Z')])), /No maintainer has commented yet\./);
+});
+
+test('7d: the "no maintainer" sentence only when no maintainer commented and the team was checked', () => {
+  const mine = human('user1', 'CONTRIBUTOR', '2026-08-13T10:00:00Z');
+  const withMaint = [human('user2', 'MEMBER', '2026-08-12T12:00:00Z'), mine];
+  assert.equal(text(botsLine(withMaint)), "You've waited 125 days. Merged ones here took less than a day. Ask once whether it's still wanted.");
+  assert.equal(text(botsLine([mine], { teamPending: true })), "You've waited 125 days. Merged ones here took less than a day. Ask once whether it's still wanted.");
+});
+
+test('7d needs a wait over trackerLongWaitDays and too little 7c evidence; else 7b', () => {
+  const mine = [human('user1', 'CONTRIBUTOR', '2026-08-13T10:00:00Z')];
+  const day = 24 * 60 * 60 * 1000;
+  const at60 = Date.parse(botsFx.pr.created_at) + 60 * day + 3600e3;
+  assert.equal(botsLine(mine, { now: at60 }).rule, '7b'); // 60 days is not over 60
+  assert.equal(botsLine(mine, { now: at60 + day }).rule, '7d');
+  // Enough evidence, and more than 10% merged: "fair to ask politely now" stands.
+  const plenty = [...Array(10).fill([200, 'o', null]), [200, 'm', 80], [200, 'm', 85]];
+  assert.equal(botsLine(mine, { repo: { ...botsFx.repo, evidence: plenty } }).rule, '7b');
 });

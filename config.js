@@ -128,6 +128,8 @@
     trackerFollowWindowDays: 30,
     trackerMinEvidence: 10,
     trackerVeryFewShare: 0.1,
+    // Over this many days with too little 7c evidence: "Ask once whether it's still wanted."
+    trackerLongWaitDays: 60,
     // Old entries still serve as a fallback while rate-limited, until this age.
     cacheKeepMs: 7 * 24 * 60 * 60 * 1000,
 

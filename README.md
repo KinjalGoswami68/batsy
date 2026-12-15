@@ -97,16 +97,20 @@ first of these that applies:
 3. A maintainer asked for changes and you haven't replied since.
 4. A maintainer approved it. Merging is up to them (from 14 days, it's fair to ask).
 5. GitHub's merge box on the page says checks failed.
-6. You commented less than a week ago and no maintainer has replied: give it a week.
-7. You've commented twice or more since a maintainer last replied, over a week ago:
+6. Review bots commented and you haven't replied since: check what they flagged
+   before you ask a maintainer. Bots never count as a maintainer's reply.
+7. You commented less than a week ago and no maintainer has replied: give it a week.
+8. You've commented twice or more since a maintainer last replied, over a week ago:
    try another channel the project lists, or move on.
-8. How long you've waited against how long merged outside PRs here took. Up to
+9. How long you've waited against how long merged outside PRs here took. Up to
    twice that (and at least a week) is "still normal"; after that it's fair to
    ask politely. If very few outside PRs here were merged after waiting as long
    as you have, it says that instead. With too few merges to compare, it gives
-   the wait alone, and from 14 days says it's fair to ask once.
+   the wait alone, and from 14 days says it's fair to ask once. Past 60 days
+   with too little history to compare, it suggests asking once whether the PR
+   is still wanted, and says so when no maintainer has commented.
 
-Rules 6 and 7 are skipped when the repo's team couldn't be checked, because a
+Rules 7 and 8 are skipped when the repo's team couldn't be checked, because a
 hidden team member's reply could be missed. On PRs by maintainers, closed or merged PRs, and other people's PRs it shows
 nothing.
 

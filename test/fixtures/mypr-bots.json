@@ -1,0 +1,180 @@
+{
+ "about": "Made up, shaped like a real PR (Dec 2026): open 125 days at fetch, 11 comments and reviews from 5 review bots, all on day one; the author (user1) never replied; no human maintainer commented. The repo merges outside PRs in under a day but has too few old PRs for the 7c evidence.",
+ "fetched_at": "2026-12-15T10:00:00Z",
+ "pr": {
+  "number": 223,
+  "state": "open",
+  "draft": false,
+  "created_at": "2026-08-12T10:00:00.000Z",
+  "author_association": "CONTRIBUTOR",
+  "user": {
+   "login": "user1",
+   "type": "User"
+  },
+  "labels": [],
+  "pull_request": {
+   "merged_at": null
+  }
+ },
+ "repo": {
+  "archived": false,
+  "merged": 8,
+  "judged": 16,
+  "median": 0.5,
+  "evidence": [
+   [
+    130,
+    "m",
+    1
+   ],
+   [
+    128,
+    "o",
+    null
+   ],
+   [
+    140,
+    "c",
+    3
+   ],
+   [
+    100,
+    "m",
+    0
+   ]
+  ]
+ },
+ "events": [
+  {
+   "event": "commented",
+   "user": {
+    "login": "bot1[bot]",
+    "type": "Bot"
+   },
+   "actor": {
+    "login": "bot1[bot]",
+    "type": "Bot"
+   },
+   "author_association": "NONE",
+   "created_at": "2026-08-12T11:00:00.000Z"
+  },
+  {
+   "event": "reviewed",
+   "user": {
+    "login": "bot1[bot]",
+    "type": "Bot"
+   },
+   "author_association": "NONE",
+   "state": "commented",
+   "submitted_at": "2026-08-12T12:00:00.000Z"
+  },
+  {
+   "event": "commented",
+   "user": {
+    "login": "bot2[bot]",
+    "type": "Bot"
+   },
+   "actor": {
+    "login": "bot2[bot]",
+    "type": "Bot"
+   },
+   "author_association": "NONE",
+   "created_at": "2026-08-12T12:00:00.000Z"
+  },
+  {
+   "event": "reviewed",
+   "user": {
+    "login": "bot2[bot]",
+    "type": "Bot"
+   },
+   "author_association": "NONE",
+   "state": "commented",
+   "submitted_at": "2026-08-12T13:00:00.000Z"
+  },
+  {
+   "event": "commented",
+   "user": {
+    "login": "bot2[bot]",
+    "type": "Bot"
+   },
+   "actor": {
+    "login": "bot2[bot]",
+    "type": "Bot"
+   },
+   "author_association": "NONE",
+   "created_at": "2026-08-12T15:00:00.000Z"
+  },
+  {
+   "event": "commented",
+   "user": {
+    "login": "bot3[bot]",
+    "type": "Bot"
+   },
+   "actor": {
+    "login": "bot3[bot]",
+    "type": "Bot"
+   },
+   "author_association": "NONE",
+   "created_at": "2026-08-12T13:00:00.000Z"
+  },
+  {
+   "event": "reviewed",
+   "user": {
+    "login": "bot3[bot]",
+    "type": "Bot"
+   },
+   "author_association": "NONE",
+   "state": "commented",
+   "submitted_at": "2026-08-12T16:00:00.000Z"
+  },
+  {
+   "event": "commented",
+   "user": {
+    "login": "bot4[bot]",
+    "type": "Bot"
+   },
+   "actor": {
+    "login": "bot4[bot]",
+    "type": "Bot"
+   },
+   "author_association": "NONE",
+   "created_at": "2026-08-12T14:00:00.000Z"
+  },
+  {
+   "event": "commented",
+   "user": {
+    "login": "bot4[bot]",
+    "type": "Bot"
+   },
+   "actor": {
+    "login": "bot4[bot]",
+    "type": "Bot"
+   },
+   "author_association": "NONE",
+   "created_at": "2026-08-12T18:00:00.000Z"
+  },
+  {
+   "event": "reviewed",
+   "user": {
+    "login": "bot5[bot]",
+    "type": "Bot"
+   },
+   "author_association": "NONE",
+   "state": "commented",
+   "submitted_at": "2026-08-12T15:00:00.000Z"
+  },
+  {
+   "event": "commented",
+   "user": {
+    "login": "bot5[bot]",
+    "type": "Bot"
+   },
+   "actor": {
+    "login": "bot5[bot]",
+    "type": "Bot"
+   },
+   "author_association": "NONE",
+   "created_at": "2026-08-12T19:00:00.000Z"
+  }
+ ]
+}
