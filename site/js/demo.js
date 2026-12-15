@@ -11,7 +11,7 @@
   if (!data || !switcher || !mock) return;
 
   // Same glyphs as the extension (ui/badge.js).
-  const GLYPHS = { open: '✓', selective: '◐', hard: '✕', slow: '◷', quiet: '◌', archived: '⊘', locked: '⊗', earlyOpen: '✓', earlyHard: '✕', earlyMixed: '◐', few: '?', noneYet: '○', stale: '◌', partial: '?' };
+  const GLYPHS = { open: '✓', selective: '◐', hard: '✕', slow: '◷', quiet: '◌', archived: '⊘', locked: '⊗', earlyOpen: '✓', earlyHard: '✕', earlyMixed: '◐', few: '?', noneYet: '○', stale: '◌', partial: '?', pendingFacts: '?' };
   const ISSUE_GLYPHS = { 1: '⊘', 2: '!', 3: '!', 4: '!', 5: '?', 6: '!', 7: '✓', own: '●' };
   const OUTSIDE_TIP = "Pull requests from people who aren't maintainers of this repo.";
 
@@ -58,7 +58,7 @@
       verdict.headline.includes('outside PRs') ? el('p', { class: 'b-definition' }, `Outside PRs: ${OUTSIDE_TIP.charAt(0).toLowerCase()}${OUTSIDE_TIP.slice(1)}`) : null,
       // Same lines, hover text and "Show the numbers" toggle as the extension.
       ...(verdict.answers || []).map((a) =>
-        el('p', {}, el('strong', {}, `${a.label} `), ...(a.parts || [a]).flatMap((p, i) => [i ? ' ' : null, p.hint ? el('span', { class: 'b-tip', title: p.hint }, p.text) : p.text])),
+        el('p', {}, el('strong', {}, `${a.label}${a.label.endsWith('?') ? '' : ':'} `), ...(a.parts || [a]).flatMap((p, i) => [i ? ' ' : null, p.hint ? el('span', { class: 'b-tip', title: p.hint }, p.text) : p.text])),
       ),
       el('p', {}, el('strong', {}, 'Next step: '), verdict.nextStep),
       verdict.reasons.length

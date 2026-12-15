@@ -4,7 +4,7 @@
   'use strict';
 
   const OUTSIDE_TIP = "Pull requests from people who aren't maintainers of this repo.";
-  const GLYPHS = { open: '✓', selective: '◐', hard: '✕', slow: '◷', quiet: '◌', archived: '⊘', locked: '⊗', earlyOpen: '✓', earlyHard: '✕', earlyMixed: '◐', few: '?', noneYet: '○', stale: '◌', partial: '?' };
+  const GLYPHS = { open: '✓', selective: '◐', hard: '✕', slow: '◷', quiet: '◌', archived: '⊘', locked: '⊗', earlyOpen: '✓', earlyHard: '✕', earlyMixed: '◐', few: '?', noneYet: '○', stale: '◌', partial: '?', pendingFacts: '?' };
   // Issue levels 1-7: closed, assigned, PR open, recent claim, stale claim,
   // PRs closed without merging, free. "own": the viewer's own PR is open,
   // which is news, not a warning, so it gets a neutral mark.
@@ -82,7 +82,7 @@
       'div',
       { class: 'panel', id: 'pf-panel', ...(panelState.open ? {} : { hidden: '' }) },
       explains ? el('p', { class: 'definition' }, definition) : null,
-      ...(v.answers || []).map((a) => el('p', { class: 'answer' }, el('strong', {}, `${a.label} `), ...answerText(a))),
+      ...(v.answers || []).map((a) => el('p', { class: 'answer' }, el('strong', {}, `${a.label}${a.label.endsWith('?') ? '' : ':'} `), ...answerText(a))),
       el('p', { class: 'answer' }, el('strong', {}, 'Next step: '), v.nextStep),
       // <details> opens with Enter or Space and tells screen readers whether
       // it's open, with no script of ours. Closed by default.

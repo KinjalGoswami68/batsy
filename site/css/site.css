@@ -754,6 +754,7 @@ main,
 [data-state='noneYet'] .b-glyph,
 [data-state='stale'] .b-glyph,
 [data-state='partial'] .b-glyph,
+[data-state='pendingFacts'] .b-glyph,
 [data-level='1'] .b-glyph,
 [data-level='own'] .b-glyph {
   color: var(--gh-muted);

@@ -79,9 +79,9 @@ test('panel: answer lines first, then the next step, then the numbers behind a c
     const panel = [...host.shadowRoot.walk()].find((n) => n.attributes.id === 'pf-panel');
     const kids = panel.childNodes;
     const labels = kids.filter((n) => n.attributes.class === 'answer').map((p) => p.childNodes[0].textContent.trim());
-    assert.deepEqual(labels.slice(0, 2), ['Worth your time?', 'Past record']);
+    assert.deepEqual(labels.slice(0, 2), ['Worth your time?', 'Past record:']);
     assert.equal(labels.at(-1), 'Next step:');
-    assert.ok(labels.includes('Watch out')); // pending team is always worth a warning
+    assert.ok(labels.includes('Watch out:')); // pending team is always worth a warning
     // A native <details>: Enter and Space open it, screen readers hear open/closed.
     const details = kids.at(-1);
     assert.equal(details.tagName, 'DETAILS');

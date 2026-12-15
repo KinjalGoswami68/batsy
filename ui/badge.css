@@ -105,7 +105,8 @@
 [data-state='few'] .glyph,
 [data-state='noneYet'] .glyph,
 [data-state='stale'] .glyph,
-[data-state='partial'] .glyph { color: var(--fgColor-muted, var(--color-fg-muted)); }
+[data-state='partial'] .glyph,
+[data-state='pendingFacts'] .glyph { color: var(--fgColor-muted, var(--color-fg-muted)); }
 
 /* Issue pages: the issue line leads, in larger text. */
 .issue {

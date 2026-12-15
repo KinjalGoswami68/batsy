@@ -49,6 +49,7 @@ batsy isn't in the Chrome Web Store yet. To install it:
 | ? Only 2 outside PRs so far | 1 or 2 outside PRs: what happened to them, with no leaning. |
 | ○ No outside PRs here yet | None found among every PR the repo has had. You'd be the first. |
 | ◌ No recent outside PRs | The newest outside PR is over a year old. Only the facts and its date. |
+| ? Not judged yet | A small repo whose team list couldn't be fetched yet. Only the facts until batsy retries the team check. |
 
 Most lines show their evidence, for example "Selective about outside PRs · 15 of 45
 merged · 17 still waiting". Archived and Closed show only the headline.

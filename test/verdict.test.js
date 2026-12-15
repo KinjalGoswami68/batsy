@@ -220,11 +220,16 @@ test('team check pending, regulars wrote under half (godot, pandas): counts as t
   assert.deepEqual(pandas.stats, ['18 of 48 merged', '14 still waiting', 'team check pending']);
 });
 
-test('team check pending on a small repo (apap), windows only: an early read, never a dead end', () => {
+test('team check pending on a small repo (apap): facts only and "can\'t say yet", no leaning', () => {
   const v = windowsVerdict('apap', null, { fail: pendingTeam(null) });
-  // Regulars wrote 15 of 22, leaving 7: under the 10 needed for a full verdict.
-  assert.equal(v.state, 'earlyOpen');
-  assert.deepEqual(v.stats, ['6 of 7 merged', 'early read', 'team check pending']);
+  // Regulars wrote 15 of 22, leaving 7. A leaning from those 7 could badly
+  // misread the repo (18 of 19 with the team known), so: facts only.
+  assert.equal(v.state, 'pendingFacts');
+  assert.equal([v.headline, ...v.stats].join(' · '), 'Not judged yet · 6 merged · 1 closed · team check pending');
+  assert.equal(v.answers[0].text, "Can't say yet. batsy couldn't check who is on this repo's team yet, so it can't tell their PRs from outside ones.");
+  assert.ok(!/early|so far|Probably/.test(JSON.stringify(v.answers) + v.headline));
+  assert.equal(v.wantsSigns, false); // the retry will bring the real answer; no extra calls meanwhile
+  assert.equal(windowsVerdict('apap').state, 'open'); // the team known: the real record
   assert.equal(v.reasons.at(-1), 'Regulars (3+ PRs each): 15 of 15 merged. Everyone else: 6 of 7 merged.');
 });
 
@@ -497,7 +502,7 @@ test('at most 8 reasons, and every state has a next step', () => {
   assert.equal(many.reasons.length, 8);
   assert.match(many.reasons[0], /^Missing: /); // the gap is never the one dropped
   assert.ok(!many.reasons.some((r) => r.startsWith('Merged PRs came from')));
-  for (const state of ['open', 'selective', 'hard', 'slow', 'quiet', 'archived', 'locked', 'earlyOpen', 'earlyHard', 'earlyMixed', 'few', 'noneYet', 'stale', 'partial']) {
+  for (const state of ['open', 'selective', 'hard', 'slow', 'quiet', 'archived', 'locked', 'earlyOpen', 'earlyHard', 'earlyMixed', 'few', 'noneYet', 'stale', 'partial', 'pendingFacts']) {
     assert.ok(NEXT_STEPS[state], state);
   }
 });
