@@ -285,6 +285,8 @@ async function refreshRepo(owner, repo, needOpenCount) {
     }
     entry = {
       fetchedAt: now,
+      // The current name: search doesn't follow renamed repos (arkor, Dec 2026).
+      fullName: details.full_name,
       archived: details.archived,
       prsLocked,
       pushedAt: Date.parse(details.pushed_at) || null,
@@ -342,14 +344,14 @@ async function cachedLookup(key, maxAgeMs, refresh, toReply) {
 // reports a CONTRIBUTING file, and where (1 hourly call) and how many open good first
 // issues there are (1 search). Kept 24 hours; a part that failed is just left
 // out, and asked again next time.
-async function getSigns(owner, repo) {
+async function getSigns(owner, repo, full = `${owner}/${repo}`) {
   const key = `${CACHE_PREFIXES.signs}${owner}/${repo}`.toLowerCase();
   const { [key]: cached } = await chrome.storage.local.get(key);
   if (cached && !cached.partial && Date.now() - cached.fetchedAt < CFG.repoCacheMs) return cached;
   const signs = { fetchedAt: Date.now(), partial: false };
   try {
     await checkBudget(1);
-    const { data } = await ghFetch(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/community/profile`);
+    const { data } = await ghFetch(`/repos/${full.split('/').map(encodeURIComponent).join('/')}/community/profile`);
     const guide = data.files && data.files.contributing;
     signs.contributing = !!guide;
     // Only a github.com address becomes a link in the panel.
@@ -363,8 +365,8 @@ async function getSigns(owner, repo) {
     // panel links to the same filter on GitHub's own issue list.
     const labels = CFG.goodFirstIssueLabels.map((l) => `"${l}"`).join(',');
     const filter = `is:issue is:open no:assignee -linked:pr label:${labels}`;
-    signs.goodFirstIssues = (await ghFetch(`/search/issues?q=${encodeURIComponent(`repo:${owner}/${repo} ${filter}`)}&per_page=1`)).data.total_count;
-    signs.startUrl = `https://github.com/${owner}/${repo}/issues?q=${encodeURIComponent(filter)}`;
+    signs.goodFirstIssues = (await ghFetch(`/search/issues?q=${encodeURIComponent(`repo:${full} ${filter}`)}&per_page=1`)).data.total_count;
+    signs.startUrl = `https://github.com/${full}/issues?q=${encodeURIComponent(filter)}`;
   } catch {
     signs.partial = true;
   }
@@ -376,7 +378,8 @@ async function getSigns(owner, repo) {
 async function getRepoVerdict(owner, repo, pageOpenPrs, withSigns = false) {
   const key = `${CACHE_PREFIXES.repo}${owner}/${repo}`.toLowerCase();
   await retryTeam(key, owner, repo);
-  const signs = withSigns ? await getSigns(owner, repo) : undefined;
+  const { [key]: saved } = withSigns ? await chrome.storage.local.get(key) : {};
+  const signs = withSigns ? await getSigns(owner, repo, saved && saved.fullName) : undefined;
   return cachedLookup(key, CFG.repoCacheMs, () => refreshRepo(owner, repo, pageOpenPrs === null), (entry, now) =>
     entry.gone
       ? { status: 'gone' }

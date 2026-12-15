@@ -325,6 +325,13 @@ test('renamed repo: searches use the name from the details call (search does not
   const r = await w.send({ type: 'repoVerdict', owner: 'arkorlab', repo: 'arkor', openPrs: 3 });
   assert.equal(r.status, 'ok');
   assert.ok(w.calls.includes(RW1) && !w.calls.some((c) => c.includes('arkorlab%2Farkor')));
+  // Panel opened: the activity calls use the current name too, and so does the link.
+  const PROFILE = '/repos/arkorlab/fine-tuning/community/profile';
+  const GFI = `/search/issues?q=${encodeURIComponent('repo:arkorlab/fine-tuning is:issue is:open no:assignee -linked:pr label:"good first issue","good-first-issue"')}&per_page=1`;
+  const w2 = startWorker({ [PROFILE]: () => reply({ files: {} }), [GFI]: searchOk({ total_count: 2, incomplete_results: false, items: [] }) }, structuredClone(w.store));
+  const opened = await w2.send({ type: 'repoVerdict', owner: 'arkorlab', repo: 'arkor', openPrs: 3, signs: true });
+  assert.deepEqual([...w2.calls], [PROFILE, GFI]);
+  assert.match(opened.verdict.answers.find((a) => a.label === 'Where to start').parts[0].href, /^https:\/\/github\.com\/arkorlab\/fine-tuning\/issues\?q=/);
 });
 
 test('collaborators-only repo: closed to outside PRs, no PR sample fetched', async () => {
@@ -340,7 +347,7 @@ test('the cache holds a small summary, not the 2 MB responses', async () => {
   await w.send(ask);
   // About 1.1 KB: the PR summary, the counts per window and for the waiting
   // search, plus "About this repo" (description capped at 140 characters).
-  assert.ok(JSON.stringify(w.store[KEY]).length < 1500);
+  assert.ok(JSON.stringify(w.store[KEY]).length < 1600); // plus the current repo name
 });
 
 test('two tabs asking at once share one fetch', async () => {
