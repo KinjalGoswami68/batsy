@@ -1,0 +1,226 @@
+// Accuracy audit, developer tool only: never in the zip, never loaded by the
+// extension. Compares batsy's answer (its own code, no token) with the truth
+// from every PR in the same window (your token). Prints counts only.
+//
+//   node tools/audit.js pandas-dev/pandas pallets/flask
+// with BATSY_AUDIT_TOKEN set in the same window (read with Read-Host -AsSecureString,
+// so the token never lands in the command history).
+//
+// The token is read from the environment, sent only to api.github.com in the
+// Authorization header of the truth queries, and never printed or written.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.join(__dirname, '..');
+const ROLES = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ---- batsy's side: background.js as Chrome would run it, with no token ----
+function startWorker() {
+  const store = {};
+  const seen = []; // raw search replies, to audit the same PRs batsy judged
+  let onMessage;
+  const chrome = {
+    storage: { local: {
+      async get(k) { return k === null ? structuredClone(store) : k in store ? { [k]: structuredClone(store[k]) } : {}; },
+      async set(o) { Object.assign(store, structuredClone(o)); },
+      async remove(ks) { ks.forEach((k) => delete store[k]); },
+    } },
+    runtime: { id: 'self', getURL: (p) => `file://${p}`, onMessage: { addListener: (f) => { onMessage = f; } }, onStartup: { addListener() {} }, onInstalled: { addListener() {} } },
+  };
+  async function fetchNoToken(url, opts) {
+    const res = await fetch(url, opts);
+    if (url.includes('/search/issues') && res.ok) seen.push({ q: new URL(url).searchParams.get('q'), data: await res.clone().json() });
+    return res;
+  }
+  const ctx = vm.createContext({ chrome, fetch: fetchNoToken, AbortController, setTimeout, clearTimeout, btoa, URL, console });
+  ctx.importScripts = (...fs_) => fs_.forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f }));
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'background.js'), 'utf8'), ctx, { filename: 'background.js' });
+  const send = (msg) => new Promise((resolve) => onMessage(msg, { id: 'self' }, resolve));
+  return { send, store, seen, ctx };
+}
+
+// Waits for GitHub's free limits instead of letting batsy run short, so its
+// answer is the one a user with a fresh limit would get.
+async function waitForLimits(store, core, search) {
+  for (const [key, need] of [['rate', core], ['rateSearch', search]]) {
+    const r = store[key];
+    if (r && r.remaining < need && r.resetAt > Date.now()) {
+      console.error(`  waiting ${Math.ceil((r.resetAt - Date.now()) / 60000)} min for GitHub's ${key === 'rate' ? 'hourly' : 'search'} limit`);
+      await sleep(r.resetAt - Date.now() + 2000);
+    }
+  }
+}
+
+// ---- the truth: every PR in the window, with your token ----
+async function gql(query, variables) {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: { Authorization: `bearer ${process.env.BATSY_AUDIT_TOKEN}`, 'Content-Type': 'application/json', 'User-Agent': 'batsy-audit' },
+      body: JSON.stringify({ query, variables }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (res.ok && !body.errors) return body.data;
+    if (attempt < 2 && (res.status >= 500 || res.status === 403)) { await sleep(30000); continue; }
+    throw new Error(`GraphQL failed (HTTP ${res.status}): ${body.errors ? body.errors.map((e) => e.message).join('; ') : body.message || ''}`);
+  }
+}
+
+const PR_FIELDS = `number createdAt closedAt mergedAt state isDraft authorAssociation authorCanPushToRepository
+  author { login __typename } labels(first: 10) { nodes { name } }`;
+
+// Search returns at most 1,000 results, so busy windows are split by date.
+async function prsIn(full, from, to) {
+  const q = `repo:${full} is:pr created:${from}..${to}`;
+  const out = [];
+  let after = null;
+  for (;;) {
+    const d = await gql(`query($q: String!, $after: String) { search(type: ISSUE, query: $q, first: 100, after: $after) {
+      issueCount pageInfo { hasNextPage endCursor } nodes { ... on PullRequest { ${PR_FIELDS} } } } }`, { q, after });
+    if (!after && d.search.issueCount > 1000 && from !== to) {
+      const mid = new Date((Date.parse(from) + Date.parse(to)) / 2).toISOString().slice(0, 10);
+      const next = new Date(Date.parse(mid) + 864e5).toISOString().slice(0, 10);
+      return [...(await prsIn(full, from, mid)), ...(await prsIn(full, next, to))];
+    }
+    out.push(...d.search.nodes);
+    if (!d.search.pageInfo.hasNextPage) return out;
+    after = d.search.pageInfo.endCursor;
+  }
+}
+
+// GraphQL nodes in the REST search shape lib/prs.js reads.
+const asItem = (n) => ({
+  number: n.number,
+  user: n.author ? { login: n.author.login, type: n.author.__typename === 'Bot' ? 'Bot' : 'User' } : null,
+  author_association: n.authorAssociation,
+  state: n.state === 'OPEN' ? 'open' : 'closed',
+  draft: n.isDraft,
+  created_at: n.createdAt,
+  closed_at: n.closedAt,
+  pull_request: { merged_at: n.mergedAt },
+  labels: n.labels.nodes,
+  push: n.authorCanPushToRepository, // ignored by lib/prs.js
+});
+
+const kind = (p, team) => (!p.user || p.user.type === 'Bot' || /\[bot\]$/i.test(p.user.login) ? 'bot'
+  : ROLES.has(p.author_association) || team.has(p.user.login.toLowerCase()) ? 'team' : 'outside');
+
+async function auditRepo(w, owner, repo) {
+  const meta = await gql(`query($o: String!, $r: String!) { repository(owner: $o, name: $r) {
+    nameWithOwner pullRequests(states: OPEN) { totalCount } } }`, { o: owner, r: repo });
+  const full = meta.repository.nameWithOwner;
+  // batsy, exactly as on a repo page that shows its open PR count.
+  let reply;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await waitForLimits(w.store, 8, 6);
+    w.seen.length = 0;
+    reply = await w.send({ type: 'repoVerdict', owner, repo, openPrs: meta.repository.pullRequests.totalCount });
+    const e = w.store[`repo:v11:${owner}/${repo}`.toLowerCase()];
+    if (reply.status === 'ok' && e && !e.partial) break;
+    Object.keys(w.store).filter((k) => k.startsWith('repo:')).forEach((k) => delete w.store[k]);
+    await sleep(65000);
+  }
+  if (reply.status !== 'ok') return { repo: full, error: reply.kind || reply.status };
+  const entry = w.store[`repo:v11:${owner}/${repo}`.toLowerCase()];
+  if (entry.archived || entry.prsLocked) return { repo: full, batsy: { verdict: reply.verdict.state }, truth: { verdict: reply.verdict.state }, note: 'archived or locked: nothing to sample' };
+  const { PREFLIGHT_CONFIG: CFG, PreflightPrs: P, PreflightVerdict: V } = w.ctx;
+  const teamEntry = Object.entries(w.store).find(([k]) => k.startsWith('team:v1:'));
+  const batsyTeam = new Set(teamEntry ? teamEntry[1].logins.concat(Object.keys(teamEntry[1].checked).filter((l) => teamEntry[1].checked[l])) : []);
+  delete w.store[teamEntry && teamEntry[0]]; // one repo's team at a time
+
+  // Every PR in batsy's two windows, same dates.
+  const dates = P.searchDates(CFG, entry.fetchedAt);
+  const truthWindows = [];
+  for (const d of dates.windows) truthWindows.push({ ...d, data: { total_count: 0, items: (await prsIn(full, d.from, d.to)).map(asItem) } });
+  truthWindows.forEach((t) => { t.data.total_count = t.data.items.length; });
+  // The true team, in memory only: GitHub's role, or push access to the repo.
+  const nodesTeam = new Set(truthWindows.flatMap((t) => t.data.items)
+    .filter((p) => p.user && p.user.type !== 'Bot' && (ROLES.has(p.author_association) || p.push))
+    .map((p) => p.user.login.toLowerCase()));
+  const team = { logins: [...nodesTeam] };
+
+  const find = (test) => (w.seen.filter((s) => test(s.q)).pop() || {}).data;
+  const batsyWindows = dates.windows.map((d) => ({ ...d, data: find((q) => q.includes(`created:${d.from}..${d.to}`)) || { total_count: 0, items: [] } }));
+  const waiting = find((q) => q.includes('is:open draft:false')) || { total_count: 0, items: [] };
+  const fbData = find((q) => q.includes('-author:') || (!q.includes('created:') && !q.includes('is:open')));
+  const fallback = entry.fallback && fbData ? { data: fbData, excluded: entry.fallback.excluded } : null;
+
+  // Labels inside batsy's sample: the same PRs, batsy's labels against the truth.
+  const truthKind = new Map(truthWindows.flatMap((t) => t.data.items.map((p) => [p.number, kind(p, nodesTeam)])));
+  const labels = { hiddenTeamAsOutside: 0, outsideAsTeam: 0, botMismatch: 0, checked: 0 };
+  for (const p of batsyWindows.flatMap((b) => b.data.items)) {
+    const t = truthKind.get(p.number);
+    if (!t) continue;
+    const b = kind(p, batsyTeam);
+    labels.checked++;
+    if (b === 'outside' && t === 'team') labels.hiddenTeamAsOutside++;
+    else if (b === 'team' && t === 'outside') labels.outsideAsTeam++;
+    else if ((b === 'bot') !== (t === 'bot')) labels.botMismatch++;
+  }
+  const sampleTrue = P.summarizeSearches(batsyWindows, waiting, CFG, entry.fetchedAt, team, fallback);
+  const windowNeedsFb = P.countedOutside(P.summarizeSearches(truthWindows, waiting, CFG, entry.fetchedAt, team).summary, false) < CFG.minOutsidePrs;
+  const windowTrue = P.summarizeSearches(truthWindows, waiting, CFG, entry.fetchedAt, team, windowNeedsFb ? fallback : null);
+  const truthVerdict = V.computeVerdict({ ...entry, ...windowTrue }, CFG, entry.fetchedAt, meta.repository.pullRequests.totalCount);
+  const counts = (s) => ({ merged: s.summary.mergedOutside, judged: s.summary.judgedOutside });
+  return {
+    repo: full,
+    batsy: { verdict: reply.verdict.state, ...counts(entry) },
+    sampleTrueLabels: counts(sampleTrue),
+    truth: { verdict: truthVerdict.state, ...counts(windowTrue), prsInWindow: truthWindows.reduce((n, t) => n + t.data.items.length, 0) },
+    labels,
+  };
+}
+
+const pct = (c) => (c.judged ? Math.round((100 * c.merged) / c.judged) : null);
+
+async function main() {
+  const repos = process.argv.slice(2);
+  if (!process.env.BATSY_AUDIT_TOKEN) {
+    console.error('BATSY_AUDIT_TOKEN is not set. The truth side needs your read-only token; set it in this PowerShell window and run again. Nothing was fetched.');
+    process.exit(1);
+  }
+  if (!repos.length || repos.some((r) => !/^[\w.-]+\/[\w.-]+$/.test(r))) {
+    console.error('Usage: node tools/audit.js owner/repo [owner/repo ...]');
+    process.exit(1);
+  }
+  await run(repos, path.join(ROOT, 'dist'));
+}
+
+// outDir: where the counts-only report goes (dist/ is git-ignored).
+async function run(repos, outDir, log = console.log) {
+  // Stop early if GitHub doesn't have the push-access field this audit relies on.
+  const schema = await gql('{ __type(name: "PullRequest") { fields { name } } }');
+  if (!schema.__type.fields.some((f) => f.name === 'authorCanPushToRepository')) throw new Error('GraphQL has no PullRequest.authorCanPushToRepository: the team truth needs another source.');
+  const w = startWorker();
+  const rows = [];
+  for (const r of repos) {
+    console.error(`auditing ${r}`);
+    const [owner, repo] = r.split('/');
+    try { rows.push(await auditRepo(w, owner, repo)); } catch (e) { rows.push({ repo: r, error: e.message }); }
+  }
+  const ok = rows.filter((x) => x.batsy && x.batsy.verdict && x.truth && x.truth.verdict);
+  const gaps = ok.filter((x) => x.sampleTrueLabels).map((x) => ({ repo: x.repo, gap: Math.abs(pct(x.sampleTrueLabels) - pct(x.truth)) })).filter((g) => Number.isFinite(g.gap));
+  const worst = gaps.sort((a, b) => b.gap - a.gap)[0] || null;
+  const report = {
+    ranAt: new Date().toISOString(),
+    note: 'Counts only. batsy = its own code without a token. sampleTrueLabels = the PRs batsy sampled, with true team and bot labels. truth = every PR in the same two windows. labels = label errors inside the sample; the sample gap is sampleTrueLabels against truth.',
+    summary: { repos: rows.length, compared: ok.length, verdictMatched: ok.filter((x) => x.batsy.verdict === x.truth.verdict).length, largestSampleGapPoints: worst },
+    rows,
+  };
+  fs.mkdirSync(outDir, { recursive: true });
+  const out = path.join(outDir, `audit-${report.ranAt.slice(0, 10)}.json`);
+  fs.writeFileSync(out, JSON.stringify(report, null, 1));
+  for (const x of rows) {
+    if (x.error) { log(`${x.repo}: error (${x.error})`); continue; }
+    if (!x.labels) { log(`${x.repo}: ${x.batsy.verdict} (${x.note})`); continue; }
+    log(`${x.repo}: batsy ${x.batsy.verdict} ${x.batsy.merged}/${x.batsy.judged} | same PRs, true labels ${x.sampleTrueLabels.merged}/${x.sampleTrueLabels.judged} | whole window ${x.truth.verdict} ${x.truth.merged}/${x.truth.judged} of ${x.truth.prsInWindow} PRs | label errors: ${x.labels.hiddenTeamAsOutside} team as outside, ${x.labels.outsideAsTeam} outside as team, ${x.labels.botMismatch} bot, of ${x.labels.checked}`);
+  }
+  log(`Verdict matched on ${report.summary.verdictMatched} of ${ok.length} repos. Largest sample gap: ${worst ? `${worst.gap} points (${worst.repo})` : 'n/a'}. Saved ${path.relative(ROOT, out)}`);
+  return report;
+}
+
+if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
+else module.exports = { run };

@@ -1,0 +1,105 @@
+// tools/audit.js against faked GitHub replies: no network, no real token.
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+const DAY = 24 * 60 * 60 * 1000;
+const iso = (daysAgo, plus = 0) => new Date(Date.now() - daysAgo * DAY + plus * DAY).toISOString();
+const FAKE_TOKEN = 'fake-token-for-tests-only';
+
+// One repo. Window A (opened 31-75 days ago): 24 outside PRs, 12 merged, plus
+// a hidden team member (CONTRIBUTOR, but can push) with 4 merged PRs and one
+// bot PR. batsy's search returns only the 12 merged outside PRs of the 24.
+// Window B (76-120 days ago): 10 outside PRs, 2 merged, all returned.
+function scenario() {
+  const prs = [];
+  let n = 1;
+  const add = (win, login, merged, opts = {}) => prs.push({ n: n++, win, login, merged, assoc: 'CONTRIBUTOR', bot: false, push: false, ...opts });
+  for (let i = 0; i < 24; i++) add('A', `user${i}`, i < 12, { inSample: i < 12 });
+  for (let i = 0; i < 4; i++) add('A', 'user99', true, { push: true, inSample: true });
+  add('A', 'bot1', true, { bot: true, inSample: true });
+  for (let i = 0; i < 10; i++) add('B', `user${50 + i}`, i < 2, { inSample: true });
+  return prs.map((p) => ({ ...p, created: iso(p.win === 'A' ? 50 : 100), closed: iso(p.win === 'A' ? 50 : 100, 3) }));
+}
+
+const restItem = (p) => ({
+  number: p.n,
+  user: { login: p.bot ? `${p.login}[bot]` : p.login, type: p.bot ? 'Bot' : 'User' },
+  author_association: p.assoc,
+  state: 'closed',
+  draft: false,
+  created_at: p.created,
+  closed_at: p.closed,
+  pull_request: { merged_at: p.merged ? p.closed : null },
+  labels: [],
+});
+const gqlNode = (p) => ({
+  number: p.n, createdAt: p.created, closedAt: p.closed, mergedAt: p.merged ? p.closed : null, state: p.merged ? 'MERGED' : 'CLOSED',
+  isDraft: false, authorAssociation: p.assoc, authorCanPushToRepository: p.push,
+  author: { login: p.login, __typename: p.bot ? 'Bot' : 'User' }, labels: { nodes: [] },
+});
+
+function fakeGitHub(prs) {
+  const calls = [];
+  const json = (body, headers = {}) => new Response(JSON.stringify(body), { headers: { 'x-ratelimit-remaining': '50', 'x-ratelimit-reset': '9999999999', ...headers } });
+  const winOf = (q) => {
+    const m = q.match(/created:(\S+)\.\.(\S+)/);
+    return m && (Date.parse(m[2]) > Date.now() - 76 * DAY ? 'A' : 'B');
+  };
+  globalThis.fetch = async (url, opts = {}) => {
+    const auth = opts.headers && (opts.headers.Authorization || opts.headers.authorization);
+    calls.push({ url, auth: !!auth });
+    if (url === 'https://api.github.com/graphql') {
+      assert.equal(auth, `bearer ${FAKE_TOKEN}`);
+      const { query, variables } = JSON.parse(opts.body);
+      if (query.includes('__type(name')) return json({ data: { __type: { fields: [{ name: 'number' }, { name: 'authorCanPushToRepository' }] } } });
+      if (query.includes('repository(')) return json({ data: { repository: { nameWithOwner: 'fake-org/fake-repo', pullRequests: { totalCount: 3 } } } });
+      const nodes = prs.filter((p) => p.win === winOf(variables.q)).map(gqlNode);
+      return json({ data: { search: { issueCount: nodes.length, pageInfo: { hasNextPage: false, endCursor: null }, nodes } } });
+    }
+    const p = url.replace('https://api.github.com', '');
+    if (p === '/repos/fake-org/fake-repo') return json({ full_name: 'fake-org/fake-repo', archived: false, has_pull_requests: true, pushed_at: iso(1) });
+    if (p === '/repos/fake-org/fake-repo/assignees?per_page=100') return json([{ login: 'maint1' }]);
+    if (p.startsWith('/search/issues')) {
+      const q = new URL(url).searchParams.get('q');
+      const items = q.includes('is:open') ? [] : prs.filter((x) => x.win === winOf(q) && x.inSample).map(restItem);
+      return json({ total_count: q.includes('is:open') ? 0 : prs.filter((x) => x.win === winOf(q)).length, incomplete_results: false, items }, { 'x-ratelimit-resource': 'search' });
+    }
+    throw new Error(`unexpected fetch ${url}`);
+  };
+  return calls;
+}
+
+test('audit: label errors and the sample gap are counted apart, counts only, token only to GraphQL', async () => {
+  const realFetch = globalThis.fetch;
+  process.env.BATSY_AUDIT_TOKEN = FAKE_TOKEN;
+  const calls = fakeGitHub(scenario());
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'batsy-audit-'));
+  const printed = [];
+  try {
+    const { run } = require('../tools/audit.js');
+    const report = await run(['fake-org/fake-repo'], out, (line) => printed.push(line));
+    const [row] = report.rows;
+    // batsy: 12 + 4 (hidden team) merged of 16 in A, 2 of 10 in B.
+    assert.deepEqual(row.batsy, { verdict: 'open', merged: 18, judged: 26 });
+    // Same PRs, true labels: the hidden team member's 4 go.
+    assert.deepEqual(row.sampleTrueLabels, { merged: 14, judged: 22 });
+    // Whole window: the 12 closed PRs batsy's search didn't return come in.
+    assert.deepEqual(row.truth, { verdict: 'selective', merged: 14, judged: 34, prsInWindow: 39 });
+    assert.deepEqual(row.labels, { hiddenTeamAsOutside: 4, outsideAsTeam: 0, botMismatch: 0, checked: 27 });
+    assert.deepEqual(report.summary.largestSampleGapPoints, { repo: 'fake-org/fake-repo', gap: 23 });
+    assert.equal(report.summary.verdictMatched, 0); // open (69%) against selective (41%)
+    // batsy's side never carries the token; only GraphQL does.
+    assert.ok(calls.filter((c) => !c.url.endsWith('/graphql')).every((c) => !c.auth));
+    // Nothing written or printed holds a username or the token.
+    const written = fs.readdirSync(out).map((f) => fs.readFileSync(path.join(out, f), 'utf8')).join('\n') + printed.join('\n');
+    assert.ok(!/user\d|maint1|bot1/.test(written));
+    assert.ok(!written.includes(FAKE_TOKEN));
+  } finally {
+    globalThis.fetch = realFetch;
+    delete process.env.BATSY_AUDIT_TOKEN;
+    fs.rmSync(out, { recursive: true, force: true });
+  }
+});
