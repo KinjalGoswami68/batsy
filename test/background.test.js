@@ -183,7 +183,8 @@ for (const [name, [route, kind]] of Object.entries(SEARCH_FAILURES)) {
     // Only the first window counts now: 8 of 33. When GitHub said 0 searches
     // are left, the still-waiting search is skipped too, and named as missing.
     const noneLeft = name === 'limit used up (403, 0 left)';
-    assert.deepEqual([...r.verdict.stats], ['8 of 33 merged', '12 still waiting', 'some data missing']);
+    // 24%: within the band around 20%, so the line says it's close.
+    assert.deepEqual([...r.verdict.stats], ['8 of 33 merged', 'close to the line', '12 still waiting', 'some data missing']);
     assert.match(r.verdict.reasons[0], /^Missing: PRs opened \d+ [A-Z][a-z]{2}–\d+ [A-Z][a-z]{2}\. /);
     if (noneLeft) assert.match(r.verdict.reasons[1], /^Missing: how long open PRs have waited\. /);
     // The end date moves with today's date, so it's matched loosely.

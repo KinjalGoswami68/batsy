@@ -389,10 +389,13 @@ test('real fixture: atom/atom is archived', () => {
 });
 
 test('every state', () => {
-  assert.equal(verdictFor(prs(20, 10)).state, 'open'); // exactly 50%
-  assert.equal(verdictFor(prs(20, 9)).state, 'selective');
-  assert.equal(verdictFor(prs(20, 4)).state, 'selective'); // exactly 20%
-  assert.equal(verdictFor(prs(20, 3)).state, 'hard');
+  assert.equal(verdictFor(prs(100, 57)).state, 'open'); // just past the band around 50%
+  assert.equal(verdictFor(prs(100, 43)).state, 'selective');
+  assert.equal(verdictFor(prs(100, 27)).state, 'selective'); // just past the band around 20%
+  assert.equal(verdictFor(prs(100, 13)).state, 'hard');
+  // Within 6 points of a line: the same headline on both sides.
+  for (const [n, m] of [[25, 11], [20, 9], [20, 10], [25, 14]]) assert.equal(verdictFor(prs(n, m)).state, 'aboutHalf', `${m} of ${n}`);
+  for (const [n, m] of [[50, 7], [20, 3], [20, 4], [50, 13]]) assert.equal(verdictFor(prs(n, m)).state, 'aboutFifth', `${m} of ${n}`);
   assert.equal(verdictFor(prs(9, 9)).state, 'earlyOpen'); // under 10: an early read
   assert.equal(verdictFor(prs(20, 15, { daysAgo: 200 })).state, 'quiet');
   assert.equal(verdictFor(prs(20, 15), { archived: true }).state, 'archived');
@@ -433,7 +436,7 @@ test('the line has only the counts; time and open count are in the panel', () =>
     'The repo has 42 open PRs in total.',
     'Merged PRs came from 10 different people.',
   ]);
-  assert.deepEqual(verdictFor(prs(20, 10)).stats, ['10 of 20 merged', 'small sample']);
+  assert.deepEqual(verdictFor(prs(20, 10)).stats, ['10 of 20 merged', 'small sample', 'close to the line']);
   assert.ok(verdictFor(prs(20, 10), {}, 1).reasons.includes('The repo has 1 open PR in total.'));
 });
 
@@ -458,7 +461,7 @@ test('typical time to merge needs at least 5 merged PRs', () => {
   assert.ok(!four.answers.some((a) => a.label === 'Wait time')); // no time from 4
   assert.equal(four.reasons[0], 'Last outside PR merged 30 days ago.');
   const five = verdictFor(prs(10, 5));
-  assert.deepEqual(five.stats, ['5 of 10 merged', 'small sample']);
+  assert.deepEqual(five.stats, ['5 of 10 merged', 'small sample', 'close to the line']);
   assert.deepEqual(five.answers.find((a) => a.label === 'Wait time'), { label: 'Wait time', text: 'Merged ones take about 4 days.' });
   assert.ok(!five.reasons.some((r) => r.startsWith('Merged ones'))); // said once, in "Wait time"
 });
@@ -466,7 +469,7 @@ test('typical time to merge needs at least 5 merged PRs', () => {
 test('quick closes: stated as a fact; when most of the sample, the next step changes', () => {
   const some = verdictFor(prs(20, 10, { closeMinutes: 30 })); // 10 of 20 quick: not most
   assert.ok(some.reasons.includes('10 of these were closed within an hour of opening.'));
-  assert.equal(some.nextStep, NEXT_STEPS.open);
+  assert.equal(some.nextStep, NEXT_STEPS.aboutHalf); // 10 of 20: close to the line
   const most = verdictFor(prs(20, 2, { closeMinutes: 30 })); // 18 of 20 quick
   assert.equal(most.nextStep, "Open an issue and get a maintainer's yes before you write code.");
   const slow = verdictFor(prs(20, 2, { closeMinutes: 61 }));
@@ -664,15 +667,17 @@ test('arkor (real replies, anonymised): bots and the team left out of the fallba
   assert.equal(v.nextStep, 'Ask in an issue whether outside PRs are still welcome before you start.');
 });
 
-test('"Most" only above mostMergedShare; 50% to 60% merged is "about half"', () => {
+test('"Most" only above mostMergedShare; inside the band it says "Maybe", past it "Yes"', () => {
   const fx = require('./fixtures/arkor-small.json');
   const now = Date.parse(fx.fetched_at);
   const d = searchDates(CFG, now);
   const entry = summarizeSearches([{ ...d.windows[0], data: fx.w1 }, { ...d.windows[1], data: fx.w2 }], fx.waiting, CFG, now, { logins: fx.team }, { data: fx.fallback, excluded: 2 });
   const answer = (cfg) => computeVerdict({ archived: false, pushedAt: now, ...entry }, cfg, now).answers[0].text;
   const noTrend = { ...CFG, recentNoneMin: 99 }; // 8 of 16 merged, trend rule off
-  assert.equal(answer(noTrend), 'Yes. About half of the outside PRs here get merged.');
-  assert.equal(answer({ ...noTrend, mostMergedShare: 0.49 }), 'Yes. Most outside PRs here get merged.');
+  assert.equal(answer(noTrend), 'Maybe. About half of the outside PRs here get merged.'); // 50%: in the band
+  const noBand = { ...noTrend, borderlineBand: 0 };
+  assert.equal(answer(noBand), 'Yes. About half of the outside PRs here get merged.');
+  assert.equal(answer({ ...noBand, mostMergedShare: 0.49 }), 'Yes. Most outside PRs here get merged.');
 });
 
 test('small repo, 2 outside PRs (made up): facts only, no leaning', () => {
@@ -818,4 +823,21 @@ test('what gets merged in the panel: godot "mostly bug"; nothing on pandas, apap
   const g = windowsVerdict('godot', 100, { mergedLabel: { name: 'Docs', count: 5, of: 10 } });
   const half = line(g);
   assert.equal(half.text, 'about half Docs (5 of 10).');
+});
+
+test('borderline band: same words both sides of a line, with the hover; other states still win', () => {
+  const half = verdictFor(prs(20, 10));
+  assert.equal(half.headline, 'About half of outside PRs get merged');
+  assert.equal(half.answers[0].text, 'Maybe. About half of the outside PRs here get merged.');
+  assert.match(half.hints['close to the line'], /^Close to the line batsy uses to tell Open from Selective\. .*up to 6 points away from the full count\.$/);
+  const fifth = verdictFor(prs(20, 4));
+  assert.equal(fifth.headline, 'About 1 in 5 outside PRs get merged');
+  assert.equal(fifth.answers[0].text, 'Probably not. About 1 in 5 outside PRs here get merged.');
+  assert.match(fifth.hints['close to the line'], /tell Selective from Hard\./);
+  assert.equal(verdictFor(prs(20, 9)).headline, half.headline); // 45% and 50% read the same
+  // Quiet and slow are checked first.
+  assert.equal(verdictFor(prs(20, 10, { daysAgo: 200 })).state, 'quiet');
+  assert.equal(verdictFor([...prs(10, 5), ...openPrs(12, 40)]).state, 'slow');
+  // The band width lives in config.
+  assert.equal(computeVerdict({ archived: false, summary: summary(prs(20, 10)) }, { ...CFG, borderlineBand: 0 }, NOW).state, 'open');
 });

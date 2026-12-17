@@ -38,9 +38,11 @@ batsy isn't in the Chrome Web Store yet. To install it:
 
 | Line | What it means |
 |---|---|
-| ✓ Open to outside PRs | At least half of recent outside PRs were merged. |
-| ◐ Selective about outside PRs | Some get merged (20 to 50%). |
-| ✕ Hard to get a PR merged here | Fewer than 1 in 5 get merged. |
+| ✓ Open to outside PRs | More than 56% of recent outside PRs were merged. |
+| ◐ About half of outside PRs get merged | 44 to 56% were merged. Close to the line between Open and Selective, so batsy doesn't pick a side. |
+| ◐ Selective about outside PRs | Some get merged (27 to 43%). |
+| ◐ About 1 in 5 outside PRs get merged | 14 to 26% were merged. Close to the line between Selective and Hard. |
+| ✕ Hard to get a PR merged here | Fewer than 14% get merged. |
 | ◐ Open in the past, not lately | Older outside PRs got merged, but none of the 3 or more opened in the last 4 months. |
 | ◷ Slow to review | Most recent outside PRs are still waiting for a decision. |
 | ◌ Quiet lately | No outside PR has been merged for 6 months, or there are too few recent outside PRs to judge and no code has been pushed for 6 months. |

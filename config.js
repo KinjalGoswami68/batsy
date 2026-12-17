@@ -7,6 +7,10 @@
     // Verdict thresholds, applied to outsider PRs only.
     openMergeRate: 0.5, // at or above: "Open to outside PRs"
     selectiveMergeRate: 0.2, // at or above (and below open): "Selective"
+    // Within this of either line, the headline is the same on both sides ("About
+    // half", "About 1 in 5"): the accuracy audit (Dec 2026) found samples up to
+    // 6 points from the full count.
+    borderlineBand: 0.06,
     minOutsidePrs: 10, // at or above: a full verdict. Below: the small-repo grades
     // Small repos (fewer than minOutsidePrs outside PRs, even after the fallback search):
     earlyReadMin: 3, // 3 to 9: an early read ("Mostly merged so far"); 1 or 2: facts only
