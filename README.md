@@ -135,7 +135,7 @@ list; those cost no searches.
 | Outside PR | A pull request whose author is not an owner, member or collaborator of the repo, is not a bot, and is not on the team. |
 | Team | People GitHub lets be assigned issues in the repo (one list, kept 7 days). Some of them show up as plain contributors, because their organisation membership is private, so without this check their PRs would count as outside. This list means "people with access to this repo", not "people who can merge": on some repos it includes people with triage access who can't merge, so a few real outside PRs are left out (see How accurate is it). The panel says how many team PRs were left out and how many of those only this list found ("Left out: 147 team PRs, 49 of them found only through GitHub's access list"), never who. |
 | Regulars | Outside authors with 3 or more PRs in the sample. The panel gives their merge rate and everyone else's apart, since a regular's record says little about a newcomer's chances. |
-| Sample | PRs opened 30 to 120 days ago, in two windows: 30 to 75 days ago and 75 to 120 days ago. GitHub returns at most 100 PRs per search, so when a window has more, batsy reads its 100 newest and its 100 oldest (two searches) and the panel names both stretches and how many PRs the window had. The verdict and "m of n merged" use both windows together. |
+| Sample | PRs opened 30 to 120 days ago, in two windows: 30 to 75 days ago and 75 to 120 days ago. Each window holds at most its 100 newest PRs (GitHub's limit per search); the panel says when a window had more. The verdict and "m of n merged" use both windows together. |
 | Still waiting | Outside PRs in the two windows that are still open (not drafts). They count as not merged. Every count on the line comes from the windows, so the numbers add up. |
 | Long-open PRs | A separate search counts every PR still open after 30 days, however old (GitHub's total), then checks the oldest 100 and says how many are from outside and how long they've waited. |
 | Small sample | Added to the line when 10 to 29 outside PRs were judged. |
@@ -165,28 +165,17 @@ All thresholds are in [`config.js`](config.js).
 
 On 17 Dec 2026 I checked batsy against the full record on 32 repos. On each repo, batsy ran exactly as the extension does, without a token. Then a separate script, using my own token, read every pull request opened in the same window (31 to 120 days back), who really had push access, and what happened to each one.
 
-- 28 repos had outside PRs to compare (3 have PRs locked, and batsy's own repo had none in the window). batsy's verdict matched the full count on 25 of them.
-- Its merge share was on average 1.2 points from the full count, using the same PRs with correct labels. The largest gap was 7.0 points, on litellm.
-- 161 of 7,614 sampled PRs (2.1%) had the wrong team or bot label. 117 were outside PRs counted as team, mostly through GitHub's assignable list (42 on scikit-learn). 38 were team PRs that looked like outside ones (26 on chroma). 6 were bot mix-ups.
-- The 3 misses:
-  - scikit-learn: "About 1 in 5" (34 of 210, 16%) against Selective (89 of 308, 29%). 42 of the sampled PRs came from 2 people on the assignable list, whom batsy treated as the team, though neither merged or reviewed with push access in the window. Counted as outside, the same PRs give 29%.
+- 28 repos had outside PRs to compare (3 have PRs locked, and batsy's own repo had none in the window). batsy's verdict matched the full count on 24 of them.
+- On the 20 repos where a window had more than the 100 PRs one search returns, batsy's merge share was on average 4.0 points from the full count, using the same PRs with correct labels. The largest gap was 21.6 points, on litellm.
+- Of the 7,614 PRs the check labelled, 161 (2.1%) had the wrong team or bot label. 117 were outside PRs counted as team, mostly through GitHub's assignable list (42 on scikit-learn). 38 were team PRs that looked like outside ones (26 on chroma). 6 were bot mix-ups.
+- The 4 misses:
+  - pandas: "About half" (28 of 55, 51%) against Selective (241 of 601, 40%). batsy read 200 of the 1,822 PRs in the window. The labels were all right, so the 11 points come from the sample.
+  - litellm: Selective (25 of 60, 42%) against "About 1 in 5" (656 of 3,855, 17%). 12,229 PRs were opened in the window and batsy reads 200 of them, covering 2 of its 13 weeks. The sample alone was 22 points high.
+  - scikit-learn: "About 1 in 5" (18 of 106, 17%) against Selective (89 of 308, 29%). 17 PRs batsy counted as team came from people on the assignable list (2 people in all), though neither merged or reviewed with push access in the window. Counted as outside, the same PRs give 28%.
   - httpx: "Quiet lately" against Slow. Only 8 PRs were opened in the window. 5 merged ones came from 1 person on the assignable list; batsy counted them as team, so it saw no recent outside merge.
-  - litellm: Selective (35 of 133, 26.3%) against "About 1 in 5" (656 of 3,855, 17%). 12,229 PRs were opened in the window and batsy reads at most 400. The sample alone was 7 points high, and 10 wrong labels pushed it just past the 26% top of the "About 1 in 5" band.
+- On the very busiest repos batsy reads a slice. On pandas, godot, vscode and litellm, the newest 100 PRs of each window covered only 2 or 3 of its 13 weeks.
 
-### Reading both ends of a busy window
-
-GitHub's search returns at most 100 PRs per window. Until 0.5.2 batsy read only the newest 100, so on a busy repo it saw just the last few days of each window. Now, when a window holds more than 100, it also reads the oldest 100. The same audit measured both ways, from the same replies:
-
-| | Newest 100 only | Newest and oldest 100 |
-|---|---|---|
-| Verdict matched (28 repos) | 24 | 25 |
-| Average gap to the full count (20 repos with a capped window) | 4.0 points | 1.2 points |
-| Largest gap | 21.6 points (litellm) | 7.0 points (litellm) |
-
-- The gap got smaller on 12 of the 20 repos, larger on 2 (vscode 5.4 to 6.1, django 0.9 to 1.6) and stayed about the same on 6.
-- The verdict it fixed was pandas: 28 of 55 merged from the newest PRs only (51%, "About half"), 53 of 121 reading both ends (43.8%, just under the "About half" band, so Selective), against 241 of 601 (40%, Selective) in the full window.
-- On the very busiest repos batsy still reads a slice. On pandas, godot, vscode and litellm, both ends together covered only 3 to 5 of each window's 13 weeks (the newest 100 alone: 2 or 3). litellm's 7-point gap comes from that.
-- It costs up to 2 more searches per repo page, out of GitHub's 10 free searches a minute.
+Reading the oldest 100 PRs of each busy window as well measured better (25 of 28 matched, average gap 1.2 points), but it's off because it costs 2 more of GitHub's 10 free searches a minute on every busy repo.
 
 Limits: one day, 28 comparable repos, all picked by me, not at random. The full count can still miss someone with push access who didn't merge or review in that window, so label errors can be undercounted. The scikit-learn and httpx misses depend on this: if those people really do have access, batsy's label was right there.
 
@@ -230,13 +219,13 @@ extension read public data.
 
 Without signing in, GitHub allows 60 API requests per hour and 10 search
 requests per minute, per internet connection. For each repo, once a day, batsy
-uses 1 API request plus 3 searches (5 on busy repos, where a window holds more than 100 PRs and is read from both ends), and 1 more request once a week for the team
+uses 1 API request plus 3 searches, and 1 more request once a week for the team
 list. On repos whose team list is longer than 100 people, it also checks up to 5
 regular authors one by one (1 request each). Small repos (fewer than 10 outside
 PRs in the two samples) get 1 more search reaching further back. Any repo, only if you open
-the panel, gets 1 request and 1 search for its activity (a CONTRIBUTING file, good first issues). It keeps 2 searches spare, so in one minute it loads 2 quiet repos or 1 busy one
-in full; the next shows what it got and fills in the rest on its own after the
-limit resets. Repos you opened in the last day cost nothing. Issues use 1 to
+the panel, gets 1 request and 1 search for its activity (a CONTRIBUTING file, good first issues). It keeps 2 searches spare, so 2 new repos a
+minute load in full; a third shows what it got and fills in the rest on its own
+after the limit resets. Repos you opened in the last day cost nothing. Issues use 1 to
 4 per issue per hour. Before it reaches the limit it stops and tells you when the
 limit resets; for the search limit, which resets within a minute, it tries again
 on its own. If one of a repo's searches fails, the panel shows the others and
