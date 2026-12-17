@@ -24,7 +24,8 @@ function reply(body, status = 200, remaining = '50') {
 }
 
 // routes: { '/repos/o/r': () => Response, ... }; unknown paths are a test failure.
-function startWorker(routes, store = {}) {
+// cfg: config values to change for one test (the real config.js is frozen).
+function startWorker(routes, store = {}, cfg = null) {
   const calls = [];
   let onMessage;
   const chrome = {
@@ -53,7 +54,10 @@ function startWorker(routes, store = {}) {
     return routes[p]();
   }
   const ctx = vm.createContext({ chrome, fetch: fakeFetch, AbortController, setTimeout, clearTimeout, btoa, URL, console });
-  ctx.importScripts = (...files) => files.forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f }));
+  ctx.importScripts = (...files) => files.forEach((f) => {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
+    if (f === 'config.js' && cfg) ctx.PREFLIGHT_CONFIG = Object.freeze({ ...ctx.PREFLIGHT_CONFIG, ...cfg });
+  });
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'background.js'), 'utf8'), ctx, { filename: 'background.js' });
 
   const send = (msg) =>
@@ -188,7 +192,7 @@ for (const [name, [route, kind]] of Object.entries(SEARCH_FAILURES)) {
     assert.match(r.verdict.reasons[0], /^Missing: PRs opened \d+ [A-Z][a-z]{2}–\d+ [A-Z][a-z]{2}\. /);
     if (noneLeft) assert.match(r.verdict.reasons[1], /^Missing: how long open PRs have waited\. /);
     // The end date moves with today's date, so it's matched loosely.
-    assert.ok(r.verdict.reasons.some((x) => /^Opened 9( Nov)?–\d+ [A-Z][a-z]{2} \(newest 100 of 944\): 8 of 33 merged, 12 waiting\.$/.test(x)));
+    assert.ok(r.verdict.reasons.some((x) => /^Opened 9( Nov)?–\d+ [A-Z][a-z]{2} \(newest 100 of 944 PRs, 33 from outside\): 8 of 33 merged, 12 waiting\.$/.test(x)));
     if (kind === 'searchLimited') {
       assert.match(r.verdict.reasons[0], /batsy will try again on its own/);
       assert.ok(r.verdict.retryAt > Date.now()); // the content script asks again then
@@ -866,4 +870,31 @@ test('contributor context: merged, closed, or a maintainer\'s PR: the PR call on
   const w = startWorker({ [PR_PATH]: () => reply(theirPr), [WHO_HERE]: searchOk(whoFx.here), [WHO_WEEK]: searchOk(whoFx.week) }, store);
   assert.equal((await w.send(askWho('maint1'))).status, 'gone');
   assert.deepEqual([...w.calls], [PR_PATH]);
+});
+
+// ---- Sample spread (spreadSample) ----
+test('spread: a capped window is also read from its oldest end; a failed extra search keeps the newest', async () => {
+  const d = (days) => new Date(Date.now() - days * DAY).toISOString();
+  // The oldest batch of each window: copies of the newest with new numbers and early dates.
+  const older = (fx, days) => ({ ...fx, items: fx.items.map((p) => ({ ...p, number: p.number + 100000, created_at: d(days), closed_at: p.closed_at && d(days - 2), pull_request: { ...p.pull_request, merged_at: p.pull_request && p.pull_request.merged_at ? d(days - 2) : null } })) });
+  const [Q1, Q2] = [W1, W2].map((u) => decodeURIComponent(new URL(u, 'https://x').searchParams.get('q')));
+  const W1_OLD = searchUrl(Q1, 'asc');
+  const W2_OLD = searchUrl(Q2, 'asc');
+  const w = startWorker({ ...pandasRoutes(), [W1_OLD]: searchOk(older(pandasW1, 74)), [W2_OLD]: searchOk(older(pandasW2, 119)) }, {}, { spreadSample: true });
+  const r = await w.send(ask);
+  assert.deepEqual([...w.calls], [PANDAS, W1, W1_OLD, W2, W2_OLD, WAITING, TEAM]);
+  const line = r.verdict.reasons.find((x) => x.startsWith('Opened') && x.includes('newest and oldest 200 of 944 PRs'));
+  assert.match(line, /^Opened \d+( [A-Z][a-z]{2})?(–\d+ [A-Z][a-z]{2})? and \d+( [A-Z][a-z]{2})?–\d+ [A-Z][a-z]{2} \(newest and oldest 200 of 944 PRs, \d+ from outside\): /);
+  // Twice the PRs read, so the busy-repo note counts 400.
+  assert.match(r.verdict.answers.find((a) => a.label === 'Note').text, /batsy read 400 of its 1,786 recent PRs/);
+  // The oldest-end search fails: the window still counts, from its newest PRs.
+  const down = () => reply({ message: 'Validation Failed' }, 422, '50');
+  const w2 = startWorker({ ...pandasRoutes(), [W1_OLD]: down, [W2_OLD]: down }, {}, { spreadSample: true });
+  const r2 = await w2.send(ask);
+  assert.equal(r2.status, 'ok');
+  assert.deepEqual([...r2.verdict.stats], ['18 of 48 merged', '14 still waiting']);
+  // Off (the default): no extra searches.
+  const off = startWorker(pandasRoutes());
+  await off.send(ask);
+  assert.deepEqual([...off.calls], [PANDAS, ...SEARCHES, TEAM]);
 });

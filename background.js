@@ -128,7 +128,17 @@ async function samplePrs(full, now) {
   };
 
   const found = [];
-  for (const w of dates.windows) found.push({ ...w, ...(await run(`${base} created:${w.from}..${w.to}`, 'desc')) });
+  for (const w of dates.windows) {
+    const query = `${base} created:${w.from}..${w.to}`;
+    const got = await run(query, 'desc');
+    // Capped: also read the window's oldest PRs. If that search fails, the
+    // newest ones still count on their own.
+    if (CFG.spreadSample && got.data && got.data.total_count > got.data.items.length) {
+      const oldest = await run(query, 'asc');
+      if (oldest.data) got.data = PreflightPrs.spreadWindow(got.data, oldest.data);
+    }
+    found.push({ ...w, ...got });
+  }
   if (found.every((w) => w.error)) {
     const e = found[0];
     throw new ApiError(e.error, { resetAt: e.resetAt, status: e.status });
@@ -222,6 +232,7 @@ function trimReply(data) {
       merged_at: p.merged_at !== undefined ? p.merged_at : (p.pull_request && p.pull_request.merged_at) || null,
       labels: (p.labels || []).map((l) => ({ name: l.name })),
     })),
+    spread: data.spread,
   };
 }
 

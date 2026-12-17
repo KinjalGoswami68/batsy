@@ -96,8 +96,8 @@ window.BATSY_DEMO = {
           }
         ],
         "reasons": [
-          "Opened 9–13 Nov (newest 100 of 944): 8 of 33 merged, 12 waiting.",
-          "Opened 27–29 Sep (newest 100 of 842): 10 of 15 merged, 2 waiting.",
+          "Opened 9–13 Nov (newest 100 of 944 PRs, 33 from outside): 8 of 33 merged, 12 waiting.",
+          "Opened 27–29 Sep (newest 100 of 842 PRs, 15 from outside): 10 of 15 merged, 2 waiting.",
           "Newest merge among the outside PRs checked: 9 days ago. PRs opened in the last 30 days aren't checked yet.",
           "134 PRs have been open for more than 30 days; of the oldest 100 checked, 74 are from outside, the longest waiting 19 months. The repo has 349 open PRs in total.",
           "4 of these were closed within an hour of opening.",
@@ -167,8 +167,8 @@ window.BATSY_DEMO = {
           }
         ],
         "reasons": [
-          "Opened 10–13 Nov (newest 100 of 901): 18 of 52 merged, 19 waiting.",
-          "Opened 26–29 Sep (newest 100 of 976): 18 of 51 merged, 20 waiting.",
+          "Opened 10–13 Nov (newest 100 of 901 PRs, 52 from outside): 18 of 52 merged, 19 waiting.",
+          "Opened 26–29 Sep (newest 100 of 976 PRs, 51 from outside): 18 of 51 merged, 20 waiting.",
           "Newest merge among the outside PRs checked: today. PRs opened in the last 30 days aren't checked yet.",
           "4,732 PRs have been open for more than 30 days; of the oldest 100 checked, 66 are from outside, the longest waiting 7 years.",
           "14 of these were closed within an hour of opening; 8 were labelled spam.",
@@ -222,8 +222,8 @@ window.BATSY_DEMO = {
           }
         ],
         "reasons": [
-          "Opened 22 Oct–13 Nov (newest 100 of 252): 0 of 28 merged.",
-          "Opened 25 Aug–29 Sep (newest 100 of 118): 0 of 79 merged, 2 waiting.",
+          "Opened 22 Oct–13 Nov (newest 100 of 252 PRs, 28 from outside): 0 of 28 merged.",
+          "Opened 25 Aug–29 Sep (newest 100 of 118 PRs, 79 from outside): 0 of 79 merged, 2 waiting.",
           "42 PRs have been open for more than 30 days; 38 are from outside, typically waiting 9 months, the longest 3 years. The repo has 44 open PRs in total.",
           "30 of these were closed within an hour of opening; 6 were labelled maybe-ai.",
           "39 merged PRs in these windows came from bots (not counted as outside)."

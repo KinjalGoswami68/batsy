@@ -43,6 +43,10 @@
     // of 100 covers only days on busy repos; two reach further back for 1 more
     // search. A third search counts outside PRs still open after minPrAgeDays.
     windowSplitDays: 75,
+    // A window with more PRs than one search returns is also read from its
+    // oldest end (one more search), so the sample isn't only its newest days
+    // (pandas, Dec 2026 audit: 11 points off from its newest 100 alone).
+    spreadSample: false,
     maxPrAgeDays: 120,
     // "Clearly slow", said in the line itself, not only the panel. A merge that
     // typically takes a month is past the point where minPrAgeDays already calls

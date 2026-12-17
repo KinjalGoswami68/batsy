@@ -117,8 +117,8 @@ test('real fixtures, windows: pandas (both windows over GitHub\'s 100 cap, waiti
   // Line counts come only from the windows: 12 + 2 still waiting in them.
   assert.deepEqual(v.stats, ['18 of 48 merged', '14 still waiting']);
   assert.deepEqual(v.reasons, [
-    'Opened 9–13 Nov (newest 100 of 944): 8 of 33 merged, 12 waiting.',
-    'Opened 27–29 Sep (newest 100 of 842): 10 of 15 merged, 2 waiting.',
+    'Opened 9–13 Nov (newest 100 of 944 PRs, 33 from outside): 8 of 33 merged, 12 waiting.',
+    'Opened 27–29 Sep (newest 100 of 842 PRs, 15 from outside): 10 of 15 merged, 2 waiting.',
     "Newest merge among the outside PRs checked: 9 days ago. PRs opened in the last 30 days aren't checked yet.",
     // GitHub's total first, then what the 100 checked show.
     '134 PRs have been open for more than 30 days; of the oldest 100 checked, 74 are from outside, the longest waiting 19 months. The repo has 349 open PRs in total.',
@@ -172,7 +172,7 @@ test('real fixtures, windows: fastapi (long waits are said in the line itself)',
     'Open ones have typically waited 9 months.', // no merge time from 0 merged
     '30 of 107 were closed within an hour of opening. 6 closed PRs were labelled maybe-ai.',
   ]);
-  assert.deepEqual(v.reasons.slice(0, 2), ['Opened 22 Oct–13 Nov (newest 100 of 252): 0 of 28 merged.', 'Opened 25 Aug–29 Sep (newest 100 of 118): 0 of 79 merged, 2 waiting.']);
+  assert.deepEqual(v.reasons.slice(0, 2), ['Opened 22 Oct–13 Nov (newest 100 of 252 PRs, 28 from outside): 0 of 28 merged.', 'Opened 25 Aug–29 Sep (newest 100 of 118 PRs, 79 from outside): 0 of 79 merged, 2 waiting.']);
   assert.equal(v.reasons[2], '42 PRs have been open for more than 30 days; 38 are from outside, typically waiting 9 months, the longest 3 years. The repo has 44 open PRs in total.');
   assert.ok(!v.reasons.some((r) => r.startsWith('Merged ones'))); // nothing merged, no time line
   // Nothing merged and no team left out: splitting the zeros says nothing.
@@ -212,7 +212,7 @@ test('team check pending, regulars wrote most PRs (vscode): the verdict rests on
   assert.equal(watch.parts[0].text, 'Team not checked yet, so regulars are left out of these numbers.'); // pending comes first
   assert.match(watch.parts[0].hint, /It will try again when you open this repo after .+.$/);
   // The window lines count the same people, so they add up to the line.
-  assert.deepEqual(v.reasons.slice(0, 2), ['Opened 13 Nov (newest 100 of 5,050): 3 of 10 merged, 5 waiting.', 'Opened 29 Sep (newest 100 of 3,660): 5 of 10 merged, 3 waiting.']);
+  assert.deepEqual(v.reasons.slice(0, 2), ['Opened 13 Nov (newest 100 of 5,050 PRs, 10 from outside): 3 of 10 merged, 5 waiting.', 'Opened 29 Sep (newest 100 of 3,660 PRs, 10 from outside): 5 of 10 merged, 3 waiting.']);
   assert.equal(v.reasons.at(-1), 'Regulars (3+ PRs each): 92 of 101 merged. Everyone else: 8 of 20 merged.');
   assert.match(v.hints['team check pending'], /^batsy couldn't check yet who is on this repo's team\. Regulars wrote most of these PRs and may be on the team, so the verdict counts everyone else\. It will try again when you open this repo after .+\.$/);
   // No sentence about the failure in the panel itself.
@@ -884,4 +884,15 @@ test('Slow with the open list capped: GitHub\'s total instead of a typical wait;
   const au = { checked: 200, bots: 12, team: 147, drafts: 2, outside: 39 };
   const note = computeVerdict({ ...entry, authors: au }, CFG, NOW).answers.find((a) => a.label === 'Note').text;
   assert.match(note, /^Of the 200 PRs opened 30 to 120 days ago, only 39 came from outside, plus 2 unfinished drafts from outside, which aren't judged\. The rest came from the team \(147\) and bots \(12\)\./);
+});
+
+test('labels: a namespaced "ai/" area is not an AI label; bot: labels are ignored', () => {
+  const { summarizePrs } = require('../lib/prs.js');
+  const closed = (name) => prs(10, 0).map((x) => ({ ...x, labels: [{ name }] }));
+  assert.equal(summarizePrs(closed('ai/kind:bugfix'), CFG, NOW).rejectLabel, null);
+  assert.equal(summarizePrs(closed('kind/spam'), CFG, NOW).rejectLabel.name, 'kind/spam');
+  assert.equal(summarizePrs(closed('rejected AI'), CFG, NOW).rejectLabel.name, 'rejected AI');
+  assert.equal(summarizePrs(closed('bot: spam'), CFG, NOW).rejectLabel, null);
+  const merged = summarizePrs(prs(10, 8).map((x) => ({ ...x, labels: [{ name: 'bot:merge' }] })), CFG, NOW);
+  assert.equal(merged.mergedLabel, null);
 });
