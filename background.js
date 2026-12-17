@@ -308,11 +308,12 @@ const inFlight = new Map();
 // Bump a version whenever a cached shape changes, so old entries are
 // ignored (and pruned) instead of breaking the code that reads them.
 // repo v10: the fallback search (small repos) and its young outside PRs.
+// repo v12: authors count outside drafts apart; process labels grew (Dec 2026).
 // team: the assignable list (logins, kept 7 days, never shown).
 // signs: a small repo's CONTRIBUTING file and good first issue count (24 hours).
 // pr: a PR's state, author and (own open PRs) timeline events, 1 hour.
 // who: three counts about a PR's author, for the repo's team, 1 hour.
-const CACHE_PREFIXES = { repo: 'repo:v11:', issue: 'issue:v3:', team: 'team:v1:', signs: 'signs:v2:', pr: 'pr:v1:', who: 'who:v1:' };
+const CACHE_PREFIXES = { repo: 'repo:v12:', issue: 'issue:v3:', team: 'team:v1:', signs: 'signs:v2:', pr: 'pr:v1:', who: 'who:v1:' };
 
 /**
  * Cache first; otherwise one shared fetch. On failure, reply with the error

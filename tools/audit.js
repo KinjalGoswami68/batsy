@@ -132,13 +132,13 @@ async function auditRepo(w, owner, repo) {
     await waitForLimits(w.store, 8, 6);
     w.seen.length = 0;
     reply = await w.send({ type: 'repoVerdict', owner, repo, openPrs: meta.repository.pullRequests.totalCount });
-    const e = w.store[`repo:v11:${owner}/${repo}`.toLowerCase()];
+    const e = w.store[`${vm.runInContext('CACHE_PREFIXES.repo', w.ctx)}${owner}/${repo}`.toLowerCase()];
     if (reply.status === 'ok' && e && !e.partial) break;
     Object.keys(w.store).filter((k) => k.startsWith('repo:')).forEach((k) => delete w.store[k]);
     await sleep(65000);
   }
   if (reply.status !== 'ok') return { repo: full, error: reply.kind || reply.status };
-  const entry = w.store[`repo:v11:${owner}/${repo}`.toLowerCase()];
+  const entry = w.store[`${vm.runInContext('CACHE_PREFIXES.repo', w.ctx)}${owner}/${repo}`.toLowerCase()];
   if (entry.archived || entry.prsLocked) return { repo: full, batsy: { verdict: reply.verdict.state }, truth: { verdict: reply.verdict.state }, note: 'archived or locked: nothing to sample' };
   const { PREFLIGHT_CONFIG: CFG, PreflightPrs: P, PreflightVerdict: V } = w.ctx;
   const teamEntry = Object.entries(w.store).find(([k]) => k.startsWith('team:v1:'));

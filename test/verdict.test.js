@@ -134,7 +134,7 @@ test('real fixtures, windows: pandas (both windows over GitHub\'s 100 cap, waiti
     { label: 'Wait time', text: 'Merged ones take about 2 days.' },
     // 200 of the 1,786 PRs in the two windows: under a quarter read.
     // Outside PRs under half of those checked: who wrote the rest, then the busy-repo note.
-    { label: 'Note', text: 'Of the 200 PRs opened 30 to 120 days ago, only 49 came from outside. The rest came from the team (146) and bots (5). Busy repo: batsy read 200 of its 1,786 recent PRs, so the share can be several points off.', parts: [{ text: 'Of the 200 PRs opened 30 to 120 days ago, only 49 came from outside. The rest came from the team (146) and bots (5).', hint: TEAM_HINT_TEXT }, { text: 'Busy repo: batsy read 200 of its 1,786 recent PRs, so the share can be several points off.' }] },
+    { label: 'Note', text: "Of the 200 PRs opened 30 to 120 days ago, only 48 came from outside, plus 1 unfinished draft from outside, which isn't judged. The rest came from the team (146) and bots (5). Busy repo: batsy read 200 of its 1,786 recent PRs, so the share can be several points off.", parts: [{ text: "Of the 200 PRs opened 30 to 120 days ago, only 48 came from outside, plus 1 unfinished draft from outside, which isn't judged. The rest came from the team (146) and bots (5).", hint: TEAM_HINT_TEXT }, { text: 'Busy repo: batsy read 200 of its 1,786 recent PRs, so the share can be several points off.' }] },
   ]);
   // No footnote: "(newest 100 of 944)" says it. No team left out, so no hover text.
   assert.equal(v.footnote, undefined);
@@ -151,11 +151,11 @@ test('real fixtures, windows: apap (everything fits, one team member left out)',
     "Newest merge among the outside PRs checked: 2 days ago. PRs opened in the last 30 days aren't checked yet.",
     // That one PR is the team member's.
     '1 PR has been open for more than 30 days; none is from outside.',
-    'Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.',
+    "Left out: 10 team PRs, 3 of them found only through GitHub's access list. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.",
   ]);
   // The team caveat is hover text on the team line.
   assert.deepEqual(v.hints, {
-    'Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.':
+    "Left out: 10 team PRs, 3 of them found only through GitHub's access list. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.":
       "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out. Without signing in, GitHub also hides some team members, so a few team PRs can still count as outside.",
   });
 });
@@ -183,7 +183,7 @@ test('real fixtures, windows: fastapi (long waits are said in the line itself)',
 test('real fixtures, team: godot and vscode, where team members look like outsiders', () => {
   const godot = windowsVerdict('godot', 100);
   assert.deepEqual(godot.stats, ['36 of 103 merged', '39 still waiting']);
-  assert.ok(godot.reasons.includes('Left out: 25 PRs by people with access to this repo. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.'));
+  assert.ok(godot.reasons.includes("Left out: 94 team PRs, 25 of them found only through GitHub's access list. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged."));
   // The team wrote 25 of godot's 128: under half, so "Note" doesn't mention it.
   const busy = 'Busy repo: batsy read 200 of its 1,877 recent PRs, so the share can be several points off.';
   assert.deepEqual(godot.answers.at(-1), { label: 'Note', text: `8 closed PRs were labelled spam. ${busy}`, parts: [{ text: '8 closed PRs were labelled spam.' }, { text: busy }] });
@@ -195,7 +195,7 @@ test('real fixtures, team: godot and vscode, where team members look like outsid
   assert.equal(watch.text, 'Of the 200 PRs opened 30 to 120 days ago, only 18 came from outside. The rest came from the team (167) and bots (15). Based on only 18 outside PRs.');
   assert.match(watch.parts[0].hint, /^People GitHub lets be assigned issues here\./); // hover on the team sentence only
   assert.equal(watch.parts[1].hint, undefined);
-  assert.ok(vscode.reasons.includes('Left out: 103 PRs by people with access to this repo. Regulars (3+ PRs each): 5 of 7 merged. Everyone else: 1 of 11 merged.'));
+  assert.ok(vscode.reasons.includes("Left out: 167 team PRs, 103 of them found only through GitHub's access list. Regulars (3+ PRs each): 5 of 7 merged. Everyone else: 1 of 11 merged."));
 });
 
 // Team check pending: the team call failed (in Chrome, 15 Dec: the hourly limit).
@@ -873,4 +873,15 @@ test('0.5.1 polish: nearly all, commas, slow wait time, process labels', () => {
   const labelled = (name) => summary(prs(10, 8).map((x) => ({ ...x, labels: [{ name }] }))).mergedLabel;
   assert.equal(labelled('bug').name, 'bug'); // a real topic still shows
   for (const name of ['triaged', 'needs-triage', 'stale', 'wip', 'ready']) assert.equal(labelled(name), null, name);
+});
+
+test('Slow with the open list capped: GitHub\'s total instead of a typical wait; drafts said apart', () => {
+  const entry = { archived: false, pushedAt: NOW, summary: summary([...prs(10, 2), ...openPrs(12, 40)]), waiting: { total: 2045, count: 74, checked: 100, capped: true, medianDays: null, longestDays: 600 } };
+  const v = computeVerdict(entry, CFG, NOW);
+  assert.equal(v.state, 'slow');
+  assert.match(v.answers.find((a) => a.label === 'Wait time').text, /2,045 PRs have been open for more than 30 days\.$/);
+  // Outside drafts aren't judged, so the Note counts them apart and its outside count matches the line.
+  const au = { checked: 200, bots: 12, team: 147, drafts: 2, outside: 39 };
+  const note = computeVerdict({ ...entry, authors: au }, CFG, NOW).answers.find((a) => a.label === 'Note').text;
+  assert.match(note, /^Of the 200 PRs opened 30 to 120 days ago, only 39 came from outside, plus 2 unfinished drafts from outside, which aren't judged\. The rest came from the team \(147\) and bots \(12\)\./);
 });

@@ -94,7 +94,7 @@ const pandasRoutes = () => ({
 });
 // openPrs: the count the content script read from the page.
 const ask = { type: 'repoVerdict', owner: 'pandas-dev', repo: 'pandas', openPrs: 349 };
-const KEY = 'repo:v11:pandas-dev/pandas';
+const KEY = 'repo:v12:pandas-dev/pandas';
 const TEAM_KEY = 'team:v1:pandas-dev/pandas';
 
 test('first visit: 2 hourly calls + 3 searches; repeat visit: 0', async () => {
@@ -465,13 +465,13 @@ test('team: left out of the rate, shown as counts only, never names', async () =
   const r = await w.send(askGodot);
   // godot, 14 Dec 2026: 54 of 128 with the team counted as outside.
   assert.deepEqual([...r.verdict.stats], ['36 of 103 merged', '39 still waiting']);
-  const teamLine = 'Left out: 25 PRs by people with access to this repo. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.';
+  const teamLine = "Left out: 94 team PRs, 25 of them found only through GitHub's access list. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.";
   assert.ok(r.verdict.reasons.includes(teamLine));
   // The caveat is hover text on that line, not a footnote.
   assert.match(r.verdict.hints[teamLine], /^People GitHub lets be assigned issues here\. .*can triage issues and can't merge/);
   // No login reaches the panel or the 24-hour repo entry; only the team entry
   // (kept in this browser) holds them.
-  const shown = JSON.stringify(r.verdict) + JSON.stringify(w.store['repo:v11:godotengine/godot']);
+  const shown = JSON.stringify(r.verdict) + JSON.stringify(w.store['repo:v12:godotengine/godot']);
   assert.ok(!/user\d+/.test(shown));
   assert.equal(w.store['team:v1:godotengine/godot'].logins.length, 97);
 });
@@ -516,7 +516,7 @@ test('hourly limit spent before the team call: retried at the reset time GitHub 
   w.store.rate = { remaining: 3, resetAt };
   await w.send(askGodot);
   assert.ok(!w.calls.includes(GODOT_TEAM));
-  const KEY_G = 'repo:v11:godotengine/godot';
+  const KEY_G = 'repo:v12:godotengine/godot';
   assert.equal(w.store[KEY_G].team.error, 'rateLimited');
   assert.ok(w.store[KEY_G].team.retryAt > Date.now());
 });
@@ -524,7 +524,7 @@ test('hourly limit spent before the team call: retried at the reset time GitHub 
 test('team call failed: only that call is retried after the reset time, counts recomputed, no new searches', async () => {
   const failed = startWorker({ ...godotRoutes(), [GODOT_TEAM]: () => reply({}, 502) });
   await failed.send(askGodot);
-  const KEY_G = 'repo:v11:godotengine/godot';
+  const KEY_G = 'repo:v12:godotengine/godot';
   assert.ok(failed.store[KEY_G].pending); // the trimmed PRs, kept for the retry
   // Before the reset time: nothing is fetched.
   const soon = structuredClone(failed.store);
@@ -539,7 +539,7 @@ test('team call failed: only that call is retried after the reset time, counts r
   const r = await w2.send(askGodot);
   assert.deepEqual(w2.calls, [GODOT_TEAM]);
   assert.equal(r.verdict.stats[0], '36 of 103 merged');
-  assert.ok(r.verdict.reasons.some((x) => x.startsWith('Left out: 25 PRs by people with access to this repo.')));
+  assert.ok(r.verdict.reasons.some((x) => x.startsWith("Left out: 94 team PRs, 25 of them found only through GitHub's access list.")));
   // The saved PRs are dropped once the team is known, and the entry is small again.
   assert.equal(w2.store[KEY_G].pending, undefined);
   assert.ok(JSON.stringify(w2.store[KEY_G]).length < 1650 + 14 * w2.store[KEY_G].evidence.length);
@@ -574,10 +574,10 @@ test('team list longer than one page: up to 5 regulars are asked about one by on
   assert.equal(asked.length, 5);
   const found = asked.filter((l) => onPage1.has(l)).length;
   assert.ok(found > 0);
-  assert.match(r.verdict.reasons.find((x) => x.startsWith('Left out:')), new RegExp(`^Left out: \\d+ PRs? by ${found === 1 ? 'someone' : 'people'} with access to this repo\\.`));
+  assert.match(r.verdict.reasons.find((x) => x.startsWith('Left out:')), /^Left out: \d+ team PRs, \d+ of them found only through GitHub's access list\./);
   // Answers are kept with the list: the next refresh asks only new people.
   const store = structuredClone(w.store);
-  store['repo:v11:godotengine/godot'].fetchedAt -= 2 * DAY;
+  store['repo:v12:godotengine/godot'].fetchedAt -= 2 * DAY;
   const before = asked.splice(0);
   const w2 = startWorker(new Proxy(routes, { get: (t, p) => (typeof p === 'string' && p.includes('/assignees/') ? () => { asked.push(p); return reply({}, 404); } : t[p]) }), store);
   await w2.send(askGodot);

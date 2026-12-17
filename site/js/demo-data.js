@@ -46,10 +46,10 @@ window.BATSY_DEMO = {
           "Opened 16 Aug–29 Sep: 1 of 1 merged.",
           "Newest merge among the outside PRs checked: 2 days ago. PRs opened in the last 30 days aren't checked yet.",
           "1 PR has been open for more than 30 days; none is from outside.",
-          "Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
+          "Left out: 10 team PRs, 3 of them found only through GitHub's access list. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
         ],
         "hints": {
-          "Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.": "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out. Without signing in, GitHub also hides some team members, so a few team PRs can still count as outside."
+          "Left out: 10 team PRs, 3 of them found only through GitHub's access list. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.": "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out. Without signing in, GitHub also hides some team members, so a few team PRs can still count as outside."
         },
         "nextStep": "Pick an issue, check it's free, and start."
       }
@@ -83,10 +83,10 @@ window.BATSY_DEMO = {
           },
           {
             "label": "Note",
-            "text": "Of the 200 PRs opened 30 to 120 days ago, only 49 came from outside. The rest came from the team (146) and bots (5). Busy repo: batsy read 200 of its 1,786 recent PRs, so the share can be several points off.",
+            "text": "Of the 200 PRs opened 30 to 120 days ago, only 48 came from outside, plus 1 unfinished draft from outside, which isn't judged. The rest came from the team (146) and bots (5). Busy repo: batsy read 200 of its 1,786 recent PRs, so the share can be several points off.",
             "parts": [
               {
-                "text": "Of the 200 PRs opened 30 to 120 days ago, only 49 came from outside. The rest came from the team (146) and bots (5).",
+                "text": "Of the 200 PRs opened 30 to 120 days ago, only 48 came from outside, plus 1 unfinished draft from outside, which isn't judged. The rest came from the team (146) and bots (5).",
                 "hint": "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out. Without signing in, GitHub also hides some team members, so a few team PRs can still count as outside."
               },
               {
@@ -172,10 +172,10 @@ window.BATSY_DEMO = {
           "Newest merge among the outside PRs checked: today. PRs opened in the last 30 days aren't checked yet.",
           "4,732 PRs have been open for more than 30 days; of the oldest 100 checked, 66 are from outside, the longest waiting 7 years.",
           "14 of these were closed within an hour of opening; 8 were labelled spam.",
-          "Left out: 25 PRs by people with access to this repo. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged."
+          "Left out: 94 team PRs, 25 of them found only through GitHub's access list. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged."
         ],
         "hints": {
-          "Left out: 25 PRs by people with access to this repo. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.": "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out. Without signing in, GitHub also hides some team members, so a few team PRs can still count as outside."
+          "Left out: 94 team PRs, 25 of them found only through GitHub's access list. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.": "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out. Without signing in, GitHub also hides some team members, so a few team PRs can still count as outside."
         },
         "nextStep": "Pick a small issue a maintainer asked for, and comment before you start."
       }
@@ -375,10 +375,10 @@ window.BATSY_DEMO = {
           "Opened 16 Aug–29 Sep: 1 of 1 merged.",
           "Newest merge among the outside PRs checked: 2 days ago. PRs opened in the last 30 days aren't checked yet.",
           "1 PR has been open for more than 30 days; none is from outside.",
-          "Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
+          "Left out: 10 team PRs, 3 of them found only through GitHub's access list. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
         ],
         "hints": {
-          "Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.": "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out. Without signing in, GitHub also hides some team members, so a few team PRs can still count as outside."
+          "Left out: 10 team PRs, 3 of them found only through GitHub's access list. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.": "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out. Without signing in, GitHub also hides some team members, so a few team PRs can still count as outside."
         },
         "nextStep": "Pick an issue, check it's free, and start."
       }
