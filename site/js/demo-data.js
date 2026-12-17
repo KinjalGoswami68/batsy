@@ -49,7 +49,7 @@ window.BATSY_DEMO = {
           "Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
         ],
         "hints": {
-          "Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.": "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out."
+          "Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.": "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out. Without signing in, GitHub also hides some team members, so a few team PRs can still count as outside."
         },
         "nextStep": "Pick an issue, check it's free, and start."
       }
@@ -159,7 +159,7 @@ window.BATSY_DEMO = {
           "Left out: 25 PRs by people with access to this repo. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged."
         ],
         "hints": {
-          "Left out: 25 PRs by people with access to this repo. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.": "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out."
+          "Left out: 25 PRs by people with access to this repo. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.": "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out. Without signing in, GitHub also hides some team members, so a few team PRs can still count as outside."
         },
         "nextStep": "Pick a small issue a maintainer asked for, and comment before you start."
       }
@@ -362,7 +362,7 @@ window.BATSY_DEMO = {
           "Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
         ],
         "hints": {
-          "Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.": "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out."
+          "Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.": "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out. Without signing in, GitHub also hides some team members, so a few team PRs can still count as outside."
         },
         "nextStep": "Pick an issue, check it's free, and start."
       }

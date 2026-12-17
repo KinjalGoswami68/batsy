@@ -152,7 +152,7 @@ test('real fixtures, windows: apap (everything fits, one team member left out)',
   // The team caveat is hover text on the team line.
   assert.deepEqual(v.hints, {
     'Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.':
-      "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out.",
+      "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out. Without signing in, GitHub also hides some team members, so a few team PRs can still count as outside.",
   });
 });
 
