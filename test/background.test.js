@@ -85,7 +85,9 @@ const searchOk = (body) => () => new Response(JSON.stringify(body), {
 const empty = { total_count: 0, incomplete_results: false, items: [] };
 const PANDAS = '/repos/pandas-dev/pandas';
 const [W1, W2, WAITING] = searchPaths('pandas-dev/pandas');
-const SEARCHES = [W1, W2, WAITING];
+// Both pandas windows are capped, so each is also read oldest first (spreadSample).
+const [W1_OLD, W2_OLD] = [W1, W2].map((u) => searchUrl(decodeURIComponent(new URL(u, 'https://x').searchParams.get('q')), 'asc'));
+const SEARCHES = [W1, W1_OLD, W2, W2_OLD, WAITING];
 const PANDAS_OPEN = `${PANDAS}/pulls?state=open&per_page=1`;
 // The assignable list (the team), asked for after the searches.
 const TEAM = `${PANDAS}/assignees?per_page=100`;
@@ -93,6 +95,10 @@ const pandasRoutes = () => ({
   [PANDAS]: () => reply(pandasRepo),
   [W1]: searchOk(pandasW1),
   [W2]: searchOk(pandasW2),
+  // The oldest end returns the same PRs here, so the counts stay those of the
+  // newest 100; the spread test gives it different PRs.
+  [W1_OLD]: searchOk(pandasW1),
+  [W2_OLD]: searchOk(pandasW2),
   [WAITING]: searchOk(pandasWaiting),
   [TEAM]: () => reply(pandasTeam.people),
 });
@@ -101,7 +107,7 @@ const ask = { type: 'repoVerdict', owner: 'pandas-dev', repo: 'pandas', openPrs:
 const KEY = 'repo:v12:pandas-dev/pandas';
 const TEAM_KEY = 'team:v1:pandas-dev/pandas';
 
-test('first visit: 2 hourly calls + 3 searches; repeat visit: 0', async () => {
+test('first visit: 2 hourly calls + 5 searches on a busy repo; repeat visit: 0', async () => {
   const w = startWorker(pandasRoutes());
   const first = await w.send(ask);
   assert.equal(first.status, 'ok');
@@ -119,7 +125,7 @@ test('first visit: 2 hourly calls + 3 searches; repeat visit: 0', async () => {
   assert.equal(first.verdict.answers[1].text, 'Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed.');
   const again = await w.send(ask);
   assert.equal(again.status, 'ok');
-  assert.equal(w.calls.length, 5);
+  assert.equal(w.calls.length, 7);
   assert.equal(w.store.rate.remaining, 50); // hourly budget read from headers
   assert.equal(w.store.rateSearch.remaining, 9); // search budget tracked separately
 });
@@ -270,7 +276,7 @@ test('fallback: not run with 10+ outside PRs; run even when a window hit the cap
   const url = fallbackUrl(teamOnly, teamOnly);
   assert.match(decodeURIComponent(url), /repo:pandas-dev\/pandas is:pr( -author:\S+){1,10}&/);
   assert.ok(decodeURIComponent(url).split('&')[0].length <= CFG.maxSearchQueryLength + 10);
-  const capped = startWorker({ ...pandasRoutes(), [W1]: searchOk(teamOnly), [W2]: searchOk(teamOnly), [url]: searchOk(empty) });
+  const capped = startWorker({ ...pandasRoutes(), [W1]: searchOk(teamOnly), [W2]: searchOk(teamOnly), [W1_OLD]: searchOk(teamOnly), [W2_OLD]: searchOk(teamOnly), [url]: searchOk(empty) });
   const r = await capped.send(ask);
   assert.ok(capped.calls.includes(url));
   assert.equal(r.verdict.state, 'noneYet');
@@ -361,7 +367,7 @@ test('two tabs asking at once share one fetch', async () => {
   const [a, b] = await Promise.all([w.send(ask), w.send(ask)]);
   assert.equal(a.status, 'ok');
   assert.equal(b.status, 'ok');
-  assert.equal(w.calls.length, 5);
+  assert.equal(w.calls.length, 7); // 1 repo + 5 searches + team;
 });
 
 test('archived repo skips the PR sample', async () => {
@@ -446,7 +452,7 @@ test('cache entries from an older format are ignored and refetched', async () =>
   const w = startWorker(pandasRoutes(), { 'repo:v8:pandas-dev/pandas': { fetchedAt: Date.now(), archived: false, summary: { judgedOutside: 0, mergedOutside: 0 } } });
   const r = await w.send(ask);
   assert.equal(r.status, 'ok');
-  assert.equal(w.calls.length, 5);
+  assert.equal(w.calls.length, 7);
 });
 
 // ---- The team (assignable users) ----
@@ -877,10 +883,7 @@ test('spread: a capped window is also read from its oldest end; a failed extra s
   const d = (days) => new Date(Date.now() - days * DAY).toISOString();
   // The oldest batch of each window: copies of the newest with new numbers and early dates.
   const older = (fx, days) => ({ ...fx, items: fx.items.map((p) => ({ ...p, number: p.number + 100000, created_at: d(days), closed_at: p.closed_at && d(days - 2), pull_request: { ...p.pull_request, merged_at: p.pull_request && p.pull_request.merged_at ? d(days - 2) : null } })) });
-  const [Q1, Q2] = [W1, W2].map((u) => decodeURIComponent(new URL(u, 'https://x').searchParams.get('q')));
-  const W1_OLD = searchUrl(Q1, 'asc');
-  const W2_OLD = searchUrl(Q2, 'asc');
-  const w = startWorker({ ...pandasRoutes(), [W1_OLD]: searchOk(older(pandasW1, 74)), [W2_OLD]: searchOk(older(pandasW2, 119)) }, {}, { spreadSample: true });
+  const w = startWorker({ ...pandasRoutes(), [W1_OLD]: searchOk(older(pandasW1, 74)), [W2_OLD]: searchOk(older(pandasW2, 119)) });
   const r = await w.send(ask);
   assert.deepEqual([...w.calls], [PANDAS, W1, W1_OLD, W2, W2_OLD, WAITING, TEAM]);
   const line = r.verdict.reasons.find((x) => x.startsWith('Opened') && x.includes('newest and oldest 200 of 944 PRs'));
@@ -889,12 +892,12 @@ test('spread: a capped window is also read from its oldest end; a failed extra s
   assert.match(r.verdict.answers.find((a) => a.label === 'Note').text, /batsy read 400 of its 1,786 recent PRs/);
   // The oldest-end search fails: the window still counts, from its newest PRs.
   const down = () => reply({ message: 'Validation Failed' }, 422, '50');
-  const w2 = startWorker({ ...pandasRoutes(), [W1_OLD]: down, [W2_OLD]: down }, {}, { spreadSample: true });
+  const w2 = startWorker({ ...pandasRoutes(), [W1_OLD]: down, [W2_OLD]: down });
   const r2 = await w2.send(ask);
   assert.equal(r2.status, 'ok');
   assert.deepEqual([...r2.verdict.stats], ['18 of 48 merged', '14 still waiting']);
-  // Off (the default): no extra searches.
-  const off = startWorker(pandasRoutes());
+  // On by default; switched off, no extra searches.
+  const off = startWorker(pandasRoutes(), {}, { spreadSample: false });
   await off.send(ask);
-  assert.deepEqual([...off.calls], [PANDAS, ...SEARCHES, TEAM]);
+  assert.deepEqual([...off.calls], [PANDAS, W1, W2, WAITING, TEAM]);
 });

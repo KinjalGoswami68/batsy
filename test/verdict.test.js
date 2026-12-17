@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const CFG = require('../config.js');
-const { isOutsider, isRejectLabel, median, summarizePrs, summarizeWaiting, searchDates, summarizeSearches } = require('../lib/prs.js');
+const { isOutsider, isRejectLabel, median, summarizePrs, summarizeWaiting, searchDates, summarizeSearches, spreadWindow } = require('../lib/prs.js');
 const { computeVerdict, describeError, period, NEXT_STEPS } = require('../lib/verdict.js');
 const TEAM_HINT_TEXT = "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out. Without signing in, GitHub also hides some team members, so a few team PRs can still count as outside.";
 
@@ -895,4 +895,17 @@ test('labels: a namespaced "ai/" area is not an AI label; bot: labels are ignore
   assert.equal(summarizePrs(closed('bot: spam'), CFG, NOW).rejectLabel, null);
   const merged = summarizePrs(prs(10, 8).map((x) => ({ ...x, labels: [{ name: 'bot:merge' }] })), CFG, NOW);
   assert.equal(merged.mergedLabel, null);
+});
+
+test('spreadWindow: both ends named only when the oldest end added PRs and some are still unread', () => {
+  const pr = (number, day) => ({ number, created_at: `2026-10-${String(day).padStart(2, '0')}T00:00:00Z` });
+  const newest = { total_count: 500, items: [pr(9, 20), pr(8, 19)] };
+  const both = spreadWindow(newest, { total_count: 500, items: [pr(1, 2), pr(2, 3)] });
+  assert.equal(both.items.length, 4);
+  assert.deepEqual(both.spread, { oldestTo: Date.parse('2026-10-03T00:00:00Z'), newestFrom: Date.parse('2026-10-19T00:00:00Z') });
+  // Same PRs back, or none: nothing new was read, so no second stretch.
+  assert.equal(spreadWindow(newest, { total_count: 500, items: [pr(9, 20)] }).spread, null);
+  assert.equal(spreadWindow(newest, { total_count: 500, items: [] }).spread, null);
+  // The two ends met: every PR was read, so it's a plain full window.
+  assert.equal(spreadWindow({ total_count: 3, items: [pr(9, 20), pr(8, 19)] }, { total_count: 3, items: [pr(8, 19), pr(7, 18)] }).spread, null);
 });
