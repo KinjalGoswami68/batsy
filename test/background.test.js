@@ -85,9 +85,9 @@ const searchOk = (body) => () => new Response(JSON.stringify(body), {
 const empty = { total_count: 0, incomplete_results: false, items: [] };
 const PANDAS = '/repos/pandas-dev/pandas';
 const [W1, W2, WAITING] = searchPaths('pandas-dev/pandas');
-// Both pandas windows are capped, so each is also read oldest first (spreadSample).
+// Both pandas windows are capped: with spreadSample on, each is also read oldest first.
 const [W1_OLD, W2_OLD] = [W1, W2].map((u) => searchUrl(decodeURIComponent(new URL(u, 'https://x').searchParams.get('q')), 'asc'));
-const SEARCHES = [W1, W1_OLD, W2, W2_OLD, WAITING];
+const SEARCHES = [W1, W2, WAITING];
 const PANDAS_OPEN = `${PANDAS}/pulls?state=open&per_page=1`;
 // The assignable list (the team), asked for after the searches.
 const TEAM = `${PANDAS}/assignees?per_page=100`;
@@ -107,7 +107,7 @@ const ask = { type: 'repoVerdict', owner: 'pandas-dev', repo: 'pandas', openPrs:
 const KEY = 'repo:v13:pandas-dev/pandas';
 const TEAM_KEY = 'team:v1:pandas-dev/pandas';
 
-test('first visit: 2 hourly calls + 5 searches on a busy repo; repeat visit: 0', async () => {
+test('first visit: 2 hourly calls + 3 searches; repeat visit: 0', async () => {
   const w = startWorker(pandasRoutes());
   const first = await w.send(ask);
   assert.equal(first.status, 'ok');
@@ -125,7 +125,7 @@ test('first visit: 2 hourly calls + 5 searches on a busy repo; repeat visit: 0',
   assert.equal(first.verdict.answers[1].text, 'Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed.');
   const again = await w.send(ask);
   assert.equal(again.status, 'ok');
-  assert.equal(w.calls.length, 7);
+  assert.equal(w.calls.length, 5);
   assert.equal(w.store.rate.remaining, 50); // hourly budget read from headers
   assert.equal(w.store.rateSearch.remaining, 9); // search budget tracked separately
 });
@@ -367,7 +367,7 @@ test('two tabs asking at once share one fetch', async () => {
   const [a, b] = await Promise.all([w.send(ask), w.send(ask)]);
   assert.equal(a.status, 'ok');
   assert.equal(b.status, 'ok');
-  assert.equal(w.calls.length, 7); // 1 repo + 5 searches + team;
+  assert.equal(w.calls.length, 5); // 1 repo + 3 searches + team;
 });
 
 test('archived repo skips the PR sample', async () => {
@@ -452,7 +452,7 @@ test('cache entries from an older format are ignored and refetched', async () =>
   const w = startWorker(pandasRoutes(), { 'repo:v12:pandas-dev/pandas': { fetchedAt: Date.now(), archived: false, summary: { judgedOutside: 0, mergedOutside: 0 } } });
   const r = await w.send(ask);
   assert.equal(r.status, 'ok');
-  assert.equal(w.calls.length, 7);
+  assert.equal(w.calls.length, 5);
 });
 
 // ---- The team (assignable users) ----
@@ -883,7 +883,8 @@ test('spread: a capped window is also read from its oldest end; a failed extra s
   const d = (days) => new Date(Date.now() - days * DAY).toISOString();
   // The oldest batch of each window: copies of the newest with new numbers and early dates.
   const older = (fx, days) => ({ ...fx, items: fx.items.map((p) => ({ ...p, number: p.number + 100000, created_at: d(days), closed_at: p.closed_at && d(days - 2), pull_request: { ...p.pull_request, merged_at: p.pull_request && p.pull_request.merged_at ? d(days - 2) : null } })) });
-  const w = startWorker({ ...pandasRoutes(), [W1_OLD]: searchOk(older(pandasW1, 74)), [W2_OLD]: searchOk(older(pandasW2, 119)) });
+  const on = { spreadSample: true };
+  const w = startWorker({ ...pandasRoutes(), [W1_OLD]: searchOk(older(pandasW1, 74)), [W2_OLD]: searchOk(older(pandasW2, 119)) }, {}, on);
   const r = await w.send(ask);
   assert.deepEqual([...w.calls], [PANDAS, W1, W1_OLD, W2, W2_OLD, WAITING, TEAM]);
   const line = r.verdict.reasons.find((x) => x.startsWith('Opened') && x.includes('newest 100 and oldest 100 of 944 PRs'));
@@ -892,13 +893,13 @@ test('spread: a capped window is also read from its oldest end; a failed extra s
   assert.match(r.verdict.answers.find((a) => a.label === 'Note').text, /batsy read 400 of its 1,786 recent PRs/);
   // The oldest-end search fails: the window still counts, from its newest PRs.
   const down = () => reply({ message: 'Validation Failed' }, 422, '50');
-  const w2 = startWorker({ ...pandasRoutes(), [W1_OLD]: down, [W2_OLD]: down });
+  const w2 = startWorker({ ...pandasRoutes(), [W1_OLD]: down, [W2_OLD]: down }, {}, on);
   const r2 = await w2.send(ask);
   assert.equal(r2.status, 'ok');
   assert.deepEqual([...r2.verdict.stats], ['18 of 48 merged', '14 still waiting']);
   // Only the oldest-end search hits the limit (the rest go through): the newest
   // count shows, but it isn't kept for a day, and batsy asks again after the reset.
-  const w3 = startWorker({ ...pandasRoutes(), [W2_OLD]: SEARCH_FAILURES['too many requests (429)'][0] });
+  const w3 = startWorker({ ...pandasRoutes(), [W2_OLD]: SEARCH_FAILURES['too many requests (429)'][0] }, {}, on);
   const r3 = await w3.send(ask);
   assert.equal(r3.status, 'ok');
   assert.ok(w3.calls.includes(WAITING));
@@ -906,8 +907,8 @@ test('spread: a capped window is also read from its oldest end; a failed extra s
   assert.equal(w3.store[KEY].partial, true);
   await w3.send(ask);
   assert.equal(w3.calls.filter((c) => c === PANDAS).length, 2);
-  // On by default; switched off, no extra searches.
-  const off = startWorker(pandasRoutes(), {}, { spreadSample: false });
+  // Off (the default, as in 0.5.1): 3 searches, no oldest-end ones.
+  const off = startWorker(pandasRoutes());
   await off.send(ask);
   assert.deepEqual([...off.calls], [PANDAS, W1, W2, WAITING, TEAM]);
 });

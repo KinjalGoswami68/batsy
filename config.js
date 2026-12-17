@@ -46,8 +46,9 @@
     // A window with more PRs than one search returns is also read from its
     // oldest end (one more search), so the sample isn't only its newest days
     // (Dec 2026 audit, 20 capped repos: average gap to the full count 4.0
-    // points from the newest 100 alone, 1.2 reading both ends).
-    spreadSample: true,
+    // points from the newest 100 alone, 1.2 reading both ends). Off: it costs
+    // 2 more of GitHub's 10 free searches a minute on every busy repo.
+    spreadSample: false,
     maxPrAgeDays: 120,
     // "Clearly slow", said in the line itself, not only the panel. A merge that
     // typically takes a month is past the point where minPrAgeDays already calls

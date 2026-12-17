@@ -322,7 +322,7 @@ const inFlight = new Map();
 // ignored (and pruned) instead of breaking the code that reads them.
 // repo v10: the fallback search (small repos) and its young outside PRs.
 // repo v12: authors count outside drafts apart; process labels grew (Dec 2026).
-// repo v13: busy windows read from both ends (spread), so v12 counts are newest-only.
+// repo v13: prefixed labels (ai/kind:bugfix) and bot: labels no longer count as rejections.
 // team: the assignable list (logins, kept 7 days, never shown).
 // signs: a small repo's CONTRIBUTING file and good first issue count (24 hours).
 // pr: a PR's state, author and (own open PRs) timeline events, 1 hour.
