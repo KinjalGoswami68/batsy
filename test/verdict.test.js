@@ -147,12 +147,12 @@ test('real fixtures, windows: apap (everything fits, one team member left out)',
     'Last outside PR merged 2 days ago.',
     // That one PR is the team member's.
     '1 PR has been open for more than 30 days; none is from outside.',
-    'Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.',
+    'Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.',
   ]);
   // The team caveat is hover text on the team line.
   assert.deepEqual(v.hints, {
-    'Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.':
-      "Team: people who can be assigned issues here. Some can't be seen without signing in, so a few may still count as outside.",
+    'Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.':
+      "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out.",
   });
 });
 
@@ -179,7 +179,7 @@ test('real fixtures, windows: fastapi (long waits are said in the line itself)',
 test('real fixtures, team: godot and vscode, where team members look like outsiders', () => {
   const godot = windowsVerdict('godot', 100);
   assert.deepEqual(godot.stats, ['36 of 103 merged', '39 still waiting']);
-  assert.ok(godot.reasons.includes('Left out as team: 6 people, 25 PRs. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.'));
+  assert.ok(godot.reasons.includes('Left out: 25 PRs by people with access to this repo. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.'));
   // The team wrote 25 of godot's 128: under half, so "Note" doesn't mention it.
   assert.deepEqual(godot.answers.at(-1), { label: 'Note', text: '8 closed PRs were labelled spam.', parts: [{ text: '8 closed PRs were labelled spam.' }] });
   // vscode: 103 of its 121 "outside" PRs came from 21 assignable people.
@@ -188,9 +188,9 @@ test('real fixtures, team: godot and vscode, where team members look like outsid
   assert.deepEqual(vscode.stats, ['6 of 18 merged', 'small sample', '8 still waiting']);
   const watch = vscode.answers.find((a) => a.label === 'Note');
   assert.equal(watch.text, 'Of the 200 PRs opened 30 to 120 days ago, only 18 came from outside. The rest came from the team (167) and bots (15). Based on only 18 outside PRs.');
-  assert.match(watch.parts[0].hint, /Team: people who can be assigned issues here\./); // hover on the team sentence only
+  assert.match(watch.parts[0].hint, /^People GitHub lets be assigned issues here\./); // hover on the team sentence only
   assert.equal(watch.parts[1].hint, undefined);
-  assert.ok(vscode.reasons.includes('Left out as team: 21 people, 103 PRs. Regulars (3+ PRs each): 5 of 7 merged. Everyone else: 1 of 11 merged.'));
+  assert.ok(vscode.reasons.includes('Left out: 103 PRs by people with access to this repo. Regulars (3+ PRs each): 5 of 7 merged. Everyone else: 1 of 11 merged.'));
 });
 
 // Team check pending: the team call failed (in Chrome, 15 Dec: the hourly limit).

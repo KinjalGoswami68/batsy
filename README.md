@@ -40,7 +40,7 @@ batsy isn't in the Chrome Web Store yet. To install it:
 |---|---|
 | ✓ Open to outside PRs | More than 56% of recent outside PRs were merged. |
 | ◐ About half of outside PRs get merged | 44 to 56% were merged. Close to the line between Open and Selective, so batsy doesn't pick a side. |
-| ◐ Selective about outside PRs | Some get merged (27 to 43%). |
+| ◐ Selective about outside PRs | Some get merged (more than 26% and less than 44%). |
 | ◐ About 1 in 5 outside PRs get merged | 14 to 26% were merged. Close to the line between Selective and Hard. |
 | ✕ Hard to get a PR merged here | Fewer than 14% get merged. |
 | ◐ Open in the past, not lately | Older outside PRs got merged, but none of the 3 or more opened in the last 4 months. |
@@ -133,7 +133,7 @@ list; those cost no searches.
 | Term | What it means |
 |---|---|
 | Outside PR | A pull request whose author is not an owner, member or collaborator of the repo, is not a bot, and is not on the team. |
-| Team | People GitHub lets be assigned issues in the repo (one list, kept 7 days). Some of them show up as plain contributors, because their organisation membership is private, so without this check their PRs would count as outside. The panel says how many people and PRs were left out, never who. |
+| Team | People GitHub lets be assigned issues in the repo (one list, kept 7 days). Some of them show up as plain contributors, because their organisation membership is private, so without this check their PRs would count as outside. This list means "people with access to this repo", not "people who can merge": on some repos it includes people with triage access who can't merge, so a few real outside PRs are left out (see How accurate is it). The panel says how many PRs were left out ("Left out: 12 PRs by people with access to this repo"), never who. |
 | Regulars | Outside authors with 3 or more PRs in the sample. The panel gives their merge rate and everyone else's apart, since a regular's record says little about a newcomer's chances. |
 | Sample | PRs opened 30 to 120 days ago, in two windows: 30 to 75 days ago and 75 to 120 days ago. Each window holds at most its 100 newest PRs (GitHub's limit per search); the panel says when a window had more. The verdict and "m of n merged" use both windows together. |
 | Still waiting | Outside PRs in the two windows that are still open (not drafts). They count as not merged. Every count on the line comes from the windows, so the numbers add up. |

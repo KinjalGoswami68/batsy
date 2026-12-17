@@ -46,10 +46,10 @@ window.BATSY_DEMO = {
           "Opened 16 Aug–29 Sep: 1 of 1 merged.",
           "Last outside PR merged 2 days ago.",
           "1 PR has been open for more than 30 days; none is from outside.",
-          "Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
+          "Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
         ],
         "hints": {
-          "Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.": "Team: people who can be assigned issues here. Some can't be seen without signing in, so a few may still count as outside."
+          "Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.": "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out."
         },
         "nextStep": "Pick an issue, check it's free, and start."
       }
@@ -156,10 +156,10 @@ window.BATSY_DEMO = {
           "Last outside PR merged today.",
           "4,732 PRs have been open for more than 30 days; of the oldest 100 checked, 66 are from outside, the longest waiting 7 years.",
           "14 of these were closed within an hour of opening; 8 were labelled spam.",
-          "Left out as team: 6 people, 25 PRs. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged."
+          "Left out: 25 PRs by people with access to this repo. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged."
         ],
         "hints": {
-          "Left out as team: 6 people, 25 PRs. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.": "Team: people who can be assigned issues here. Some can't be seen without signing in, so a few may still count as outside."
+          "Left out: 25 PRs by people with access to this repo. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.": "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out."
         },
         "nextStep": "Pick a small issue a maintainer asked for, and comment before you start."
       }
@@ -359,10 +359,10 @@ window.BATSY_DEMO = {
           "Opened 16 Aug–29 Sep: 1 of 1 merged.",
           "Last outside PR merged 2 days ago.",
           "1 PR has been open for more than 30 days; none is from outside.",
-          "Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
+          "Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
         ],
         "hints": {
-          "Left out as team: 1 person, 3 PRs. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.": "Team: people who can be assigned issues here. Some can't be seen without signing in, so a few may still count as outside."
+          "Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.": "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out."
         },
         "nextStep": "Pick an issue, check it's free, and start."
       }
