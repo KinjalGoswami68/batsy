@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const CFG = require('../config.js');
 const { isOutsider, isRejectLabel, median, summarizePrs, summarizeWaiting, searchDates, summarizeSearches } = require('../lib/prs.js');
 const { computeVerdict, describeError, period, NEXT_STEPS } = require('../lib/verdict.js');
+const TEAM_HINT_TEXT = "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out. Without signing in, GitHub also hides some team members, so a few team PRs can still count as outside.";
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = Date.parse('2026-12-03T12:00:00Z');
@@ -118,7 +119,7 @@ test('real fixtures, windows: pandas (both windows over GitHub\'s 100 cap, waiti
   assert.deepEqual(v.reasons, [
     'Opened 9–13 Nov (newest 100 of 944): 8 of 33 merged, 12 waiting.',
     'Opened 27–29 Sep (newest 100 of 842): 10 of 15 merged, 2 waiting.',
-    'Last outside PR merged 9 days ago.',
+    "Newest merge among the outside PRs checked: 9 days ago. PRs opened in the last 30 days aren't checked yet.",
     // GitHub's total first, then what the 100 checked show.
     '134 PRs have been open for more than 30 days; of the oldest 100 checked, 74 are from outside, the longest waiting 19 months. The repo has 349 open PRs in total.',
     '4 of these were closed within an hour of opening.',
@@ -132,7 +133,8 @@ test('real fixtures, windows: pandas (both windows over GitHub\'s 100 cap, waiti
     { label: 'Track record', text: 'Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed.', hint: 'Outside PRs opened 30 to 120 days ago.' },
     { label: 'Wait time', text: 'Merged ones take about 2 days.' },
     // 200 of the 1,786 PRs in the two windows: under a quarter read.
-    { label: 'Note', text: 'Busy repo: batsy read 200 of its 1,786 recent PRs, so the share can be several points off.', parts: [{ text: 'Busy repo: batsy read 200 of its 1,786 recent PRs, so the share can be several points off.' }] },
+    // Outside PRs under half of those checked: who wrote the rest, then the busy-repo note.
+    { label: 'Note', text: 'Of the 200 PRs opened 30 to 120 days ago, only 49 came from outside. The rest came from the team (146) and bots (5). Busy repo: batsy read 200 of its 1,786 recent PRs, so the share can be several points off.', parts: [{ text: 'Of the 200 PRs opened 30 to 120 days ago, only 49 came from outside. The rest came from the team (146) and bots (5).', hint: TEAM_HINT_TEXT }, { text: 'Busy repo: batsy read 200 of its 1,786 recent PRs, so the share can be several points off.' }] },
   ]);
   // No footnote: "(newest 100 of 944)" says it. No team left out, so no hover text.
   assert.equal(v.footnote, undefined);
@@ -146,7 +148,7 @@ test('real fixtures, windows: apap (everything fits, one team member left out)',
   assert.deepEqual(v.reasons, [
     'Opened 30 Sep–13 Nov: 17 of 18 merged.',
     'Opened 16 Aug–29 Sep: 1 of 1 merged.',
-    'Last outside PR merged 2 days ago.',
+    "Newest merge among the outside PRs checked: 2 days ago. PRs opened in the last 30 days aren't checked yet.",
     // That one PR is the team member's.
     '1 PR has been open for more than 30 days; none is from outside.',
     'Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged.',
@@ -210,7 +212,7 @@ test('team check pending, regulars wrote most PRs (vscode): the verdict rests on
   assert.equal(watch.parts[0].text, 'Team not checked yet, so regulars are left out of these numbers.'); // pending comes first
   assert.match(watch.parts[0].hint, /It will try again when you open this repo after .+.$/);
   // The window lines count the same people, so they add up to the line.
-  assert.deepEqual(v.reasons.slice(0, 2), ['Opened 13 Nov (newest 100 of 5050): 3 of 10 merged, 5 waiting.', 'Opened 29 Sep (newest 100 of 3660): 5 of 10 merged, 3 waiting.']);
+  assert.deepEqual(v.reasons.slice(0, 2), ['Opened 13 Nov (newest 100 of 5,050): 3 of 10 merged, 5 waiting.', 'Opened 29 Sep (newest 100 of 3,660): 5 of 10 merged, 3 waiting.']);
   assert.equal(v.reasons.at(-1), 'Regulars (3+ PRs each): 92 of 101 merged. Everyone else: 8 of 20 merged.');
   assert.match(v.hints['team check pending'], /^batsy couldn't check yet who is on this repo's team\. Regulars wrote most of these PRs and may be on the team, so the verdict counts everyone else\. It will try again when you open this repo after .+\.$/);
   // No sentence about the failure in the panel itself.
@@ -277,7 +279,7 @@ test('small sample: said on the line below 30 judged PRs, not at 30', () => {
 test('past record: past tense, out of 10, adding up to 10, "fewer than 1" for small parts', () => {
   const chances = (list) => verdictFor(list).answers.find((a) => a.label === 'Track record')?.text;
   assert.equal(chances(prs(40, 16)), 'Out of 10 outside PRs, about 4 got merged, 6 were closed.'); // no waiting: left out
-  assert.equal(chances(prs(40, 40)), 'Out of 10 outside PRs, about 10 got merged.');
+  assert.equal(chances(prs(40, 40)), 'Out of 10 outside PRs, all got merged.');
   assert.equal(chances(prs(100, 2)), 'Out of 10 outside PRs, fewer than 1 got merged, about 10 were closed.');
   // Nothing merged: the real counts instead of out of 10.
   assert.equal(chances(prs(30, 0)), '30 were closed.');
@@ -355,7 +357,7 @@ test('real fixture: pallets/flask pulls list (Dec 2026)', () => {
   assert.equal(v.state, 'hard');
   assert.deepEqual(v.stats, ['2 of 96 merged']);
   assert.deepEqual(v.reasons, [
-    'Last outside PR merged 4 months ago.',
+    "Newest merge among the outside PRs checked: 4 months ago. PRs opened in the last 30 days aren't checked yet.",
     'The repo has 3 open PRs in total.',
     '60 of these were closed within an hour of opening; 10 were labelled rejected AI.',
     'Regulars (3+ PRs each): 0 of 6 merged. Everyone else: 2 of 90 merged.',
@@ -435,7 +437,7 @@ test('the line has only the counts; time and open count are in the panel', () =>
   assert.equal(v.state, 'open'); // 10 of 15
   assert.deepEqual(v.stats, ['10 of 15 merged', 'small sample', '5 still waiting']);
   assert.deepEqual(v.reasons, [
-    'Last outside PR merged 30 days ago.',
+    "Newest merge among the outside PRs checked: 30 days ago. PRs opened in the last 30 days aren't checked yet.",
     'The repo has 42 open PRs in total.',
     'Merged PRs came from 10 different people.',
   ]);
@@ -462,7 +464,7 @@ test('typical time to merge needs at least 5 merged PRs', () => {
   const four = verdictFor(prs(10, 4));
   assert.deepEqual(four.stats, ['4 of 10 merged', 'small sample']);
   assert.ok(!four.answers.some((a) => a.label === 'Wait time')); // no time from 4
-  assert.equal(four.reasons[0], 'Last outside PR merged 30 days ago.');
+  assert.equal(four.reasons[0], "Newest merge among the outside PRs checked: 30 days ago. PRs opened in the last 30 days aren't checked yet.");
   const five = verdictFor(prs(10, 5));
   assert.deepEqual(five.stats, ['5 of 10 merged', 'small sample', 'close to the line']);
   assert.deepEqual(five.answers.find((a) => a.label === 'Wait time'), { label: 'Wait time', text: 'Merged ones take about 4 days.' });
@@ -642,7 +644,7 @@ test('small repo, 5 outside PRs (made up): an early read, the date, and the youn
     'last push 3 days ago.', // signs of life: only the free part until the panel is opened
   ]);
   assert.equal(v.wantsSigns, true);
-  assert.ok(v.reasons.includes('Also checked: all 10 PRs ever opened here, since March 2025.'));
+  assert.ok(v.reasons.includes('Also checked: every PR here, the first in March 2025.'));
   assert.ok(v.reasons.includes('1 merged PR in the PRs checked came from bots (not counted as outside).'));
   // Never a percentage or an out-of-10 line under 10 PRs.
   assert.ok(!/%|Out of 10/.test(JSON.stringify(v)));
@@ -851,8 +853,24 @@ test('busy repo note: only when under thinSampleShare of the windows was read, a
   const d = searchDates(CFG, now);
   const entry = summarizeSearches([{ ...d.windows[0], data: fx('w1') }, { ...d.windows[1], data: fx('w2') }], fx('waiting'), CFG, now, { logins: [] });
   const note = (cfg) => (computeVerdict({ archived: false, ...entry }, cfg, now).answers.find((a) => a.label === 'Note') || {}).text || '';
-  assert.match(note(CFG), /^Busy repo: batsy read 200 of its 1,786 recent PRs/);
-  assert.equal(note({ ...CFG, thinSampleShare: 0.1 }), ''); // 200 of 1,786 is 11%: over a 10% cut-off
+  assert.match(note(CFG), /Busy repo: batsy read 200 of its 1,786 recent PRs/);
+  assert.ok(!note({ ...CFG, thinSampleShare: 0.1 }).includes('Busy repo')); // 200 of 1,786 is 11%: over a 10% cut-off
   // A window that holds everything (apap) gets no note.
   assert.ok(!JSON.stringify(windowsVerdict('apap')).includes('Busy repo'));
+});
+
+test('0.5.1 polish: nearly all, commas, slow wait time, process labels', () => {
+  assert.equal(verdictFor(prs(40, 39)).answers.find((a) => a.label === 'Track record').text, 'Out of 10 outside PRs, nearly all got merged.');
+  // Commas on big counts.
+  assert.ok(verdictFor(prs(20, 15), {}, 3507).reasons.includes('The repo has 3,507 open PRs in total.'));
+  // Slow: how long open ones waited, even under slowWaitDays.
+  const now = NOW;
+  const entry = { archived: false, pushedAt: now, summary: summary([...prs(10, 2), ...openPrs(12, 40)]), waiting: { total: 12, count: 12, checked: 12, capped: false, medianDays: 40, longestDays: 60 } };
+  const slow = computeVerdict(entry, CFG, now);
+  assert.equal(slow.state, 'slow');
+  assert.match(slow.answers.find((a) => a.label === 'Wait time').text, /Open ones have typically waited/);
+  // "triaged" is about the PR's state, not what it changes.
+  const labelled = (name) => summary(prs(10, 8).map((x) => ({ ...x, labels: [{ name }] }))).mergedLabel;
+  assert.equal(labelled('bug').name, 'bug'); // a real topic still shows
+  for (const name of ['triaged', 'needs-triage', 'stale', 'wip', 'ready']) assert.equal(labelled(name), null, name);
 });

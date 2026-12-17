@@ -115,6 +115,10 @@
 .issue {
   font-size: 14px;
   font-weight: 600;
+  /* Hanging indent the width of the glyph (1em + its 4px margin), so a wrapped
+     second row lines up with the text above it. */
+  padding-left: calc(1em + 4px);
+  text-indent: calc(-1em - 4px);
   color: var(--fgColor-default, var(--color-fg-default));
 }
 .issue a,

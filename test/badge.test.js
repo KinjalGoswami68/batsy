@@ -138,3 +138,19 @@ test('panel: stays open when the verdict is redrawn, and reports opening', () =>
     delete globalThis.document;
   }
 });
+
+test('the grey "Outside PRs" line shows in every state, even when the headline has no "outside PRs"', () => {
+  globalThis.document = { createElement: (tag) => new FakeNode(tag) };
+  try {
+    const Badge = require('../ui/badge.js');
+    const now = Date.now();
+    const verdict = computeVerdict({ archived: true, pushedAt: now, summary: summarizePrs([], CFG, now) }, CFG, now);
+    assert.ok(!/outside PRs?/.test(verdict.headline));
+    const host = Badge.createHost('preflight-root');
+    Badge.render(host, { kind: 'verdict', verdict }, undefined, null, () => {});
+    const nodes = [...host.shadowRoot.walk()];
+    assert.ok(nodes.some((n) => n.attributes.class === 'definition' && /^Outside PRs: pull requests from people who aren't maintainers/.test(n.textContent)));
+  } finally {
+    delete globalThis.document;
+  }
+});

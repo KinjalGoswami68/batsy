@@ -44,7 +44,7 @@ window.BATSY_DEMO = {
         "reasons": [
           "Opened 30 Sep–13 Nov: 17 of 18 merged.",
           "Opened 16 Aug–29 Sep: 1 of 1 merged.",
-          "Last outside PR merged 2 days ago.",
+          "Newest merge among the outside PRs checked: 2 days ago. PRs opened in the last 30 days aren't checked yet.",
           "1 PR has been open for more than 30 days; none is from outside.",
           "Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
         ],
@@ -83,8 +83,12 @@ window.BATSY_DEMO = {
           },
           {
             "label": "Note",
-            "text": "Busy repo: batsy read 200 of its 1,786 recent PRs, so the share can be several points off.",
+            "text": "Of the 200 PRs opened 30 to 120 days ago, only 49 came from outside. The rest came from the team (146) and bots (5). Busy repo: batsy read 200 of its 1,786 recent PRs, so the share can be several points off.",
             "parts": [
+              {
+                "text": "Of the 200 PRs opened 30 to 120 days ago, only 49 came from outside. The rest came from the team (146) and bots (5).",
+                "hint": "People GitHub lets be assigned issues here. That's usually the people who run the project, but on some repos it includes people who can triage issues and can't merge, so a few real outside PRs may be left out. Without signing in, GitHub also hides some team members, so a few team PRs can still count as outside."
+              },
               {
                 "text": "Busy repo: batsy read 200 of its 1,786 recent PRs, so the share can be several points off."
               }
@@ -94,7 +98,7 @@ window.BATSY_DEMO = {
         "reasons": [
           "Opened 9–13 Nov (newest 100 of 944): 8 of 33 merged, 12 waiting.",
           "Opened 27–29 Sep (newest 100 of 842): 10 of 15 merged, 2 waiting.",
-          "Last outside PR merged 9 days ago.",
+          "Newest merge among the outside PRs checked: 9 days ago. PRs opened in the last 30 days aren't checked yet.",
           "134 PRs have been open for more than 30 days; of the oldest 100 checked, 74 are from outside, the longest waiting 19 months. The repo has 349 open PRs in total.",
           "4 of these were closed within an hour of opening.",
           "5 merged PRs in these windows came from bots (not counted as outside).",
@@ -165,7 +169,7 @@ window.BATSY_DEMO = {
         "reasons": [
           "Opened 10–13 Nov (newest 100 of 901): 18 of 52 merged, 19 waiting.",
           "Opened 26–29 Sep (newest 100 of 976): 18 of 51 merged, 20 waiting.",
-          "Last outside PR merged today.",
+          "Newest merge among the outside PRs checked: today. PRs opened in the last 30 days aren't checked yet.",
           "4,732 PRs have been open for more than 30 days; of the oldest 100 checked, 66 are from outside, the longest waiting 7 years.",
           "14 of these were closed within an hour of opening; 8 were labelled spam.",
           "Left out: 25 PRs by people with access to this repo. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged."
@@ -369,7 +373,7 @@ window.BATSY_DEMO = {
         "reasons": [
           "Opened 30 Sep–13 Nov: 17 of 18 merged.",
           "Opened 16 Aug–29 Sep: 1 of 1 merged.",
-          "Last outside PR merged 2 days ago.",
+          "Newest merge among the outside PRs checked: 2 days ago. PRs opened in the last 30 days aren't checked yet.",
           "1 PR has been open for more than 30 days; none is from outside.",
           "Left out: 3 PRs by someone with access to this repo. Regulars (3+ PRs each): 12 of 12 merged. Everyone else: 6 of 7 merged."
         ],

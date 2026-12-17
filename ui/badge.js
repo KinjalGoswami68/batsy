@@ -63,7 +63,9 @@
     // "Outside PRs" is explained three ways (rule 9): a hover tooltip for mouse
     // users, a description screen readers announce with the button, and the
     // first line of the panel, which keyboard users open with Enter.
-    const explains = /outside PRs?/.test(v.headline);
+    // Every state, not only headlines that say "outside PRs": the panel and
+    // Details use the term everywhere.
+    const explains = true;
     const definition = `Outside PRs: ${OUTSIDE_TIP.charAt(0).toLowerCase()}${OUTSIDE_TIP.slice(1)}`;
     const summary = el(
       'button',
