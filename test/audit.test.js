@@ -10,15 +10,16 @@ const iso = (daysAgo, plus = 0) => new Date(Date.now() - daysAgo * DAY + plus * 
 const FAKE_TOKEN = 'fake-token-for-tests-only';
 
 // One repo. Window A (opened 31-75 days ago): 24 outside PRs, 12 merged, plus
-// a hidden team member (CONTRIBUTOR, but can push) with 4 merged PRs and one
-// bot PR. batsy's search returns only the 12 merged outside PRs of the 24.
+// a hidden team member (CONTRIBUTOR, but reviews with push access) with 4
+// merged PRs, and one bot PR. maint1 merges everything; user5 reviews without
+// push access, so stays outside. batsy's search returns only the 12 merged outside PRs of the 24.
 // Window B (76-120 days ago): 10 outside PRs, 2 merged, all returned.
 function scenario() {
   const prs = [];
   let n = 1;
-  const add = (win, login, merged, opts = {}) => prs.push({ n: n++, win, login, merged, assoc: 'CONTRIBUTOR', bot: false, push: false, ...opts });
-  for (let i = 0; i < 24; i++) add('A', `user${i}`, i < 12, { inSample: i < 12 });
-  for (let i = 0; i < 4; i++) add('A', 'user99', true, { push: true, inSample: true });
+  const add = (win, login, merged, opts = {}) => prs.push({ n: n++, win, login, merged, assoc: 'CONTRIBUTOR', bot: false, reviews: [], ...opts });
+  for (let i = 0; i < 24; i++) add('A', `user${i}`, i < 12, { inSample: i < 12, reviews: i === 0 ? [['user99', true], ['user5', false]] : [] });
+  for (let i = 0; i < 4; i++) add('A', 'user99', true, { inSample: true });
   add('A', 'bot1', true, { bot: true, inSample: true });
   for (let i = 0; i < 10; i++) add('B', `user${50 + i}`, i < 2, { inSample: true });
   return prs.map((p) => ({ ...p, created: iso(p.win === 'A' ? 50 : 100), closed: iso(p.win === 'A' ? 50 : 100, 3) }));
@@ -37,11 +38,14 @@ const restItem = (p) => ({
 });
 const gqlNode = (p) => ({
   number: p.n, createdAt: p.created, closedAt: p.closed, mergedAt: p.merged ? p.closed : null, state: p.merged ? 'MERGED' : 'CLOSED',
-  isDraft: false, authorAssociation: p.assoc, authorCanPushToRepository: p.push,
+  isDraft: false, authorAssociation: p.assoc, mergedBy: p.merged ? { login: 'maint1' } : null,
   author: { login: p.login, __typename: p.bot ? 'Bot' : 'User' }, labels: { nodes: [] },
+  reviews: { nodes: p.reviews.map(([login, push]) => ({ authorCanPushToRepository: push, author: { login } })) },
 });
 
-function fakeGitHub(prs) {
+const SCHEMA = { pr: { fields: [{ name: 'number' }, { name: 'mergedBy' }] }, review: { fields: [{ name: 'authorCanPushToRepository' }] } };
+
+function fakeGitHub(prs, schema = SCHEMA) {
   const calls = [];
   const json = (body, headers = {}) => new Response(JSON.stringify(body), { headers: { 'x-ratelimit-remaining': '50', 'x-ratelimit-reset': '9999999999', ...headers } });
   const winOf = (q) => {
@@ -54,7 +58,7 @@ function fakeGitHub(prs) {
     if (url === 'https://api.github.com/graphql') {
       assert.equal(auth, `bearer ${FAKE_TOKEN}`);
       const { query, variables } = JSON.parse(opts.body);
-      if (query.includes('__type(name')) return json({ data: { __type: { fields: [{ name: 'number' }, { name: 'authorCanPushToRepository' }] } } });
+      if (query.includes('__type(name')) return json({ data: schema });
       if (query.includes('repository(')) return json({ data: { repository: { nameWithOwner: 'fake-org/fake-repo', pullRequests: { totalCount: 3 } } } });
       const nodes = prs.filter((p) => p.win === winOf(variables.q)).map(gqlNode);
       return json({ data: { search: { issueCount: nodes.length, pageInfo: { hasNextPage: false, endCursor: null }, nodes } } });
@@ -96,10 +100,25 @@ test('audit: label errors and the sample gap are counted apart, counts only, tok
     // Nothing written or printed holds a username or the token.
     const written = fs.readdirSync(out).map((f) => fs.readFileSync(path.join(out, f), 'utf8')).join('\n') + printed.join('\n');
     assert.ok(!/user\d|maint1|bot1/.test(written));
+    assert.match(report.limit, /never merged or reviewed/);
     assert.ok(!written.includes(FAKE_TOKEN));
   } finally {
     globalThis.fetch = realFetch;
     delete process.env.BATSY_AUDIT_TOKEN;
     fs.rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('audit: stops before any audit when GitHub lacks a field the team truth needs', async () => {
+  const realFetch = globalThis.fetch;
+  process.env.BATSY_AUDIT_TOKEN = FAKE_TOKEN;
+  const calls = fakeGitHub(scenario(), { pr: { fields: [{ name: 'mergedBy' }] }, review: { fields: [{ name: 'state' }] } });
+  try {
+    const { run } = require('../tools/audit.js');
+    await assert.rejects(run(['fake-org/fake-repo'], os.tmpdir(), () => {}), /no PullRequestReview\.authorCanPushToRepository/);
+    assert.equal(calls.length, 1); // only the schema check
+  } finally {
+    globalThis.fetch = realFetch;
+    delete process.env.BATSY_AUDIT_TOKEN;
   }
 });

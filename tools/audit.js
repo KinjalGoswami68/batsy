@@ -69,8 +69,11 @@ async function gql(query, variables) {
   }
 }
 
-const PR_FIELDS = `number createdAt closedAt mergedAt state isDraft authorAssociation authorCanPushToRepository
-  author { login __typename } labels(first: 10) { nodes { name } }`;
+// Push access shows in the data two ways: who merged a PR, and reviews whose
+// author can push. The first 30 reviews per PR are read.
+const PR_FIELDS = `number createdAt closedAt mergedAt state isDraft authorAssociation
+  author { login __typename } mergedBy { login } labels(first: 10) { nodes { name } }
+  reviews(first: 30) { nodes { authorCanPushToRepository author { login } } }`;
 
 // Search returns at most 1,000 results, so busy windows are split by date.
 async function prsIn(full, from, to) {
@@ -102,7 +105,8 @@ const asItem = (n) => ({
   closed_at: n.closedAt,
   pull_request: { merged_at: n.mergedAt },
   labels: n.labels.nodes,
-  push: n.authorCanPushToRepository, // ignored by lib/prs.js
+  // People with push access seen on this PR (ignored by lib/prs.js).
+  pushers: [n.mergedBy && n.mergedBy.login, ...n.reviews.nodes.filter((v) => v.authorCanPushToRepository && v.author).map((v) => v.author.login)].filter(Boolean),
 });
 
 const kind = (p, team) => (!p.user || p.user.type === 'Bot' || /\[bot\]$/i.test(p.user.login) ? 'bot'
@@ -136,10 +140,14 @@ async function auditRepo(w, owner, repo) {
   const truthWindows = [];
   for (const d of dates.windows) truthWindows.push({ ...d, data: { total_count: 0, items: (await prsIn(full, d.from, d.to)).map(asItem) } });
   truthWindows.forEach((t) => { t.data.total_count = t.data.items.length; });
-  // The true team, in memory only: GitHub's role, or push access to the repo.
-  const nodesTeam = new Set(truthWindows.flatMap((t) => t.data.items)
-    .filter((p) => p.user && p.user.type !== 'Bot' && (ROLES.has(p.author_association) || p.push))
-    .map((p) => p.user.login.toLowerCase()));
+  // The true team, in memory only: anyone who merged a PR or reviewed with push
+  // access in the window, plus authors GitHub labels OWNER, MEMBER or COLLABORATOR.
+  // Someone with push access who did neither in the window is still missed.
+  const all = truthWindows.flatMap((t) => t.data.items);
+  const nodesTeam = new Set([
+    ...all.flatMap((p) => p.pushers),
+    ...all.filter((p) => p.user && p.user.type !== 'Bot' && ROLES.has(p.author_association)).map((p) => p.user.login),
+  ].map((l) => l.toLowerCase()));
   const team = { logins: [...nodesTeam] };
 
   const find = (test) => (w.seen.filter((s) => test(s.q)).pop() || {}).data;
@@ -180,20 +188,24 @@ async function main() {
   const repos = process.argv.slice(2);
   if (!process.env.BATSY_AUDIT_TOKEN) {
     console.error('BATSY_AUDIT_TOKEN is not set. The truth side needs your read-only token; set it in this PowerShell window and run again. Nothing was fetched.');
-    process.exit(1);
+    process.exitCode = 1;
+    return;
   }
   if (!repos.length || repos.some((r) => !/^[\w.-]+\/[\w.-]+$/.test(r))) {
     console.error('Usage: node tools/audit.js owner/repo [owner/repo ...]');
-    process.exit(1);
+    process.exitCode = 1;
+    return;
   }
   await run(repos, path.join(ROOT, 'dist'));
 }
 
 // outDir: where the counts-only report goes (dist/ is git-ignored).
 async function run(repos, outDir, log = console.log) {
-  // Stop early if GitHub doesn't have the push-access field this audit relies on.
-  const schema = await gql('{ __type(name: "PullRequest") { fields { name } } }');
-  if (!schema.__type.fields.some((f) => f.name === 'authorCanPushToRepository')) throw new Error('GraphQL has no PullRequest.authorCanPushToRepository: the team truth needs another source.');
+  // Stop early if GitHub lacks the fields the team truth relies on.
+  const schema = await gql('{ pr: __type(name: "PullRequest") { fields { name } } review: __type(name: "PullRequestReview") { fields { name } } }');
+  const has = (t, f) => !!schema[t] && schema[t].fields.some((x) => x.name === f);
+  const missing = [['pr', 'mergedBy', 'PullRequest.mergedBy'], ['review', 'authorCanPushToRepository', 'PullRequestReview.authorCanPushToRepository']].filter(([t, f]) => !has(t, f)).map(([, , n]) => n);
+  if (missing.length) throw new Error(`GraphQL has no ${missing.join(' or ')}: the team truth needs another source. Nothing was audited.`);
   const w = startWorker();
   const rows = [];
   for (const r of repos) {
@@ -207,6 +219,7 @@ async function run(repos, outDir, log = console.log) {
   const report = {
     ranAt: new Date().toISOString(),
     note: 'Counts only. batsy = its own code without a token. sampleTrueLabels = the PRs batsy sampled, with true team and bot labels. truth = every PR in the same two windows. labels = label errors inside the sample; the sample gap is sampleTrueLabels against truth.',
+    limit: 'True team = anyone who merged a PR or reviewed with push access in the window, plus authors GitHub labels OWNER, MEMBER or COLLABORATOR. Someone with push access who never merged or reviewed in the window is still missed, so label errors can be undercounted.',
     summary: { repos: rows.length, compared: ok.length, verdictMatched: ok.filter((x) => x.batsy.verdict === x.truth.verdict).length, largestSampleGapPoints: worst },
     rows,
   };
@@ -219,8 +232,10 @@ async function run(repos, outDir, log = console.log) {
     log(`${x.repo}: batsy ${x.batsy.verdict} ${x.batsy.merged}/${x.batsy.judged} | same PRs, true labels ${x.sampleTrueLabels.merged}/${x.sampleTrueLabels.judged} | whole window ${x.truth.verdict} ${x.truth.merged}/${x.truth.judged} of ${x.truth.prsInWindow} PRs | label errors: ${x.labels.hiddenTeamAsOutside} team as outside, ${x.labels.outsideAsTeam} outside as team, ${x.labels.botMismatch} bot, of ${x.labels.checked}`);
   }
   log(`Verdict matched on ${report.summary.verdictMatched} of ${ok.length} repos. Largest sample gap: ${worst ? `${worst.gap} points (${worst.repo})` : 'n/a'}. Saved ${path.relative(ROOT, out)}`);
+  log(`Limit: ${report.limit}`);
   return report;
 }
 
-if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
+// exitCode, not process.exit(): exiting with fetches still open crashes Node on Windows.
+if (require.main === module) main().catch((e) => { console.error(e.message); process.exitCode = 1; });
 else module.exports = { run };
