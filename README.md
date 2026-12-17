@@ -163,18 +163,30 @@ All thresholds are in [`config.js`](config.js).
 
 ## How accurate is it
 
-In December 2026 I checked batsy against the full record. On each repo, batsy ran exactly as the extension does, without a token. Then a separate script, using my own token, read every pull request opened in the same window (31 to 120 days back), who really had push access, and what happened to each one. I ran it twice on the same day, so both runs used the same windows.
+On 17 Dec 2026 I checked batsy against the full record on 32 repos. On each repo, batsy ran exactly as the extension does, without a token. Then a separate script, using my own token, read every pull request opened in the same window (31 to 120 days back), who really had push access, and what happened to each one.
 
-- 9 repos had outside PRs to compare. With the "About half" and "About 1 in 5" lines in place, batsy's verdict matched the full count on 7.
-- On peft, batsy's sample gave 76 of 144 merged (53%) and the full window 155 of 311 (50%). Both now read "About half".
-- On scikit-learn, batsy said "About 1 in 5" from 18 of 106 (17%). 17 merged PRs came from people GitHub lists as assignable, whom batsy treated as the team, though none of them merged or reviewed with push access in that window. Counted as outside, they give 35 of 123 (28%), close to the full count of 89 of 308 (29%), which is Selective.
-- On pandas, batsy read 200 of the 1,822 PRs in the window and judged 55 outside ones: 28 merged (51%), against 241 of 601 (40%) in the full window. That's 11 points off, from the sample alone.
-- 23 of 1,586 sampled PRs (1.5%) had the wrong team or bot label, 17 of them on scikit-learn.
-- batsy reads a sample, not every PR. Its merge share was usually within 6 points of the full count, and once 11 (pandas, from a 55-PR sample).
+- 28 repos had outside PRs to compare (3 have PRs locked, and batsy's own repo had none in the window). batsy's verdict matched the full count on 24 of them as it works now, and on 25 with the oldest-PRs search below switched on.
+- The one the oldest-PRs search fixed: pandas. From the newest PRs only, batsy got 28 of 55 merged (51%, "About half"); reading both ends gave 53 of 121 (43.8%, just under the "About half" band, so Selective), against 241 of 601 (40%, Selective) in the full window.
+- The 3 misses left:
+  - scikit-learn: "About 1 in 5" (34 of 210, 16%) against Selective (89 of 308, 29%). 42 of the sampled PRs came from 2 people on GitHub's assignable list, whom batsy treated as the team, though neither merged or reviewed with push access in the window. Counted as outside, the same PRs give 29%.
+  - httpx: "Quiet lately" against Slow. Only 8 PRs were opened in the window. 5 merged ones came from 1 person on the assignable list; batsy counted them as team, so it saw no recent outside merge.
+  - litellm: Selective (35 of 133, 26.3%) against "About 1 in 5" (656 of 3,855, 17%). 12,229 PRs were opened in the window and batsy reads at most 400. The sample alone was 7 points high, and 10 wrong labels pushed it just past the 26% top of the "About 1 in 5" band.
+- 161 of 7,614 sampled PRs (2.1%) had the wrong team or bot label. 117 were outside PRs counted as team, mostly through the assignable list (42 on scikit-learn). 38 were team PRs that looked like outside ones (26 on chroma). 6 were bot mix-ups.
+- Largest sample gap (the same PRs with correct labels, against the full window): 7 points, on litellm, with the oldest-PRs search on. Without it: 22 points, also litellm.
 
-Limits: two runs on the same day, on 9 comparable repos. The full count can still miss someone with push access who didn't merge or review in that window.
+### Reading the oldest PRs too
 
-Three changes came from this audit: near the 50% and 20% lines the headline says "About half" or "About 1 in 5" instead of picking a side; the team is described as "people with access to this repo", since that list can include people who can't merge; and on busy repos, where batsy reads less than a quarter of the recent PRs, a note says the share can be several points off.
+GitHub's search returns at most 100 PRs per window, newest first, so on a busy repo batsy only saw the last few days of each window. I tested a second search on each capped window, sorted oldest first. On the 20 repos where a window was capped:
+
+- The average gap to the full count went from 4.0 points to 1.2. It got smaller on 12 repos, larger on 2 (vscode 5.4 to 6.1, django 0.9 to 1.6) and stayed about the same on 6.
+- On the 4 busiest repos (pandas, godot, vscode, litellm), the newest 100 covered 2 or 3 of the window's 13 weeks. Both ends covered 3 to 5.
+- It costs up to 2 more searches per repo page, out of GitHub's 10 free searches a minute.
+
+It's in the code behind a switch and is off for now.
+
+Limits: one day, 28 comparable repos, all picked by me, not at random. The full count can still miss someone with push access who didn't merge or review in that window, so label errors can be undercounted. The scikit-learn and httpx misses depend on this: if those people really do have access, batsy's label was right there.
+
+Three changes came from the earlier audits: near the 50% and 20% lines the headline says "About half" or "About 1 in 5" instead of picking a side; the team is described as "people with access to this repo", since that list can include people who can't merge; and on busy repos, where batsy reads less than a quarter of the recent PRs, a note says the share can be several points off.
 
 ## Not yet tested
 
