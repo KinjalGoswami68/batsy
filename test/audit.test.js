@@ -12,13 +12,17 @@ const FAKE_TOKEN = 'fake-token-for-tests-only';
 // One repo. Window A (opened 31-75 days ago): 24 outside PRs, 12 merged, plus
 // a hidden team member (CONTRIBUTOR, but reviews with push access) with 4
 // merged PRs, and one bot PR. maint1 merges everything; user5 reviews without
-// push access, so stays outside. batsy's search returns only the 12 merged outside PRs of the 24.
+// push access, so stays outside. Two people are on GitHub's assignable list
+// with a CONTRIBUTOR label: triage1 (2 merged PRs, never merges or reviews,
+// so truly outside) and pusher2 (1 merged PR, reviews with push access). batsy's search returns only the 12 merged outside PRs of the 24.
 // Window B (76-120 days ago): 10 outside PRs, 2 merged, all returned.
 function scenario() {
   const prs = [];
   let n = 1;
   const add = (win, login, merged, opts = {}) => prs.push({ n: n++, win, login, merged, assoc: 'CONTRIBUTOR', bot: false, reviews: [], ...opts });
-  for (let i = 0; i < 24; i++) add('A', `user${i}`, i < 12, { inSample: i < 12, reviews: i === 0 ? [['user99', true], ['user5', false]] : [] });
+  for (let i = 0; i < 24; i++) add('A', `user${i}`, i < 12, { inSample: i < 12, reviews: i === 0 ? [['user99', true], ['user5', false], ['pusher2', true]] : [] });
+  for (let i = 0; i < 2; i++) add('A', 'triage1', true, { inSample: true });
+  add('A', 'pusher2', true, { inSample: true });
   for (let i = 0; i < 4; i++) add('A', 'user99', true, { inSample: true });
   add('A', 'bot1', true, { bot: true, inSample: true });
   for (let i = 0; i < 10; i++) add('B', `user${50 + i}`, i < 2, { inSample: true });
@@ -45,8 +49,9 @@ const gqlNode = (p) => ({
 
 const SCHEMA = { pr: { fields: [{ name: 'number' }, { name: 'mergedBy' }] }, review: { fields: [{ name: 'authorCanPushToRepository' }] } };
 
-function fakeGitHub(prs, schema = SCHEMA) {
+function fakeGitHub(prs, schema = SCHEMA, { dropFirstGraphql = false } = {}) {
   const calls = [];
+  let dropped = !dropFirstGraphql;
   const json = (body, headers = {}) => new Response(JSON.stringify(body), { headers: { 'x-ratelimit-remaining': '50', 'x-ratelimit-reset': '9999999999', ...headers } });
   const winOf = (q) => {
     const m = q.match(/created:(\S+)\.\.(\S+)/);
@@ -56,6 +61,7 @@ function fakeGitHub(prs, schema = SCHEMA) {
     const auth = opts.headers && (opts.headers.Authorization || opts.headers.authorization);
     calls.push({ url, auth: !!auth });
     if (url === 'https://api.github.com/graphql') {
+      if (!dropped) { dropped = true; throw new TypeError('fetch failed'); } // no reply at all, once
       assert.equal(auth, `bearer ${FAKE_TOKEN}`);
       const { query, variables } = JSON.parse(opts.body);
       if (query.includes('__type(name')) return json({ data: schema });
@@ -65,7 +71,7 @@ function fakeGitHub(prs, schema = SCHEMA) {
     }
     const p = url.replace('https://api.github.com', '');
     if (p === '/repos/fake-org/fake-repo') return json({ full_name: 'fake-org/fake-repo', archived: false, has_pull_requests: true, pushed_at: iso(1) });
-    if (p === '/repos/fake-org/fake-repo/assignees?per_page=100') return json([{ login: 'maint1' }]);
+    if (p === '/repos/fake-org/fake-repo/assignees?per_page=100') return json([{ login: 'maint1' }, { login: 'triage1' }, { login: 'pusher2' }]);
     if (p.startsWith('/search/issues')) {
       const q = new URL(url).searchParams.get('q');
       const items = q.includes('is:open') ? [] : prs.filter((x) => x.win === winOf(q) && x.inSample).map(restItem);
@@ -79,27 +85,37 @@ function fakeGitHub(prs, schema = SCHEMA) {
 test('audit: label errors and the sample gap are counted apart, counts only, token only to GraphQL', async () => {
   const realFetch = globalThis.fetch;
   process.env.BATSY_AUDIT_TOKEN = FAKE_TOKEN;
-  const calls = fakeGitHub(scenario());
+  const calls = fakeGitHub(scenario(), SCHEMA, { dropFirstGraphql: true });
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'batsy-audit-'));
   const printed = [];
   try {
-    const { run } = require('../tools/audit.js');
+    const { run, opts } = require('../tools/audit.js');
+    opts.retryMs = 1;
     const report = await run(['fake-org/fake-repo'], out, (line) => printed.push(line));
     const [row] = report.rows;
     // batsy: 12 + 4 (hidden team) merged of 16 in A, 2 of 10 in B.
     assert.deepEqual(row.batsy, { verdict: 'open', merged: 18, judged: 26 });
-    // Same PRs, true labels: the hidden team member's 4 go.
-    assert.deepEqual(row.sampleTrueLabels, { merged: 14, judged: 22 });
+    // Same PRs, true labels: the hidden team member's 4 go, triage1's 2 come back.
+    assert.deepEqual(row.sampleTrueLabels, { merged: 16, judged: 24 });
     // Whole window: the 12 closed PRs batsy's search didn't return come in.
-    assert.deepEqual(row.truth, { verdict: 'selective', merged: 14, judged: 34, prsInWindow: 39 });
-    assert.deepEqual(row.labels, { hiddenTeamAsOutside: 4, outsideAsTeam: 0, botMismatch: 0, checked: 27 });
+    // 16 of 36 is 44%: inside the band around 50%.
+    assert.deepEqual(row.truth, { verdict: 'aboutHalf', merged: 16, judged: 36, prsInWindow: 42 });
+    assert.deepEqual(row.labels, { hiddenTeamAsOutside: 4, outsideAsTeam: 2, botMismatch: 0, checked: 30 });
+    assert.deepEqual(row.assignable, { leftOutOnlyByList: 3, truthTeam: 1 });
     assert.deepEqual(report.summary.largestSampleGapPoints, { repo: 'fake-org/fake-repo', gap: 23 });
-    assert.equal(report.summary.verdictMatched, 0); // open (69%) against selective (41%)
+    assert.equal(report.summary.verdictMatched, 0); // open (69%) against about half (44%)
+    // The dropped GraphQL request was asked again.
+    assert.equal(calls.filter((c) => c.url.endsWith('/graphql')).length >= 2, true);
+    // A second run never replaces the first report.
+    await run(['fake-org/fake-repo'], out, () => {});
+    const files = fs.readdirSync(out);
+    assert.equal(files.length, 2);
+    assert.ok(files.every((f) => /^audit-\d{4}-\d{2}-\d{2}-\d{4}(-\d+)?\.json$/.test(f)), files.join());
     // batsy's side never carries the token; only GraphQL does.
     assert.ok(calls.filter((c) => !c.url.endsWith('/graphql')).every((c) => !c.auth));
     // Nothing written or printed holds a username or the token.
     const written = fs.readdirSync(out).map((f) => fs.readFileSync(path.join(out, f), 'utf8')).join('\n') + printed.join('\n');
-    assert.ok(!/user\d|maint1|bot1/.test(written));
+    assert.ok(!/user\d|maint1|bot1|triage1|pusher2/.test(written));
     assert.match(report.limit, /never merged or reviewed/);
     assert.ok(!written.includes(FAKE_TOKEN));
   } finally {

@@ -16,6 +16,8 @@ const vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const ROLES = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// How long to wait before asking GraphQL again (tests shorten it).
+const opts = { retryMs: 30000 };
 
 // ---- batsy's side: background.js as Chrome would run it, with no token ----
 function startWorker() {
@@ -57,14 +59,22 @@ async function waitForLimits(store, core, search) {
 // ---- the truth: every PR in the window, with your token ----
 async function gql(query, variables) {
   for (let attempt = 0; ; attempt++) {
-    const res = await fetch('https://api.github.com/graphql', {
-      method: 'POST',
-      headers: { Authorization: `bearer ${process.env.BATSY_AUDIT_TOKEN}`, 'Content-Type': 'application/json', 'User-Agent': 'batsy-audit' },
-      body: JSON.stringify({ query, variables }),
-    });
+    let res;
+    try {
+      res = await fetch('https://api.github.com/graphql', {
+        method: 'POST',
+        headers: { Authorization: `bearer ${process.env.BATSY_AUDIT_TOKEN}`, 'Content-Type': 'application/json', 'User-Agent': 'batsy-audit' },
+        body: JSON.stringify({ query, variables }),
+      });
+    } catch (e) {
+      // No reply at all (pandas, Dec 2026: "fetch failed"): a dropped
+      // connection on a heavy page. Wait and ask again, twice.
+      if (attempt < 2) { await sleep(opts.retryMs); continue; }
+      throw new Error(`GraphQL request failed with no reply, 3 tries (${e.message})`);
+    }
     const body = await res.json().catch(() => ({}));
     if (res.ok && !body.errors) return body.data;
-    if (attempt < 2 && (res.status >= 500 || res.status === 403)) { await sleep(30000); continue; }
+    if (attempt < 2 && (res.status >= 500 || res.status === 403)) { await sleep(opts.retryMs); continue; }
     throw new Error(`GraphQL failed (HTTP ${res.status}): ${body.errors ? body.errors.map((e) => e.message).join('; ') : body.message || ''}`);
   }
 }
@@ -159,6 +169,9 @@ async function auditRepo(w, owner, repo) {
   // Labels inside batsy's sample: the same PRs, batsy's labels against the truth.
   const truthKind = new Map(truthWindows.flatMap((t) => t.data.items.map((p) => [p.number, kind(p, nodesTeam)])));
   const labels = { hiddenTeamAsOutside: 0, outsideAsTeam: 0, botMismatch: 0, checked: 0 };
+  // Left out only because of the assignable list (GitHub's label alone says
+  // outside), and how many of those the truth calls team.
+  const assignable = { leftOutOnlyByList: 0, truthTeam: 0 };
   for (const p of batsyWindows.flatMap((b) => b.data.items)) {
     const t = truthKind.get(p.number);
     if (!t) continue;
@@ -167,6 +180,10 @@ async function auditRepo(w, owner, repo) {
     if (b === 'outside' && t === 'team') labels.hiddenTeamAsOutside++;
     else if (b === 'team' && t === 'outside') labels.outsideAsTeam++;
     else if ((b === 'bot') !== (t === 'bot')) labels.botMismatch++;
+    if (b === 'team' && kind(p, new Set()) === 'outside') {
+      assignable.leftOutOnlyByList++;
+      if (t === 'team') assignable.truthTeam++;
+    }
   }
   const sampleTrue = P.summarizeSearches(batsyWindows, waiting, CFG, entry.fetchedAt, team, fallback);
   const windowNeedsFb = P.countedOutside(P.summarizeSearches(truthWindows, waiting, CFG, entry.fetchedAt, team).summary, false) < CFG.minOutsidePrs;
@@ -179,6 +196,7 @@ async function auditRepo(w, owner, repo) {
     sampleTrueLabels: counts(sampleTrue),
     truth: { verdict: truthVerdict.state, ...counts(windowTrue), prsInWindow: truthWindows.reduce((n, t) => n + t.data.items.length, 0) },
     labels,
+    assignable,
   };
 }
 
@@ -224,12 +242,15 @@ async function run(repos, outDir, log = console.log) {
     rows,
   };
   fs.mkdirSync(outDir, { recursive: true });
-  const out = path.join(outDir, `audit-${report.ranAt.slice(0, 10)}.json`);
+  // The time is in the name (UTC), and an existing file is never replaced.
+  const base = path.join(outDir, `audit-${report.ranAt.slice(0, 16).replace('T', '-').replace(':', '')}`);
+  let out = `${base}.json`;
+  for (let i = 2; fs.existsSync(out); i++) out = `${base}-${i}.json`;
   fs.writeFileSync(out, JSON.stringify(report, null, 1));
   for (const x of rows) {
     if (x.error) { log(`${x.repo}: error (${x.error})`); continue; }
     if (!x.labels) { log(`${x.repo}: ${x.batsy.verdict} (${x.note})`); continue; }
-    log(`${x.repo}: batsy ${x.batsy.verdict} ${x.batsy.merged}/${x.batsy.judged} | same PRs, true labels ${x.sampleTrueLabels.merged}/${x.sampleTrueLabels.judged} | whole window ${x.truth.verdict} ${x.truth.merged}/${x.truth.judged} of ${x.truth.prsInWindow} PRs | label errors: ${x.labels.hiddenTeamAsOutside} team as outside, ${x.labels.outsideAsTeam} outside as team, ${x.labels.botMismatch} bot, of ${x.labels.checked}`);
+    log(`${x.repo}: batsy ${x.batsy.verdict} ${x.batsy.merged}/${x.batsy.judged} | same PRs, true labels ${x.sampleTrueLabels.merged}/${x.sampleTrueLabels.judged} | whole window ${x.truth.verdict} ${x.truth.merged}/${x.truth.judged} of ${x.truth.prsInWindow} PRs | label errors: ${x.labels.hiddenTeamAsOutside} team as outside, ${x.labels.outsideAsTeam} outside as team, ${x.labels.botMismatch} bot, of ${x.labels.checked} | left out only by the assignable list: ${x.assignable.leftOutOnlyByList}, of which true team: ${x.assignable.truthTeam}`);
   }
   log(`Verdict matched on ${report.summary.verdictMatched} of ${ok.length} repos. Largest sample gap: ${worst ? `${worst.gap} points (${worst.repo})` : 'n/a'}. Saved ${path.relative(ROOT, out)}`);
   log(`Limit: ${report.limit}`);
@@ -238,4 +259,4 @@ async function run(repos, outDir, log = console.log) {
 
 // exitCode, not process.exit(): exiting with fetches still open crashes Node on Windows.
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exitCode = 1; });
-else module.exports = { run };
+else module.exports = { run, opts };
