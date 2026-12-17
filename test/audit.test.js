@@ -101,7 +101,15 @@ test('audit: label errors and the sample gap are counted apart, counts only, tok
     // 16 of 36 is 44%: inside the band around 50%.
     assert.deepEqual(row.truth, { verdict: 'aboutHalf', merged: 16, judged: 36, prsInWindow: 42 });
     assert.deepEqual(row.labels, { hiddenTeamAsOutside: 4, outsideAsTeam: 2, botMismatch: 0, checked: 30 });
-    assert.deepEqual(row.assignable, { leftOutOnlyByList: 3, truthTeam: 1 });
+    assert.deepEqual(row.assignable, { leftOutOnlyByList: 3, truthTeam: 1, authors: 2 }); // triage1 and pusher2
+    // Per week, true labels: window A's PRs sit 50 days back, window B's 100.
+    const busy = row.weeks.filter((w) => w.window.judged);
+    assert.equal(busy.length, 2);
+    assert.deepEqual(busy.map((w) => [w.window, w.sample]), [
+      [{ merged: 2, judged: 10 }, { merged: 2, judged: 10 }], // B: all sampled
+      [{ merged: 14, judged: 26 }, { merged: 14, judged: 14 }], // A: only the merged ones sampled
+    ]);
+    assert.ok(row.weeks.every((w) => /^\d{4}-\d{2}-\d{2}$/.test(w.from)));
     assert.deepEqual(report.summary.largestSampleGapPoints, { repo: 'fake-org/fake-repo', gap: 23 });
     assert.equal(report.summary.verdictMatched, 0); // open (69%) against about half (44%)
     // The dropped GraphQL request was asked again.

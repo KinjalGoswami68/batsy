@@ -171,7 +171,8 @@ async function auditRepo(w, owner, repo) {
   const labels = { hiddenTeamAsOutside: 0, outsideAsTeam: 0, botMismatch: 0, checked: 0 };
   // Left out only because of the assignable list (GitHub's label alone says
   // outside), and how many of those the truth calls team.
-  const assignable = { leftOutOnlyByList: 0, truthTeam: 0 };
+  const assignable = { leftOutOnlyByList: 0, truthTeam: 0, authors: 0 };
+  const listOnly = new Set(); // logins in memory only; the report keeps the count
   for (const p of batsyWindows.flatMap((b) => b.data.items)) {
     const t = truthKind.get(p.number);
     if (!t) continue;
@@ -182,9 +183,29 @@ async function auditRepo(w, owner, repo) {
     else if ((b === 'bot') !== (t === 'bot')) labels.botMismatch++;
     if (b === 'team' && kind(p, new Set()) === 'outside') {
       assignable.leftOutOnlyByList++;
+      listOnly.add(p.user.login.toLowerCase());
       if (t === 'team') assignable.truthTeam++;
     }
   }
+  assignable.authors = listOnly.size;
+  // Merge share per week of the window, true labels, for the whole window and
+  // for batsy's sample: shows whether the sampled days were unusual.
+  const start = Date.parse(dates.windows[dates.windows.length - 1].from);
+  const weekly = (items) => {
+    const weeks = [];
+    for (const p of items) {
+      if (kind(p, nodesTeam) !== 'outside' || (p.state === 'open' && p.draft)) continue;
+      const i = Math.floor((Date.parse(p.created_at) - start) / (7 * 864e5));
+      const w = (weeks[i] = weeks[i] || { merged: 0, judged: 0 });
+      w.judged++;
+      if ((p.pull_request && p.pull_request.merged_at) || p.merged_at) w.merged++;
+    }
+    return weeks;
+  };
+  const allWeeks = weekly(truthWindows.flatMap((t) => t.data.items));
+  const sampleWeeks = weekly(batsyWindows.flatMap((b) => b.data.items));
+  // Every week from the window start, empty ones included (weekly() leaves holes).
+  const weeks = Array.from({ length: Math.max(allWeeks.length, sampleWeeks.length) }, (_, i) => ({ from: new Date(start + i * 7 * 864e5).toISOString().slice(0, 10), window: allWeeks[i] || { merged: 0, judged: 0 }, sample: sampleWeeks[i] || { merged: 0, judged: 0 } }));
   const sampleTrue = P.summarizeSearches(batsyWindows, waiting, CFG, entry.fetchedAt, team, fallback);
   const windowNeedsFb = P.countedOutside(P.summarizeSearches(truthWindows, waiting, CFG, entry.fetchedAt, team).summary, false) < CFG.minOutsidePrs;
   const windowTrue = P.summarizeSearches(truthWindows, waiting, CFG, entry.fetchedAt, team, windowNeedsFb ? fallback : null);
@@ -197,6 +218,7 @@ async function auditRepo(w, owner, repo) {
     truth: { verdict: truthVerdict.state, ...counts(windowTrue), prsInWindow: truthWindows.reduce((n, t) => n + t.data.items.length, 0) },
     labels,
     assignable,
+    weeks,
   };
 }
 
@@ -236,7 +258,7 @@ async function run(repos, outDir, log = console.log) {
   const worst = gaps.sort((a, b) => b.gap - a.gap)[0] || null;
   const report = {
     ranAt: new Date().toISOString(),
-    note: 'Counts only. batsy = its own code without a token. sampleTrueLabels = the PRs batsy sampled, with true team and bot labels. truth = every PR in the same two windows. labels = label errors inside the sample; the sample gap is sampleTrueLabels against truth.',
+    note: 'Counts only. weeks = merge share per week of the window (true labels), for the whole window and for batsy\'s sample. batsy = its own code without a token. sampleTrueLabels = the PRs batsy sampled, with true team and bot labels. truth = every PR in the same two windows. labels = label errors inside the sample; the sample gap is sampleTrueLabels against truth.',
     limit: 'True team = anyone who merged a PR or reviewed with push access in the window, plus authors GitHub labels OWNER, MEMBER or COLLABORATOR. Someone with push access who never merged or reviewed in the window is still missed, so label errors can be undercounted.',
     summary: { repos: rows.length, compared: ok.length, verdictMatched: ok.filter((x) => x.batsy.verdict === x.truth.verdict).length, largestSampleGapPoints: worst },
     rows,
@@ -250,7 +272,7 @@ async function run(repos, outDir, log = console.log) {
   for (const x of rows) {
     if (x.error) { log(`${x.repo}: error (${x.error})`); continue; }
     if (!x.labels) { log(`${x.repo}: ${x.batsy.verdict} (${x.note})`); continue; }
-    log(`${x.repo}: batsy ${x.batsy.verdict} ${x.batsy.merged}/${x.batsy.judged} | same PRs, true labels ${x.sampleTrueLabels.merged}/${x.sampleTrueLabels.judged} | whole window ${x.truth.verdict} ${x.truth.merged}/${x.truth.judged} of ${x.truth.prsInWindow} PRs | label errors: ${x.labels.hiddenTeamAsOutside} team as outside, ${x.labels.outsideAsTeam} outside as team, ${x.labels.botMismatch} bot, of ${x.labels.checked} | left out only by the assignable list: ${x.assignable.leftOutOnlyByList}, of which true team: ${x.assignable.truthTeam}`);
+    log(`${x.repo}: batsy ${x.batsy.verdict} ${x.batsy.merged}/${x.batsy.judged} | same PRs, true labels ${x.sampleTrueLabels.merged}/${x.sampleTrueLabels.judged} | whole window ${x.truth.verdict} ${x.truth.merged}/${x.truth.judged} of ${x.truth.prsInWindow} PRs | label errors: ${x.labels.hiddenTeamAsOutside} team as outside, ${x.labels.outsideAsTeam} outside as team, ${x.labels.botMismatch} bot, of ${x.labels.checked} | left out only by the assignable list: ${x.assignable.leftOutOnlyByList}, of which true team: ${x.assignable.truthTeam}, by ${x.assignable.authors} people`);
   }
   log(`Verdict matched on ${report.summary.verdictMatched} of ${ok.length} repos. Largest sample gap: ${worst ? `${worst.gap} points (${worst.repo})` : 'n/a'}. Saved ${path.relative(ROOT, out)}`);
   log(`Limit: ${report.limit}`);
