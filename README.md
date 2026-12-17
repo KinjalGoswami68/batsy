@@ -161,6 +161,20 @@ searching again. The copy is deleted once the team list arrives.
 
 All thresholds are in [`config.js`](config.js).
 
+## How accurate is it
+
+In December 2026 I checked batsy against the full record. On each repo, batsy ran exactly as the extension does, without a token. Then a separate script, using my own token, read every pull request opened in the same window (31 to 120 days back), who really had push access, and what happened to each one.
+
+- 8 repos had outside PRs to compare. batsy's verdict matched the full count on 6.
+- On peft, batsy said Open from 76 of 144 merged (53%). The full window was 155 of 311 (50%), just under the line, so Selective.
+- On scikit-learn, batsy said Hard from 18 of 106 (17%). 17 merged PRs came from people GitHub lists as assignable, whom batsy treated as the team, though none of them merged or reviewed with push access in that window. Counted as outside, they give 35 of 123 (28%), close to the full count of 89 of 308 (29%).
+- 23 of 1,386 sampled PRs (1.7%) had the wrong team or bot label, 17 of them on scikit-learn.
+- batsy reads a sample, not every PR. On these repos its merge share was within 6 points of the full count.
+
+Limits: one run, on 8 comparable repos. The full count can still miss someone with push access who didn't merge or review in that window.
+
+Two changes came from this audit: near the 50% and 20% lines the headline now says "About half" or "About 1 in 5" instead of picking a side, and the team is described as "people with access to this repo", since that list can include people who can't merge.
+
 ## Not yet tested
 
 This is an early release. These have not been checked by hand in Chrome yet:
