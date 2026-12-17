@@ -131,7 +131,9 @@ test('real fixtures, windows: pandas (both windows over GitHub\'s 100 cap, waiti
     // How far back the counts go is hover text, so the panel stays short.
     { label: 'Track record', text: 'Out of 10 outside PRs, about 4 got merged, 3 are still waiting after a month, 3 were closed.', hint: 'Outside PRs opened 30 to 120 days ago.' },
     { label: 'Wait time', text: 'Merged ones take about 2 days.' },
-  ]); // nothing stands out, so no "Note"
+    // 200 of the 1,786 PRs in the two windows: under a quarter read.
+    { label: 'Note', text: 'Busy repo: batsy read 200 of its 1,786 recent PRs, so the share can be several points off.', parts: [{ text: 'Busy repo: batsy read 200 of its 1,786 recent PRs, so the share can be several points off.' }] },
+  ]);
   // No footnote: "(newest 100 of 944)" says it. No team left out, so no hover text.
   assert.equal(v.footnote, undefined);
   assert.deepEqual(v.hints, {});
@@ -181,7 +183,8 @@ test('real fixtures, team: godot and vscode, where team members look like outsid
   assert.deepEqual(godot.stats, ['36 of 103 merged', '39 still waiting']);
   assert.ok(godot.reasons.includes('Left out: 25 PRs by people with access to this repo. Regulars (3+ PRs each): 6 of 22 merged. Everyone else: 30 of 81 merged.'));
   // The team wrote 25 of godot's 128: under half, so "Note" doesn't mention it.
-  assert.deepEqual(godot.answers.at(-1), { label: 'Note', text: '8 closed PRs were labelled spam.', parts: [{ text: '8 closed PRs were labelled spam.' }] });
+  const busy = 'Busy repo: batsy read 200 of its 1,877 recent PRs, so the share can be several points off.';
+  assert.deepEqual(godot.answers.at(-1), { label: 'Note', text: `8 closed PRs were labelled spam. ${busy}`, parts: [{ text: '8 closed PRs were labelled spam.' }, { text: busy }] });
   // vscode: 103 of its 121 "outside" PRs came from 21 assignable people.
   const vscode = windowsVerdict('vscode', 100);
   assert.equal(vscode.state, 'selective');
@@ -829,7 +832,7 @@ test('borderline band: same words both sides of a line, with the hover; other st
   const half = verdictFor(prs(20, 10));
   assert.equal(half.headline, 'About half of outside PRs get merged');
   assert.equal(half.answers[0].text, 'Maybe. About half of the outside PRs here get merged.');
-  assert.match(half.hints['close to the line'], /^Close to the line batsy uses to tell Open from Selective\. .*up to 6 points away from the full count\.$/);
+  assert.match(half.hints['close to the line'], /^Close to the line batsy uses to tell Open from Selective\. batsy reads a sample of PRs, and a sample can land several points away from the full count: in our checks usually within 6, once 11\.$/);
   const fifth = verdictFor(prs(20, 4));
   assert.equal(fifth.headline, 'About 1 in 5 outside PRs get merged');
   assert.equal(fifth.answers[0].text, 'Probably not. About 1 in 5 outside PRs here get merged.');
@@ -840,4 +843,16 @@ test('borderline band: same words both sides of a line, with the hover; other st
   assert.equal(verdictFor([...prs(10, 5), ...openPrs(12, 40)]).state, 'slow');
   // The band width lives in config.
   assert.equal(computeVerdict({ archived: false, summary: summary(prs(20, 10)) }, { ...CFG, borderlineBand: 0 }, NOW).state, 'open');
+});
+
+test('busy repo note: only when under thinSampleShare of the windows was read, and never on small samples', () => {
+  const fx = (part) => require(`./fixtures/pandas-search-${part}.json`);
+  const now = Date.parse(fx('w1').fetched_at);
+  const d = searchDates(CFG, now);
+  const entry = summarizeSearches([{ ...d.windows[0], data: fx('w1') }, { ...d.windows[1], data: fx('w2') }], fx('waiting'), CFG, now, { logins: [] });
+  const note = (cfg) => (computeVerdict({ archived: false, ...entry }, cfg, now).answers.find((a) => a.label === 'Note') || {}).text || '';
+  assert.match(note(CFG), /^Busy repo: batsy read 200 of its 1,786 recent PRs/);
+  assert.equal(note({ ...CFG, thinSampleShare: 0.1 }), ''); // 200 of 1,786 is 11%: over a 10% cut-off
+  // A window that holds everything (apap) gets no note.
+  assert.ok(!JSON.stringify(windowsVerdict('apap')).includes('Busy repo'));
 });

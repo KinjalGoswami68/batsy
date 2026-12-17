@@ -80,6 +80,15 @@ window.BATSY_DEMO = {
           {
             "label": "Wait time",
             "text": "Merged ones take about 2 days."
+          },
+          {
+            "label": "Note",
+            "text": "Busy repo: batsy read 200 of its 1,786 recent PRs, so the share can be several points off.",
+            "parts": [
+              {
+                "text": "Busy repo: batsy read 200 of its 1,786 recent PRs, so the share can be several points off."
+              }
+            ]
           }
         ],
         "reasons": [
@@ -142,10 +151,13 @@ window.BATSY_DEMO = {
           },
           {
             "label": "Note",
-            "text": "8 closed PRs were labelled spam.",
+            "text": "8 closed PRs were labelled spam. Busy repo: batsy read 200 of its 1,877 recent PRs, so the share can be several points off.",
             "parts": [
               {
                 "text": "8 closed PRs were labelled spam."
+              },
+              {
+                "text": "Busy repo: batsy read 200 of its 1,877 recent PRs, so the share can be several points off."
               }
             ]
           }

@@ -82,6 +82,9 @@
     quickCloseWarnShare: 0.25,
     // "Note" shows at most this many things, most important first.
     maxWatchOuts: 2,
+    // Below this share of the windows' PRs actually read, a Note says the share
+    // can be off (pandas, Dec 2026 audit: 200 of 1,822 read, 11 points off).
+    thinSampleShare: 0.25,
     // A label on unmerged outsider PRs is reported ("10 of these were labelled
     // rejected AI.") if its name contains one of these as a whole word
     // (case-insensitive) and it covers at least minLabelledPrs PRs. Topic labels
