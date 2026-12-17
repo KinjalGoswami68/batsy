@@ -15,6 +15,7 @@ const FAKE_TOKEN = 'fake-token-for-tests-only';
 // push access, so stays outside. Two people are on GitHub's assignable list
 // with a CONTRIBUTOR label: triage1 (2 merged PRs, never merges or reviews,
 // so truly outside) and pusher2 (1 merged PR, reviews with push access). batsy's search returns only the 12 merged outside PRs of the 24.
+// Sorted oldest first (the spread), it returns the 12 unmerged ones instead.
 // Window B (76-120 days ago): 10 outside PRs, 2 merged, all returned.
 function scenario() {
   const prs = [];
@@ -74,7 +75,8 @@ function fakeGitHub(prs, schema = SCHEMA, { dropFirstGraphql = false } = {}) {
     if (p === '/repos/fake-org/fake-repo/assignees?per_page=100') return json([{ login: 'maint1' }, { login: 'triage1' }, { login: 'pusher2' }]);
     if (p.startsWith('/search/issues')) {
       const q = new URL(url).searchParams.get('q');
-      const items = q.includes('is:open') ? [] : prs.filter((x) => x.win === winOf(q) && x.inSample).map(restItem);
+      const asc = new URL(url).searchParams.get('order') === 'asc';
+      const items = q.includes('is:open') ? [] : prs.filter((x) => x.win === winOf(q) && (asc ? !x.inSample : x.inSample)).map(restItem);
       return json({ total_count: q.includes('is:open') ? 0 : prs.filter((x) => x.win === winOf(q)).length, incomplete_results: false, items }, { 'x-ratelimit-resource': 'search' });
     }
     throw new Error(`unexpected fetch ${url}`);
@@ -93,25 +95,31 @@ test('audit: label errors and the sample gap are counted apart, counts only, tok
     opts.retryMs = 1;
     const report = await run(['fake-org/fake-repo'], out, (line) => printed.push(line));
     const [row] = report.rows;
-    // batsy: 12 + 4 (hidden team) merged of 16 in A, 2 of 10 in B.
-    assert.deepEqual(row.batsy, { verdict: 'open', merged: 18, judged: 26 });
+    // Window A is capped, so the audit's batsy reads it from both ends: every
+    // PR in A. batsy: 12 + 4 (hidden team) merged of 28 in A, 2 of 10 in B.
+    assert.equal(row.spread, true);
+    assert.deepEqual(row.batsy, { verdict: 'aboutHalf', merged: 18, judged: 38 });
     // Same PRs, true labels: the hidden team member's 4 go, triage1's 2 come back.
-    assert.deepEqual(row.sampleTrueLabels, { merged: 16, judged: 24 });
+    assert.deepEqual(row.sampleTrueLabels, { merged: 16, judged: 36 });
+    // Newest 100 only: the 12 merged in A plus the hidden team's 4.
+    assert.deepEqual(row.newestOnly, { verdict: 'open', merged: 18, judged: 26, trueLabels: { merged: 16, judged: 24 } });
     // Whole window: the 12 closed PRs batsy's search didn't return come in.
     // 16 of 36 is 44%: inside the band around 50%.
     assert.deepEqual(row.truth, { verdict: 'aboutHalf', merged: 16, judged: 36, prsInWindow: 42 });
-    assert.deepEqual(row.labels, { hiddenTeamAsOutside: 4, outsideAsTeam: 2, botMismatch: 0, checked: 30 });
+    assert.deepEqual(row.labels, { hiddenTeamAsOutside: 4, outsideAsTeam: 2, botMismatch: 0, checked: 42 });
     assert.deepEqual(row.assignable, { leftOutOnlyByList: 3, truthTeam: 1, authors: 2 }); // triage1 and pusher2
     // Per week, true labels: window A's PRs sit 50 days back, window B's 100.
     const busy = row.weeks.filter((w) => w.window.judged);
     assert.equal(busy.length, 2);
-    assert.deepEqual(busy.map((w) => [w.window, w.sample]), [
-      [{ merged: 2, judged: 10 }, { merged: 2, judged: 10 }], // B: all sampled
-      [{ merged: 14, judged: 26 }, { merged: 14, judged: 14 }], // A: only the merged ones sampled
+    assert.deepEqual(busy.map((w) => [w.window, w.sample, w.newestOnly]), [
+      [{ merged: 2, judged: 10 }, { merged: 2, judged: 10 }, { merged: 2, judged: 10 }], // B: all sampled
+      [{ merged: 14, judged: 26 }, { merged: 14, judged: 26 }, { merged: 14, judged: 14 }], // A: newest only got just the merged ones
     ]);
     assert.ok(row.weeks.every((w) => /^\d{4}-\d{2}-\d{2}$/.test(w.from)));
-    assert.deepEqual(report.summary.largestSampleGapPoints, { repo: 'fake-org/fake-repo', gap: 23 });
-    assert.equal(report.summary.verdictMatched, 0); // open (69%) against about half (44%)
+    assert.deepEqual(report.summary.largestSampleGapPoints, { repo: 'fake-org/fake-repo', gap: 0 });
+    // Newest only: 67% against 44%, 23 points; the spread read the whole window.
+    assert.deepEqual(report.summary.spreadEffect, { gaps: [{ repo: 'fake-org/fake-repo', newestOnly: 23, spread: 0 }], verdictMatchedNewestOnly: 0 });
+    assert.equal(report.summary.verdictMatched, 1); // about half (47%) against about half (44%)
     // The dropped GraphQL request was asked again.
     assert.equal(calls.filter((c) => c.url.endsWith('/graphql')).length >= 2, true);
     // A second run never replaces the first report.

@@ -34,11 +34,19 @@ function startWorker() {
   };
   async function fetchNoToken(url, opts) {
     const res = await fetch(url, opts);
-    if (url.includes('/search/issues') && res.ok) seen.push({ q: new URL(url).searchParams.get('q'), data: await res.clone().json() });
+    if (url.includes('/search/issues') && res.ok) {
+      const u = new URL(url).searchParams;
+      seen.push({ q: u.get('q'), order: u.get('order'), data: await res.clone().json() });
+    }
     return res;
   }
   const ctx = vm.createContext({ chrome, fetch: fetchNoToken, AbortController, setTimeout, clearTimeout, btoa, URL, console });
-  ctx.importScripts = (...fs_) => fs_.forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f }));
+  ctx.importScripts = (...fs_) => fs_.forEach((f) => {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
+    // The spread is always on here: the report rebuilds the newest-only sample
+    // from the same replies, so one run measures both.
+    if (f === 'config.js') ctx.PREFLIGHT_CONFIG = Object.freeze({ ...ctx.PREFLIGHT_CONFIG, spreadSample: true });
+  });
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'background.js'), 'utf8'), ctx, { filename: 'background.js' });
   const send = (msg) => new Promise((resolve) => onMessage(msg, { id: 'self' }, resolve));
   return { send, store, seen, ctx };
@@ -129,7 +137,7 @@ async function auditRepo(w, owner, repo) {
   // batsy, exactly as on a repo page that shows its open PR count.
   let reply;
   for (let attempt = 0; attempt < 3; attempt++) {
-    await waitForLimits(w.store, 8, 6);
+    await waitForLimits(w.store, 8, 8);
     w.seen.length = 0;
     reply = await w.send({ type: 'repoVerdict', owner, repo, openPrs: meta.repository.pullRequests.totalCount });
     const e = w.store[`${vm.runInContext('CACHE_PREFIXES.repo', w.ctx)}${owner}/${repo}`.toLowerCase()];
@@ -160,8 +168,15 @@ async function auditRepo(w, owner, repo) {
   ].map((l) => l.toLowerCase()));
   const team = { logins: [...nodesTeam] };
 
-  const find = (test) => (w.seen.filter((s) => test(s.q)).pop() || {}).data;
-  const batsyWindows = dates.windows.map((d) => ({ ...d, data: find((q) => q.includes(`created:${d.from}..${d.to}`)) || { total_count: 0, items: [] } }));
+  const find = (test, order) => (w.seen.filter((s) => test(s.q) && (!order || s.order === order)).pop() || {}).data;
+  const empty = { total_count: 0, items: [] };
+  // Each window as batsy read it: newest 100 only, and newest plus oldest 100
+  // (the spread, what batsy used here). Same replies, so the two compare fairly.
+  const newestWindows = dates.windows.map((d) => ({ ...d, data: find((q) => q.includes(`created:${d.from}..${d.to}`), 'desc') || empty }));
+  const batsyWindows = newestWindows.map((n) => {
+    const oldest = find((q) => q.includes(`created:${n.from}..${n.to}`), 'asc');
+    return oldest ? { ...n, data: P.spreadWindow(n.data, oldest), readBothEnds: true } : n;
+  });
   const waiting = find((q) => q.includes('is:open draft:false')) || { total_count: 0, items: [] };
   const fbData = find((q) => q.includes('-author:') || (!q.includes('created:') && !q.includes('is:open')));
   const fallback = entry.fallback && fbData ? { data: fbData, excluded: entry.fallback.excluded } : null;
@@ -204,9 +219,16 @@ async function auditRepo(w, owner, repo) {
   };
   const allWeeks = weekly(truthWindows.flatMap((t) => t.data.items));
   const sampleWeeks = weekly(batsyWindows.flatMap((b) => b.data.items));
+  const newestWeeks = weekly(newestWindows.flatMap((b) => b.data.items));
+  const zero = { merged: 0, judged: 0 };
   // Every week from the window start, empty ones included (weekly() leaves holes).
-  const weeks = Array.from({ length: Math.max(allWeeks.length, sampleWeeks.length) }, (_, i) => ({ from: new Date(start + i * 7 * 864e5).toISOString().slice(0, 10), window: allWeeks[i] || { merged: 0, judged: 0 }, sample: sampleWeeks[i] || { merged: 0, judged: 0 } }));
+  const weeks = Array.from({ length: Math.max(allWeeks.length, sampleWeeks.length) }, (_, i) => ({ from: new Date(start + i * 7 * 864e5).toISOString().slice(0, 10), window: allWeeks[i] || zero, sample: sampleWeeks[i] || zero, newestOnly: newestWeeks[i] || zero }));
   const sampleTrue = P.summarizeSearches(batsyWindows, waiting, CFG, entry.fetchedAt, team, fallback);
+  const newestTrue = P.summarizeSearches(newestWindows, waiting, CFG, entry.fetchedAt, team, fallback);
+  // batsy's own answer had it read only the newest 100 (spreadSample off).
+  const newestBatsy = P.summarizeSearches(newestWindows, waiting, CFG, entry.fetchedAt, { logins: [...batsyTeam] }, entry.fallback ? fallback : null);
+  const newestVerdict = V.computeVerdict({ ...entry, ...newestBatsy }, CFG, entry.fetchedAt, meta.repository.pullRequests.totalCount);
+  const spread = batsyWindows.some((b) => b.readBothEnds);
   const windowNeedsFb = P.countedOutside(P.summarizeSearches(truthWindows, waiting, CFG, entry.fetchedAt, team).summary, false) < CFG.minOutsidePrs;
   const windowTrue = P.summarizeSearches(truthWindows, waiting, CFG, entry.fetchedAt, team, windowNeedsFb ? fallback : null);
   const truthVerdict = V.computeVerdict({ ...entry, ...windowTrue }, CFG, entry.fetchedAt, meta.repository.pullRequests.totalCount);
@@ -215,6 +237,8 @@ async function auditRepo(w, owner, repo) {
     repo: full,
     batsy: { verdict: reply.verdict.state, ...counts(entry) },
     sampleTrueLabels: counts(sampleTrue),
+    spread,
+    newestOnly: { verdict: newestVerdict.state, ...counts(newestBatsy), trueLabels: counts(newestTrue) },
     truth: { verdict: truthVerdict.state, ...counts(windowTrue), prsInWindow: truthWindows.reduce((n, t) => n + t.data.items.length, 0) },
     labels,
     assignable,
@@ -256,11 +280,17 @@ async function run(repos, outDir, log = console.log) {
   const ok = rows.filter((x) => x.batsy && x.batsy.verdict && x.truth && x.truth.verdict);
   const gaps = ok.filter((x) => x.sampleTrueLabels).map((x) => ({ repo: x.repo, gap: Math.abs(pct(x.sampleTrueLabels) - pct(x.truth)) })).filter((g) => Number.isFinite(g.gap));
   const worst = gaps.sort((a, b) => b.gap - a.gap)[0] || null;
+  // Where the spread read more PRs: the true-label gap to the whole window, both ways.
+  const gapOf = (c, x) => Math.abs(pct(c) - pct(x.truth));
+  const spreadEffect = {
+    gaps: ok.filter((x) => x.spread).map((x) => ({ repo: x.repo, newestOnly: gapOf(x.newestOnly.trueLabels, x), spread: gapOf(x.sampleTrueLabels, x) })),
+    verdictMatchedNewestOnly: ok.filter((x) => (x.newestOnly ? x.newestOnly.verdict : x.batsy.verdict) === x.truth.verdict).length,
+  };
   const report = {
     ranAt: new Date().toISOString(),
-    note: 'Counts only. weeks = merge share per week of the window (true labels), for the whole window and for batsy\'s sample. batsy = its own code without a token. sampleTrueLabels = the PRs batsy sampled, with true team and bot labels. truth = every PR in the same two windows. labels = label errors inside the sample; the sample gap is sampleTrueLabels against truth.',
+    note: 'Counts only. weeks = merge share per week of the window (true labels), for the whole window, for batsy\'s sample (newest plus oldest 100 of a capped window) and for the newest 100 only. batsy = its own code without a token. sampleTrueLabels = the PRs batsy sampled, with true team and bot labels. truth = every PR in the same two windows. labels = label errors inside the sample; the sample gap is sampleTrueLabels against truth.',
     limit: 'True team = anyone who merged a PR or reviewed with push access in the window, plus authors GitHub labels OWNER, MEMBER or COLLABORATOR. Someone with push access who never merged or reviewed in the window is still missed, so label errors can be undercounted.',
-    summary: { repos: rows.length, compared: ok.length, verdictMatched: ok.filter((x) => x.batsy.verdict === x.truth.verdict).length, largestSampleGapPoints: worst },
+    summary: { repos: rows.length, compared: ok.length, verdictMatched: ok.filter((x) => x.batsy.verdict === x.truth.verdict).length, largestSampleGapPoints: worst, spreadEffect },
     rows,
   };
   fs.mkdirSync(outDir, { recursive: true });
@@ -272,9 +302,9 @@ async function run(repos, outDir, log = console.log) {
   for (const x of rows) {
     if (x.error) { log(`${x.repo}: error (${x.error})`); continue; }
     if (!x.labels) { log(`${x.repo}: ${x.batsy.verdict} (${x.note})`); continue; }
-    log(`${x.repo}: batsy ${x.batsy.verdict} ${x.batsy.merged}/${x.batsy.judged} | same PRs, true labels ${x.sampleTrueLabels.merged}/${x.sampleTrueLabels.judged} | whole window ${x.truth.verdict} ${x.truth.merged}/${x.truth.judged} of ${x.truth.prsInWindow} PRs | label errors: ${x.labels.hiddenTeamAsOutside} team as outside, ${x.labels.outsideAsTeam} outside as team, ${x.labels.botMismatch} bot, of ${x.labels.checked} | left out only by the assignable list: ${x.assignable.leftOutOnlyByList}, of which true team: ${x.assignable.truthTeam}, by ${x.assignable.authors} people`);
+    log(`${x.repo}: batsy ${x.batsy.verdict} ${x.batsy.merged}/${x.batsy.judged} | same PRs, true labels ${x.sampleTrueLabels.merged}/${x.sampleTrueLabels.judged} | newest only ${x.newestOnly.verdict} ${x.newestOnly.merged}/${x.newestOnly.judged} (true labels ${x.newestOnly.trueLabels.merged}/${x.newestOnly.trueLabels.judged}) | whole window ${x.truth.verdict} ${x.truth.merged}/${x.truth.judged} of ${x.truth.prsInWindow} PRs | label errors: ${x.labels.hiddenTeamAsOutside} team as outside, ${x.labels.outsideAsTeam} outside as team, ${x.labels.botMismatch} bot, of ${x.labels.checked} | left out only by the assignable list: ${x.assignable.leftOutOnlyByList}, of which true team: ${x.assignable.truthTeam}, by ${x.assignable.authors} people`);
   }
-  log(`Verdict matched on ${report.summary.verdictMatched} of ${ok.length} repos. Largest sample gap: ${worst ? `${worst.gap} points (${worst.repo})` : 'n/a'}. Saved ${path.relative(ROOT, out)}`);
+  log(`Verdict matched on ${report.summary.verdictMatched} of ${ok.length} repos with the spread, ${spreadEffect.verdictMatchedNewestOnly} with the newest 100 only. Largest sample gap: ${worst ? `${worst.gap} points (${worst.repo})` : 'n/a'}. Saved ${path.relative(ROOT, out)}`);
   log(`Limit: ${report.limit}`);
   return report;
 }
