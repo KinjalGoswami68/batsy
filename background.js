@@ -136,6 +136,8 @@ async function samplePrs(full, now) {
     if (CFG.spreadSample && got.data && got.data.total_count > got.data.items.length) {
       const oldest = await run(query, 'asc');
       if (oldest.data) got.data = PreflightPrs.spreadWindow(got.data, oldest.data);
+      // Out of searches: the newest count for now, asked again after the reset.
+      else if (oldest.error === 'searchLimited') got.data = { ...got.data, spreadLimitedAt: oldest.resetAt || now + 60000 };
     }
     found.push({ ...w, ...got });
   }
@@ -303,7 +305,7 @@ async function refreshRepo(owner, repo, needOpenCount) {
       pushedAt: Date.parse(details.pushed_at) || null,
       ...sample,
       // A search failed: show what the others found, but don't keep it for a day.
-      partial: [...sample.windows, sample.waiting, sample.fallback].some((p) => p && p.error),
+      partial: [...sample.windows, sample.waiting, sample.fallback].some((p) => p && (p.error || p.spreadLimitedAt)),
       openPrs: needOpenCount && !details.archived ? await countOpenPrs(base) : null,
     };
   } catch (e) {

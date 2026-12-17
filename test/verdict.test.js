@@ -902,7 +902,7 @@ test('spreadWindow: both ends named only when the oldest end added PRs and some 
   const newest = { total_count: 500, items: [pr(9, 20), pr(8, 19)] };
   const both = spreadWindow(newest, { total_count: 500, items: [pr(1, 2), pr(2, 3)] });
   assert.equal(both.items.length, 4);
-  assert.deepEqual(both.spread, { oldestTo: Date.parse('2026-10-03T00:00:00Z'), newestFrom: Date.parse('2026-10-19T00:00:00Z') });
+  assert.deepEqual(both.spread, { oldestTo: Date.parse('2026-10-03T00:00:00Z'), newestFrom: Date.parse('2026-10-19T00:00:00Z'), newest: 2, oldest: 2 });
   // Same PRs back, or none: nothing new was read, so no second stretch.
   assert.equal(spreadWindow(newest, { total_count: 500, items: [pr(9, 20)] }).spread, null);
   assert.equal(spreadWindow(newest, { total_count: 500, items: [] }).spread, null);

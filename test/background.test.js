@@ -886,8 +886,8 @@ test('spread: a capped window is also read from its oldest end; a failed extra s
   const w = startWorker({ ...pandasRoutes(), [W1_OLD]: searchOk(older(pandasW1, 74)), [W2_OLD]: searchOk(older(pandasW2, 119)) });
   const r = await w.send(ask);
   assert.deepEqual([...w.calls], [PANDAS, W1, W1_OLD, W2, W2_OLD, WAITING, TEAM]);
-  const line = r.verdict.reasons.find((x) => x.startsWith('Opened') && x.includes('newest and oldest 200 of 944 PRs'));
-  assert.match(line, /^Opened \d+( [A-Z][a-z]{2})?(–\d+ [A-Z][a-z]{2})? and \d+( [A-Z][a-z]{2})?–\d+ [A-Z][a-z]{2} \(newest and oldest 200 of 944 PRs, \d+ from outside\): /);
+  const line = r.verdict.reasons.find((x) => x.startsWith('Opened') && x.includes('newest 100 and oldest 100 of 944 PRs'));
+  assert.match(line, /^Opened \d+( [A-Z][a-z]{2})?(–\d+ [A-Z][a-z]{2})? and \d+( [A-Z][a-z]{2})?–\d+ [A-Z][a-z]{2} \(newest 100 and oldest 100 of 944 PRs, \d+ from outside\): /);
   // Twice the PRs read, so the busy-repo note counts 400.
   assert.match(r.verdict.answers.find((a) => a.label === 'Note').text, /batsy read 400 of its 1,786 recent PRs/);
   // The oldest-end search fails: the window still counts, from its newest PRs.
@@ -896,6 +896,16 @@ test('spread: a capped window is also read from its oldest end; a failed extra s
   const r2 = await w2.send(ask);
   assert.equal(r2.status, 'ok');
   assert.deepEqual([...r2.verdict.stats], ['18 of 48 merged', '14 still waiting']);
+  // Only the oldest-end search hits the limit (the rest go through): the newest
+  // count shows, but it isn't kept for a day, and batsy asks again after the reset.
+  const w3 = startWorker({ ...pandasRoutes(), [W2_OLD]: SEARCH_FAILURES['too many requests (429)'][0] });
+  const r3 = await w3.send(ask);
+  assert.equal(r3.status, 'ok');
+  assert.ok(w3.calls.includes(WAITING));
+  assert.ok(r3.verdict.retryAt > Date.now());
+  assert.equal(w3.store[KEY].partial, true);
+  await w3.send(ask);
+  assert.equal(w3.calls.filter((c) => c === PANDAS).length, 2);
   // On by default; switched off, no extra searches.
   const off = startWorker(pandasRoutes(), {}, { spreadSample: false });
   await off.send(ask);
