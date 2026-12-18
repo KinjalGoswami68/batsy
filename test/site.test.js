@@ -159,6 +159,14 @@ test('the hero has only the rotating bat: no smoke, sky bats, REC, corner marks 
   assert.ok(!/liquid-chrome|LiquidChrome/.test(html + read('js/hero.js')));
 });
 
+test('hero bat: centred above the headline, drawn 2:1 at 1.5 times its old height, limited by the screen height', () => {
+  const css = read('css/hero.css');
+  assert.match(css, /#slot \{ position: relative; width: clamp\(240px, min\(60vw, 61vh\), 450px\); aspect-ratio: 2 \/ 1;/);
+  // the canvas must not size the slot, or its default 150px height stretches the bat
+  assert.match(css, /#bat, #fallback \{ position: absolute; inset: 0;/);
+  assert.ok(heroHtml().indexOf('id="slot"') < heroHtml().indexOf('<h1'));
+});
+
 test('morph line: decoration hidden from screen readers, exactly the five verdict words', () => {
   const morph = heroHtml().match(/<p class="morph" aria-hidden="true">[\s\S]*?<\/p>/)[0];
   const words = [...morph.matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1]);

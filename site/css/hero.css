@@ -50,10 +50,13 @@
 }
 #hero .release:hover { border-color: rgba(239, 233, 222, 0.45); }
 
-/* About a third of the old bat; on short screens it shrinks with the height too. */
-#slot { width: clamp(120px, min(17vw, 24vh), 250px); aspect-ratio: 2 / 1; margin: clamp(14px, 3vh, 28px) 0 clamp(8px, 2vh, 18px); }
-#bat { display: block; width: 100%; height: 100%; }
-#fallback { display: none; width: 100%; height: 100%; }
+/* The shader draws for a 2:1 canvas. The canvas sits absolutely inside the slot, because a
+   canvas with no size is 150px tall and would stretch the slot (and the bat) taller than 2:1.
+   Width follows the screen height, so a 1366 x 650 laptop still shows the headline, words and button. */
+#slot { position: relative; width: clamp(240px, min(60vw, 61vh), 450px); aspect-ratio: 2 / 1; margin: clamp(14px, 3vh, 28px) 0 clamp(8px, 2vh, 18px); }
+#bat, #fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
+#bat { display: block; }
+#fallback { display: none; }
 
 #hero h1 { font-family: var(--display); font-weight: 500; font-size: clamp(28px, 4.2vw, 56px); line-height: 1.06; margin: 0; text-wrap: balance; }
 #hero h1 em { color: var(--beige); }
