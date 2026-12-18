@@ -792,8 +792,7 @@ main {
 /* Below the hero everything is near-black. Beige is for text only: headings,
    the big number, the wordmark and batsy's lines. Body text is a softer grey. */
 .band-ink,
-.wordmark,
-.signoff {
+.wordmark {
   --band-bg: #0c0c0d;
   --text: #c9c5be;
   --text-strong: #efe9de;
@@ -1362,62 +1361,6 @@ main {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: var(--colgap);
   }
-}
-
-/* What people say: the only outlined boxes below the hero besides the frames. */
-.quotes {
-  display: grid;
-  gap: var(--colgap);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.quote {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  height: 100%;
-  margin: 0;
-  padding: 28px 28px 22px;
-  border: 1px solid var(--ring);
-  border-radius: 10px;
-}
-
-.quote blockquote {
-  flex: 1;
-  margin: 0 0 22px;
-  font: 400 clamp(1.4rem, 2.4vw, 2rem) / 1.2 var(--serif);
-  color: var(--text-strong);
-}
-
-.chip {
-  display: inline-block;
-  padding: 4px 10px;
-  font: 600 0.66rem/1 var(--mono);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-}
-
-@media (min-width: 900px) {
-  .quotes {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* The note under the wordmark, in Kinjal's own words. */
-.signoff {
-  margin: 0;
-  text-wrap: pretty;
-  max-width: calc(max(var(--gutter), (100% - 1160px) / 2) + 46rem);
-  /* Starts at the page column's left edge, at a readable line length. */
-  padding: 0 var(--gutter) clamp(48px, 7vw, 96px) max(var(--gutter), calc((100% - 1160px) / 2));
-  font: italic 400 clamp(1.05rem, 1.6vw, 1.35rem) / 1.5 var(--serif);
-  color: var(--text-strong);
-  background: var(--band-bg);
 }
 
 /* A giant wordmark above the footer, the whole word, sliced once across the

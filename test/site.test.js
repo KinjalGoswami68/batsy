@@ -165,15 +165,14 @@ const demo = () => {
   return sandbox.window.BATSY_DEMO;
 };
 
-const SECTIONS = ['demo', 'panel', 'answers', 'verdicts', 'how', 'accuracy', 'quotes', 'install', 'privacy'];
+const SECTIONS = ['demo', 'panel', 'answers', 'verdicts', 'how', 'accuracy', 'install', 'privacy'];
 
-test('below the hero: nine sections in order, with their headings', () => {
+test('below the hero: eight sections in order, with their headings', () => {
   const ids = [...belowHero().matchAll(/<section class="band[^"]*" id="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(ids, SECTIONS);
   assert.match(section('panel'), />Click the line, get the reasons.</);
   assert.match(section('verdicts'), />Every answer batsy can give.</);
   assert.match(section('how'), />How batsy gets its answers.</);
-  assert.match(section('quotes'), />What people say.</);
   assert.match(section('install'), />Two ways to install.</);
   assert.match(section('demo'), />Stop guessing which repos merge outsiders\.</);
   assert.match(section('answers'), />Three pages, three answers\.</);
@@ -270,7 +269,7 @@ test('colours below the hero: every section on the same near-black, no glows, no
   const kinds = [...belowHero().matchAll(/<section class="(band[^"]*)" id="([^"]+)"/g)].map((m) => m[2] + ':' + m[1]);
   assert.deepEqual(kinds, SECTIONS.map((id) => id + ':band band-ink'));
   assert.ok(!/band-paper/.test(page() + read('css/site.css')), 'no paper sections');
-  assert.match(read('css/site.css'), /\.band-ink,\n\.wordmark,\n\.signoff \{\s*--band-bg: #0c0c0d;/);
+  assert.match(read('css/site.css'), /\.band-ink,\n\.wordmark \{\s*--band-bg: #0c0c0d;/);
   // Between sections only a very faint hairline.
   assert.match(read('css/site.css'), /\.band \+ \.band \{\s*border-top: 1px solid rgba\(255, 255, 255, 0\.06\);/);
   // The one gradient: the first section's top fades from see-through to black, so the hero melts in.
@@ -290,19 +289,19 @@ test('every text colour below the hero passes normal contrast (4.5:1) on its bac
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
   const css = belowCss();
   const vars = (sel) => Object.fromEntries([...css.match(new RegExp(sel + ' \\{([^}]*)\\}'))[1].matchAll(/(--[\w-]+): (#[0-9a-f]{6});/g)].map((m) => [m[1], m[2]]));
-  for (const sel of ['\\.band-ink,\\n\\.wordmark,\\n\\.signoff']) {
+  for (const sel of ['\\.band-ink,\\n\\.wordmark']) {
     const v = vars(sel);
     for (const t of ['--text', '--text-strong', '--text-dim', '--text-faint']) assert.ok(ratio(v[t], v['--band-bg']) >= 4.5, sel + t);
   }
   const frame = vars('\\.mock');
   for (const t of ['--gh-fg', '--gh-muted', '--gh-success', '--gh-attention', '--gh-danger']) assert.ok(ratio(frame[t], frame['--gh-bg']) >= 4.5, t);
   const dark = vars('\\.answer-line,\\n\\.panel-line');
-  for (const t of ['--gh-fg', '--gh-muted', '--gh-accent']) assert.ok(ratio(dark[t], vars('\\.band-ink,\\n\\.wordmark,\\n\\.signoff')['--band-bg']) >= 4.5, t);
+  for (const t of ['--gh-fg', '--gh-muted', '--gh-accent']) assert.ok(ratio(dark[t], vars('\\.band-ink,\\n\\.wordmark')['--band-bg']) >= 4.5, t);
 });
 
 test('wordmark: the whole word in beige on black, sliced once by a thin gap in the background colour', () => {
-  // Last comes the wordmark, then Kinjal's note.
-  assert.match(belowHero(), /<p class="wordmark" aria-hidden="true">batsy<\/p>\s*<p class="signoff">i built batsy because picking a repo to contribute to is mostly guessing\. you find out a project doesn't merge outsiders after you've done the work\. batsy tells you before\. - kinjal<\/p>\s*$/);
+  // The wordmark is the last thing before the footer.
+  assert.match(belowHero(), /<p class="wordmark" aria-hidden="true">batsy<\/p>\s*$/);
   const css = belowCss();
   const mark = css.match(/\.wordmark \{([^}]*font:[^}]*)\}/)[1];
   assert.match(mark, /color: var\(--text-strong\);/);
@@ -342,11 +341,7 @@ test('panel lines: every labelled row exists in the godot panel', () => {
   for (const l of labels) assert.ok(l === 'Next step' || godot.answers.some((a) => a.label === l), l);
 });
 
-test('quotes and nav: public comments with no names, a plain star link', () => {
-  const q = section('quotes');
-  assert.equal((q.match(/<figure class="quote">/g) || []).length, 3);
-  assert.equal((q.match(/>public comment</g) || []).length, 3);
-  assert.ok(!/<img|@\w/.test(q));
+test('nav: a plain star link', () => {
   assert.match(page(), /<li class="nav-optional"><a href="https:\/\/github\.com\/KinjalGoswami68\/batsy" target="_blank" rel="noopener"><span class="star" aria-hidden="true">★<\/span> Star on GitHub/);
   // No live star count: nothing on the page calls GitHub's API.
   assert.ok(!/api\.github\.com/.test(page() + read('js/site.js') + read('js/demo.js')));
