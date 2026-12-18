@@ -91,7 +91,7 @@ img {
 
 a {
   color: var(--chrome);
-  text-decoration-color: rgba(196, 46, 80, 0.75);
+  text-decoration-color: var(--link-line, rgba(196, 46, 80, 0.75));
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
@@ -260,7 +260,7 @@ main,
 }
 
 .nav.is-scrolled {
-  background: rgba(7, 8, 13, 0.97);
+  background: var(--nav-bg, rgba(7, 8, 13, 0.97));
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
@@ -1317,6 +1317,29 @@ main {
   color: var(--text-strong);
   text-decoration: underline;
   text-decoration-color: var(--cherry-hi);
+}
+
+/* Home page only (stats and 404 share this file and keep their colours): one
+   palette of near-black, white and paper beige, no red, blue or purple. */
+body:has(#hero) {
+  --midnight: #161616;
+  --cobalt: #3a3835;
+  --silver: #d6d3ce;
+  --chrome: #f2f0ec;
+  --violet: #8a857d;
+  --cherry: #efe9de;
+  --cherry-hi: #efe9de;
+  --text: #d9d6d0;
+  --text-strong: #ffffff;
+  --text-dim: #aaa59d;
+  --text-faint: #9c978f;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.26);
+  --link-line: rgba(239, 233, 222, 0.6);
+  --nav-bg: rgba(12, 12, 13, 0.97);
+  --chrome-fill: linear-gradient(100deg, #bdbab4 0%, #f4f2ee 14%, #cfccc6 26%, #ffffff 36%, #b3afa8 47%, #e9e6e1 60%, #ffffff 69%, #c2beb7 84%, #f0eee9 100%);
+  --chrome-light: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 44%, rgba(50, 48, 45, 0.32) 56%, rgba(255, 255, 255, 0.08));
+  background: #0c0c0d;
 }
 
 /* Home page: the footer sits on flat near-black across the whole width, no red. */

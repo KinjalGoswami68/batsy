@@ -293,3 +293,66 @@ test('wordmark: the whole word, sliced once by a thin gap in the paper colour', 
 test('install: the Edge column tells Chrome users where to go', () => {
   assert.match(section('install'), /The store link only works in Microsoft Edge\. On Chrome, use the Chrome steps\./);
 });
+
+// ---------- One palette on the home page ----------
+// A colour counts as red, blue or purple when it is clearly tinted (max - min
+// channel above 0.08) and its hue is under 20 or from 180 to 360 degrees.
+// Warm beige (hue about 35) and plain greys pass.
+const tinted = ([r, g, b]) => {
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), c = max - min;
+  if (max === 0 || c / Math.max(max, 1) <= 0.08) return false;
+  let h = max === r ? ((g - b) / c) % 6 : max === g ? (b - r) / c + 2 : (r - g) / c + 4;
+  h = (h * 60 + 360) % 360;
+  return h < 20 || h >= 180;
+};
+const coloursIn = (text) => {
+  const out = [];
+  for (const m of text.matchAll(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi)) {
+    const h = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1];
+    out.push([m[0], h.match(/../g).map((x) => parseInt(x, 16) / 255)]);
+  }
+  for (const m of text.matchAll(/rgba?\((\d+),\s*(\d+),\s*(\d+)/g)) out.push([m[0], [m[1], m[2], m[3]].map((x) => x / 255)]);
+  for (const m of text.matchAll(/(?<!normalize\()vec3\(([\d.]+),([\d.]+),([\d.]+)\)/g)) out.push([m[0], [m[1], m[2], m[3]].map(Number)]);
+  return out;
+};
+const allowedCss = (css) => {
+  // The frames and batsy's lines keep their real colours: the verdict marks and the bat icon's square.
+  const start = css.indexOf('/* The browser frames show light GitHub');
+  return css.slice(0, start) + css.slice(css.indexOf('/* ---------- Below the hero'));
+};
+
+test('home page: no red, blue or purple in the hero, the background, the nav or the page', () => {
+  for (const f of ['css/hero.css', 'js/gl/liquid-chrome.js', 'js/hero.js', 'index.html']) {
+    for (const [txt, rgb] of coloursIn(read(f))) assert.ok(!tinted(rgb), `${f}: ${txt}`);
+  }
+  // site.css is shared with stats and 404. On the home page every palette variable
+  // is reset, and every literal colour in a rule that reaches the home page is either
+  // neutral or behind a variable the home page sets.
+  const css = read('css/site.css');
+  const home = css.match(/body:has\(#hero\) \{([^}]*)\}/)[1];
+  for (const [txt, rgb] of coloursIn(home)) assert.ok(!tinted(rgb), `home palette: ${txt}`);
+  for (const m of css.match(/:root \{([^}]*)\}/)[1].matchAll(/(--[\w-]+): ([^;]+);/g)) {
+    if (coloursIn(m[2]).some(([, rgb]) => tinted(rgb))) assert.ok(home.includes(`${m[1]}:`), `${m[1]} is reset on the home page`);
+  }
+  // Class names and ids the home page really uses: in its HTML, or added by its scripts.
+  const src = read('index.html') + read('js/site.js') + read('js/demo.js');
+  const used = new Set([...src.matchAll(/(?:class="|class: '|classList\.(?:add|toggle)\('|id=")([^"']+)/g)].flatMap((m) => m[1].split(/\s+/)));
+  for (const rule of allowedCss(css).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const reaches = rule[1].split(',').some((sel) => [...sel.matchAll(/[.#]([\w-]+)/g)].every((c) => used.has(c[1])));
+    // body's glowing room background is replaced on the home page by flat near-black.
+    if (rule[1].trim() === 'body') { assert.match(home, /background: #0c0c0d;/); continue; }
+    if (!reaches || /^\s*:root\s*$/.test(rule[1]) || /@keyframes|^\s*(from|to|\d+%)\s*$/.test(rule[1])) continue;
+    // The verdict marks keep their real green, amber and red.
+    const literal = rule[2].replace(/var\(--[\w-]+,[^;]*\)/g, '').replace(/--gh-(success|attention|danger): [^;]+;/g, '');
+    for (const [txt, rgb] of coloursIn(literal)) assert.ok(!tinted(rgb), `${rule[1].trim()}: ${txt}`);
+  }
+});
+
+test('hero palette: beige "outside PRs?", a paper button with black text, a beige logo mark', () => {
+  const hero = read('css/hero.css');
+  assert.match(hero, /--beige: #efe9de;/);
+  assert.match(hero, /#hero h1 em \{ color: var\(--beige\); \}/);
+  assert.match(hero, /#hero \.cta \{[^}]*color: var\(--ink\); background: var\(--beige\);/);
+  assert.match(hero, /--ink: #0c0c0d;/);
+  assert.match(read('css/site.css'), /body:has\(#hero\) \{[^}]*--cherry-hi: #efe9de;/);
+});

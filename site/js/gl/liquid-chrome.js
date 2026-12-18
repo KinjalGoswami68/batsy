@@ -1,5 +1,6 @@
 /* Rotating 3D chrome bat on a slow liquid chrome background.
-   Same colours, rotation and dissolve as before. Two things changed: the shape is now cut from
+   Colours: black, silver and warm champagne beige, the same palette as the page below.
+   Same rotation and dissolve as before. Two things changed: the shape is now cut from
    the real outline of the bat, with sloped faces that meet in ridges, and the surroundings it
    reflects are brighter, so the metal shows from every angle.
    Usage: const bg = LiquidChrome(canvas, () => ({ x, y, w, S, D }));
@@ -26,13 +27,13 @@ float map(vec3 p){
  return min(max(w.x,w.y),0.)+length(max(w,0.))-.012;}
 vec3 nrm(vec3 p){vec2 e=vec2(.003,-.003);return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
 vec3 env(vec3 r){
- vec3 c=vec3(.03,.035,.06)+vec3(.16,.2,.32)*smoothstep(-.5,1.,r.y);
- c+=vec3(.8,.86,1.)*pow(max(dot(r,normalize(vec3(.15,.55,.8))),0.),5.)*.75;
- c+=vec3(.75,.88,1.3)*pow(max(dot(r,normalize(vec3(-.7,.55,.45))),0.),14.)*1.6;
- c+=vec3(1.5,.09,.14)*pow(max(dot(r,normalize(vec3(.85,-.1,.45))),0.),12.)*1.3;
- c+=vec3(.15,.3,1.)*pow(max(dot(r,normalize(vec3(.05,.95,-.3))),0.),12.)*1.1;
- c+=vec3(.6,.7,1.)*smoothstep(.02,0.,abs(r.y-.3-.12*sin(r.x*3.)))*.8;
- c+=vec3(1.,.08,.14)*smoothstep(.03,0.,abs(r.y+.45+.15*sin(r.x*2.5+1.)))*.9;
+ vec3 c=vec3(.03,.03,.032)+vec3(.27,.26,.245)*smoothstep(-.5,1.,r.y);   // gunmetal above, black below
+ c+=vec3(.9,.9,.9)*pow(max(dot(r,normalize(vec3(.15,.55,.8))),0.),5.)*.75;
+ c+=vec3(1.,1.,1.)*pow(max(dot(r,normalize(vec3(-.7,.55,.45))),0.),14.)*1.6;
+ c+=vec3(1.3,1.1,.82)*pow(max(dot(r,normalize(vec3(.85,-.1,.45))),0.),12.)*1.3;
+ c+=vec3(.55,.55,.56)*pow(max(dot(r,normalize(vec3(.05,.95,-.3))),0.),12.)*1.1;
+ c+=vec3(.72,.72,.72)*smoothstep(.02,0.,abs(r.y-.3-.12*sin(r.x*3.)))*.8;
+ c+=vec3(.95,.82,.62)*smoothstep(.03,0.,abs(r.y+.45+.15*sin(r.x*2.5+1.)))*.9;
  return c;}
 // Liquid chrome background. hg() is the height of a slowly moving liquid surface at a point.
 // The colour comes from what that surface reflects, the same surroundings the bat reflects.
@@ -40,7 +41,7 @@ float hg(vec2 p){vec2 q=p*1.5;float t=T*.1;
  for(int i=1;i<5;i++){float f=float(i);q+=vec2(sin(q.y*f*1.2+t+f*2.1),cos(q.x*f*1.1-t*.8+f))*.5/f;}
  return .5*sin(q.x*1.3+q.y)+.25*sin(q.y*2.1-q.x*.7);}
 vec3 back(vec2 p,vec2 gc){
- vec3 base=vec3(.005,.006,.015)+vec3(.012,.025,.08)*exp(-2.5*dot(p,p))+vec3(.05,.004,.012)*exp(-5.*dot(gc-vec2(.88,.1),gc-vec2(.88,.1)));
+ vec3 base=vec3(.006,.006,.006)+vec3(.035,.035,.035)*exp(-2.5*dot(p,p))+vec3(.04,.034,.026)*exp(-5.*dot(gc-vec2(.88,.1),gc-vec2(.88,.1)));
  float e=.004,h=hg(p);
  vec3 nn=normalize(vec3((h-hg(p+vec2(e,0)))/e*.42,(h-hg(p+vec2(0,e)))/e*.42,1.));
  vec3 c=env(reflect(vec3(0,0,-1),nn));

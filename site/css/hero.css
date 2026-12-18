@@ -6,12 +6,11 @@
 #bg { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 
 #hero {
-  --ink: #010206;        /* page background, matches the shader's dark */
-  --paper: #eef0f7;      /* main text */
-  --mute: #9aa1b8;       /* secondary text */
-  --cobalt: #6f8dff;     /* accent and focus ring */
-  --cherry: #ff2d55;     /* the one warm accent */
-  --line: #232838;       /* card borders */
+  /* The page palette: near-black, white and the paper beige of the sections below. */
+  --ink: #0c0c0d;
+  --paper: #ffffff;
+  --mute: #aaa59d;       /* secondary text */
+  --beige: #efe9de;      /* accent and focus ring */
   --display: "Bodoni Moda", "Didot", "Times New Roman", serif;
   --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   position: relative;
@@ -30,15 +29,15 @@
 
 #hero .copy { text-align: center; justify-self: center; max-width: 820px; }
 #hero h1 { font-family: var(--display); font-weight: 500; font-size: clamp(26px, 4vw, 54px); line-height: 1.06; margin: 0; text-wrap: balance; }
-#hero h1 em { color: #b9c4ff; }
+#hero h1 em { color: var(--beige); }
 #hero .copy p { margin: 12px auto 0; max-width: 56ch; color: var(--mute); font-size: clamp(14px, 1.3vw, 17px); line-height: 1.5; }
-#hero .cta { display: inline-block; margin-top: 18px; font: 700 15px/1 var(--body); color: var(--ink); background: linear-gradient(180deg, #ffffff, #c9cfde); border-radius: 12px; padding: 15px 22px; text-decoration: none; }
-#hero .cta:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+#hero .cta { display: inline-block; margin-top: 18px; font: 700 15px/1 var(--body); color: var(--ink); background: var(--beige); border-radius: 12px; padding: 15px 22px; text-decoration: none; }
+#hero .cta:focus-visible { outline: 2px solid var(--beige); outline-offset: 3px; }
 /* The smaller second way in, for Chrome: the zip on GitHub. */
 #hero .copy .alt-get { margin: 12px auto 0; font-size: 14px; line-height: 1.4; }
-#hero .alt-get a { color: var(--mute); text-decoration-color: rgba(154, 161, 184, .5); text-underline-offset: 3px; }
+#hero .alt-get a { color: var(--mute); text-decoration-color: rgba(170, 165, 157, .5); text-underline-offset: 3px; }
 #hero .alt-get a:hover { color: var(--paper); }
-#hero .alt-get a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
+#hero .alt-get a:focus-visible { outline: 2px solid var(--beige); outline-offset: 3px; border-radius: 2px; }
 
 /* phone: bat on top, words at the bottom */
 @media (max-width: 860px) {
