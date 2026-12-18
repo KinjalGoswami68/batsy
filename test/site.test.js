@@ -75,7 +75,8 @@ test('honest labels: no page says "users"', () => {
 test('nothing loads from other websites (no trackers, no CDNs)', () => {
   for (const f of htmlFiles) {
     const html = fs.readFileSync(f, 'utf8');
-    for (const m of html.matchAll(/<(?:script|link|img)\b[^>]*(?:src|href)="([^"]+)"/g)) {
+    // (A canonical link names the page's address; it loads nothing.)
+    for (const m of html.matchAll(/<(?:script|link(?![^>]*rel="canonical")|img)\b[^>]*(?:src|href)="([^"]+)"/g)) {
       assert.ok(!/^(https?:)?\/\//.test(m[1]), `${path.relative(SITE, f)} loads ${m[1]}`);
     }
   }
@@ -91,14 +92,17 @@ test('no inline styles or scripts, so the strict security policy holds', () => {
     assert.ok(!/\son[a-z]+="/.test(html), `${rel}: inline event handler`);
   }
   // The only outside hosts: Cloudflare Web Analytics (its script, and where it
-  // reports) and GitHub's API for the stats page.
+  // reports: the site's own /cdn-cgi/rum when Pages adds it) and GitHub's API
+  // for the stats page.
   const csp = read('_headers').match(/Content-Security-Policy: (.*)/)[1].trim();
-  assert.equal(csp, "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'none'");
+  assert.equal(csp, "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com https://cloudflareinsights.com 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'");
 });
 
 test('/in, /x and /ig serve the home page, and its links work from there', () => {
   const rules = read('_redirects').split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.trim().split(/\s+/));
   assert.deepEqual(rules, [['/in', '/', '200'], ['/x', '/', '200'], ['/ig', '/', '200']]);
+  // Search engines treat all of them as the home page.
+  assert.match(read('index.html'), /<link rel="canonical" href="https:\/\/batsy\.pages\.dev\/" \/>/);
   // No file or folder already answers at those paths.
   for (const [from] of rules) assert.ok(!fs.existsSync(path.join(SITE, from)) && !fs.existsSync(path.join(SITE, `${from}.html`)), from);
   // Every local link and asset resolves to the same file from /in as from /.
