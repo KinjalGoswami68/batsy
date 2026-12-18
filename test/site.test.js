@@ -115,7 +115,7 @@ test('/in, /x and /ig serve the home page, and its links work from there', () =>
 });
 
 test('privacy wording: the extension tracks nothing; the website counts visits without cookies', () => {
-  const privacy = read('index.html').match(/<section class="section" id="privacy"[\s\S]*?<\/section>/)[0];
+  const privacy = read('index.html').match(/<section class="band" id="privacy"[\s\S]*?<\/section>/)[0];
   assert.ok(!/No analytics, no tracking\.</.test(privacy), 'the old blanket claim is gone');
   assert.match(privacy, /No analytics, no tracking in the extension\./);
   assert.match(privacy, /counts visits with Cloudflare Web Analytics, which uses no cookies and doesn't identify you/);
@@ -153,4 +153,82 @@ test('in-page links point at sections that exist', () => {
 
 test('the site stays out of the extension zip', () => {
   assert.ok(!/site/.test(fs.readFileSync(path.join(__dirname, '..', 'tools', 'make-zip.ps1'), 'utf8')));
+});
+
+// ---------- Below the hero ----------
+const page = () => read('index.html');
+const belowHero = () => page().split('<!-- ============ Before and after ============ -->')[1].split('</main>')[0];
+const section = (id) => belowHero().match(new RegExp(`<section class="band" id="${id}"[\\s\\S]*?<\\/section>`))[0];
+const demo = () => {
+  const sandbox = { window: {} };
+  require('node:vm').runInNewContext(read('js/demo-data.js'), sandbox);
+  return sandbox.window.BATSY_DEMO;
+};
+
+test('below the hero: five sections in order, with their headings', () => {
+  const ids = [...belowHero().matchAll(/<section class="band" id="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(ids, ['demo', 'answers', 'accuracy', 'install', 'privacy']);
+  assert.match(section('demo'), />Stop guessing which repos merge outsiders\.</);
+  assert.match(section('answers'), />Three pages, three answers\.</);
+  for (const kind of ['On a repo', 'On an issue', 'On your own PR']) assert.match(section('answers'), new RegExp(`>${kind}<`));
+  // The hero is untouched and still comes first.
+  assert.ok(page().indexOf('<section id="hero"') < page().indexOf('id="demo"'));
+});
+
+test('below the hero: only the two browser frames, no scroll pop-ups, no italics', () => {
+  const html = belowHero();
+  const frames = [...html.matchAll(/class="mock"[^>]*data-frame="(with|without)"[^>]*data-example="([^"]+)"/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(frames, [['without', 'godot'], ['with', 'godot']]);
+  assert.equal((html.match(/class="mock"/g) || []).length, 2);
+  assert.ok(/class="shot shot-before"[\s\S]*class="shot shot-after"/.test(section('demo')));
+  assert.ok(!/data-reveal|<em\b|<i\b/.test(html));
+  assert.ok(!/IntersectionObserver|data-reveal/.test(read('js/site.js') + read('js/demo.js') + read('css/site.css')));
+  // The "with" frame is the bigger column on wide screens.
+  assert.match(read('css/site.css'), /\.compare \{\s*grid-template-columns: 2fr 3fr;/);
+});
+
+test('accuracy: one huge number, measured, with its date and the README link', () => {
+  const acc = section('accuracy');
+  // 161 of 7,614 sampled PRs had a wrong team or bot label in the 17 Dec 2026 audit.
+  const share = (Math.round(((7614 - 161) / 7614) * 1000) / 10).toFixed(1);
+  assert.match(acc, new RegExp(`<p class="huge">${share.replace('.', '\\.')}%</p>`));
+  assert.match(acc, /<p class="huge-text">of 7,614 pull requests sorted correctly as team, bot or outsider<\/p>/);
+  assert.match(acc, /<p class="huge-note">Checked on 17 Dec 2026\. <a href="https:\/\/github\.com\/KinjalGoswami68\/batsy#how-accurate-is-it">See how it was measured\.<\/a><\/p>/);
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8'), /^## How accurate is it$/m);
+  // No other numbers in the section.
+  const text = acc.replace(/<[^>]+>/g, ' ').replace(/https?:\S+/g, '');
+  assert.deepEqual(text.match(/\d(?:[\d,.]*\d)?%?/g), ['97.9%', '7,614', '17', '2026']);
+});
+
+test('examples: only repos that matched in the audit, each with its real capture date', () => {
+  const data = demo();
+  const ids = Array.from(data.examples, (e) => e.id);
+  assert.deepEqual(ids, ['godot', 'apap', 'peft', 'fastapi', 'apap-248', 'my-pr']);
+  // The 4 misses of the 17 Dec 2026 audit never appear on the site.
+  for (const missed of ['pandas', 'scikit-learn', 'httpx', 'litellm']) {
+    assert.ok(!page().includes(missed) && !read('js/demo-data.js').includes(missed), missed);
+  }
+  for (const e of data.examples) assert.match(e.captured, /^2026-12-\d\dT/, e.id);
+  // Every slot on the page has its example, and every example shows a date.
+  for (const m of belowHero().matchAll(/data-(?:line|example|when)="([^"]+)"/g)) assert.ok(ids.includes(m[1]), m[1]);
+  for (const id of ['godot', 'apap', 'peft', 'fastapi', 'apap-248', 'my-pr']) assert.match(belowHero(), new RegExp(`data-when="${id}"`), id);
+  assert.match(section('demo'), /Counts from public GitHub data\./);
+  assert.match(section('answers'), /Counts from public GitHub data\./);
+  // The lines are batsy's own wording.
+  const byId = Object.fromEntries(data.examples.map((e) => [e.id, e]));
+  assert.equal(byId.apap.verdict.state, 'open');
+  assert.equal(byId.peft.verdict.state, 'aboutHalf');
+  assert.equal(byId.fastapi.verdict.state, 'hard');
+  assert.equal(byId['apap-248'].issue.level, 3);
+  assert.match(byId['my-pr'].line.parts.join(''), /^You've waited \d+ days\. Merged ones here took about \d+ days\./);
+});
+
+test('examples: counts only, no usernames', () => {
+  const text = read('js/demo-data.js');
+  assert.ok(!/user\d|KinjalGoswami68|"login"/i.test(text));
+});
+
+test('below the hero: no claims we never measured', () => {
+  const text = belowHero().replace(/<[^>]+>/g, ' ');
+  assert.ok(!/100\s?%|predicts?|saves?\b[^.]{0,30}\bhours?/i.test(text));
 });

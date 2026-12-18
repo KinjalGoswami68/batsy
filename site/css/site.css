@@ -437,96 +437,11 @@ main,
   color: var(--text-dim);
 }
 
-/* Emerging from darkness: content brightens and rises as it scrolls in. */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
-}
-
-.js [data-reveal].is-in {
-  opacity: 1;
-  transform: none;
-}
-
 .meta {
   font: 500 0.7rem/1.5 var(--mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-faint);
-}
-
-/* ---------- Live demo ---------- */
-
-.demo-grid {
-  display: grid;
-  gap: 24px;
-  margin-top: 36px;
-}
-
-.demo-grid > * {
-  min-width: 0;
-}
-
-@media (min-width: 1000px) {
-  .demo-grid {
-    grid-template-columns: 15rem 1fr;
-    align-items: start;
-    gap: 40px;
-  }
-}
-
-.switcher {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-@media (min-width: 1000px) {
-  .switcher {
-    flex-direction: column;
-    flex-wrap: nowrap;
-  }
-}
-
-.switch {
-  position: relative;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
-  max-width: 100%;
-  min-height: 44px;
-  padding: 10px 14px;
-  overflow-wrap: anywhere;
-  font: 500 0.86rem/1.2 var(--mono);
-  color: var(--text-dim);
-  text-align: left;
-  background: rgba(16, 26, 54, 0.35);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  cursor: pointer;
-  transition: color 0.25s var(--ease), border-color 0.25s var(--ease), background-color 0.25s var(--ease);
-}
-
-.switch:hover {
-  color: var(--text-strong);
-  border-color: var(--line-strong);
-}
-
-.switch[aria-selected='true'] {
-  color: #fff;
-  background: linear-gradient(180deg, rgba(37, 62, 131, 0.55), rgba(16, 26, 54, 0.75));
-  border-color: rgba(229, 232, 240, 0.45);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 3px 0 0 var(--cherry-hi);
-}
-
-.switch-glyph {
-  min-width: 1ch;
-  color: var(--silver);
-}
-
-.switch[aria-selected='true'] .switch-glyph {
-  color: var(--cherry-hi);
 }
 
 /* The mock GitHub page uses GitHub's own dark colours so it reads instantly. */
@@ -733,6 +648,8 @@ main,
 }
 
 [data-state='selective'] .b-glyph,
+[data-state='aboutHalf'] .b-glyph,
+[data-state='aboutFifth'] .b-glyph,
 [data-state='notLately'] .b-glyph,
 [data-state='slow'] .b-glyph,
 [data-level='2'] .b-glyph,
@@ -848,372 +765,331 @@ main,
   border-radius: 3px;
 }
 
-.mini-mock {
-  padding: 10px 12px;
-  box-shadow: none;
+/* ---------- Below the hero: straight on the page, no boxes ----------
+   The hero's dark metal and red glow carry on: each band sits on a faint red
+   glow and opens with a thin chrome hairline. Only the two browser frames
+   have a frame. Nothing animates on scroll. */
+
+.band {
+  position: relative;
+  width: var(--page);
+  margin: 0 auto;
+  padding: clamp(72px, 11vw, 150px) 0 0;
 }
 
-.demo-caption {
-  margin: 14px 0 0;
+.band::before {
+  content: '';
+  display: block;
+  height: 1px;
+  margin-bottom: clamp(48px, 7vw, 96px);
+  background: linear-gradient(90deg, transparent, rgba(197, 203, 216, 0.5) 18%, #ffffff 46%, rgba(255, 45, 85, 0.75) 72%, transparent);
 }
 
-.demo-hint {
-  margin: 12px 0 0;
-  font-size: 0.92rem;
-  color: var(--text-dim);
+.band::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 70%;
+  background: radial-gradient(48% 52% at 18% 30%, rgba(255, 45, 85, 0.13), transparent 72%), radial-gradient(40% 46% at 86% 60%, rgba(37, 62, 131, 0.18), transparent 70%);
+  pointer-events: none;
 }
 
-/* ---------- How batsy reads a repo ---------- */
+.big {
+  max-width: 17ch;
+  margin: 0;
+  font: 700 clamp(2.3rem, 6.2vw, 5.4rem) / 1 var(--serif);
+  font-style: normal;
+  letter-spacing: -0.02em;
+  color: var(--chrome);
+  background: var(--chrome-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-wrap: balance;
+}
 
-.reads {
+.caption {
+  margin: 22px 0 0;
+  font: 500 0.78rem/1.5 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+
+/* Before and after: the "with" frame is the bigger one. */
+.compare {
   display: grid;
-  gap: 48px;
-  margin-top: 40px;
+  gap: 28px;
+  margin-top: clamp(36px, 5vw, 64px);
+}
+
+.compare > * {
+  min-width: 0;
+  margin: 0;
 }
 
 @media (min-width: 900px) {
-  .reads {
-    grid-template-columns: 1.15fr 1fr;
-    gap: 72px;
+  .compare {
+    grid-template-columns: 2fr 3fr;
+    align-items: end;
+    gap: clamp(28px, 3vw, 48px);
   }
 }
 
-.reads h3 {
-  margin: 0 0 6px;
-  font: 400 1.55rem/1.2 var(--serif);
+.shot-label {
+  margin: 0 0 12px;
+  font: 600 0.78rem/1 var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
 }
 
-.reads + .lede {
-  margin-top: 48px;
+.shot-after .shot-label {
+  color: #ff5c7a;
 }
 
-.reads .meta {
-  margin: 0 0 20px;
+.shot-before .mock {
+  opacity: 0.82;
 }
 
-.states {
-  margin: 0;
+.shot-before .mock-body {
+  min-height: 220px;
 }
 
-.states > div {
-  position: relative;
-  padding: 14px 0 14px 2.4rem;
-  border-top: 1px solid var(--line);
-}
-
-.states dt {
-  font-weight: 600;
+/* Three pages, three answers: batsy's line, then one sentence beside it. */
+.page-kind {
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  font: 700 clamp(1.3rem, 2.4vw, 1.9rem) / 1.1 var(--serif);
+  font-style: normal;
   color: var(--text-strong);
 }
 
-.states dd {
-  margin: 2px 0 0;
-  color: var(--text-dim);
-}
-
-.states .glyph {
-  position: absolute;
-  left: 0.2rem;
-  top: 14px;
-  font: 600 1rem/1.65 var(--mono);
-}
-
-.glyph-good {
-  color: #57c785;
-}
-
-.glyph-warn {
-  color: #e0b252;
-}
-
-.glyph-bad {
-  color: #f2777a;
-}
-
-.glyph-quiet {
-  color: var(--text-dim);
-}
-
-.levels {
+.answers {
   margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: level;
 }
 
-.levels li {
-  position: relative;
-  padding: 14px 0 14px 3.2ch;
-  border-top: 1px solid var(--line);
-  counter-increment: level;
+.answers li {
+  display: grid;
+  gap: 8px 40px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line-strong);
 }
 
-.levels li::before {
-  content: counter(level, decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: 15px;
-  font: 500 0.78rem/1.6 var(--mono);
-  color: var(--cherry-hi);
+.answers li > * {
+  min-width: 0;
 }
 
-.levels strong {
-  font-weight: 600;
+@media (min-width: 900px) {
+  .answers li {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.answers p {
+  margin: 0;
+  color: var(--text);
+}
+
+.when {
+  display: block;
+  margin-top: 4px;
+  font: 500 0.74rem/1.5 var(--mono);
+  color: var(--text-faint);
+}
+
+/* The standalone lines use the same GitHub dark colours as the frames. */
+.answer-line {
+  --gh-fg: #f0f6fc;
+  --gh-muted: #9198a1;
+  --gh-accent: #4493f8;
+  --gh-success: #3fb950;
+  --gh-attention: #d29922;
+  --gh-danger: #f85149;
+  --gh-border: transparent;
+  --gh-subtle: transparent;
+  color: var(--gh-muted);
+}
+
+.answer-line .b-line {
+  align-items: flex-start;
+  font-size: clamp(14px, 1.5vw, 16px);
+  line-height: 1.5;
+}
+
+.answer-line .b-summary,
+.answer-line .b-issue {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+
+.answer-line .b-mark {
+  margin-top: 3px;
+}
+
+/* Accuracy: one huge number. */
+.huge {
+  margin: 0;
+  font: 700 clamp(5.5rem, 24vw, 16rem) / 0.9 var(--serif);
+  font-style: normal;
+  letter-spacing: -0.04em;
+  color: var(--chrome);
+  background: var(--chrome-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 48px rgba(255, 45, 85, 0.35));
+}
+
+.huge-text {
+  max-width: 30ch;
+  margin: 18px 0 0;
+  font: 600 clamp(1.25rem, 2.6vw, 2rem) / 1.2 var(--sans);
   color: var(--text-strong);
 }
 
-/* ---------- Install ---------- */
+.huge-note {
+  margin: 14px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+/* Install: Edge and Chrome side by side. */
+.install {
+  display: grid;
+  gap: 56px;
+  margin-top: clamp(36px, 5vw, 64px);
+}
+
+.install > * {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .install {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: clamp(40px, 5vw, 88px);
+  }
+}
+
+.install-for {
+  margin: 0;
+  padding-bottom: 14px;
+  font: 700 clamp(1.4rem, 2.6vw, 2rem) / 1.1 var(--serif);
+  font-style: normal;
+  color: var(--text-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.install-note {
+  margin: 16px 0 0;
+  color: var(--text-dim);
+}
 
 .steps {
-  display: grid;
-  margin: 40px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
   counter-reset: step;
 }
 
-.step {
-  display: grid;
-  gap: 14px 28px;
-  padding: 28px 0;
-  border-top: 1px solid var(--line);
+.steps li {
+  position: relative;
+  padding: 22px 0 0 52px;
   counter-increment: step;
 }
 
-@media (min-width: 820px) {
-  .step {
-    grid-template-columns: 4.5rem 1fr minmax(16rem, 22rem);
-    align-items: start;
-  }
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 18px;
+  left: 0;
+  font: 700 2rem/1 var(--serif);
+  color: var(--cherry-hi);
 }
 
-.step::before {
-  content: counter(step, decimal-leading-zero);
-  font: 400 2.2rem/1 var(--serif);
-  background-image: var(--chrome-light), var(--chrome-fill);
-  background-size: 100% 100%, 240% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
-/* "On Microsoft Edge" / "On Chrome" above each list of steps. */
-.install-for {
-  margin: 64px 0 0;
-  font: 400 1.55rem/1.2 var(--serif);
-}
-
-.install-note {
-  max-width: 62ch;
-  margin: 8px 0 0;
-  color: var(--text-dim);
-}
-
-.install-for + .steps,
-.install-note + .steps {
-  margin-top: 20px;
-}
-
-.step h3 {
+.steps h4 {
   margin: 0 0 6px;
-  font: 600 1.12rem/1.35 var(--sans);
+  font: 600 1.05rem/1.3 var(--sans);
   color: var(--text-strong);
 }
 
-.step p {
-  margin: 0 0 8px;
-  color: var(--text-dim);
-}
-
-.step p:last-child {
-  margin-bottom: 0;
+.steps p {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
 }
 
 .ui {
-  padding: 1px 6px;
-  font: 600 0.9em/1.4 var(--sans);
+  padding: 0 2px;
+  font: 600 0.95em/1.4 var(--sans);
   color: var(--text-strong);
   white-space: nowrap;
-  background: rgba(197, 203, 216, 0.08);
-  border: 1px solid var(--line-strong);
-  border-radius: 3px;
+  border-bottom: 1px solid var(--line-strong);
 }
 
-.step-visual {
-  padding: 16px;
-  font-size: 13px;
-  color: #e6e8ee;
-  background: #1f2023;
-  border: 1px solid #3c3d41;
-  border-radius: 8px;
-}
-
-.copybox {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 6px 6px 12px;
-  background: #2a2b2f;
-  border-radius: 999px;
-}
-
-.copybox code {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  font: 500 13px/1.4 var(--mono);
+.copyline code {
+  font: 500 0.95rem/1.4 var(--mono);
+  color: var(--text-strong);
 }
 
 .copy-btn {
-  min-height: 34px;
-  padding: 6px 12px;
-  font: 600 12px/1 var(--sans);
-  color: #e6e8ee;
-  background: #3a3b40;
-  border: 1px solid #55565c;
+  min-height: 44px;
+  margin-left: 6px;
+  padding: 6px 14px;
+  font: 600 13px/1 var(--sans);
+  color: var(--text-strong);
+  background: none;
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
   cursor: pointer;
 }
 
 .copy-btn:hover {
-  background: #45464c;
+  border-color: var(--chrome);
 }
 
 .copy-status {
-  display: block;
-  min-height: 1.4em;
-  margin-top: 6px;
+  margin-left: 8px;
   font-size: 12px;
-  color: #b9bcc5;
+  color: var(--text-dim);
 }
 
-.dev-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 14px;
-  font-size: 13px;
+.install-help {
+  margin: 22px 0 0;
+  color: var(--text-dim);
 }
 
-.toggle {
-  position: relative;
-  width: 34px;
-  height: 18px;
-  background: #8ab4f8;
-  border-radius: 999px;
-}
-
-.toggle::after {
-  content: '';
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 14px;
-  height: 14px;
-  background: #fff;
-  border-radius: 50%;
-}
-
-.chrome-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.chrome-btn {
-  padding: 7px 14px;
-  font: 500 13px/1 var(--sans);
-  color: #a8c7fa;
-  border: 1px solid #5e5f63;
-  border-radius: 999px;
-}
-
-.chrome-btn.is-target {
-  color: #062e6f;
-  background: #a8c7fa;
-  border-color: #a8c7fa;
-  box-shadow: 0 0 0 3px rgba(168, 199, 250, 0.25);
-}
-
-.folder {
-  display: grid;
-  gap: 4px;
-  font: 500 12.5px/1.5 var(--mono);
-  color: #cfd2da;
-}
-
-.folder .is-pick {
-  color: #a8c7fa;
-}
-
-.callout {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 12px;
-  margin: 28px 0 0;
-  padding: 16px 18px;
-  color: var(--text);
-  background: linear-gradient(180deg, rgba(142, 23, 54, 0.16), rgba(16, 26, 54, 0.3));
-  border: 1px solid rgba(196, 46, 80, 0.4);
-  border-radius: 4px;
-}
-
-.callout-glyph {
-  font: 600 1rem/1.6 var(--mono);
-  color: var(--cherry-hi);
-}
-
-.callout p {
-  margin: 0;
-}
-
-.callout p + p {
-  margin-top: 6px;
-}
-
-/* ---------- Privacy ---------- */
-
-.privacy-list {
-  display: grid;
-  margin: 36px 0 0;
+/* Privacy: four short lines. */
+.privacy {
+  max-width: 62ch;
+  margin: clamp(28px, 4vw, 48px) 0 0;
   padding: 0;
   list-style: none;
 }
 
-@media (min-width: 760px) {
-  .privacy-list {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 56px;
-  }
+.privacy li {
+  padding: 16px 0;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  border-bottom: 1px solid var(--line-strong);
 }
 
-.privacy-list li {
-  display: grid;
-  grid-template-columns: 2.6ch 1fr;
-  gap: 12px;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
-}
-
-.privacy-list .glyph {
-  font: 600 0.95rem/1.65 var(--mono);
-  color: var(--cherry-hi);
-}
-
-.privacy-list p {
-  margin: 0;
-}
-
-.privacy-list strong {
-  display: block;
-  font-weight: 600;
+.privacy strong {
   color: var(--text-strong);
 }
 
-.privacy-list span {
-  color: var(--text-dim);
+.band a {
+  color: var(--chrome);
+  text-underline-offset: 3px;
+}
+
+.band a:focus-visible,
+.copy-btn:focus-visible {
+  outline: 2px solid #6f8dff;
+  outline-offset: 3px;
 }
 
 /* ---------- Footer ---------- */
@@ -1328,11 +1204,6 @@ main,
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
   }
 
   .sky,

@@ -65,209 +65,115 @@
       </section>
 
 
-      <!-- ============ Live demo ============ -->
-      <section class="section" id="demo" aria-labelledby="demo-title">
-        <p class="label"><span class="index">01</span>Live demo</p>
-        <h2 class="h2" id="demo-title" data-reveal>See what batsy says about a real repo.</h2>
-        <p class="lede" data-reveal>
-          Pick a repo or an issue. The line under the tabs is what batsy shows on GitHub; click it for the details, just
-          like in the extension.
-        </p>
-
-        <div class="demo-grid" data-reveal>
-          <div>
-            <div class="switcher" role="tablist" aria-label="Example pages" data-switcher></div>
-          </div>
-          <div>
-            <div class="mock" data-mock id="demo-panel" role="tabpanel">
-              <noscript><p class="mock-noscript">Turn on JavaScript to try the demo.</p></noscript>
+      <!-- ============ Before and after ============ -->
+      <section class="band" id="demo" aria-labelledby="demo-title">
+        <h2 class="big" id="demo-title">Stop guessing which repos merge outsiders.</h2>
+        <div class="compare">
+          <figure class="shot shot-before">
+            <figcaption class="shot-label">Without batsy</figcaption>
+            <div class="mock" data-frame="without" data-example="godot">
+              <noscript><p class="mock-noscript">Turn on JavaScript to see the example.</p></noscript>
             </div>
-            <p class="sr-only" aria-live="polite" data-demo-status></p>
-            <p class="demo-caption meta" data-demo-caption>Example data captured from public GitHub repos: repos on 14 Dec 2026, issues on 3 Dec 2026.</p>
-            <p class="demo-hint">These are real results batsy gave on that day. Open the same repos with batsy installed to see today's numbers.</p>
-          </div>
+          </figure>
+          <figure class="shot shot-after">
+            <figcaption class="shot-label">With batsy</figcaption>
+            <div class="mock" data-frame="with" data-example="godot"></div>
+          </figure>
         </div>
+        <p class="caption">Counts from public GitHub data. <span data-when="godot"></span></p>
       </section>
 
+      <!-- ============ Three pages, three answers ============ -->
+      <section class="band" id="answers" aria-labelledby="answers-title">
+        <h2 class="big" id="answers-title">Three pages, three answers.</h2>
 
-      <!-- ============ How batsy reads a repo ============ -->
-      <section class="section" id="reads" aria-labelledby="reads-title">
-        <p class="label"><span class="index">02</span>How it reads a repo</p>
-        <h2 class="h2" id="reads-title" data-reveal>One glance, always with its evidence.</h2>
-        <p class="lede" data-reveal>
-          batsy looks at the pull requests people outside the project opened at least 30 days ago, so every one has had a
-          fair chance. It never shows a bare percentage, only the counts behind it.
-        </p>
+        <h3 class="page-kind">On a repo</h3>
+        <ul class="answers">
+          <li><div class="answer-line" data-line="apap"></div><p>Most outside PRs here got merged. <span class="when" data-when="apap"></span></p></li>
+          <li><div class="answer-line" data-line="peft"></div><p>Close to the line, so batsy doesn't pick a side. <span class="when" data-when="peft"></span></p></li>
+          <li><div class="answer-line" data-line="fastapi"></div><p>Outside PRs rarely get merged here. <span class="when" data-when="fastapi"></span></p></li>
+        </ul>
 
-        <div class="reads">
-          <div data-reveal>
-            <h3>On a repo</h3>
-            <p class="meta">Possible lines</p>
-            <dl class="states">
-              <div><dt><span class="glyph glyph-good" aria-hidden="true">✓</span>Open to outside PRs</dt><dd>More than 56% of recent outside PRs were merged.</dd></div>
-              <div><dt><span class="glyph glyph-warn" aria-hidden="true">◐</span>Selective about outside PRs</dt><dd>Some get merged (more than 26% and less than 44%).</dd></div>
-              <div><dt><span class="glyph glyph-warn" aria-hidden="true">◐</span>About half of outside PRs get merged</dt><dd>44 to 56% were merged: close to the line between Open and Selective, so batsy doesn't pick a side.</dd></div>
-              <div><dt><span class="glyph glyph-warn" aria-hidden="true">◐</span>About 1 in 5 outside PRs get merged</dt><dd>14 to 26% were merged: close to the line between Selective and Hard.</dd></div>
-              <div><dt><span class="glyph glyph-bad" aria-hidden="true">✕</span>Hard to get a PR merged here</dt><dd>Fewer than 14% get merged.</dd></div>
-              <div><dt><span class="glyph glyph-warn" aria-hidden="true">◐</span>Open in the past, not lately</dt><dd>Older outside PRs got merged, but none of the recent ones.</dd></div>
-              <div><dt><span class="glyph glyph-warn" aria-hidden="true">◷</span>Slow to review</dt><dd>Most recent outside PRs are still waiting for a decision.</dd></div>
-              <div><dt><span class="glyph glyph-quiet" aria-hidden="true">◌</span>Quiet lately</dt><dd>No outside PR has been merged for 6 months.</dd></div>
-              <div><dt><span class="glyph glyph-bad" aria-hidden="true">⊗</span>Closed to outside PRs</dt><dd>The repo's settings let only collaborators open PRs.</dd></div>
-              <div><dt><span class="glyph glyph-bad" aria-hidden="true">⊘</span>Archived</dt><dd>The repo is read-only.</dd></div>
-              <div><dt><span class="glyph glyph-quiet" aria-hidden="true">◐</span>Mostly merged so far, Mixed results so far, None merged so far</dt><dd>An early read from 3 to 9 outside PRs, marked as one.</dd></div>
-              <div><dt><span class="glyph glyph-quiet" aria-hidden="true">?</span>Only 2 outside PRs so far</dt><dd>1 or 2 to go on: just what happened to them, no verdict.</dd></div>
-              <div><dt><span class="glyph glyph-quiet" aria-hidden="true">○</span>No outside PRs here yet</dt><dd>None found among every PR the repo has had.</dd></div>
-            </dl>
-          </div>
-          <div data-reveal>
-            <h3>On an issue</h3>
-            <p class="meta">The first of these that applies</p>
-            <ol class="levels">
-              <li><strong>The issue is closed.</strong> Pick an open one.</li>
-              <li><strong>It's assigned to someone.</strong> Pick another, or ask if they're still on it.</li>
-              <li><strong>A PR is already open for it.</strong> If it's yours and you're signed in, batsy says so.</li>
-              <li><strong>Someone asked to take it in the last 30 days.</strong></li>
-              <li><strong>Someone asked long ago and no PR followed.</strong> Ask if it's still taken.</li>
-              <li><strong>PRs for it were closed without merging.</strong> Read why first.</li>
-              <li><strong>It looks free.</strong> Comment before you start.</li>
-            </ol>
-          </div>
-        </div>
-        <p class="lede" data-reveal>
-          On your own open pull request, when you're signed in to GitHub, one line says where you stand: a review waiting
-          on you, failing checks, or how long you've waited compared with PRs that got merged there.
-        </p>
+        <h3 class="page-kind">On an issue</h3>
+        <ul class="answers">
+          <li><div class="answer-line" data-line="apap-248"></div><p>Someone already opened a PR for it, so you don't do the same work twice. <span class="when" data-when="apap-248"></span></p></li>
+        </ul>
+
+        <h3 class="page-kind">On your own PR</h3>
+        <ul class="answers">
+          <li><div class="answer-line" data-line="my-pr"></div><p>How long you've waited, next to how long merged PRs here took. <span class="when" data-when="my-pr"></span></p></li>
+        </ul>
+        <p class="caption">Counts from public GitHub data.</p>
       </section>
 
+      <!-- ============ Accuracy ============ -->
+      <section class="band" id="accuracy" aria-labelledby="accuracy-title">
+        <h2 class="sr-only" id="accuracy-title">Accuracy</h2>
+        <p class="huge">97.9%</p>
+        <p class="huge-text">of 7,614 pull requests sorted correctly as team, bot or outsider</p>
+        <p class="huge-note">Checked on 17 Dec 2026. <a href="https://github.com/KinjalGoswami68/batsy#how-accurate-is-it">See how it was measured.</a></p>
+      </section>
 
       <!-- ============ Install ============ -->
-      <section class="section" id="install" aria-labelledby="install-title">
-        <p class="label"><span class="index">03</span>Install</p>
-        <h2 class="h2" id="install-title" data-reveal>Installed in about a minute.</h2>
-        <p class="lede" data-reveal>
-          On Microsoft Edge, batsy installs from the Edge Add-ons store in two clicks. On Chrome, you load it yourself
-          from a zip: five steps, about a minute.
-        </p>
-
-        <h3 class="install-for" data-reveal>On Microsoft Edge</h3>
-        <ol class="steps">
-          <li class="step" data-reveal>
-            <div>
-              <h3>Get it from the Edge Add-ons store</h3>
-              <p>In Edge, open <a href="https://microsoftedge.microsoft.com/addons/detail/batsy/gojdmegbphhgajpcbbdelkhgalhdajol">batsy on Microsoft Edge Add-ons</a> and click <span class="ui">Get</span>, then <span class="ui">Add extension</span>.</p>
-              <p>The store link only works in Microsoft Edge. On Chrome, use the steps below.</p>
-              <p>Then open any public repo on GitHub. batsy's line appears under the repo tabs.</p>
-            </div>
-            <div class="step-visual" aria-hidden="true">
-              <div class="chrome-buttons">
-                <span class="chrome-btn is-target">Get</span>
-                <span class="chrome-btn">Add extension</span>
-              </div>
-            </div>
-          </li>
-        </ol>
-
-        <h3 class="install-for" data-reveal>On Chrome</h3>
-        <p class="install-note" data-reveal>batsy isn't in the Chrome Web Store yet, so you load it yourself. Follow these five steps exactly; the button names are the ones Chrome shows.</p>
-        <ol class="steps">
-          <li class="step" data-reveal>
-            <div>
-              <h3>Download the zip</h3>
-              <p>Open the <a href="https://github.com/KinjalGoswami68/batsy/releases/latest">latest release on GitHub</a>.</p>
-              <p>Under <span class="ui">Assets</span>, click the file named like <span class="ui">batsy-0.5.2.zip</span>.</p>
-            </div>
-            <div class="step-visual" aria-hidden="true">
-              <div class="folder">
-                <span>▾ Assets</span>
-                <span class="is-pick">&nbsp;&nbsp;▣ batsy-0.5.2.zip</span>
-                <span>&nbsp;&nbsp;▣ Source code (zip)</span>
-              </div>
-            </div>
-          </li>
-
-          <li class="step" data-reveal>
-            <div>
-              <h3>Unzip it</h3>
-              <p><strong>Windows:</strong> right-click the zip, choose <span class="ui">Extract All…</span>, then <span class="ui">Extract</span>.</p>
-              <p><strong>Mac:</strong> double-click the zip.</p>
-              <p>You now have a folder called <span class="ui">batsy-0.5.2</span> with <span class="ui">manifest.json</span> inside it.</p>
-            </div>
-            <div class="step-visual" aria-hidden="true">
-              <div class="folder">
-                <span class="is-pick">▾ batsy-0.5.2</span>
-                <span>&nbsp;&nbsp;manifest.json</span>
-                <span>&nbsp;&nbsp;content.js</span>
-                <span>&nbsp;&nbsp;▸ icons · lib · ui</span>
-              </div>
-            </div>
-          </li>
-
-          <li class="step" data-reveal>
-            <div>
-              <h3>Open Chrome's extensions page</h3>
-              <p>Copy this into Chrome's address bar and press <span class="ui">Enter</span>. (Websites aren't allowed to link to it directly.)</p>
-              <p>Then turn on <span class="ui">Developer mode</span>, top right.</p>
-            </div>
-            <div class="step-visual">
-              <div class="copybox">
-                <code id="ext-url">chrome://extensions</code>
-                <button class="copy-btn" type="button" data-copy="chrome://extensions" aria-describedby="ext-url">Copy</button>
-              </div>
-              <span class="copy-status" role="status" data-copy-status></span>
-              <div class="dev-toggle" aria-hidden="true"><span>Developer mode</span><span class="toggle"></span></div>
-            </div>
-          </li>
-
-          <li class="step" data-reveal>
-            <div>
-              <h3>Load it</h3>
-              <p>Click <span class="ui">Load unpacked</span> and choose the <span class="ui">batsy-0.5.2</span> folder: the one that has <span class="ui">manifest.json</span> directly inside.</p>
-            </div>
-            <div class="step-visual" aria-hidden="true">
-              <div class="chrome-buttons">
-                <span class="chrome-btn is-target">Load unpacked</span>
-                <span class="chrome-btn">Pack extension</span>
-                <span class="chrome-btn">Update</span>
-              </div>
-            </div>
-          </li>
-
-          <li class="step" data-reveal>
-            <div>
-              <h3>Open any repo</h3>
-              <p>For example <a href="https://github.com/pandas-dev/pandas">github.com/pandas-dev/pandas</a>. batsy's line appears under the repo tabs.</p>
-              <p>Optional: click the puzzle icon in Chrome's toolbar and pin batsy.</p>
-            </div>
-            <div class="step-visual" aria-hidden="true">
-              <div class="mock mini-mock" data-state="selective">
-                <div class="b-line">
-                  <img class="b-mark" src="assets/mark32.png" alt="" width="16" height="16" />
-                  <span class="b-summary"><span class="b-glyph">◐</span><span class="b-headline">Selective about outside PRs</span> · 15 of 45 merged</span>
-                </div>
-              </div>
-            </div>
-          </li>
-        </ol>
-
-        <div class="callout" data-reveal>
-          <span class="callout-glyph" aria-hidden="true">!</span>
-          <div>
-            <p><strong>Chrome says "Manifest file is missing or unreadable"?</strong> You picked the wrong folder. Choose the folder that has <span class="ui">manifest.json</span> directly inside it, not the zip and not a folder above it.</p>
-            <p><strong>Nothing shows on GitHub?</strong> Reload the GitHub tab once after installing.</p>
+      <section class="band" id="install" aria-labelledby="install-title">
+        <h2 class="big" id="install-title">Installed in about a minute.</h2>
+        <div class="install">
+          <div class="install-col">
+            <h3 class="install-for">On Microsoft Edge</h3>
+            <ol class="steps">
+              <li>
+                <h4>Get it from the Edge Add-ons store</h4>
+                <p>In Edge, open <a href="https://microsoftedge.microsoft.com/addons/detail/batsy/gojdmegbphhgajpcbbdelkhgalhdajol">batsy on Microsoft Edge Add-ons</a> and click <span class="ui">Get</span>, then <span class="ui">Add extension</span>.</p>
+                <p>The store link only works in Microsoft Edge. On Chrome, use the steps below.</p>
+                <p>Then open any public repo on GitHub. batsy's line appears under the repo tabs.</p>
+              </li>
+            </ol>
+          </div>
+          <div class="install-col">
+            <h3 class="install-for">On Chrome</h3>
+            <p class="install-note">batsy isn't in the Chrome Web Store yet, so you load it yourself. Follow these five steps exactly; the button names are the ones Chrome shows.</p>
+            <ol class="steps">
+              <li>
+                <h4>Download the zip</h4>
+                <p>Open the <a href="https://github.com/KinjalGoswami68/batsy/releases/latest">latest release on GitHub</a>.</p>
+                <p>Under <span class="ui">Assets</span>, click the file named like <span class="ui">batsy-0.5.2.zip</span>.</p>
+              </li>
+              <li>
+                <h4>Unzip it</h4>
+                <p><strong>Windows:</strong> right-click the zip, choose <span class="ui">Extract All…</span>, then <span class="ui">Extract</span>.</p>
+                <p><strong>Mac:</strong> double-click the zip.</p>
+                <p>You now have a folder called <span class="ui">batsy-0.5.2</span> with <span class="ui">manifest.json</span> inside it.</p>
+              </li>
+              <li>
+                <h4>Open Chrome's extensions page</h4>
+                <p>Copy this into Chrome's address bar and press <span class="ui">Enter</span>. (Websites aren't allowed to link to it directly.)</p>
+                <p class="copyline"><code id="ext-url">chrome://extensions</code> <button class="copy-btn" type="button" data-copy="chrome://extensions" aria-describedby="ext-url">Copy</button> <span class="copy-status" role="status" data-copy-status></span></p>
+                <p>Then turn on <span class="ui">Developer mode</span>, top right.</p>
+              </li>
+              <li>
+                <h4>Load it</h4>
+                <p>Click <span class="ui">Load unpacked</span> and choose the <span class="ui">batsy-0.5.2</span> folder: the one that has <span class="ui">manifest.json</span> directly inside.</p>
+              </li>
+              <li>
+                <h4>Open any repo</h4>
+                <p>For example <a href="https://github.com/godotengine/godot">github.com/godotengine/godot</a>. batsy's line appears under the repo tabs.</p>
+                <p>Optional: click the puzzle icon in Chrome's toolbar and pin batsy.</p>
+              </li>
+            </ol>
+            <p class="install-help"><strong>Chrome says "Manifest file is missing or unreadable"?</strong> You picked the wrong folder. Choose the folder that has <span class="ui">manifest.json</span> directly inside it, not the zip and not a folder above it.</p>
+            <p class="install-help"><strong>Nothing shows on GitHub?</strong> Reload the GitHub tab once after installing.</p>
           </div>
         </div>
       </section>
 
-
       <!-- ============ Privacy ============ -->
-      <section class="section" id="privacy" aria-labelledby="privacy-title">
-        <p class="label"><span class="index">04</span>Privacy</p>
-        <h2 class="h2" id="privacy-title" data-reveal>No server. The extension tracks nothing.</h2>
-        <ul class="privacy-list">
-          <li data-reveal><span class="glyph" aria-hidden="true">01</span><p><strong>No account, no token.</strong> <span>It works the moment it's installed.</span></p></li>
-          <li data-reveal><span class="glyph" aria-hidden="true">02</span><p><strong>Only GitHub's public API.</strong> <span>Requests carry no cookies and no login.</span></p></li>
-          <li data-reveal><span class="glyph" aria-hidden="true">03</span><p><strong>Results stay on your computer.</strong> <span>They're cached in your browser, nowhere else.</span></p></li>
-          <li data-reveal><span class="glyph" aria-hidden="true">04</span><p><strong>No analytics, no tracking in the extension.</strong> <span>This website counts visits with Cloudflare Web Analytics, which uses no cookies and doesn't identify you. Read the full <a href="https://github.com/KinjalGoswami68/batsy/blob/main/PRIVACY.md">privacy policy</a>.</span></p></li>
+      <section class="band" id="privacy" aria-labelledby="privacy-title">
+        <h2 class="big" id="privacy-title">No server. The extension tracks nothing.</h2>
+        <ul class="privacy">
+          <li><strong>No account, no token.</strong> It works once it's installed.</li>
+          <li><strong>Only GitHub's public API.</strong> No cookies, no login.</li>
+          <li><strong>Results stay on your computer,</strong> in your browser.</li>
+          <li><strong>No analytics, no tracking in the extension.</strong> This website counts visits with Cloudflare Web Analytics, which uses no cookies and doesn't identify you. Read the full <a href="https://github.com/KinjalGoswami68/batsy/blob/main/PRIVACY.md">privacy policy</a>.</li>
         </ul>
       </section>
     </main>

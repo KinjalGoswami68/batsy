@@ -1,0 +1,409 @@
+{
+  "fetched_at": "2026-12-18T10:07:58.424Z",
+  "query": "repo:huggingface/peft is:pr is:open draft:false created:<2026-11-18",
+  "order": "asc",
+  "total_count": 19,
+  "incomplete_results": false,
+  "items": [
+    {
+      "number": 2872,
+      "state": "open",
+      "draft": false,
+      "created_at": "2025-10-26T20:45:19Z",
+      "closed_at": null,
+      "author_association": "CONTRIBUTOR",
+      "user": {
+        "login": "user89",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "wip"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 3401,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-07-07T20:38:21Z",
+      "closed_at": null,
+      "author_association": "NONE",
+      "user": {
+        "login": "user163",
+        "type": "User"
+      },
+      "labels": [],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 3470,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-07-23T16:03:26Z",
+      "closed_at": null,
+      "author_association": "MEMBER",
+      "user": {
+        "login": "user13",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "wip"
+        },
+        {
+          "name": "PEFT v1"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 3540,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-08-12T13:26:33Z",
+      "closed_at": null,
+      "author_association": "MEMBER",
+      "user": {
+        "login": "user13",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "PEFT v1"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 3560,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-08-18T15:00:59Z",
+      "closed_at": null,
+      "author_association": "MEMBER",
+      "user": {
+        "login": "user13",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "wip"
+        },
+        {
+          "name": "PEFT v1"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 3942,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-10-12T07:24:38Z",
+      "closed_at": null,
+      "author_association": "CONTRIBUTOR",
+      "user": {
+        "login": "user101",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "triaged"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 3984,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-10-15T05:43:07Z",
+      "closed_at": null,
+      "author_association": "NONE",
+      "user": {
+        "login": "user99",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "triaged"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 4011,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-10-19T05:21:49Z",
+      "closed_at": null,
+      "author_association": "NONE",
+      "user": {
+        "login": "user99",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "triaged"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 4036,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-10-23T02:03:53Z",
+      "closed_at": null,
+      "author_association": "MEMBER",
+      "user": {
+        "login": "user13",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "triaged"
+        },
+        {
+          "name": "PEFT v1"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 4064,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-10-27T13:02:22Z",
+      "closed_at": null,
+      "author_association": "NONE",
+      "user": {
+        "login": "user117",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "triaged"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 4069,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-10-29T02:31:04Z",
+      "closed_at": null,
+      "author_association": "CONTRIBUTOR",
+      "user": {
+        "login": "user106",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "triaged"
+        },
+        {
+          "name": "PEFT v1"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 4071,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-10-29T08:38:07Z",
+      "closed_at": null,
+      "author_association": "MEMBER",
+      "user": {
+        "login": "user13",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "triaged"
+        },
+        {
+          "name": "PEFT v1"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 4082,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-10-30T02:44:14Z",
+      "closed_at": null,
+      "author_association": "MEMBER",
+      "user": {
+        "login": "user13",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "triaged"
+        },
+        {
+          "name": "PEFT v1"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 4131,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-11-06T12:06:02Z",
+      "closed_at": null,
+      "author_association": "NONE",
+      "user": {
+        "login": "user97",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "triaged"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 4142,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-11-10T05:39:36Z",
+      "closed_at": null,
+      "author_association": "NONE",
+      "user": {
+        "login": "user93",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "triaged"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 4143,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-11-10T07:09:59Z",
+      "closed_at": null,
+      "author_association": "NONE",
+      "user": {
+        "login": "user92",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "triaged"
+        },
+        {
+          "name": "PEFT v1"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 4166,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-11-13T07:20:16Z",
+      "closed_at": null,
+      "author_association": "MEMBER",
+      "user": {
+        "login": "user13",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "triaged"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 4171,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-11-14T03:12:02Z",
+      "closed_at": null,
+      "author_association": "NONE",
+      "user": {
+        "login": "user81",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "triaged"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    },
+    {
+      "number": 4185,
+      "state": "open",
+      "draft": false,
+      "created_at": "2026-11-17T04:32:38Z",
+      "closed_at": null,
+      "author_association": "MEMBER",
+      "user": {
+        "login": "user13",
+        "type": "User"
+      },
+      "labels": [
+        {
+          "name": "triaged"
+        },
+        {
+          "name": "PEFT v1"
+        }
+      ],
+      "pull_request": {
+        "merged_at": null
+      }
+    }
+  ]
+}

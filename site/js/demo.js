@@ -1,14 +1,12 @@
-// The live demo: a mock GitHub page where visitors switch between real
-// examples and see batsy's line and panel change. All wording comes from
+// The examples below the hero: a GitHub repo page without and with batsy,
+// and batsy's line on a repo, an issue and your own PR. All wording comes from
 // demo-data.js, which tools/demo-data.js generates with batsy's own code.
 (function () {
   'use strict';
 
   const data = window.BATSY_DEMO;
-  const switcher = document.querySelector('[data-switcher]');
-  const mock = document.querySelector('[data-mock]');
-  const status = document.querySelector('[data-demo-status]');
-  if (!data || !switcher || !mock) return;
+  if (!data) return;
+  const byId = Object.fromEntries(data.examples.map((ex) => [ex.id, ex]));
 
   // Same glyphs as the extension (ui/badge.js).
   const GLYPHS = { open: '✓', selective: '◐', hard: '✕', aboutHalf: '◐', aboutFifth: '◐', slow: '◷', quiet: '◌', archived: '⊘', locked: '⊗', notLately: '◐', earlyOpen: '✓', earlyHard: '✕', earlyMixed: '◐', few: '?', noneYet: '○', stale: '◌', partial: '?', pendingFacts: '?' };
@@ -25,8 +23,6 @@
     return node;
   }
 
-  const tabLabel = (ex) => (ex.kind === 'issue' ? `${ex.repo} · issue #${ex.issue.number}` : `${ex.owner}/${ex.repo}`);
-  const tabGlyph = (ex) => (ex.kind === 'issue' ? ISSUE_GLYPHS[ex.issue.own ? 'own' : ex.issue.level] : GLYPHS[ex.verdict.state]);
 
   // ---------- batsy's line and panel ----------
 
@@ -95,112 +91,65 @@
 
   // ---------- The mock page ----------
 
-  function render(ex) {
-    const isIssue = ex.kind === 'issue';
-    const path = `github.com/${ex.owner}/${ex.repo}${isIssue ? `/issues/${ex.issue.number}` : ''}`;
-    const [summary, panel] = verdictNodes(ex.verdict, `demo-panel-${ex.id}`);
-
+  // A GitHub repo page, without batsy or with its line and open panel.
+  function frame(ex, withBatsy) {
     const tabs = el(
       'ul',
       { class: 'mock-tabs', 'aria-hidden': 'true' },
-      el('li', { class: isIssue ? null : 'is-current' }, 'Code'),
-      el('li', { class: isIssue ? 'is-current' : null }, 'Issues'),
+      el('li', { class: 'is-current' }, 'Code'),
+      el('li', {}, 'Issues'),
       el('li', {}, 'Pull requests', ex.openPrs !== null ? el('span', { class: 'mock-count' }, String(ex.openPrs)) : null),
       el('li', {}, 'Actions'),
       el('li', {}, 'Insights'),
     );
-
     const head = el(
       'div',
       { class: 'mock-head' },
-      el(
-        'div',
-        { class: 'mock-repo' },
-        el('span', { class: 'owner' }, ex.owner),
-        el('span', { 'aria-hidden': 'true' }, '/'),
-        el('span', { class: 'name' }, ex.repo),
-        el('span', { class: 'mock-pill' }, ex.verdict.state === 'archived' ? 'Public archive' : 'Public'),
-      ),
+      el('div', { class: 'mock-repo' }, el('span', { class: 'owner' }, ex.owner), el('span', { 'aria-hidden': 'true' }, '/'), el('span', { class: 'name' }, ex.repo), el('span', { class: 'mock-pill' }, 'Public')),
       tabs,
     );
-
+    const ghost = el('div', { class: 'mock-ghost', 'aria-hidden': 'true' }, el('span'), el('span'), el('span'), el('span'));
     let body;
-    if (isIssue) {
-      body = el(
-        'div',
-        { class: 'mock-body' },
-        el('h3', { class: 'mock-issue-title' }, `${ex.issue.title} `, el('span', {}, `#${ex.issue.number}`)),
-        el('span', { class: 'mock-issue-state' }, 'Open'),
-        el(
-          'div',
-          { class: 'b-unit' },
-          el('div', { class: 'b-line', 'data-level': ex.issue.own ? 'own' : String(ex.issue.level) }, mark(), issueNode(ex.issue, ex.owner, ex.repo)),
-          el('div', { class: 'b-line b-small', 'data-state': ex.verdict.state }, summary),
-        ),
-        panel,
-        el('div', { class: 'mock-ghost', 'aria-hidden': 'true' }, el('span'), el('span'), el('span')),
-      );
+    if (withBatsy) {
+      const [summary, panel] = verdictNodes(ex.verdict, `frame-panel-${ex.id}`);
+      body = el('div', { class: 'mock-body' }, el('div', { class: 'b-line', 'data-state': ex.verdict.state }, mark(), summary), panel, ghost);
     } else {
-      body = el(
-        'div',
-        { class: 'mock-body' },
-        el('div', { class: 'b-line', 'data-state': ex.verdict.state }, mark(), summary),
-        panel,
-        el('div', { class: 'mock-ghost', 'aria-hidden': 'true' }, el('span'), el('span'), el('span'), el('span')),
-      );
+      body = el('div', { class: 'mock-body' }, ghost);
     }
+    return el('div', { class: 'mock-page' }, el('div', { class: 'mock-chrome', 'aria-hidden': 'true' }, el('i'), el('i'), el('i'), el('span', { class: 'mock-url' }, `github.com/${ex.owner}/${ex.repo}`)), head, body);
+  }
 
-    const page = el(
+  // batsy's one line on its own, as it reads on a repo, an issue or your PR.
+  function line(ex) {
+    if (ex.kind === 'issue') return el('div', { class: 'b-line', 'data-level': String(ex.issue.level) }, mark(), issueNode(ex.issue, ex.owner, ex.repo));
+    if (ex.kind === 'pull') {
+      return el('div', { class: 'b-line', 'data-level': 'own' }, mark(), el('span', { class: 'b-issue' }, el('span', { class: 'b-glyph', 'aria-hidden': 'true' }, ISSUE_GLYPHS.own), ...ex.line.parts));
+    }
+    const v = ex.verdict;
+    const hints = v.hints || {};
+    return el(
       'div',
-      { class: 'mock-page' },
-      el('div', { class: 'mock-chrome', 'aria-hidden': 'true' }, el('i'), el('i'), el('i'), el('span', { class: 'mock-url' }, path)),
-      head,
-      body,
+      { class: 'b-line', 'data-state': v.state },
+      mark(),
+      el('span', { class: 'b-summary' }, el('span', { class: 'b-glyph', 'aria-hidden': 'true' }, GLYPHS[v.state]), headlineNode(v.headline), ...v.stats.flatMap((s) => [' · ', hints[s] ? el('span', { class: 'b-tip', title: hints[s] }, s) : s])),
     );
-    mock.replaceChildren(page);
-
-    // One short sentence for screen readers instead of re-reading the whole mock.
-    if (status) {
-      const issueText = isIssue ? `${ex.issue.parts.map((p) => (typeof p === 'string' ? p : p.label)).join('')} ` : '';
-      status.textContent = `Showing ${tabLabel(ex)}. ${issueText}${[ex.verdict.headline, ...ex.verdict.stats].join(', ')}.`;
-    }
   }
 
-  // ---------- Switcher (an ARIA tab list with arrow-key support) ----------
+  // "14 Dec 2026", in UTC like the capture times.
+  const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const where = (ex) => (ex.kind === 'issue' ? `${ex.owner}/${ex.repo} issue #${ex.issue.number}` : ex.kind === 'pull' ? `a PR on ${ex.owner}/${ex.repo}` : `${ex.owner}/${ex.repo}`);
 
-  const tabs = data.examples.map((ex, index) => {
-    const tab = el(
-      'button',
-      { class: 'switch', type: 'button', role: 'tab', id: `demo-tab-${ex.id}`, 'aria-controls': 'demo-panel', 'aria-selected': 'false', tabindex: '-1' },
-      el('span', { class: 'switch-glyph', 'aria-hidden': 'true' }, tabGlyph(ex)),
-      tabLabel(ex),
-    );
-    tab.addEventListener('click', () => select(index));
-    return tab;
-  });
-  switcher.replaceChildren(...tabs);
-
-  function select(index, focus = false) {
-    tabs.forEach((tab, i) => {
-      const on = i === index;
-      tab.setAttribute('aria-selected', String(on));
-      tab.tabIndex = on ? 0 : -1;
-    });
-    mock.setAttribute('aria-labelledby', tabs[index].id);
-    if (focus) tabs[index].focus();
-    render(data.examples[index]);
+  for (const node of document.querySelectorAll('[data-frame]')) {
+    const ex = byId[node.getAttribute('data-example')];
+    if (!ex) continue;
+    node.replaceChildren(frame(ex, node.getAttribute('data-frame') === 'with'));
   }
-
-  switcher.addEventListener('keydown', (event) => {
-    const current = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
-    const last = tabs.length - 1;
-    const next = { ArrowRight: current + 1, ArrowDown: current + 1, ArrowLeft: current - 1, ArrowUp: current - 1, Home: 0, End: last }[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    select((next + tabs.length) % tabs.length, true);
-  });
-
-  // Start on pandas: it shows the most of what batsy can say.
-  const startAt = Math.max(0, data.examples.findIndex((ex) => ex.id === 'pandas'));
-  select(startAt);
+  for (const node of document.querySelectorAll('[data-line]')) {
+    const ex = byId[node.getAttribute('data-line')];
+    if (ex) node.replaceChildren(line(ex));
+  }
+  for (const node of document.querySelectorAll('[data-when]')) {
+    const ex = byId[node.getAttribute('data-when')];
+    if (ex) node.textContent = `${where(ex)}, ${day(ex.captured)}.`;
+  }
 })();

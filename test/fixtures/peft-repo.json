@@ -1,0 +1,14 @@
+{
+  "full_name": "huggingface/peft",
+  "private": false,
+  "archived": false,
+  "pushed_at": "2026-12-16T11:32:28Z",
+  "has_pull_requests": true,
+  "pull_request_creation_policy": "all",
+  "description": "🤗 PEFT: State-of-the-art Parameter-Efficient Fine-Tuning.",
+  "language": "Python",
+  "stargazers_count": 22032,
+  "license": {
+    "spdx_id": "Apache-2.0"
+  }
+}

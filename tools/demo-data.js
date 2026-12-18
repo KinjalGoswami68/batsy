@@ -12,13 +12,12 @@ const CFG = require('../config.js');
 const { summarizePrs, searchDates, summarizeSearches } = require('../lib/prs.js');
 const { computeVerdict } = require('../lib/verdict.js');
 const { extractIssueFacts, addSearchResults, issueStatus } = require('../lib/claims.js');
+const { prFacts, trackerLine } = require('../lib/mypr.js');
 
 const fixture = (name) => JSON.parse(fs.readFileSync(path.join(ROOT, 'test/fixtures', `${name}.json`), 'utf8'));
 // When the issue examples were fetched; their ages ("asked 3 days ago") are relative to this.
 const CAPTURED = '2026-12-03T16:02:33Z';
 const NOW = Date.parse(CAPTURED);
-// The repo examples come from batsy's three PR searches, fetched later.
-const REPOS_CAPTURED = fixture('apap-search-w1').fetched_at;
 
 // windows: the fixture prefix of the three saved searches (two windows, then
 // still-waiting) and the assignable list (the team), turned into the cached
@@ -40,8 +39,11 @@ function repoVerdict({ windows, repo, openPrs = null }) {
     : { summary: summarizePrs([], CFG, now), windows: [], waiting: null };
   const pushedAt = repo && repo.pushed_at ? Date.parse(repo.pushed_at) : null;
   const v = computeVerdict({ archived, prsLocked, pushedAt, ...sample }, CFG, now, openPrs);
-  return { state: v.state, headline: v.headline, stats: v.stats, answers: v.answers, reasons: v.reasons, hints: v.hints, nextStep: v.nextStep };
+  return { state: v.state, headline: v.headline, stats: v.stats, answers: v.answers, reasons: v.reasons, hints: v.hints, nextStep: v.nextStep, sample };
 }
+// The repo examples' capture time, from their saved searches.
+const capturedAt = (windows) => fixture(`${windows}-search-w1`).fetched_at;
+const strip = ({ sample, ...v }) => v;
 
 function issueLine({ issue, timeline, search, repo, number }) {
   let facts = extractIssueFacts(fixture(issue), fixture(timeline), CFG, { repo });
@@ -50,40 +52,38 @@ function issueLine({ issue, timeline, search, repo, number }) {
   return { level: s.level, parts: s.parts, notes: s.notes, own: Boolean(s.own) };
 }
 
-const flaskRepo = fixture('flask-repo');
-const apap = repoVerdict({ windows: 'apap' });
-const flask = repoVerdict({ repo: flaskRepo, openPrs: 3 });
+// The tracker on Kinjal's own open PR (huggingface/peft#4323), with the
+// peft repo numbers batsy kept from the same visit, exactly as pr.js passes them.
+function myPrLine() {
+  const pr = fixture('peft-pr-4323');
+  const team = fixture('peft-assignees').people.map((p) => p.login.toLowerCase());
+  const { sample: s } = repoVerdict({ windows: 'peft', repo: fixture('peft-repo') });
+  const repo = { archived: false, teamPending: false, merged: s.summary.mergedOutside, judged: s.summary.judgedOutside, median: s.summary.medianDaysToMerge, evidence: s.evidence || null };
+  const facts = prFacts(pr, fixture('peft-pr-4323-timeline').events);
+  const line = trackerLine(facts, { viewer: pr.user.login, teamLogins: team, teamPending: false, checksFailing: false, repo, now: Date.parse(pr.fetched_at) }, CFG);
+  return { rule: line.rule, parts: line.parts.map((x) => (typeof x === 'string' ? x : x.text)) };
+}
 
+const apap = repoVerdict({ windows: 'apap' });
+
+// Only repos whose verdict matched the full count in the 17 Dec 2026 audit
+// (godot, apap, fastapi, peft) are shown on the site.
 function build() {
   return {
-    captured: CAPTURED,
-    reposCaptured: REPOS_CAPTURED,
     examples: [
-      { id: 'apap', kind: 'repo', owner: 'accordproject', repo: 'apap', openPrs: null, verdict: apap },
-      { id: 'pandas', kind: 'repo', owner: 'pandas-dev', repo: 'pandas', openPrs: 349, verdict: repoVerdict({ windows: 'pandas', openPrs: 349 }) },
-      // Shows the team line: 6 assignable people whose PRs read as outside.
-      { id: 'godot', kind: 'repo', owner: 'godotengine', repo: 'godot', openPrs: null, verdict: repoVerdict({ windows: 'godot', repo: fixture('godot-repo') }) },
-      { id: 'fastapi', kind: 'repo', owner: 'fastapi', repo: 'fastapi', openPrs: 44, verdict: repoVerdict({ windows: 'fastapi', openPrs: 44 }) },
-      { id: 'flask', kind: 'repo', owner: 'pallets', repo: 'flask', openPrs: 3, verdict: flask },
-      { id: 'atom', kind: 'repo', owner: 'atom', repo: 'atom', openPrs: null, verdict: repoVerdict({ repo: fixture('atom-repo') }) },
-      {
-        id: 'flask-6146',
-        kind: 'issue',
-        owner: 'pallets',
-        repo: 'flask',
-        openPrs: 3,
-        issue: { number: 6146, title: 'Add Cloudflare to Flask Hosting Platforms docs?', ...issueLine({ issue: 'flask-issue-6146', timeline: 'flask-issue-6146-timeline', search: 'flask-search-6146', repo: 'pallets/flask', number: 6146 }) },
-        verdict: flask,
-      },
+      { id: 'godot', kind: 'repo', owner: 'godotengine', repo: 'godot', openPrs: null, captured: capturedAt('godot'), verdict: strip(repoVerdict({ windows: 'godot', repo: fixture('godot-repo') })) },
+      { id: 'apap', kind: 'repo', owner: 'accordproject', repo: 'apap', openPrs: null, captured: capturedAt('apap'), verdict: strip(apap) },
+      { id: 'peft', kind: 'repo', owner: 'huggingface', repo: 'peft', openPrs: null, captured: capturedAt('peft'), verdict: strip(repoVerdict({ windows: 'peft', repo: fixture('peft-repo') })) },
+      { id: 'fastapi', kind: 'repo', owner: 'fastapi', repo: 'fastapi', openPrs: 44, captured: capturedAt('fastapi'), verdict: strip(repoVerdict({ windows: 'fastapi', openPrs: 44 })) },
       {
         id: 'apap-248',
         kind: 'issue',
         owner: 'accordproject',
         repo: 'apap',
-        openPrs: null,
-        issue: { number: 248, title: 'Typed field selection ($select-style projection) on agreement reads', ...issueLine({ issue: 'apap-issue-248', timeline: 'apap-issue-248-timeline', repo: 'accordproject/apap', number: 248 }) },
-        verdict: apap,
+        captured: CAPTURED,
+        issue: { number: 248, ...issueLine({ issue: 'apap-issue-248', timeline: 'apap-issue-248-timeline', repo: 'accordproject/apap', number: 248 }) },
       },
+      { id: 'my-pr', kind: 'pull', owner: 'huggingface', repo: 'peft', captured: fixture('peft-pr-4323').fetched_at, line: myPrLine() },
     ],
   };
 }

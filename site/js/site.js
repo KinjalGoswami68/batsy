@@ -1,4 +1,4 @@
-// Shared site behaviour: motion settings, scroll reveals, the navigation bar,
+// Shared site behaviour: motion settings, the navigation bar,
 // the copy button and the small flapping bat in the brand.
 (function () {
   'use strict';
@@ -15,26 +15,6 @@
     (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || connection.saveData === true;
   window.batsyMotion = { reduced: () => reducedQuery.matches, lowPower };
   html.classList.toggle('low-power', lowPower);
-
-  // Reveal sections as they scroll in. Without IntersectionObserver (very old
-  // browsers) or with reduced motion, everything is simply shown.
-  const revealables = document.querySelectorAll('[data-reveal]');
-  if (!('IntersectionObserver' in window) || reducedQuery.matches) {
-    revealables.forEach((el) => el.classList.add('is-in'));
-  } else {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-in');
-            io.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
-    );
-    revealables.forEach((el) => io.observe(el));
-  }
 
   // The navigation bar gets a background once the page has scrolled, and the
   // page's scroll progress (0..1) feeds the moving light in the background.
@@ -62,7 +42,7 @@
 
   // Copy buttons (the chrome://extensions address).
   for (const button of document.querySelectorAll('[data-copy]')) {
-    const status = button.closest('.step-visual')?.querySelector('[data-copy-status]');
+    const status = button.closest('.copyline')?.querySelector('[data-copy-status]');
     button.addEventListener('click', async () => {
       const text = button.getAttribute('data-copy');
       try {

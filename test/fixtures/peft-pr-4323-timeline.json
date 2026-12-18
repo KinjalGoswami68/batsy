@@ -1,0 +1,42 @@
+{
+  "about": "Live timeline of huggingface/peft#4323, 2026-12-18. Names replaced (user1, user2...) except the PR's author; bodies, URLs and ids removed.",
+  "fetched_at": "2026-12-18T10:07:58.424Z",
+  "events": [
+    {
+      "event": "committed",
+      "author": {
+        "date": "2026-12-11T08:16:41Z"
+      },
+      "committer": {
+        "date": "2026-12-11T08:16:41Z"
+      }
+    },
+    {
+      "event": "mentioned",
+      "created_at": "2026-12-11T08:58:05Z",
+      "actor": {
+        "login": "user24",
+        "type": "User"
+      }
+    },
+    {
+      "event": "subscribed",
+      "created_at": "2026-12-11T08:58:05Z",
+      "actor": {
+        "login": "user24",
+        "type": "User"
+      }
+    },
+    {
+      "event": "labeled",
+      "created_at": "2026-12-11T12:29:00Z",
+      "actor": {
+        "login": "github-actions[bot]",
+        "type": "Bot"
+      },
+      "label": {
+        "name": "triaged"
+      }
+    }
+  ]
+}
