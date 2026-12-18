@@ -765,40 +765,90 @@ main,
   border-radius: 3px;
 }
 
-/* ---------- Below the hero: straight on the page, no boxes ----------
-   The hero's dark metal and red glow carry on: each band sits on a faint red
-   glow and opens with a thin chrome hairline. Only the two browser frames
+/* ---------- Below the hero: an editorial layout, no boxes ----------
+   Full-width bands (glows and hairlines run edge to edge), content on an
+   asymmetric 12-column grid, nothing centred. Only the two browser frames
    have a frame. Nothing animates on scroll. */
 
-.band {
-  position: relative;
-  width: var(--page);
-  margin: 0 auto;
-  padding: clamp(72px, 11vw, 150px) 0 0;
+main {
+  overflow-x: clip; /* the "with" frame runs off the right edge; the page never scrolls sideways */
 }
 
+.band {
+  --cols: repeat(12, minmax(0, 1fr));
+  --colgap: clamp(16px, 2.2vw, 36px);
+  /* How far past the content column the screen edge is. */
+  --bleed: calc((100vw - min(1160px, 100vw - 2 * var(--gutter))) / 2);
+  position: relative;
+  padding: clamp(80px, 11vw, 168px) 0 0;
+}
+
+/* A thin chrome hairline across the whole screen at the top of each band. */
 .band::before {
   content: '';
-  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
   height: 1px;
-  margin-bottom: clamp(48px, 7vw, 96px);
-  background: linear-gradient(90deg, transparent, rgba(197, 203, 216, 0.5) 18%, #ffffff 46%, rgba(255, 45, 85, 0.75) 72%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(197, 203, 216, 0.45) 12%, #ffffff 42%, rgba(255, 45, 85, 0.7) 74%, transparent);
 }
 
+/* The first band has no hairline: the hero fades straight into it. */
+#demo::before {
+  display: none;
+}
+
+/* The hero's red glow carries on: soft, full width, no edges. */
 .band::after {
   content: '';
   position: absolute;
-  inset: 0 0 auto;
+  /* Reaches past the band above and below and fades out at both ends, so a glow never stops at a straight line. */
+  top: -30vh;
+  bottom: -30vh;
+  left: 0;
+  right: 0;
   z-index: -1;
-  height: 70%;
-  background: radial-gradient(48% 52% at 18% 30%, rgba(255, 45, 85, 0.13), transparent 72%), radial-gradient(40% 46% at 86% 60%, rgba(37, 62, 131, 0.18), transparent 70%);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 30vh, #000 calc(100% - 30vh), transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 30vh, #000 calc(100% - 30vh), transparent);
+  background: radial-gradient(60vw 50vh at 0% 20%, rgba(255, 45, 85, 0.1), transparent 70%), radial-gradient(50vw 50vh at 100% 70%, rgba(37, 62, 131, 0.16), transparent 70%);
   pointer-events: none;
 }
 
+.grid {
+  display: grid;
+  grid-template-columns: var(--cols);
+  column-gap: var(--colgap);
+  width: var(--page);
+  margin: 0 auto;
+}
+
+.grid > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.head {
+  margin-bottom: clamp(40px, 6vw, 88px);
+}
+
+@media (min-width: 900px) {
+  .head {
+    grid-column: 1 / span 8;
+  }
+}
+
+.kicker {
+  margin: 0 0 18px;
+  font: 600 0.74rem/1 var(--mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ff2d55;
+}
+
 .big {
-  max-width: 17ch;
   margin: 0;
-  font: 700 clamp(2.3rem, 6.2vw, 5.4rem) / 1 var(--serif);
+  font: 700 clamp(2.3rem, 6vw, 5.6rem) / 0.98 var(--serif);
   font-style: normal;
   letter-spacing: -0.02em;
   color: var(--chrome);
@@ -809,98 +859,139 @@ main,
   text-wrap: balance;
 }
 
-.caption {
-  margin: 22px 0 0;
-  font: 500 0.78rem/1.5 var(--mono);
+.caption,
+.when {
+  margin: 10px 0 0;
+  font: 500 0.7rem/1.5 var(--mono);
   letter-spacing: 0.06em;
   color: var(--text-faint);
 }
 
-/* Before and after: the "with" frame is the bigger one. */
-.compare {
-  display: grid;
-  gap: 28px;
-  margin-top: clamp(36px, 5vw, 64px);
-}
-
-.compare > * {
-  min-width: 0;
+/* Before and after: the small "without" frame low on the left, the huge "with"
+   frame on the right, running off the screen edge. */
+.shot {
   margin: 0;
-}
-
-@media (min-width: 900px) {
-  .compare {
-    grid-template-columns: 2fr 3fr;
-    align-items: end;
-    gap: clamp(28px, 3vw, 48px);
-  }
 }
 
 .shot-label {
   margin: 0 0 12px;
-  font: 600 0.78rem/1 var(--mono);
-  letter-spacing: 0.18em;
+  font: 600 0.7rem/1 var(--mono);
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--text-faint);
 }
 
 .shot-after .shot-label {
-  color: #ff5c7a;
+  color: #ff2d55;
+}
+
+.shot-before {
+  margin-bottom: 40px;
 }
 
 .shot-before .mock {
-  opacity: 0.82;
+  opacity: 0.8;
 }
 
 .shot-before .mock-body {
-  min-height: 220px;
+  min-height: 160px;
 }
 
-/* Three pages, three answers: batsy's line, then one sentence beside it. */
-.page-kind {
-  margin: clamp(40px, 5vw, 64px) 0 0;
-  font: 700 clamp(1.3rem, 2.4vw, 1.9rem) / 1.1 var(--serif);
-  font-style: normal;
-  color: var(--text-strong);
+@media (min-width: 900px) {
+  .shot-before {
+    grid-column: 1 / span 4;
+    grid-row: 2;
+    align-self: end;
+    margin-bottom: 0;
+  }
+
+  .shot-after {
+    grid-column: 5 / -1;
+    grid-row: 2;
+    margin-right: calc(-1 * var(--bleed) - 8vw);
+  }
+
+  /* The frame runs off the screen, but its content stops before the edge. */
+  .shot-after .mock-head,
+  .shot-after .mock-body {
+    padding-right: calc(var(--bleed) + 8vw + 24px);
+  }
+
+  .shot-after .mock {
+    font-size: 15px;
+    border-right: 0;
+    border-radius: 10px 0 0 10px;
+  }
 }
 
-.answers {
+/* Three pages: a numbered list on the left, batsy's real lines large on the right. */
+.pages {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.answers li {
-  display: grid;
-  gap: 8px 40px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line-strong);
+.pages > li {
+  padding: 28px 0 8px;
+  border-top: 1px solid var(--line-strong);
 }
 
-.answers li > * {
+.num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.1em;
+  height: 2.1em;
+  font: 500 0.95rem/1 var(--mono);
+  color: var(--text-strong);
+  border: 1px solid rgba(232, 235, 243, 0.55);
+  border-radius: 50%;
+}
+
+.page-kind {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 8px;
+  font: 700 clamp(1.3rem, 2.2vw, 1.8rem) / 1.1 var(--serif);
+  font-style: normal;
+  color: var(--text-strong);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: var(--cols);
+  column-gap: var(--colgap);
+  row-gap: 10px;
+  padding: 18px 0;
+}
+
+.pair > * {
+  grid-column: 1 / -1;
   min-width: 0;
 }
 
+.say {
+  margin: 0;
+  color: var(--text-dim);
+}
+
 @media (min-width: 900px) {
-  .answers li {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    align-items: center;
+  .say {
+    grid-column: 1 / span 4;
+    padding-left: calc(2.1rem + 14px);
+  }
+
+  .said {
+    grid-column: 6 / -1;
   }
 }
 
-.answers p {
-  margin: 0;
-  color: var(--text);
+.pages-caption {
+  margin-top: 24px;
 }
 
-.when {
-  display: block;
-  margin-top: 4px;
-  font: 500 0.74rem/1.5 var(--mono);
-  color: var(--text-faint);
-}
-
-/* The standalone lines use the same GitHub dark colours as the frames. */
+/* The standalone lines use the same GitHub dark colours as the frames, set large. */
 .answer-line {
   --gh-fg: #f0f6fc;
   --gh-muted: #9198a1;
@@ -915,8 +1006,9 @@ main,
 
 .answer-line .b-line {
   align-items: flex-start;
-  font-size: clamp(14px, 1.5vw, 16px);
-  line-height: 1.5;
+  gap: 12px;
+  font-size: clamp(16px, 1.8vw, 22px);
+  line-height: 1.45;
 }
 
 .answer-line .b-summary,
@@ -928,65 +1020,115 @@ main,
 }
 
 .answer-line .b-mark {
-  margin-top: 3px;
+  width: 22px;
+  height: 22px;
+  margin-top: 4px;
 }
 
-/* Accuracy: one huge number. */
+/* Accuracy: a full-width pale silver band, black type, one huge number. */
+.band-silver {
+  padding-bottom: clamp(48px, 6vw, 96px);
+  color: #0a0b10;
+  background: linear-gradient(100deg, #c9ced9 0%, #eef0f5 30%, #d6dae3 55%, #f5f6f9 78%, #cdd2dc 100%);
+}
+
+.band-silver::after {
+  display: none;
+}
+
+.band-silver .head {
+  margin-bottom: 0;
+}
+
+.band-silver .kicker {
+  color: #b0123a;
+}
+
 .huge {
   margin: 0;
-  font: 700 clamp(5.5rem, 24vw, 16rem) / 0.9 var(--serif);
+  font: 700 25vw / 0.85 var(--serif);
   font-style: normal;
   letter-spacing: -0.04em;
-  color: var(--chrome);
-  background: var(--chrome-fill);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 48px rgba(255, 45, 85, 0.35));
+  color: #07080d;
+  white-space: nowrap;
+}
+
+.huge-side {
+  align-self: end;
+  padding-bottom: 2vw;
 }
 
 .huge-text {
-  max-width: 30ch;
-  margin: 18px 0 0;
-  font: 600 clamp(1.25rem, 2.6vw, 2rem) / 1.2 var(--sans);
-  color: var(--text-strong);
+  margin: 16px 0 0;
+  font: 600 clamp(1rem, 1.4vw, 1.2rem) / 1.35 var(--sans);
+  color: #0a0b10;
 }
 
 .huge-note {
-  margin: 14px 0 0;
-  font-size: 0.9rem;
-  color: var(--text-dim);
+  margin: 10px 0 0;
+  font: 500 0.78rem/1.5 var(--mono);
+  color: #3a3d47;
 }
 
-/* Install: Edge and Chrome side by side. */
-.install {
-  display: grid;
-  gap: 56px;
-  margin-top: clamp(36px, 5vw, 64px);
+.huge-note a {
+  color: #0a0b10;
+  text-decoration-color: #b0123a;
 }
 
-.install > * {
-  min-width: 0;
-}
-
+/* On wide screens the number is too big for the page column, so this band
+   uses the whole screen: the number on the left, the sentence in what's left. */
 @media (min-width: 900px) {
-  .install {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-    gap: clamp(40px, 5vw, 88px);
+  .band-silver .grid {
+    width: auto;
+    margin: 0 4vw;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 3vw;
+  }
+
+  .band-silver .head {
+    grid-column: 1 / -1;
+  }
+
+  .huge {
+    grid-column: 1;
+    font-size: 24vw;
+  }
+
+  .huge-side {
+    grid-column: 2;
   }
 }
 
+/* Install: two columns split by a hairline, steps numbered in thin circles. */
 .install-for {
-  margin: 0;
-  padding-bottom: 14px;
-  font: 700 clamp(1.4rem, 2.6vw, 2rem) / 1.1 var(--serif);
+  margin: 0 0 8px;
+  font: 700 clamp(1.4rem, 2.4vw, 2rem) / 1.1 var(--serif);
   font-style: normal;
   color: var(--text-strong);
-  border-bottom: 1px solid var(--line-strong);
+}
+
+.install-chrome {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line-strong);
+}
+
+@media (min-width: 900px) {
+  .install-edge {
+    grid-column: 1 / span 4;
+  }
+
+  .install-chrome {
+    grid-column: 6 / -1;
+    margin-top: 0;
+    padding: 0 0 0 var(--colgap);
+    border-top: 0;
+    border-left: 1px solid var(--line-strong);
+  }
 }
 
 .install-note {
-  margin: 16px 0 0;
+  margin: 12px 0 0;
   color: var(--text-dim);
 }
 
@@ -999,17 +1141,23 @@ main,
 
 .steps li {
   position: relative;
-  padding: 22px 0 0 52px;
+  padding: 24px 0 0 56px;
   counter-increment: step;
 }
 
 .steps li::before {
   content: counter(step);
   position: absolute;
-  top: 18px;
+  top: 20px;
   left: 0;
-  font: 700 2rem/1 var(--serif);
-  color: var(--cherry-hi);
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  font: 500 0.95rem/1 var(--mono);
+  color: var(--text-strong);
+  border: 1px solid rgba(232, 235, 243, 0.55);
+  border-radius: 50%;
 }
 
 .steps h4 {
@@ -1063,27 +1211,65 @@ main,
   color: var(--text-dim);
 }
 
-/* Privacy: four short lines. */
+/* Privacy: four short columns split by hairlines. */
 .privacy {
-  max-width: 62ch;
-  margin: clamp(28px, 4vw, 48px) 0 0;
+  display: grid;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .privacy li {
-  padding: 16px 0;
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
-  border-bottom: 1px solid var(--line-strong);
+  padding: 18px 0;
+  font-size: 0.98rem;
+  border-top: 1px solid var(--line-strong);
 }
 
 .privacy strong {
+  display: block;
+  margin-bottom: 6px;
   color: var(--text-strong);
 }
 
-.band a {
+@media (min-width: 900px) {
+  .privacy {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .privacy li {
+    padding: 4px var(--colgap) 4px;
+    border-top: 0;
+    border-left: 1px solid var(--line-strong);
+  }
+
+  .privacy li:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* A giant wordmark above the footer, full width, cut off at the bottom edge. */
+.wordmark {
+  height: 0.56em;
+  margin: clamp(96px, 12vw, 180px) 0 0;
+  overflow: hidden;
+  font: 700 37vw / 0.82 var(--serif);
+  font-style: normal;
+  letter-spacing: -0.05em;
   color: var(--chrome);
+  background: var(--chrome-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  user-select: none;
+}
+
+.band a {
   text-underline-offset: 3px;
+}
+
+.band:not(.band-silver) a {
+  color: var(--chrome);
 }
 
 .band a:focus-visible,

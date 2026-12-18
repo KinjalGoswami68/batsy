@@ -158,7 +158,7 @@ test('the site stays out of the extension zip', () => {
 // ---------- Below the hero ----------
 const page = () => read('index.html');
 const belowHero = () => page().split('<!-- ============ Before and after ============ -->')[1].split('</main>')[0];
-const section = (id) => belowHero().match(new RegExp(`<section class="band" id="${id}"[\\s\\S]*?<\\/section>`))[0];
+const section = (id) => belowHero().match(new RegExp(`<section class="band[^"]*" id="${id}"[\\s\\S]*?<\\/section>`))[0];
 const demo = () => {
   const sandbox = { window: {} };
   require('node:vm').runInNewContext(read('js/demo-data.js'), sandbox);
@@ -166,7 +166,7 @@ const demo = () => {
 };
 
 test('below the hero: five sections in order, with their headings', () => {
-  const ids = [...belowHero().matchAll(/<section class="band" id="([^"]+)"/g)].map((m) => m[1]);
+  const ids = [...belowHero().matchAll(/<section class="band[^"]*" id="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(ids, ['demo', 'answers', 'accuracy', 'install', 'privacy']);
   assert.match(section('demo'), />Stop guessing which repos merge outsiders\.</);
   assert.match(section('answers'), />Three pages, three answers\.</);
@@ -183,8 +183,9 @@ test('below the hero: only the two browser frames, no scroll pop-ups, no italics
   assert.ok(/class="shot shot-before"[\s\S]*class="shot shot-after"/.test(section('demo')));
   assert.ok(!/data-reveal|<em\b|<i\b/.test(html));
   assert.ok(!/IntersectionObserver|data-reveal/.test(read('js/site.js') + read('js/demo.js') + read('css/site.css')));
-  // The "with" frame is the bigger column on wide screens.
-  assert.match(read('css/site.css'), /\.compare \{\s*grid-template-columns: 2fr 3fr;/);
+  // The small "without" frame sits low on the left; the big "with" frame runs off the right edge.
+  assert.match(read('css/site.css'), /\.shot-after \{[^}]*margin-right: calc\(-1 \* var\(--bleed\)/);
+  assert.match(read('css/site.css'), /main \{\s*overflow-x: clip;/);
 });
 
 test('accuracy: one huge number, measured, with its date and the README link', () => {
@@ -231,4 +232,24 @@ test('examples: counts only, no usernames', () => {
 test('below the hero: no claims we never measured', () => {
   const text = belowHero().replace(/<[^>]+>/g, ' ');
   assert.ok(!/100\s?%|predicts?|saves?\b[^.]{0,30}\bhours?/i.test(text));
+});
+
+test('hero: no pop-up cards and no empty scroll space after them', () => {
+  const hero = page().split('<!-- ============ Before and after ============ -->')[0];
+  assert.ok(!/class="card|data-step|class="col /.test(hero));
+  assert.match(read('css/hero.css'), /#hero \{[^}]*height: 100vh;/);
+  assert.ok(!/420vh|\.card\b/.test(read('css/hero.css')));
+  assert.ok(!/\.card|STEPS/.test(read('js/hero.js')));
+});
+
+test('editorial layout: a small label above every heading, a silver accuracy band, the wordmark', () => {
+  for (const id of ['demo', 'answers', 'accuracy', 'install', 'privacy']) {
+    assert.match(section(id), /<p class="kicker">[^<]+<\/p>\s*<h2/, id);
+  }
+  assert.match(belowHero(), /<section class="band band-silver" id="accuracy"/);
+  assert.match(belowHero(), /<p class="wordmark" aria-hidden="true">batsy<\/p>\s*$/);
+});
+
+test('install: the Edge column tells Chrome users where to go', () => {
+  assert.match(section('install'), /The store link only works in Microsoft Edge\. On Chrome, use the Chrome steps\./);
 });

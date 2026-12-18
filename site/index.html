@@ -44,15 +44,8 @@
       <section id="hero" aria-label="batsy">
         <div class="pin">
           <div class="stage">
-            <div class="col left">
-              <div class="card" data-step="0"><div class="line"><span class="dot dot-open"></span>Open to outside PRs · 53 of 64 merged</div><p>Every repo page gets one line like this.</p></div>
-              <div class="card" data-step="2"><div class="line"><span class="dot dot-next"></span>Next step: Pick an issue, check it's free, and start.</div><p>It can also tell you what to do next.</p></div>
-            </div>
             <div id="slot" role="img" aria-label="A chrome bat, slowly rotating">
               <svg id="fallback" viewBox="-110 -60 220 110" aria-hidden="true"><polygon fill="#c9cfde" points="0,-12 5,-28 9,-14 18,-8 40,-22 70,-40 100,-50 82,-12 78,22 62,4 48,36 34,16 20,38 8,22 0,40 -8,22 -20,38 -34,16 -48,36 -62,4 -78,22 -82,-12 -100,-50 -70,-40 -40,-22 -18,-8 -9,-14 -5,-28"/></svg>
-            </div>
-            <div class="col right">
-              <div class="card" data-step="1"><div class="line"><span class="dot dot-warn"></span>7 PRs for this (#6158, #6157 and 5 more) were closed without merging. Read why before you start.</div><p>Issue pages show if other people already tried.</p></div>
             </div>
           </div>
           <div class="copy">
@@ -67,69 +60,86 @@
 
       <!-- ============ Before and after ============ -->
       <section class="band" id="demo" aria-labelledby="demo-title">
-        <h2 class="big" id="demo-title">Stop guessing which repos merge outsiders.</h2>
-        <div class="compare">
+        <div class="grid">
+          <header class="head">
+            <p class="kicker">Before and after</p>
+            <h2 class="big" id="demo-title">Stop guessing which repos merge outsiders.</h2>
+          </header>
           <figure class="shot shot-before">
             <figcaption class="shot-label">Without batsy</figcaption>
             <div class="mock" data-frame="without" data-example="godot">
               <noscript><p class="mock-noscript">Turn on JavaScript to see the example.</p></noscript>
             </div>
+            <p class="caption">Counts from public GitHub data. <span data-when="godot"></span></p>
           </figure>
           <figure class="shot shot-after">
             <figcaption class="shot-label">With batsy</figcaption>
             <div class="mock" data-frame="with" data-example="godot"></div>
           </figure>
         </div>
-        <p class="caption">Counts from public GitHub data. <span data-when="godot"></span></p>
       </section>
 
       <!-- ============ Three pages, three answers ============ -->
       <section class="band" id="answers" aria-labelledby="answers-title">
-        <h2 class="big" id="answers-title">Three pages, three answers.</h2>
-
-        <h3 class="page-kind">On a repo</h3>
-        <ul class="answers">
-          <li><div class="answer-line" data-line="apap"></div><p>Most outside PRs here got merged. <span class="when" data-when="apap"></span></p></li>
-          <li><div class="answer-line" data-line="peft"></div><p>Close to the line, so batsy doesn't pick a side. <span class="when" data-when="peft"></span></p></li>
-          <li><div class="answer-line" data-line="fastapi"></div><p>Outside PRs rarely get merged here. <span class="when" data-when="fastapi"></span></p></li>
-        </ul>
-
-        <h3 class="page-kind">On an issue</h3>
-        <ul class="answers">
-          <li><div class="answer-line" data-line="apap-248"></div><p>Someone already opened a PR for it, so you don't do the same work twice. <span class="when" data-when="apap-248"></span></p></li>
-        </ul>
-
-        <h3 class="page-kind">On your own PR</h3>
-        <ul class="answers">
-          <li><div class="answer-line" data-line="my-pr"></div><p>How long you've waited, next to how long merged PRs here took. <span class="when" data-when="my-pr"></span></p></li>
-        </ul>
-        <p class="caption">Counts from public GitHub data.</p>
+        <div class="grid">
+          <header class="head">
+            <p class="kicker">How it works</p>
+            <h2 class="big" id="answers-title">Three pages, three answers.</h2>
+          </header>
+          <ol class="pages">
+            <li>
+              <h3 class="page-kind"><span class="num" aria-hidden="true">1</span>On a repo</h3>
+              <div class="pair"><p class="say">Most outside PRs here got merged.</p><div class="said"><div class="answer-line" data-line="apap"></div><p class="when" data-when="apap"></p></div></div>
+              <div class="pair"><p class="say">Close to the line, so batsy doesn't pick a side.</p><div class="said"><div class="answer-line" data-line="peft"></div><p class="when" data-when="peft"></p></div></div>
+              <div class="pair"><p class="say">Outside PRs rarely get merged here.</p><div class="said"><div class="answer-line" data-line="fastapi"></div><p class="when" data-when="fastapi"></p></div></div>
+            </li>
+            <li>
+              <h3 class="page-kind"><span class="num" aria-hidden="true">2</span>On an issue</h3>
+              <div class="pair"><p class="say">Someone already opened a PR for it, so you don't do the same work twice.</p><div class="said"><div class="answer-line" data-line="apap-248"></div><p class="when" data-when="apap-248"></p></div></div>
+            </li>
+            <li>
+              <h3 class="page-kind"><span class="num" aria-hidden="true">3</span>On your own PR</h3>
+              <div class="pair"><p class="say">How long you've waited, next to how long merged PRs here took.</p><div class="said"><div class="answer-line" data-line="my-pr"></div><p class="when" data-when="my-pr"></p></div></div>
+            </li>
+          </ol>
+          <p class="caption pages-caption">Counts from public GitHub data.</p>
+        </div>
       </section>
 
       <!-- ============ Accuracy ============ -->
-      <section class="band" id="accuracy" aria-labelledby="accuracy-title">
-        <h2 class="sr-only" id="accuracy-title">Accuracy</h2>
-        <p class="huge">97.9%</p>
-        <p class="huge-text">of 7,614 pull requests sorted correctly as team, bot or outsider</p>
-        <p class="huge-note">Checked on 17 Dec 2026. <a href="https://github.com/KinjalGoswami68/batsy#how-accurate-is-it">See how it was measured.</a></p>
+      <section class="band band-silver" id="accuracy" aria-labelledby="accuracy-title">
+        <div class="grid">
+          <header class="head">
+            <p class="kicker">Accuracy</p>
+            <h2 class="sr-only" id="accuracy-title">Accuracy</h2>
+          </header>
+          <p class="huge">97.9%</p>
+          <div class="huge-side">
+            <p class="huge-text">of 7,614 pull requests sorted correctly as team, bot or outsider</p>
+            <p class="huge-note">Checked on 17 Dec 2026. <a href="https://github.com/KinjalGoswami68/batsy#how-accurate-is-it">See how it was measured.</a></p>
+          </div>
+        </div>
       </section>
 
       <!-- ============ Install ============ -->
       <section class="band" id="install" aria-labelledby="install-title">
-        <h2 class="big" id="install-title">Installed in about a minute.</h2>
-        <div class="install">
-          <div class="install-col">
+        <div class="grid">
+          <header class="head">
+            <p class="kicker">Install</p>
+            <h2 class="big" id="install-title">Installed in about a minute.</h2>
+          </header>
+          <div class="install-col install-edge">
             <h3 class="install-for">On Microsoft Edge</h3>
             <ol class="steps">
               <li>
                 <h4>Get it from the Edge Add-ons store</h4>
                 <p>In Edge, open <a href="https://microsoftedge.microsoft.com/addons/detail/batsy/gojdmegbphhgajpcbbdelkhgalhdajol">batsy on Microsoft Edge Add-ons</a> and click <span class="ui">Get</span>, then <span class="ui">Add extension</span>.</p>
-                <p>The store link only works in Microsoft Edge. On Chrome, use the steps below.</p>
+                <p>The store link only works in Microsoft Edge. On Chrome, use the Chrome steps.</p>
                 <p>Then open any public repo on GitHub. batsy's line appears under the repo tabs.</p>
               </li>
             </ol>
           </div>
-          <div class="install-col">
+          <div class="install-col install-chrome">
             <h3 class="install-for">On Chrome</h3>
             <p class="install-note">batsy isn't in the Chrome Web Store yet, so you load it yourself. Follow these five steps exactly; the button names are the ones Chrome shows.</p>
             <ol class="steps">
@@ -168,14 +178,21 @@
 
       <!-- ============ Privacy ============ -->
       <section class="band" id="privacy" aria-labelledby="privacy-title">
-        <h2 class="big" id="privacy-title">No server. The extension tracks nothing.</h2>
-        <ul class="privacy">
-          <li><strong>No account, no token.</strong> It works once it's installed.</li>
-          <li><strong>Only GitHub's public API.</strong> No cookies, no login.</li>
-          <li><strong>Results stay on your computer,</strong> in your browser.</li>
-          <li><strong>No analytics, no tracking in the extension.</strong> This website counts visits with Cloudflare Web Analytics, which uses no cookies and doesn't identify you. Read the full <a href="https://github.com/KinjalGoswami68/batsy/blob/main/PRIVACY.md">privacy policy</a>.</li>
-        </ul>
+        <div class="grid">
+          <header class="head">
+            <p class="kicker">Privacy</p>
+            <h2 class="big" id="privacy-title">No server. The extension tracks nothing.</h2>
+          </header>
+          <ul class="privacy">
+            <li><strong>No account, no token.</strong> It works once it's installed.</li>
+            <li><strong>Only GitHub's public API.</strong> No cookies, no login.</li>
+            <li><strong>Results stay on your computer,</strong> in your browser.</li>
+            <li><strong>No analytics, no tracking in the extension.</strong> This website counts visits with Cloudflare Web Analytics, which uses no cookies and doesn't identify you. Read the full <a href="https://github.com/KinjalGoswami68/batsy/blob/main/PRIVACY.md">privacy policy</a>.</li>
+          </ul>
+        </div>
       </section>
+
+      <p class="wordmark" aria-hidden="true">batsy</p>
     </main>
 
     <footer class="site-footer">
