@@ -49,14 +49,24 @@ test('the hero bat\'s frames are all the same size, so flapping never moves the 
   assert.notEqual(Art.hero.level.left, Art.hero.down.left);
 });
 
-test('first screen: one line, one main button to the Edge store, plus the zip link for Chrome', () => {
+const heroHtml = () => read('index.html').match(/<section id="hero"[\s\S]*?<\/section>/)[0];
+
+test('first screen: release pill, one headline, one "Get batsy" button to Install, the facts and three columns', () => {
   const html = read('index.html');
-  const hero = html.match(/<section id="hero"[\s\S]*?<\/section>/)[0];
+  const hero = heroHtml();
   assert.equal((hero.match(/<h1\b/g) || []).length, 1);
-  const buttons = hero.match(/<a class="(?:btn|cta)"[^>]*>/g) || [];
-  assert.equal(buttons.length, 1);
-  assert.match(buttons[0], /href="https:\/\/microsoftedge\.microsoft\.com\/addons\/detail\/batsy\/gojdmegbphhgajpcbbdelkhgalhdajol"/);
-  assert.match(hero, /href="https:\/\/github\.com\/KinjalGoswami68\/batsy\/releases\/latest"/, 'the zip link for Chrome');
+  assert.match(hero, />Does this repo merge <em>outside PRs\?<\/em><\/h1>/);
+  assert.match(hero, /<a class="release" href="https:\/\/github\.com\/KinjalGoswami68\/batsy\/releases\/tag\/v0\.5\.2">batsy 0\.5\.2 is out /);
+  assert.match(read('../manifest.json'), /"version": "0\.5\.2"/, 'the pill names the current version');
+  // A plain link: Tab reaches it, Enter follows it to Install. It shows a focus ring.
+  const buttons = hero.match(/<a class="(?:btn|cta)"[^>]*>[^<]*<\/a>/g) || [];
+  assert.deepEqual(buttons, ['<a class="cta" href="#install">Get batsy</a>']);
+  assert.ok(!/tabindex="-1"/.test(hero));
+  assert.match(read('css/hero.css'), /#hero \.cta:focus-visible \{ outline: 2px solid var\(--beige\); outline-offset: 4px; \}/);
+  assert.match(hero, /<p class="sub">batsy answers that in one line on every GitHub repo and issue page\.<\/p>/);
+  assert.match(hero, /<p class="facts">Free\. Chrome and Edge\. No sign-in\.<\/p>/);
+  const cols = [...hero.matchAll(/<li><h2>([^<]+)<\/h2><p>([^<]+)<\/p><\/li>/g)].map((m) => m[1]);
+  assert.deepEqual(cols, ['On a repo', 'On an issue', 'On your own PR']);
   const nav = html.match(/<header class="nav"[\s\S]*?<\/header>/)[0];
   assert.ok(!/class="btn"/.test(nav), 'no second button in the navigation');
 });
@@ -141,9 +151,70 @@ test('every local file a page refers to exists', () => {
 
 test('the hero has only the rotating bat: no smoke, sky bats, REC, corner marks or old ASCII bat', () => {
   const html = read('index.html');
-  for (const gone of ['data-smoke', 'data-sky', 'data-rec', 'class="marks"', 'data-emblem', 'chrome-bat', 'nv-grain']) assert.ok(!html.includes(gone), gone);
-  assert.match(html, /<canvas id="bg"/);
-  assert.ok(html.includes('src="js/gl/liquid-chrome.js"'));
+  for (const gone of ['data-smoke', 'data-sky', 'data-rec', 'class="marks"', 'data-emblem', 'chrome-bat', 'nv-grain', 'id="bg"']) assert.ok(!html.includes(gone), gone);
+  assert.match(html, /<canvas id="lines" aria-hidden="true"><\/canvas>/);
+  for (const f of ['bat', 'line-ripple', 'goo-button']) assert.ok(html.includes(`src="js/gl/${f}.js"`), f);
+  // The liquid chrome background is gone; the bat lives on in bat.js.
+  assert.ok(!fs.existsSync(path.join(__dirname, '..', 'site', 'js', 'gl', 'liquid-chrome.js')));
+  assert.ok(!/liquid-chrome|LiquidChrome/.test(html + read('js/hero.js')));
+});
+
+test('morph line: decoration hidden from screen readers, exactly the five verdict words', () => {
+  const morph = heroHtml().match(/<p class="morph" aria-hidden="true">[\s\S]*?<\/p>/)[0];
+  const words = [...morph.matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1]);
+  assert.deepEqual(words, ['Open.', 'Selective.', 'Slow.', 'Hard.', 'Closed.']);
+  // Each is a real verdict word from lib/verdict.js.
+  const { HEADLINES } = require('../lib/verdict.js');
+  for (const w of words) assert.ok(Object.values(HEADLINES).some((h) => h.startsWith(w.slice(0, -1))), w);
+  // 5 words x 2.4 s = the 12 s loop in the CSS.
+  const css = read('css/hero.css');
+  assert.match(css, /animation: morph 12s ease-in-out infinite;/);
+  assert.equal((css.match(/animation-delay: [\d.]+s/g) || []).join(), 'animation-delay: 2.4s,animation-delay: 4.8s,animation-delay: 7.2s,animation-delay: 9.6s');
+});
+
+test('hero motion: paused off screen, still with reduced motion, plain pill on phones and without WebGL', () => {
+  const css = read('css/hero.css');
+  const js = read('js/hero.js');
+  assert.match(js, /new IntersectionObserver/);
+  assert.match(js, /classList\.toggle\('is-off', !onScreen\)/);
+  assert.match(js, /if \(!onScreen \|\| document\.hidden\) \{ running = false; return; \}/);
+  assert.match(css, /#hero\.is-off \.morph-words span \{ animation-play-state: paused; \}/);
+  const reduced = css.match(/@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n\}/)[1];
+  assert.match(reduced, /animation: none;/);
+  // The goo only runs with motion allowed, a mouse and a wide screen; otherwise the CSS pill stays.
+  assert.match(js, /if \(!reduce && !phone && typeof GooButton === 'function'\)/);
+  assert.match(js, /matchMedia\('\(max-width: 700px\), \(hover: none\)'\)/);
+  assert.match(css, /#hero \.cta \{[^}]*color: var\(--ink\);\s+background: var\(--beige\);/);
+  assert.match(css, /#goo \{ display: none;/);
+  assert.match(css, /#hero\.goo-on #goo \{ display: block; \}/);
+  // Reduced motion: the lines are drawn once and never animated.
+  assert.match(js, /if \(field && !reduce && fade > 0\) field\.frame\(now\);/);
+  // Phones: fewer lines, and the hero never scrolls sideways.
+  assert.match(read('js/gl/line-ripple.js'), /const gap = opts && opts\.phone \? 60 : 44;/);
+  assert.match(css, /overflow-x: clip;/);
+  // A finger scrolls the page; it never drives the lines or the goo.
+  for (const f of ['js/gl/line-ripple.js', 'js/gl/goo-button.js']) assert.match(read(f), /if \(e\.pointerType === 'touch'\) return;/, f);
+});
+
+test('the goo button is ours: no names, pointers or ghosts from the reference', () => {
+  for (const f of ['index.html', 'js/hero.js', 'js/gl/goo-button.js', 'js/gl/line-ripple.js', 'js/gl/bat.js', 'css/hero.css']) {
+    assert.ok(!/venom|glove|ghost|originkit|framer|symbiote/i.test(read(f)), f);
+  }
+  assert.ok(!fs.existsSync(path.join(__dirname, '..', 'site', 'js', 'gl', 'venom.js')));
+});
+
+test('hero text stays readable over the lines (4.5:1 where a line crosses it)', () => {
+  const lum = (c) => { const l = c.map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; };
+  const hex = (h) => h.match(/\w\w/g).map((x) => parseInt(x, 16));
+  const [r, g, b, a] = read('js/gl/line-ripple.js').match(/const STROKE = 'rgba\((\d+), (\d+), (\d+), ([\d.]+)\)'/).slice(1).map(Number);
+  const bg = hex('0c0c0d');
+  const under = [r, g, b].map((c, i) => c * a + bg[i] * (1 - a));   // a line over the black
+  const css = read('css/hero.css');
+  for (const v of ['--mute', '--beige', '--paper']) {
+    const fg = hex(css.match(new RegExp(`${v}: #([0-9a-f]{6});`))[1]);
+    const ratio = (lum(fg) + 0.05) / (lum(under) + 0.05);
+    assert.ok(ratio >= 4.5, `${v}: ${ratio.toFixed(2)}`);
+  }
 });
 
 test('in-page links point at sections that exist', () => {
@@ -379,7 +450,7 @@ const allowedCss = (css) => {
 };
 
 test('home page: no red, blue or purple in the hero, the background, the nav or the page', () => {
-  for (const f of ['css/hero.css', 'js/gl/liquid-chrome.js', 'js/hero.js', 'index.html']) {
+  for (const f of ['css/hero.css', 'js/gl/bat.js', 'js/gl/line-ripple.js', 'js/gl/goo-button.js', 'js/hero.js', 'index.html']) {
     for (const [txt, rgb] of coloursIn(read(f))) assert.ok(!tinted(rgb), `${f}: ${txt}`);
   }
   // site.css is shared with stats and 404. On the home page every palette variable
@@ -409,7 +480,10 @@ test('hero palette: beige "outside PRs?", a paper button with black text, a beig
   const hero = read('css/hero.css');
   assert.match(hero, /--beige: #efe9de;/);
   assert.match(hero, /#hero h1 em \{ color: var\(--beige\); \}/);
-  assert.match(hero, /#hero \.cta \{[^}]*color: var\(--ink\); background: var\(--beige\);/);
+  assert.match(hero, /#hero \.cta \{[^}]*color: var\(--ink\);\s+background: var\(--beige\);/);
+  // The goo is the same warm beige, a touch darker so its shine shows.
+  const [gr, gg, gb] = read('js/gl/goo-button.js').match(/const BASE = \[([\d.]+), ([\d.]+), ([\d.]+)\]/).slice(1).map(Number);
+  assert.ok(gr > gg && gg > gb && gr - gb < 0.1, 'warm beige goo');
   assert.match(hero, /--ink: #0c0c0d;/);
   assert.match(read('css/site.css'), /body:has\(#hero\) \{[^}]*--cherry-hi: #efe9de;/);
 });

@@ -15,14 +15,15 @@
     <link rel="stylesheet" href="css/site.css" />
     <link rel="stylesheet" href="css/hero.css" />
     <script src="js/site.js" defer></script>
-    <script src="js/gl/liquid-chrome.js" defer></script>
+    <script src="js/gl/bat.js" defer></script>
+    <script src="js/gl/line-ripple.js" defer></script>
+    <script src="js/gl/goo-button.js" defer></script>
     <script src="js/hero.js" defer></script>
     <script src="js/demo-data.js" defer></script>
     <script src="js/demo.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <canvas id="bg" aria-hidden="true"></canvas>
 
     <header class="nav" data-nav>
       <nav class="nav-inner" aria-label="Main">
@@ -40,20 +41,32 @@
     </header>
 
     <main id="main">
-      <!-- ============ First screen (the approved hero.html) ============ -->
-      <section id="hero" aria-label="batsy">
-        <div class="pin">
-          <div class="stage">
-            <div id="slot" role="img" aria-label="A chrome bat, slowly rotating">
-              <svg id="fallback" viewBox="-110 -60 220 110" aria-hidden="true"><polygon fill="#d6d3ce" points="0,-12 5,-28 9,-14 18,-8 40,-22 70,-40 100,-50 82,-12 78,22 62,4 48,36 34,16 20,38 8,22 0,40 -8,22 -20,38 -34,16 -48,36 -62,4 -78,22 -82,-12 -100,-50 -70,-40 -40,-22 -18,-8 -9,-14 -5,-28"/></svg>
-            </div>
+      <!-- ============ First screen ============ -->
+      <section id="hero" aria-labelledby="hero-title">
+        <canvas id="lines" aria-hidden="true"></canvas>
+        <div class="hero-inner">
+          <a class="release" href="https://github.com/KinjalGoswami68/batsy/releases/tag/v0.5.2">batsy 0.5.2 is out <span aria-hidden="true">→</span></a>
+          <div id="slot" role="img" aria-label="A chrome bat, slowly rotating">
+            <canvas id="bat" aria-hidden="true"></canvas>
+            <svg id="fallback" viewBox="-110 -60 220 110" aria-hidden="true"><polygon fill="#d6d3ce" points="0,-12 5,-28 9,-14 18,-8 40,-22 70,-40 100,-50 82,-12 78,22 62,4 48,36 34,16 20,38 8,22 0,40 -8,22 -20,38 -34,16 -48,36 -62,4 -78,22 -82,-12 -100,-50 -70,-40 -40,-22 -18,-8 -9,-14 -5,-28"/></svg>
           </div>
-          <div class="copy">
-            <h1>Does this repo merge <em>outside PRs?</em></h1>
-            <p>batsy answers that in one line on every GitHub repo and issue page. Free, open source, no sign in.</p>
-            <a class="cta" href="https://microsoftedge.microsoft.com/addons/detail/batsy/gojdmegbphhgajpcbbdelkhgalhdajol">Add to Edge</a>
-            <p class="alt-get"><a href="https://github.com/KinjalGoswami68/batsy/releases/latest">Using Chrome? Download the zip</a></p>
+          <h1 id="hero-title">Does this repo merge <em>outside PRs?</em></h1>
+          <!-- Decoration only: real verdict words melting into each other. Screen readers skip it. -->
+          <p class="morph" aria-hidden="true">
+            <svg class="morph-defs" width="0" height="0" focusable="false"><filter id="morph-goo"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 25 -9" result="goo"/><feComposite in="SourceGraphic" in2="goo" operator="atop"/></filter></svg>
+            <span class="morph-words"><span class="morph-size">Selective.</span><span>Open.</span><span>Selective.</span><span>Slow.</span><span>Hard.</span><span>Closed.</span></span>
+          </p>
+          <p class="sub">batsy answers that in one line on every GitHub repo and issue page.</p>
+          <div class="get">
+            <canvas id="goo" aria-hidden="true"></canvas>
+            <a class="cta" href="#install">Get batsy</a>
           </div>
+          <p class="facts">Free. Chrome and Edge. No sign-in.</p>
+          <ul class="where">
+            <li><h2>On a repo</h2><p>Whether outside PRs get merged here, and how long they take.</p></li>
+            <li><h2>On an issue</h2><p>Whether someone already took it or opened a PR.</p></li>
+            <li><h2>On your own PR</h2><p>How long you've waited, next to how long merged PRs here took.</p></li>
+          </ul>
         </div>
       </section>
 
