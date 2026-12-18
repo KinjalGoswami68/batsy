@@ -1,0 +1,7 @@
+# The home page also answers at /in, /x and /ig (the links in each post), so
+# Cloudflare Web Analytics counts each one as its own path. A 200 rule serves
+# the page without changing the address. No trailing slash, so the page's
+# relative links (css/, js/, assets/) still resolve from the root.
+/in / 200
+/x / 200
+/ig / 200

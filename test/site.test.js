@@ -10,7 +10,7 @@ const read = (f) => fs.readFileSync(path.join(SITE, f), 'utf8');
 const walk = (dir) =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)]));
 // (fonts/ holds the font's own licence text, which isn't ours to word.)
-const textFiles = walk(SITE).filter((f) => /\.(html|css|js|txt)$|_headers$/.test(f) && !f.includes(`${path.sep}fonts${path.sep}`));
+const textFiles = walk(SITE).filter((f) => /\.(html|css|js|txt)$|_headers$|_redirects$/.test(f) && !f.includes(`${path.sep}fonts${path.sep}`));
 const htmlFiles = textFiles.filter((f) => f.endsWith('.html'));
 const unescape = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
@@ -90,9 +90,37 @@ test('no inline styles or scripts, so the strict security policy holds', () => {
     assert.ok(!/<script(?![^>]*\ssrc=)[^>]*>/.test(html), `${rel}: inline <script>`);
     assert.ok(!/\son[a-z]+="/.test(html), `${rel}: inline event handler`);
   }
-  const headers = read('_headers');
-  assert.match(headers, /Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self';/);
-  assert.match(headers, /connect-src https:\/\/api\.github\.com;/);
+  // The only outside hosts: Cloudflare Web Analytics (its script, and where it
+  // reports) and GitHub's API for the stats page.
+  const csp = read('_headers').match(/Content-Security-Policy: (.*)/)[1].trim();
+  assert.equal(csp, "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'none'");
+});
+
+test('/in, /x and /ig serve the home page, and its links work from there', () => {
+  const rules = read('_redirects').split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.trim().split(/\s+/));
+  assert.deepEqual(rules, [['/in', '/', '200'], ['/x', '/', '200'], ['/ig', '/', '200']]);
+  // No file or folder already answers at those paths.
+  for (const [from] of rules) assert.ok(!fs.existsSync(path.join(SITE, from)) && !fs.existsSync(path.join(SITE, `${from}.html`)), from);
+  // Every local link and asset resolves to the same file from /in as from /.
+  const html = read('index.html');
+  const refs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1]).filter((r) => !/^(https?:|mailto:|#)/.test(r));
+  assert.ok(refs.length > 5);
+  for (const [from] of rules) {
+    for (const r of refs) assert.equal(new URL(r, `https://batsy.pages.dev${from}`).href, new URL(r, 'https://batsy.pages.dev/').href, `${from}: ${r}`);
+  }
+});
+
+test('privacy wording: the extension tracks nothing; the website counts visits without cookies', () => {
+  const privacy = read('index.html').match(/<section class="section" id="privacy"[\s\S]*?<\/section>/)[0];
+  assert.ok(!/No analytics, no tracking\.</.test(privacy), 'the old blanket claim is gone');
+  assert.match(privacy, /No analytics, no tracking in the extension\./);
+  assert.match(privacy, /counts visits with Cloudflare Web Analytics, which uses no cookies and doesn't identify you/);
+  const policy = fs.readFileSync(path.join(__dirname, '..', 'PRIVACY.md'), 'utf8');
+  const site = policy.match(/## The website\r?\n([\s\S]*?)\r?\n## /)[1];
+  assert.match(site, /Cloudflare Web Analytics/);
+  assert.match(site, /no cookies/);
+  assert.match(site, /doesn't identify you/);
+  assert.match(site, /The extension itself sends nothing to Cloudflare/);
 });
 
 test('every local file a page refers to exists', () => {

@@ -1,6 +1,6 @@
 # batsy privacy policy
 
-Last updated: 15 December 2026
+Last updated: 18 December 2026
 
 batsy is a browser extension that shows whether a GitHub repository accepts
 pull requests from outside contributors. It has no server and no account.
@@ -69,6 +69,15 @@ To delete everything, remove the extension from `chrome://extensions`.
 - `storage`: to keep the results above on your computer.
 - Running on `https://github.com/*`: to draw the badge on GitHub pages. batsy
   does nothing on any other site.
+
+## The website
+
+This policy is about the extension. Its website, batsy.pages.dev, counts
+visits with Cloudflare Web Analytics, to see how many visits it gets and
+which of its addresses people opened (for example /in for a link in a post).
+It uses no cookies, stores nothing in your browser and doesn't identify you.
+The site is hosted on Cloudflare Pages, so Cloudflare sees each request the
+way any web host does. The extension itself sends nothing to Cloudflare.
 
 ## Contact
 
