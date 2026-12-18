@@ -115,7 +115,7 @@ test('/in, /x and /ig serve the home page, and its links work from there', () =>
 });
 
 test('privacy wording: the extension tracks nothing; the website counts visits without cookies', () => {
-  const privacy = read('index.html').match(/<section class="band" id="privacy"[\s\S]*?<\/section>/)[0];
+  const privacy = read('index.html').match(/<section class="band[^"]*" id="privacy"[\s\S]*?<\/section>/)[0];
   assert.ok(!/No analytics, no tracking\.</.test(privacy), 'the old blanket claim is gone');
   assert.match(privacy, /No analytics, no tracking in the extension\./);
   assert.match(privacy, /counts visits with Cloudflare Web Analytics, which uses no cookies and doesn't identify you/);
@@ -242,12 +242,52 @@ test('hero: no pop-up cards and no empty scroll space after them', () => {
   assert.ok(!/\.card|STEPS/.test(read('js/hero.js')));
 });
 
-test('editorial layout: a small label above every heading, a silver accuracy band, the wordmark', () => {
+test('labels: a small grey label above every heading', () => {
   for (const id of ['demo', 'answers', 'accuracy', 'install', 'privacy']) {
     assert.match(section(id), /<p class="kicker">[^<]+<\/p>\s*<h2/, id);
   }
-  assert.match(belowHero(), /<section class="band band-silver" id="accuracy"/);
+  assert.match(read('css/site.css'), /\.kicker \{[^}]*color: var\(--text-dim\);/);
+});
+
+// The CSS for everything below the hero: the frames, batsy's lines and the sections.
+const belowCss = () => {
+  const css = read('css/site.css');
+  return css.slice(css.indexOf('/* The browser frames show light GitHub'), css.indexOf('/* ---------- Footer'));
+};
+
+test('colours below the hero: paper and black sections in turn, no glows, no red or blue', () => {
+  const kinds = [...belowHero().matchAll(/<section class="band band-(paper|ink)" id="([^"]+)"/g)].map((m) => m[2] + ':' + m[1]);
+  assert.deepEqual(kinds, ['demo:paper', 'answers:ink', 'accuracy:paper', 'install:ink', 'privacy:paper']);
+  const css = belowCss();
+  for (const gone of ['gradient(', 'ff2d55', 'b0123a', '255, 45, 85', '37, 62, 131', 'cherry', '4493f8', 'f78166', '#6f8dff']) {
+    assert.ok(!css.includes(gone), gone);
+  }
+});
+
+test('every text colour below the hero passes normal contrast (4.5:1) on its background', () => {
+  const lum = (hex) => {
+    const c = hex.match(/\w\w/g).map((h) => parseInt(h, 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  const css = belowCss();
+  const vars = (sel) => Object.fromEntries([...css.match(new RegExp(sel + ' \\{([^}]*)\\}'))[1].matchAll(/(--[\w-]+): (#[0-9a-f]{6});/g)].map((m) => [m[1], m[2]]));
+  for (const sel of ['\\.band-paper,\\n\\.wordmark', '\\.band-ink']) {
+    const v = vars(sel);
+    for (const t of ['--text', '--text-strong', '--text-dim', '--text-faint']) assert.ok(ratio(v[t], v['--band-bg']) >= 4.5, sel + t);
+  }
+  const frame = vars('\\.mock');
+  for (const t of ['--gh-fg', '--gh-muted', '--gh-success', '--gh-attention', '--gh-danger']) assert.ok(ratio(frame[t], frame['--gh-bg']) >= 4.5, t);
+  const dark = vars('\\.answer-line');
+  for (const t of ['--gh-fg', '--gh-muted', '--gh-accent']) assert.ok(ratio(dark[t], vars('\\.band-ink')['--band-bg']) >= 4.5, t);
+});
+
+test('wordmark: the whole word, sliced once by a thin gap in the paper colour', () => {
   assert.match(belowHero(), /<p class="wordmark" aria-hidden="true">batsy<\/p>\s*$/);
+  const css = belowCss();
+  const mark = css.match(/\.wordmark \{([^}]*)\}/)[1];
+  assert.ok(!/overflow: hidden|height:/.test(mark), 'nothing cut off');
+  assert.match(css, /\.wordmark::after \{[^}]*height: 6px;[^}]*background: var\(--band-bg\);/);
 });
 
 test('install: the Edge column tells Chrome users where to go', () => {

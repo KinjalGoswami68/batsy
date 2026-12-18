@@ -444,24 +444,25 @@ main,
   color: var(--text-faint);
 }
 
-/* The mock GitHub page uses GitHub's own dark colours so it reads instantly. */
+/* The browser frames show light GitHub: the colours GitHub's light theme gives
+   the variables ui/badge.css reads, so batsy looks here as it does there. Links
+   and the current tab are black: the verdict marks are the only colour. */
 .mock {
-  --gh-bg: #0d1117;
-  --gh-subtle: #151b23;
-  --gh-border: #3d444d;
-  --gh-fg: #f0f6fc;
-  --gh-muted: #9198a1;
-  --gh-accent: #4493f8;
-  --gh-success: #3fb950;
-  --gh-attention: #d29922;
-  --gh-danger: #f85149;
+  --gh-bg: #ffffff;
+  --gh-subtle: #f6f8fa;
+  --gh-border: #d1d9e0;
+  --gh-fg: #1f2328;
+  --gh-muted: #59636e;
+  --gh-accent: #1f2328;
+  --gh-success: #1a7f37;
+  --gh-attention: #9a6700;
+  --gh-danger: #d1242f;
   overflow: hidden;
   font: 400 14px/1.5 var(--sans);
   color: var(--gh-fg);
   background: var(--gh-bg);
   border: 1px solid var(--gh-border);
   border-radius: 8px;
-  box-shadow: 0 0 0 1px rgba(229, 232, 240, 0.06), 0 40px 90px -40px rgba(37, 62, 131, 0.75), 0 20px 50px -30px rgba(196, 46, 80, 0.35);
 }
 
 .mock-noscript {
@@ -474,7 +475,7 @@ main,
   align-items: center;
   gap: 7px;
   padding: 10px 14px;
-  background: #0a0d13;
+  background: var(--gh-subtle);
   border-bottom: 1px solid var(--gh-border);
 }
 
@@ -482,7 +483,7 @@ main,
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #2b3240;
+  background: var(--gh-border);
 }
 
 .mock-url {
@@ -495,7 +496,7 @@ main,
   color: var(--gh-muted);
   white-space: nowrap;
   text-overflow: ellipsis;
-  background: #151b23;
+  background: #eaeef2;
   border-radius: 999px;
 }
 
@@ -514,7 +515,7 @@ main,
 
 .mock-repo .owner,
 .mock-repo .name {
-  color: var(--gh-accent);
+  color: var(--gh-fg);
 }
 
 .mock-repo .name {
@@ -552,7 +553,7 @@ main,
 
 .mock-tabs li.is-current {
   color: var(--gh-fg);
-  border-bottom-color: #f78166;
+  border-bottom-color: var(--gh-fg);
 }
 
 .mock-count {
@@ -560,7 +561,7 @@ main,
   font-size: 12px;
   line-height: 18px;
   color: var(--gh-fg);
-  background: rgba(101, 108, 118, 0.3);
+  background: rgba(129, 139, 152, 0.2);
   border-radius: 999px;
 }
 
@@ -606,6 +607,7 @@ main,
   width: 16px;
   height: 16px;
   border-radius: 4px;
+  background-color: var(--mark-bg, #1b1533);
 }
 
 .b-summary {
@@ -761,7 +763,7 @@ main,
 .mock-ghost span {
   display: block;
   height: 10px;
-  background: #1c2230;
+  background: #eaeef2;
   border-radius: 3px;
 }
 
@@ -780,39 +782,32 @@ main {
   /* How far past the content column the screen edge is. */
   --bleed: calc((100vw - min(1160px, 100vw - 2 * var(--gutter))) / 2);
   position: relative;
-  padding: clamp(80px, 11vw, 168px) 0 0;
+  padding: clamp(80px, 11vw, 168px) 0;
+  color: var(--text);
+  background: var(--band-bg);
 }
 
-/* A thin chrome hairline across the whole screen at the top of each band. */
-.band::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(197, 203, 216, 0.45) 12%, #ffffff 42%, rgba(255, 45, 85, 0.7) 74%, transparent);
+/* Three colours below the hero: near-black, warm paper and white (the frames). */
+.band-paper,
+.wordmark {
+  --band-bg: #efe9de;
+  --text: #2b2925;
+  --text-strong: #111111;
+  --text-dim: #4f4a43;
+  --text-faint: #5f5a52;
+  --line-strong: rgba(17, 17, 17, 0.18);
+  --ring: rgba(17, 17, 17, 0.5);
+  color-scheme: light;
 }
 
-/* The first band has no hairline: the hero fades straight into it. */
-#demo::before {
-  display: none;
-}
-
-/* The hero's red glow carries on: soft, full width, no edges. */
-.band::after {
-  content: '';
-  position: absolute;
-  /* Reaches past the band above and below and fades out at both ends, so a glow never stops at a straight line. */
-  top: -30vh;
-  bottom: -30vh;
-  left: 0;
-  right: 0;
-  z-index: -1;
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 30vh, #000 calc(100% - 30vh), transparent);
-  mask-image: linear-gradient(180deg, transparent, #000 30vh, #000 calc(100% - 30vh), transparent);
-  background: radial-gradient(60vw 50vh at 0% 20%, rgba(255, 45, 85, 0.1), transparent 70%), radial-gradient(50vw 50vh at 100% 70%, rgba(37, 62, 131, 0.16), transparent 70%);
-  pointer-events: none;
+.band-ink {
+  --band-bg: #0c0c0d;
+  --text: #d9d6d0;
+  --text-strong: #ffffff;
+  --text-dim: #aaa59d;
+  --text-faint: #9c978f;
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --ring: rgba(255, 255, 255, 0.55);
 }
 
 .grid {
@@ -843,7 +838,7 @@ main {
   font: 600 0.74rem/1 var(--mono);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #ff2d55;
+  color: var(--text-dim);
 }
 
 .big {
@@ -851,11 +846,7 @@ main {
   font: 700 clamp(2.3rem, 6vw, 5.6rem) / 0.98 var(--serif);
   font-style: normal;
   letter-spacing: -0.02em;
-  color: var(--chrome);
-  background: var(--chrome-fill);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-strong);
   text-wrap: balance;
 }
 
@@ -881,16 +872,8 @@ main {
   color: var(--text-faint);
 }
 
-.shot-after .shot-label {
-  color: #ff2d55;
-}
-
 .shot-before {
   margin-bottom: 40px;
-}
-
-.shot-before .mock {
-  opacity: 0.8;
 }
 
 .shot-before .mock-body {
@@ -944,7 +927,7 @@ main {
   height: 2.1em;
   font: 500 0.95rem/1 var(--mono);
   color: var(--text-strong);
-  border: 1px solid rgba(232, 235, 243, 0.55);
+  border: 1px solid var(--ring);
   border-radius: 50%;
 }
 
@@ -995,11 +978,12 @@ main {
 .answer-line {
   --gh-fg: #f0f6fc;
   --gh-muted: #9198a1;
-  --gh-accent: #4493f8;
+  --gh-accent: #f0f6fc;
   --gh-success: #3fb950;
   --gh-attention: #d29922;
   --gh-danger: #f85149;
   --gh-border: transparent;
+  --mark-bg: transparent;
   --gh-subtle: transparent;
   color: var(--gh-muted);
 }
@@ -1025,23 +1009,13 @@ main {
   margin-top: 4px;
 }
 
-/* Accuracy: a full-width pale silver band, black type, one huge number. */
-.band-silver {
+/* Accuracy: a full-width paper band, black type, one huge number. */
+#accuracy {
   padding-bottom: clamp(48px, 6vw, 96px);
-  color: #0a0b10;
-  background: linear-gradient(100deg, #c9ced9 0%, #eef0f5 30%, #d6dae3 55%, #f5f6f9 78%, #cdd2dc 100%);
 }
 
-.band-silver::after {
-  display: none;
-}
-
-.band-silver .head {
+#accuracy .head {
   margin-bottom: 0;
-}
-
-.band-silver .kicker {
-  color: #b0123a;
 }
 
 .huge {
@@ -1067,25 +1041,24 @@ main {
 .huge-note {
   margin: 10px 0 0;
   font: 500 0.78rem/1.5 var(--mono);
-  color: #3a3d47;
+  color: var(--text-dim);
 }
 
 .huge-note a {
-  color: #0a0b10;
-  text-decoration-color: #b0123a;
+  color: var(--text-strong);
 }
 
 /* On wide screens the number is too big for the page column, so this band
    uses the whole screen: the number on the left, the sentence in what's left. */
 @media (min-width: 900px) {
-  .band-silver .grid {
+  #accuracy .grid {
     width: auto;
     margin: 0 4vw;
     grid-template-columns: auto minmax(0, 1fr);
     column-gap: 3vw;
   }
 
-  .band-silver .head {
+  #accuracy .head {
     grid-column: 1 / -1;
   }
 
@@ -1156,7 +1129,7 @@ main {
   height: 2.1rem;
   font: 500 0.95rem/1 var(--mono);
   color: var(--text-strong);
-  border: 1px solid rgba(232, 235, 243, 0.55);
+  border: 1px solid var(--ring);
   border-radius: 50%;
 }
 
@@ -1197,7 +1170,7 @@ main {
 }
 
 .copy-btn:hover {
-  border-color: var(--chrome);
+  border-color: var(--text-strong);
 }
 
 .copy-status {
@@ -1248,33 +1221,43 @@ main {
   }
 }
 
-/* A giant wordmark above the footer, full width, cut off at the bottom edge. */
+/* A giant wordmark above the footer, the whole word, sliced once across the
+   full width by a thin gap in the paper colour. */
 .wordmark {
-  height: 0.56em;
-  margin: clamp(96px, 12vw, 180px) 0 0;
-  overflow: hidden;
+  position: relative;
+  margin: 0;
+  padding: 0 0 0.3em; /* room for the tail of the y */
   font: 700 37vw / 0.82 var(--serif);
   font-style: normal;
   letter-spacing: -0.05em;
-  color: var(--chrome);
-  background: var(--chrome-fill);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-strong);
+  background: var(--band-bg);
   user-select: none;
 }
 
-.band a {
-  text-underline-offset: 3px;
+.wordmark::after {
+  content: '';
+  position: absolute;
+  top: 0.56em;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--band-bg);
 }
 
-.band:not(.band-silver) a {
-  color: var(--chrome);
+.band a {
+  color: var(--text-strong);
+  text-decoration-color: var(--text-faint);
+}
+
+.band a:hover {
+  color: var(--text-strong);
+  text-decoration-color: var(--text-strong);
 }
 
 .band a:focus-visible,
 .copy-btn:focus-visible {
-  outline: 2px solid #6f8dff;
+  outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
@@ -1334,6 +1317,23 @@ main {
   color: var(--text-strong);
   text-decoration: underline;
   text-decoration-color: var(--cherry-hi);
+}
+
+/* Home page: the footer sits on flat near-black across the whole width, no red. */
+main:has(.wordmark) + .site-footer {
+  margin-top: 0;
+  background: #0c0c0d;
+  box-shadow: 0 0 0 100vmax #0c0c0d;
+  clip-path: inset(0 -100vmax);
+}
+
+main:has(.wordmark) + .site-footer .footer-bat {
+  color: var(--text-dim);
+}
+
+main:has(.wordmark) + .site-footer a:hover,
+main:has(.wordmark) + .site-footer a:focus-visible {
+  text-decoration-color: currentColor;
 }
 
 /* ---------- Stats page ---------- */
