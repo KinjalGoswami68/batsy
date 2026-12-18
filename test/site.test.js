@@ -252,13 +252,20 @@ test('labels: a small grey label above every heading', () => {
 // The CSS for everything below the hero: the frames, batsy's lines and the sections.
 const belowCss = () => {
   const css = read('css/site.css');
-  return css.slice(css.indexOf('/* The browser frames show light GitHub'), css.indexOf('/* ---------- Footer'));
+  return css.slice(css.indexOf('/* The browser frames show dark GitHub'), css.indexOf('/* ---------- Footer'));
 };
 
-test('colours below the hero: paper and black sections in turn, no glows, no red or blue', () => {
-  const kinds = [...belowHero().matchAll(/<section class="band band-(paper|ink)" id="([^"]+)"/g)].map((m) => m[2] + ':' + m[1]);
-  assert.deepEqual(kinds, ['demo:paper', 'answers:ink', 'accuracy:paper', 'install:ink', 'privacy:paper']);
-  const css = belowCss();
+test('colours below the hero: every section on the same near-black, no glows, no red or blue', () => {
+  const kinds = [...belowHero().matchAll(/<section class="(band[^"]*)" id="([^"]+)"/g)].map((m) => m[2] + ':' + m[1]);
+  assert.deepEqual(kinds, ['demo', 'answers', 'accuracy', 'install', 'privacy'].map((id) => id + ':band band-ink'));
+  assert.ok(!/band-paper/.test(page() + read('css/site.css')), 'no paper sections');
+  assert.match(read('css/site.css'), /\.band-ink,\n\.wordmark \{\s*--band-bg: #0c0c0d;/);
+  // Between sections only a very faint hairline.
+  assert.match(read('css/site.css'), /\.band \+ \.band \{\s*border-top: 1px solid rgba\(255, 255, 255, 0\.06\);/);
+  // The one gradient: the first section's top fades from see-through to black, so the hero melts in.
+  const fade = /#demo \{\s*background: linear-gradient\(180deg, rgba\(12, 12, 13, 0\), var\(--band-bg\)[^;]*;\s*\}/;
+  assert.match(read('css/site.css'), fade);
+  const css = belowCss().replace(fade, '');
   for (const gone of ['gradient(', 'ff2d55', 'b0123a', '255, 45, 85', '37, 62, 131', 'cherry', '4493f8', 'f78166', '#6f8dff']) {
     assert.ok(!css.includes(gone), gone);
   }
@@ -272,20 +279,21 @@ test('every text colour below the hero passes normal contrast (4.5:1) on its bac
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
   const css = belowCss();
   const vars = (sel) => Object.fromEntries([...css.match(new RegExp(sel + ' \\{([^}]*)\\}'))[1].matchAll(/(--[\w-]+): (#[0-9a-f]{6});/g)].map((m) => [m[1], m[2]]));
-  for (const sel of ['\\.band-paper,\\n\\.wordmark', '\\.band-ink']) {
+  for (const sel of ['\\.band-ink,\\n\\.wordmark']) {
     const v = vars(sel);
     for (const t of ['--text', '--text-strong', '--text-dim', '--text-faint']) assert.ok(ratio(v[t], v['--band-bg']) >= 4.5, sel + t);
   }
   const frame = vars('\\.mock');
   for (const t of ['--gh-fg', '--gh-muted', '--gh-success', '--gh-attention', '--gh-danger']) assert.ok(ratio(frame[t], frame['--gh-bg']) >= 4.5, t);
   const dark = vars('\\.answer-line');
-  for (const t of ['--gh-fg', '--gh-muted', '--gh-accent']) assert.ok(ratio(dark[t], vars('\\.band-ink')['--band-bg']) >= 4.5, t);
+  for (const t of ['--gh-fg', '--gh-muted', '--gh-accent']) assert.ok(ratio(dark[t], vars('\\.band-ink,\\n\\.wordmark')['--band-bg']) >= 4.5, t);
 });
 
-test('wordmark: the whole word, sliced once by a thin gap in the paper colour', () => {
+test('wordmark: the whole word in beige on black, sliced once by a thin gap in the background colour', () => {
   assert.match(belowHero(), /<p class="wordmark" aria-hidden="true">batsy<\/p>\s*$/);
   const css = belowCss();
-  const mark = css.match(/\.wordmark \{([^}]*)\}/)[1];
+  const mark = css.match(/\.wordmark \{([^}]*font:[^}]*)\}/)[1];
+  assert.match(mark, /color: var\(--text-strong\);/);
   assert.ok(!/overflow: hidden|height:/.test(mark), 'nothing cut off');
   assert.match(css, /\.wordmark::after \{[^}]*height: 6px;[^}]*background: var\(--band-bg\);/);
 });
@@ -317,7 +325,7 @@ const coloursIn = (text) => {
 };
 const allowedCss = (css) => {
   // The frames and batsy's lines keep their real colours: the verdict marks and the bat icon's square.
-  const start = css.indexOf('/* The browser frames show light GitHub');
+  const start = css.indexOf('/* The browser frames show dark GitHub');
   return css.slice(0, start) + css.slice(css.indexOf('/* ---------- Below the hero'));
 };
 

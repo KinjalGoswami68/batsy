@@ -444,19 +444,21 @@ main,
   color: var(--text-faint);
 }
 
-/* The browser frames show light GitHub: the colours GitHub's light theme gives
+/* The browser frames show dark GitHub: the colours GitHub's dark theme gives
    the variables ui/badge.css reads, so batsy looks here as it does there. Links
-   and the current tab are black: the verdict marks are the only colour. */
+   and the current tab stay light, not blue: the verdict marks and the bat icon
+   are the only colour. */
 .mock {
-  --gh-bg: #ffffff;
-  --gh-subtle: #f6f8fa;
-  --gh-border: #d1d9e0;
-  --gh-fg: #1f2328;
-  --gh-muted: #59636e;
-  --gh-accent: #1f2328;
-  --gh-success: #1a7f37;
-  --gh-attention: #9a6700;
-  --gh-danger: #d1242f;
+  --gh-bg: #0d1117;
+  --gh-subtle: #151b23;
+  --gh-border: #3d444d;
+  --gh-fg: #f0f6fc;
+  --gh-muted: #9198a1;
+  --gh-accent: #f0f6fc;
+  --gh-success: #3fb950;
+  --gh-attention: #d29922;
+  --gh-danger: #f85149;
+  --mark-bg: transparent;      /* badge.css: in dark mode the bat stands alone */
   overflow: hidden;
   font: 400 14px/1.5 var(--sans);
   color: var(--gh-fg);
@@ -496,7 +498,7 @@ main,
   color: var(--gh-muted);
   white-space: nowrap;
   text-overflow: ellipsis;
-  background: #eaeef2;
+  background: #21262d;
   border-radius: 999px;
 }
 
@@ -763,7 +765,7 @@ main,
 .mock-ghost span {
   display: block;
   height: 10px;
-  background: #eaeef2;
+  background: #21262d;
   border-radius: 3px;
 }
 
@@ -787,27 +789,28 @@ main {
   background: var(--band-bg);
 }
 
-/* Three colours below the hero: near-black, warm paper and white (the frames). */
-.band-paper,
+/* Below the hero everything is near-black. Beige is for text only: headings,
+   the big number, the wordmark and batsy's lines. Body text is a softer grey. */
+.band-ink,
 .wordmark {
-  --band-bg: #efe9de;
-  --text: #2b2925;
-  --text-strong: #111111;
-  --text-dim: #4f4a43;
-  --text-faint: #5f5a52;
-  --line-strong: rgba(17, 17, 17, 0.18);
-  --ring: rgba(17, 17, 17, 0.5);
-  color-scheme: light;
+  --band-bg: #0c0c0d;
+  --text: #c9c5be;
+  --text-strong: #efe9de;
+  --text-dim: #a8a39b;
+  --text-faint: #9c978f;
+  --line-strong: rgba(255, 255, 255, 0.09);
+  --ring: rgba(239, 233, 222, 0.45);
 }
 
-.band-ink {
-  --band-bg: #0c0c0d;
-  --text: #d9d6d0;
-  --text-strong: #ffffff;
-  --text-dim: #aaa59d;
-  --text-faint: #9c978f;
-  --line-strong: rgba(255, 255, 255, 0.18);
-  --ring: rgba(255, 255, 255, 0.55);
+/* Space and a very faint hairline between sections, nothing stronger. */
+.band + .band {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* The hero melts into the first section: its top is see-through and turns
+   into the page's black, so the moving background fades out with no edge. */
+#demo {
+  background: linear-gradient(180deg, rgba(12, 12, 13, 0), var(--band-bg) min(40vh, 360px));
 }
 
 .grid {
@@ -956,7 +959,7 @@ main {
 
 .say {
   margin: 0;
-  color: var(--text-dim);
+  color: var(--text);
 }
 
 @media (min-width: 900px) {
@@ -1023,7 +1026,7 @@ main {
   font: 700 25vw / 0.85 var(--serif);
   font-style: normal;
   letter-spacing: -0.04em;
-  color: #07080d;
+  color: var(--text-strong);
   white-space: nowrap;
 }
 
@@ -1035,7 +1038,7 @@ main {
 .huge-text {
   margin: 16px 0 0;
   font: 600 clamp(1rem, 1.4vw, 1.2rem) / 1.35 var(--sans);
-  color: #0a0b10;
+  color: var(--text);
 }
 
 .huge-note {
