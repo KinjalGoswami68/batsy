@@ -38,6 +38,11 @@
     );
   }
 
+  // One panel line: bold label, then the words, links and hover hints.
+  function answerP(a) {
+    return el('p', {}, el('strong', {}, `${a.label}${a.label.endsWith('?') ? '' : ':'} `), ...(a.parts || [a]).flatMap((p, i) => [i && p.glue !== '' ? ' ' : null, p.href ? el('a', { href: p.href }, p.text) : p.hint ? el('span', { class: 'b-tip', title: p.hint }, p.text) : p.text]));
+  }
+
   function verdictNodes(verdict, panelId) {
     const line = [verdict.headline, ...verdict.stats].join(' · ');
     const hints = verdict.hints || {};
@@ -53,9 +58,7 @@
       { class: 'b-panel', id: panelId },
       verdict.headline.includes('outside PRs') ? el('p', { class: 'b-definition' }, `Outside PRs: ${OUTSIDE_TIP.charAt(0).toLowerCase()}${OUTSIDE_TIP.slice(1)}`) : null,
       // Same lines, hover text and "Details" toggle as the extension.
-      ...(verdict.answers || []).map((a) =>
-        el('p', {}, el('strong', {}, `${a.label}${a.label.endsWith('?') ? '' : ':'} `), ...(a.parts || [a]).flatMap((p, i) => [i && p.glue !== '' ? ' ' : null, p.href ? el('a', { href: p.href }, p.text) : p.hint ? el('span', { class: 'b-tip', title: p.hint }, p.text) : p.text])),
-      ),
+      ...(verdict.answers || []).map(answerP),
       el('p', {}, el('strong', {}, 'Next step: '), verdict.nextStep),
       verdict.reasons.length
         ? el(
@@ -147,6 +150,21 @@
   for (const node of document.querySelectorAll('[data-line]')) {
     const ex = byId[node.getAttribute('data-line')];
     if (ex) node.replaceChildren(line(ex));
+  }
+  // "What the panel tells you": one real panel line per row.
+  for (const node of document.querySelectorAll('[data-panel-line]')) {
+    const ex = byId[node.getAttribute('data-panel-line')];
+    const label = node.getAttribute('data-label');
+    if (!ex) continue;
+    const a = label === 'Next step' ? { label, text: ex.verdict.nextStep } : ex.verdict.answers.find((x) => x.label === label);
+    if (a) node.replaceChildren(el('div', { class: 'b-panel' }, answerP(a)));
+  }
+  // "Every answer": each headline with its mark, as the extension draws it.
+  const headlines = Object.fromEntries((data.verdicts || []).map((v) => [v.state, v.headline]));
+  for (const node of document.querySelectorAll('[data-verdict-line]')) {
+    const state = node.getAttribute('data-verdict-line');
+    if (!headlines[state]) continue;
+    node.replaceChildren(el('div', { class: 'b-line', 'data-state': state }, el('span', { class: 'b-summary' }, el('span', { class: 'b-glyph', 'aria-hidden': 'true' }, GLYPHS[state]), headlineNode(headlines[state]))));
   }
   for (const node of document.querySelectorAll('[data-when]')) {
     const ex = byId[node.getAttribute('data-when')];

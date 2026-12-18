@@ -792,7 +792,8 @@ main {
 /* Below the hero everything is near-black. Beige is for text only: headings,
    the big number, the wordmark and batsy's lines. Body text is a softer grey. */
 .band-ink,
-.wordmark {
+.wordmark,
+.signoff {
   --band-bg: #0c0c0d;
   --text: #c9c5be;
   --text-strong: #efe9de;
@@ -842,6 +843,13 @@ main {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--text-dim);
+}
+
+/* One italic line under each heading. */
+.dek {
+  margin: 18px 0 0;
+  font: italic 400 clamp(1.1rem, 1.7vw, 1.45rem) / 1.35 var(--serif);
+  color: var(--text-strong);
 }
 
 .big {
@@ -978,7 +986,8 @@ main {
 }
 
 /* The standalone lines use the same GitHub dark colours as the frames, set large. */
-.answer-line {
+.answer-line,
+.panel-line {
   --gh-fg: #f0f6fc;
   --gh-muted: #9198a1;
   --gh-accent: #f0f6fc;
@@ -1004,6 +1013,11 @@ main {
   padding: 0;
   border: 0;
   overflow-wrap: anywhere;
+}
+
+/* Issue and PR lines at the same size as the repo lines next to them. */
+.answer-line .b-issue {
+  font-size: inherit;
 }
 
 .answer-line .b-mark {
@@ -1136,6 +1150,7 @@ main {
   border-radius: 50%;
 }
 
+.steps h3,
 .steps h4 {
   margin: 0 0 6px;
   font: 600 1.05rem/1.3 var(--sans);
@@ -1222,6 +1237,187 @@ main {
     padding-left: 0;
     border-left: 0;
   }
+}
+
+/* What the panel tells you: the note on the left, the real line on the right. */
+.panel-notes .pair {
+  border-top: 1px solid var(--line-strong);
+}
+
+@media (min-width: 900px) {
+  .panel-notes .say {
+    padding-left: 0;
+  }
+}
+
+.panel-line .b-panel {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(15px, 1.5vw, 19px);
+}
+
+.panel-words {
+  margin: 0;
+  font-size: clamp(15px, 1.5vw, 19px);
+  color: var(--text-dim);
+}
+
+.panel-words strong {
+  color: var(--text-strong);
+}
+
+/* The issue checks and PR states under the three pages. */
+.checks,
+.states {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Not flex: the placeholders are inline code, and flex would gap every piece. */
+.checks li {
+  position: relative;
+  padding: 6px 0 6px calc(1.2em + 12px);
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.45;
+  color: var(--gh-fg);
+}
+
+.checks .b-glyph {
+  position: absolute;
+  left: 0;
+  width: 1.2em;
+  text-align: center;
+}
+
+.checks [data-level="1"] .b-glyph { color: var(--gh-muted); }
+.checks [data-level="2"] .b-glyph,
+.checks [data-level="3"] .b-glyph,
+.checks [data-level="4"] .b-glyph,
+.checks [data-level="6"] .b-glyph { color: var(--gh-attention); }
+.checks [data-level="5"] .b-glyph,
+.checks [data-level="own"] .b-glyph { color: var(--gh-muted); }
+.checks [data-level="7"] .b-glyph { color: var(--gh-success); }
+
+.ph {
+  font: 0.9em var(--mono);
+  color: var(--gh-muted);
+}
+
+.states li {
+  padding: 5px 0;
+  color: var(--text);
+}
+
+.states strong {
+  color: var(--text-strong);
+}
+
+.maintainers {
+  margin: 8px 0 18px;
+  color: var(--text-dim);
+}
+
+@media (min-width: 900px) {
+  .maintainers {
+    padding-left: calc(2.1rem + 14px);
+    max-width: 60ch;
+  }
+}
+
+/* Every answer: the headline as batsy draws it, a plain sentence beside it. */
+.verdicts {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  column-gap: var(--colgap);
+}
+
+.verdicts li {
+  padding: 16px 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.verdicts .b-line {
+  font-size: clamp(15px, 1.4vw, 18px);
+}
+
+.verdicts .say {
+  margin-top: 6px;
+  padding-left: calc(22px + 12px);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 900px) {
+  .verdicts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* How it works: four numbered steps side by side on wide screens. */
+@media (min-width: 900px) {
+  .how {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--colgap);
+  }
+}
+
+/* What people say: the only outlined boxes below the hero besides the frames. */
+.quotes {
+  display: grid;
+  gap: var(--colgap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quote {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  margin: 0;
+  padding: 28px 28px 22px;
+  border: 1px solid var(--ring);
+  border-radius: 10px;
+}
+
+.quote blockquote {
+  flex: 1;
+  margin: 0 0 22px;
+  font: 400 clamp(1.4rem, 2.4vw, 2rem) / 1.2 var(--serif);
+  color: var(--text-strong);
+}
+
+.chip {
+  display: inline-block;
+  padding: 4px 10px;
+  font: 600 0.66rem/1 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+@media (min-width: 900px) {
+  .quotes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* The note under the wordmark, in Kinjal's own words. */
+.signoff {
+  margin: 0;
+  text-wrap: pretty;
+  max-width: calc(max(var(--gutter), (100% - 1160px) / 2) + 46rem);
+  /* Starts at the page column's left edge, at a readable line length. */
+  padding: 0 var(--gutter) clamp(48px, 7vw, 96px) max(var(--gutter), calc((100% - 1160px) / 2));
+  font: italic 400 clamp(1.05rem, 1.6vw, 1.35rem) / 1.5 var(--serif);
+  color: var(--text-strong);
+  background: var(--band-bg);
 }
 
 /* A giant wordmark above the footer, the whole word, sliced once across the

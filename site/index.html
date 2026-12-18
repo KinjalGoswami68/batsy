@@ -34,7 +34,7 @@
           <li><a href="#demo" data-flock>Demo</a></li>
           <li><a href="#install" data-flock>Install</a></li>
           <li class="nav-optional"><a href="#privacy" data-flock>Privacy</a></li>
-          <li class="nav-optional"><a href="https://github.com/KinjalGoswami68/batsy">GitHub</a></li>
+          <li class="nav-optional"><a href="https://github.com/KinjalGoswami68/batsy" target="_blank" rel="noopener"><span class="star" aria-hidden="true">★</span> Star on GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
         </ul>
       </nav>
     </header>
@@ -62,8 +62,9 @@
       <section class="band band-ink" id="demo" aria-labelledby="demo-title">
         <div class="grid">
           <header class="head">
-            <p class="kicker">Before and after</p>
+            <p class="kicker">01 / Before and after</p>
             <h2 class="big" id="demo-title">Stop guessing which repos merge outsiders.</h2>
+            <p class="dek">The same godot page, without batsy and with it.</p>
           </header>
           <figure class="shot shot-before">
             <figcaption class="shot-label">Without batsy</figcaption>
@@ -79,12 +80,35 @@
         </div>
       </section>
 
+      <!-- ============ What the panel tells you ============ -->
+      <section class="band band-ink" id="panel" aria-labelledby="panel-title">
+        <div class="grid">
+          <header class="head">
+            <p class="kicker">02 / What the panel tells you</p>
+            <h2 class="big" id="panel-title">Click the line, get the reasons.</h2>
+            <p class="dek">Each line answers one question, in plain words.</p>
+          </header>
+          <div class="panel-notes">
+            <div class="pair"><p class="say">The short answer, based on what happened to recent outside PRs.</p><div class="said panel-line" data-panel-line="godot" data-label="Worth your time?"></div></div>
+            <div class="pair"><p class="say">What happened to the outside PRs batsy checked: merged, still waiting, or closed.</p><div class="said panel-line" data-panel-line="godot" data-label="Track record"></div></div>
+            <div class="pair"><p class="say">How long merged PRs took. Long waits for open PRs show up here too.</p><div class="said panel-line" data-panel-line="godot" data-label="Wait time"></div></div>
+            <div class="pair"><p class="say">The label most merged outside PRs had, like bug or docs.</p><div class="said panel-line" data-panel-line="godot" data-label="What gets merged"></div></div>
+            <div class="pair"><p class="say">When code was last pushed, and whether there's a CONTRIBUTING guide.</p><div class="said panel-line" data-panel-line="godot" data-label="Activity"></div></div>
+            <div class="pair"><p class="say">If the repo has good first issues nobody has taken, batsy counts them and links to the list.</p><div class="said panel-line"><p class="panel-words"><strong>Where to start:</strong> shown when the repo has good first issues.</p></div></div>
+            <div class="pair"><p class="say">Anything that makes the numbers less sure, like PRs closed as spam or a very busy repo.</p><div class="said panel-line" data-panel-line="godot" data-label="Note"></div></div>
+            <div class="pair"><p class="say">One thing to do now.</p><div class="said panel-line" data-panel-line="godot" data-label="Next step"></div></div>
+          </div>
+          <p class="caption pages-caption">The godot panel from above. <span data-when="godot"></span></p>
+        </div>
+      </section>
+
       <!-- ============ Three pages, three answers ============ -->
       <section class="band band-ink" id="answers" aria-labelledby="answers-title">
         <div class="grid">
           <header class="head">
-            <p class="kicker">How it works</p>
+            <p class="kicker">03 / Three pages</p>
             <h2 class="big" id="answers-title">Three pages, three answers.</h2>
+            <p class="dek">A repo, an issue, and your own pull request.</p>
           </header>
           <ol class="pages">
             <li>
@@ -96,13 +120,91 @@
             <li>
               <h3 class="page-kind"><span class="num" aria-hidden="true">2</span>On an issue</h3>
               <div class="pair"><p class="say">Someone already opened a PR for it, so you don't do the same work twice.</p><div class="said"><div class="answer-line" data-line="apap-248"></div><p class="when" data-when="apap-248"></p></div></div>
+              <div class="pair"><p class="say">batsy checks these in order and shows the first one that applies.</p>
+                <ul class="said answer-line checks">
+                  <li data-level="1"><span class="b-glyph" aria-hidden="true">⊘</span>This issue is closed. Pick an open issue.</li>
+                  <li data-level="2"><span class="b-glyph" aria-hidden="true">!</span>Already assigned to <code class="ph">@name</code>. Pick another issue, or ask if they're still on it.</li>
+                  <li data-level="3"><span class="b-glyph" aria-hidden="true">!</span>A PR is already open for this (<code class="ph">#…</code>). Review that PR, or pick another issue.</li>
+                  <li data-level="own"><span class="b-glyph" aria-hidden="true">●</span>Your PR <code class="ph">#…</code> is open for this. Check its review comments.</li>
+                  <li data-level="4"><span class="b-glyph" aria-hidden="true">!</span><code class="ph">@name</code> asked to take this <code class="ph">N days ago</code>.</li>
+                  <li data-level="5"><span class="b-glyph" aria-hidden="true">?</span><code class="ph">@name</code> asked for this <code class="ph">N days ago</code> and no PR followed. Ask if it's still taken.</li>
+                  <li data-level="6"><span class="b-glyph" aria-hidden="true">!</span><code class="ph">N</code> PRs for this (<code class="ph">#…</code>) were closed without merging. Read why before you start.</li>
+                  <li data-level="7"><span class="b-glyph" aria-hidden="true">✓</span>Looks free. Comment before you start.</li>
+                </ul>
+              </div>
             </li>
             <li>
               <h3 class="page-kind"><span class="num" aria-hidden="true">3</span>On your own PR</h3>
               <div class="pair"><p class="say">How long you've waited, next to how long merged PRs here took.</p><div class="said"><div class="answer-line" data-line="my-pr"></div><p class="when" data-when="my-pr"></p></div></div>
+              <div class="pair"><p class="say">What batsy can tell you while you wait:</p>
+                <ul class="said states">
+                  <li><strong>Archived:</strong> it can't be merged.</li>
+                  <li><strong>Draft:</strong> most maintainers wait until it's marked ready.</li>
+                  <li><strong>Changes asked:</strong> reply once you've pushed fixes.</li>
+                  <li><strong>Approved:</strong> merging is up to the maintainers now.</li>
+                  <li><strong>Checks failing:</strong> fix them first for a faster review.</li>
+                  <li><strong>Review bots commented:</strong> check what they flagged.</li>
+                  <li><strong>You just commented:</strong> give it a week before asking again.</li>
+                  <li><strong>Several comments, no reply:</strong> try another channel the project lists.</li>
+                  <li><strong>Normal wait:</strong> compared with how long merged PRs took here.</li>
+                  <li><strong>Long wait:</strong> it's fair to ask politely.</li>
+                  <li><strong>Very long wait:</strong> very few PRs here were merged after waiting this long.</li>
+                  <li><strong>Too few merges to compare:</strong> batsy says so, and when it's fair to ask once.</li>
+                  <li><strong>Nothing merged here:</strong> ask whether it's wanted before doing more work.</li>
+                </ul>
+              </div>
+              <p class="maintainers">On the repo's team? On a PR, batsy shows public counts about its author: earlier PRs here, how many were merged, and PRs they opened across GitHub in the last 7 days. No labels, no scores.</p>
             </li>
           </ol>
           <p class="caption pages-caption">Counts from public GitHub data.</p>
+        </div>
+      </section>
+
+      <!-- ============ Every answer batsy gives ============ -->
+      <section class="band band-ink" id="verdicts" aria-labelledby="verdicts-title">
+        <div class="grid">
+          <header class="head">
+            <p class="kicker">04 / Every answer batsy gives</p>
+            <h2 class="big" id="verdicts-title">Every answer batsy can give.</h2>
+            <p class="dek">The exact words you'll see on GitHub.</p>
+          </header>
+          <ul class="verdicts">
+            <li data-verdict="open"><div class="answer-line" data-verdict-line="open"></div><p class="say">Clearly more than half of the outside PRs batsy checked were merged.</p></li>
+            <li data-verdict="aboutHalf"><div class="answer-line" data-verdict-line="aboutHalf"></div><p class="say">Between 44 and 56 in every 100 were merged. Too close to call.</p></li>
+            <li data-verdict="selective"><div class="answer-line" data-verdict-line="selective"></div><p class="say">Roughly a quarter to just under half were merged.</p></li>
+            <li data-verdict="aboutFifth"><div class="answer-line" data-verdict-line="aboutFifth"></div><p class="say">Between 14 and 26 in every 100 were merged.</p></li>
+            <li data-verdict="hard"><div class="answer-line" data-verdict-line="hard"></div><p class="say">Fewer than 14 in every 100 were merged.</p></li>
+            <li data-verdict="slow"><div class="answer-line" data-verdict-line="slow"></div><p class="say">More than half of the PRs batsy checked are still waiting.</p></li>
+            <li data-verdict="quiet"><div class="answer-line" data-verdict-line="quiet"></div><p class="say">No outside PR merged in 180 days, or no code pushed in that time.</p></li>
+            <li data-verdict="archived"><div class="answer-line" data-verdict-line="archived"></div><p class="say">The owner archived the repo.</p></li>
+            <li data-verdict="locked"><div class="answer-line" data-verdict-line="locked"></div><p class="say">Outsiders can't open PRs here at all.</p></li>
+            <li data-verdict="notLately"><div class="answer-line" data-verdict-line="notLately"></div><p class="say">Outside PRs were merged before, but none of the recent ones.</p></li>
+            <li data-verdict="earlyOpen"><div class="answer-line" data-verdict-line="earlyOpen"></div><p class="say">3 to 9 outside PRs, and more than half were merged.</p></li>
+            <li data-verdict="earlyHard"><div class="answer-line" data-verdict-line="earlyHard"></div><p class="say">3 to 9 outside PRs, and none were merged.</p></li>
+            <li data-verdict="earlyMixed"><div class="answer-line" data-verdict-line="earlyMixed"></div><p class="say">3 to 9 outside PRs, with mixed results.</p></li>
+            <li data-verdict="few"><div class="answer-line" data-verdict-line="few"></div><p class="say">1 or 2 outside PRs, so batsy shows what happened to them, with no verdict.</p></li>
+            <li data-verdict="noneYet"><div class="answer-line" data-verdict-line="noneYet"></div><p class="say">Nobody outside the team has opened a PR here.</p></li>
+            <li data-verdict="stale"><div class="answer-line" data-verdict-line="stale"></div><p class="say">The newest outside PR is more than a year old.</p></li>
+            <li data-verdict="partial"><div class="answer-line" data-verdict-line="partial"></div><p class="say">One of GitHub's searches didn't load. batsy tries again by itself once GitHub's search limit resets, or the next time you open the repo.</p></li>
+            <li data-verdict="pendingFacts"><div class="answer-line" data-verdict-line="pendingFacts"></div><p class="say">batsy couldn't check the team yet, so it shows facts only.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ How it works ============ -->
+      <section class="band band-ink" id="how" aria-labelledby="how-title">
+        <div class="grid">
+          <header class="head">
+            <p class="kicker">05 / How it works</p>
+            <h2 class="big" id="how-title">How batsy gets its answers.</h2>
+            <p class="dek">Four steps, all in your browser.</p>
+          </header>
+          <ol class="steps how">
+            <li><h3>Public data</h3><p>batsy reads GitHub's public API: the repo, and pull requests opened 30 to 120 days ago.</p></li>
+            <li><h3>Team and bots left out</h3><p>People GitHub lists as the repo's team, and bots, don't count as outside PRs.</p></li>
+            <li><h3>Counts what happened</h3><p>For the rest, batsy counts how many were merged, are still waiting, or were closed.</p></li>
+            <li><h3>All in your browser</h3><p>No server, no sign-in, no token. Results stay on your computer for a day, then batsy checks again.</p></li>
+          </ol>
         </div>
       </section>
 
@@ -110,7 +212,7 @@
       <section class="band band-ink" id="accuracy" aria-labelledby="accuracy-title">
         <div class="grid">
           <header class="head">
-            <p class="kicker">Accuracy</p>
+            <p class="kicker">06 / Accuracy</p>
             <h2 class="sr-only" id="accuracy-title">Accuracy</h2>
           </header>
           <p class="huge">97.9%</p>
@@ -121,12 +223,29 @@
         </div>
       </section>
 
+      <!-- ============ What people say ============ -->
+      <section class="band band-ink" id="quotes" aria-labelledby="quotes-title">
+        <div class="grid">
+          <header class="head">
+            <p class="kicker">07 / What people say</p>
+            <h2 class="big" id="quotes-title">What people say.</h2>
+            <p class="dek">Three public comments, copied word for word.</p>
+          </header>
+          <ul class="quotes">
+            <li><figure class="quote"><blockquote>Batsy is so goated ❤️</blockquote><figcaption class="chip">public comment</figcaption></figure></li>
+            <li><figure class="quote"><blockquote>nice, the extension is quite useful</blockquote><figcaption class="chip">public comment</figcaption></figure></li>
+            <li><figure class="quote"><blockquote>this is sooo cool.</blockquote><figcaption class="chip">public comment</figcaption></figure></li>
+          </ul>
+        </div>
+      </section>
+
       <!-- ============ Install ============ -->
       <section class="band band-ink" id="install" aria-labelledby="install-title">
         <div class="grid">
           <header class="head">
-            <p class="kicker">Install</p>
-            <h2 class="big" id="install-title">Installed in about a minute.</h2>
+            <p class="kicker">08 / Install</p>
+            <h2 class="big" id="install-title">Two ways to install.</h2>
+            <p class="dek">Edge has a store page. On Chrome you load the folder yourself.</p>
           </header>
           <div class="install-col install-edge">
             <h3 class="install-for">On Microsoft Edge</h3>
@@ -180,8 +299,9 @@
       <section class="band band-ink" id="privacy" aria-labelledby="privacy-title">
         <div class="grid">
           <header class="head">
-            <p class="kicker">Privacy</p>
+            <p class="kicker">09 / Privacy</p>
             <h2 class="big" id="privacy-title">No server. The extension tracks nothing.</h2>
+            <p class="dek">It reads public GitHub data and keeps it on your computer.</p>
           </header>
           <ul class="privacy">
             <li><strong>No account, no token.</strong> It works once it's installed.</li>
@@ -193,6 +313,7 @@
       </section>
 
       <p class="wordmark" aria-hidden="true">batsy</p>
+      <p class="signoff">i built batsy because picking a repo to contribute to is mostly guessing. you find out a project doesn't merge outsiders after you've done the work. batsy tells you before. - kinjal</p>
     </main>
 
     <footer class="site-footer">

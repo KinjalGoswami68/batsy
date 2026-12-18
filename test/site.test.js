@@ -165,9 +165,16 @@ const demo = () => {
   return sandbox.window.BATSY_DEMO;
 };
 
-test('below the hero: five sections in order, with their headings', () => {
+const SECTIONS = ['demo', 'panel', 'answers', 'verdicts', 'how', 'accuracy', 'quotes', 'install', 'privacy'];
+
+test('below the hero: nine sections in order, with their headings', () => {
   const ids = [...belowHero().matchAll(/<section class="band[^"]*" id="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(ids, ['demo', 'answers', 'accuracy', 'install', 'privacy']);
+  assert.deepEqual(ids, SECTIONS);
+  assert.match(section('panel'), />Click the line, get the reasons.</);
+  assert.match(section('verdicts'), />Every answer batsy can give.</);
+  assert.match(section('how'), />How batsy gets its answers.</);
+  assert.match(section('quotes'), />What people say.</);
+  assert.match(section('install'), />Two ways to install.</);
   assert.match(section('demo'), />Stop guessing which repos merge outsiders\.</);
   assert.match(section('answers'), />Three pages, three answers\.</);
   for (const kind of ['On a repo', 'On an issue', 'On your own PR']) assert.match(section('answers'), new RegExp(`>${kind}<`));
@@ -197,7 +204,7 @@ test('accuracy: one huge number, measured, with its date and the README link', (
   assert.match(acc, /<p class="huge-note">Checked on 17 Dec 2026\. <a href="https:\/\/github\.com\/KinjalGoswami68\/batsy#how-accurate-is-it">See how it was measured\.<\/a><\/p>/);
   assert.match(fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8'), /^## How accurate is it$/m);
   // No other numbers in the section.
-  const text = acc.replace(/<[^>]+>/g, ' ').replace(/https?:\S+/g, '');
+  const text = acc.replace(/<p class="kicker">[^<]*<\/p>/, '').replace(/<[^>]+>/g, ' ').replace(/https?:\S+/g, '');
   assert.deepEqual(text.match(/\d(?:[\d,.]*\d)?%?/g), ['97.9%', '7,614', '17', '2026']);
 });
 
@@ -242,10 +249,14 @@ test('hero: no pop-up cards and no empty scroll space after them', () => {
   assert.ok(!/\.card|STEPS/.test(read('js/hero.js')));
 });
 
-test('labels: a small grey label above every heading', () => {
-  for (const id of ['demo', 'answers', 'accuracy', 'install', 'privacy']) {
-    assert.match(section(id), /<p class="kicker">[^<]+<\/p>\s*<h2/, id);
-  }
+test('labels: a numbered grey label above every heading, and an italic line under it', () => {
+  SECTIONS.forEach((id, i) => {
+    const n = String(i + 1).padStart(2, '0');
+    assert.match(section(id), new RegExp(`<p class="kicker">${n} / [^<]+<\\/p>\\s*<h2`), id);
+    // Accuracy keeps its huge number instead of a line under the heading.
+    if (id !== 'accuracy') assert.match(section(id), /<\/h2>\s*<p class="dek">[^<]+<\/p>\s*<\/header>/, id);
+  });
+  assert.match(read('css/site.css'), /\.dek \{[^}]*font: italic/);
   assert.match(read('css/site.css'), /\.kicker \{[^}]*color: var\(--text-dim\);/);
 });
 
@@ -257,9 +268,9 @@ const belowCss = () => {
 
 test('colours below the hero: every section on the same near-black, no glows, no red or blue', () => {
   const kinds = [...belowHero().matchAll(/<section class="(band[^"]*)" id="([^"]+)"/g)].map((m) => m[2] + ':' + m[1]);
-  assert.deepEqual(kinds, ['demo', 'answers', 'accuracy', 'install', 'privacy'].map((id) => id + ':band band-ink'));
+  assert.deepEqual(kinds, SECTIONS.map((id) => id + ':band band-ink'));
   assert.ok(!/band-paper/.test(page() + read('css/site.css')), 'no paper sections');
-  assert.match(read('css/site.css'), /\.band-ink,\n\.wordmark \{\s*--band-bg: #0c0c0d;/);
+  assert.match(read('css/site.css'), /\.band-ink,\n\.wordmark,\n\.signoff \{\s*--band-bg: #0c0c0d;/);
   // Between sections only a very faint hairline.
   assert.match(read('css/site.css'), /\.band \+ \.band \{\s*border-top: 1px solid rgba\(255, 255, 255, 0\.06\);/);
   // The one gradient: the first section's top fades from see-through to black, so the hero melts in.
@@ -279,23 +290,66 @@ test('every text colour below the hero passes normal contrast (4.5:1) on its bac
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
   const css = belowCss();
   const vars = (sel) => Object.fromEntries([...css.match(new RegExp(sel + ' \\{([^}]*)\\}'))[1].matchAll(/(--[\w-]+): (#[0-9a-f]{6});/g)].map((m) => [m[1], m[2]]));
-  for (const sel of ['\\.band-ink,\\n\\.wordmark']) {
+  for (const sel of ['\\.band-ink,\\n\\.wordmark,\\n\\.signoff']) {
     const v = vars(sel);
     for (const t of ['--text', '--text-strong', '--text-dim', '--text-faint']) assert.ok(ratio(v[t], v['--band-bg']) >= 4.5, sel + t);
   }
   const frame = vars('\\.mock');
   for (const t of ['--gh-fg', '--gh-muted', '--gh-success', '--gh-attention', '--gh-danger']) assert.ok(ratio(frame[t], frame['--gh-bg']) >= 4.5, t);
-  const dark = vars('\\.answer-line');
-  for (const t of ['--gh-fg', '--gh-muted', '--gh-accent']) assert.ok(ratio(dark[t], vars('\\.band-ink,\\n\\.wordmark')['--band-bg']) >= 4.5, t);
+  const dark = vars('\\.answer-line,\\n\\.panel-line');
+  for (const t of ['--gh-fg', '--gh-muted', '--gh-accent']) assert.ok(ratio(dark[t], vars('\\.band-ink,\\n\\.wordmark,\\n\\.signoff')['--band-bg']) >= 4.5, t);
 });
 
 test('wordmark: the whole word in beige on black, sliced once by a thin gap in the background colour', () => {
-  assert.match(belowHero(), /<p class="wordmark" aria-hidden="true">batsy<\/p>\s*$/);
+  // Last comes the wordmark, then Kinjal's note.
+  assert.match(belowHero(), /<p class="wordmark" aria-hidden="true">batsy<\/p>\s*<p class="signoff">i built batsy because picking a repo to contribute to is mostly guessing\. you find out a project doesn't merge outsiders after you've done the work\. batsy tells you before\. - kinjal<\/p>\s*$/);
   const css = belowCss();
   const mark = css.match(/\.wordmark \{([^}]*font:[^}]*)\}/)[1];
   assert.match(mark, /color: var\(--text-strong\);/);
   assert.ok(!/overflow: hidden|height:/.test(mark), 'nothing cut off');
   assert.match(css, /\.wordmark::after \{[^}]*height: 6px;[^}]*background: var\(--band-bg\);/);
+});
+
+test('every answer: the list holds every headline in lib/verdict.js, once each', () => {
+  const { HEADLINES } = require('../lib/verdict.js');
+  const states = [...section('verdicts').matchAll(/data-verdict-line="(\w+)"/g)].map((m) => m[1]);
+  // Ordered by merge rate on the page, so compare as sets.
+  assert.deepEqual([...states].sort(), Object.keys(HEADLINES).sort());
+  assert.equal(JSON.stringify(demo().verdicts), JSON.stringify(Object.entries(HEADLINES).map(([state, headline]) => ({ state, headline }))));
+  // The cut-offs in the sentences are the ones in config.js.
+  const CFG = require('../config.js');
+  const pct = (x) => Math.round(x * 100);
+  const v = section('verdicts');
+  assert.match(v, new RegExp(`Between ${pct(CFG.openMergeRate - CFG.borderlineBand)} and ${pct(CFG.openMergeRate + CFG.borderlineBand)} in every 100`));
+  assert.match(v, new RegExp(`Between ${pct(CFG.selectiveMergeRate - CFG.borderlineBand)} and ${pct(CFG.selectiveMergeRate + CFG.borderlineBand)} in every 100`));
+  assert.match(v, new RegExp(`Fewer than ${pct(CFG.selectiveMergeRate - CFG.borderlineBand)} in every 100`));
+  assert.match(v, new RegExp(`${CFG.earlyReadMin} to ${CFG.minOutsidePrs - 1} outside PRs`));
+  assert.match(v, new RegExp(`No outside PR merged in ${CFG.quietDays} days`));
+});
+
+test('issue checks: same order and marks as the extension', () => {
+  const badge = fs.readFileSync(path.join(__dirname, '..', 'ui/badge.js'), 'utf8');
+  const glyphs = Function(`return ${badge.match(/const ISSUE_GLYPHS = (\{[^}]*\})/)[1]}`)();
+  const rows = [...section('answers').matchAll(/<li data-level="(\w+)"><span class="b-glyph" aria-hidden="true">([^<]+)<\/span>/g)];
+  assert.deepEqual(rows.map((m) => m[1]), ['1', '2', '3', 'own', '4', '5', '6', '7']);
+  for (const [, level, glyph] of rows) assert.equal(glyph, glyphs[level], level);
+});
+
+test('panel lines: every labelled row exists in the godot panel', () => {
+  const godot = demo().examples.find((e) => e.id === 'godot').verdict;
+  const labels = [...section('panel').matchAll(/data-label="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(labels.length, 7);
+  for (const l of labels) assert.ok(l === 'Next step' || godot.answers.some((a) => a.label === l), l);
+});
+
+test('quotes and nav: public comments with no names, a plain star link', () => {
+  const q = section('quotes');
+  assert.equal((q.match(/<figure class="quote">/g) || []).length, 3);
+  assert.equal((q.match(/>public comment</g) || []).length, 3);
+  assert.ok(!/<img|@\w/.test(q));
+  assert.match(page(), /<li class="nav-optional"><a href="https:\/\/github\.com\/KinjalGoswami68\/batsy" target="_blank" rel="noopener"><span class="star" aria-hidden="true">★<\/span> Star on GitHub/);
+  // No live star count: nothing on the page calls GitHub's API.
+  assert.ok(!/api\.github\.com/.test(page() + read('js/site.js') + read('js/demo.js')));
 });
 
 test('install: the Edge column tells Chrome users where to go', () => {

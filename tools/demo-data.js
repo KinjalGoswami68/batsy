@@ -10,7 +10,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const CFG = require('../config.js');
 const { summarizePrs, searchDates, summarizeSearches } = require('../lib/prs.js');
-const { computeVerdict } = require('../lib/verdict.js');
+const { computeVerdict, HEADLINES } = require('../lib/verdict.js');
 const { extractIssueFacts, addSearchResults, issueStatus } = require('../lib/claims.js');
 const { prFacts, trackerLine } = require('../lib/mypr.js');
 
@@ -85,6 +85,9 @@ function build() {
       },
       { id: 'my-pr', kind: 'pull', owner: 'huggingface', repo: 'peft', captured: fixture('peft-pr-4323').fetched_at, line: myPrLine() },
     ],
+    // Every headline the extension can show, in its own words, for the
+    // "Every answer" list.
+    verdicts: Object.entries(HEADLINES).map(([state, headline]) => ({ state, headline })),
   };
 }
 

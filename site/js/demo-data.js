@@ -272,5 +272,79 @@ window.BATSY_DEMO = {
         ]
       }
     }
+  ],
+  "verdicts": [
+    {
+      "state": "open",
+      "headline": "Open to outside PRs"
+    },
+    {
+      "state": "selective",
+      "headline": "Selective about outside PRs"
+    },
+    {
+      "state": "hard",
+      "headline": "Hard to get a PR merged here"
+    },
+    {
+      "state": "aboutHalf",
+      "headline": "About half of outside PRs get merged"
+    },
+    {
+      "state": "aboutFifth",
+      "headline": "About 1 in 5 outside PRs get merged"
+    },
+    {
+      "state": "slow",
+      "headline": "Slow to review"
+    },
+    {
+      "state": "quiet",
+      "headline": "Quiet lately"
+    },
+    {
+      "state": "archived",
+      "headline": "Archived. PRs can't be merged."
+    },
+    {
+      "state": "locked",
+      "headline": "Closed to outside PRs. Only collaborators can open them."
+    },
+    {
+      "state": "notLately",
+      "headline": "Open in the past, not lately"
+    },
+    {
+      "state": "earlyOpen",
+      "headline": "Mostly merged so far"
+    },
+    {
+      "state": "earlyHard",
+      "headline": "None merged so far"
+    },
+    {
+      "state": "earlyMixed",
+      "headline": "Mixed results so far"
+    },
+    {
+      "state": "few",
+      "headline": "Only a few outside PRs so far"
+    },
+    {
+      "state": "noneYet",
+      "headline": "No outside PRs here yet"
+    },
+    {
+      "state": "stale",
+      "headline": "No recent outside PRs"
+    },
+    {
+      "state": "partial",
+      "headline": "Only part of the data loaded"
+    },
+    {
+      "state": "pendingFacts",
+      "headline": "Not judged yet"
+    }
   ]
 };
