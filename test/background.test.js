@@ -912,3 +912,35 @@ test('spread: a capped window is also read from its oldest end; a failed extra s
   await off.send(ask);
   assert.deepEqual([...off.calls], [PANDAS, W1, W2, WAITING, TEAM]);
 });
+
+test('Firefox MV3: manifest background.scripts loads without importScripts', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
+  assert.ok(Array.isArray(manifest.background.scripts) && manifest.background.scripts.length > 0);
+  assert.equal(manifest.background.service_worker, 'background.js');
+  assert.ok(manifest.browser_specific_settings && manifest.browser_specific_settings.gecko && manifest.browser_specific_settings.gecko.id);
+  assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions, { required: ['none'] });
+
+  let listener = null;
+  const ctx = {
+    URL, URLSearchParams, Date, Math, Set, Map, JSON, Number, Object, Array, String, RegExp, Error, Promise,
+    AbortController, setTimeout, clearTimeout, fetch: async () => { throw new Error('no network'); },
+    chrome: {
+      storage: { local: { get: async () => ({}), set: async () => {}, remove: async () => {} } },
+      runtime: {
+        id: 'batsy-firefox-test',
+        getURL: (p) => `moz-extension://test/${p}`,
+        onMessage: { addListener: (fn) => { listener = fn; } },
+        onStartup: { addListener: () => {} },
+        onInstalled: { addListener: () => {} },
+      },
+    },
+  };
+  ctx.globalThis = ctx;
+  vm.createContext(ctx);
+  for (const file of manifest.background.scripts) {
+    vm.runInContext(fs.readFileSync(path.join(ROOT, file), 'utf8'), ctx, { filename: file });
+  }
+  assert.equal(typeof listener, 'function');
+  assert.equal(typeof ctx.getIssueStatus, 'function');
+  assert.equal(typeof ctx.getPrStatus, 'function');
+});

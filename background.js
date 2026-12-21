@@ -2,7 +2,9 @@
 // It owns the cache and the rate-limit count. Chrome stops this worker after
 // ~30 s idle and wipes its variables, so anything that must last goes in
 // chrome.storage.local, never in a global.
-importScripts('config.js', 'lib/url.js', 'lib/prs.js', 'lib/verdict.js', 'lib/claims.js', 'lib/mypr.js');
+if (typeof importScripts === 'function') {
+  importScripts('config.js', 'lib/url.js', 'lib/prs.js', 'lib/verdict.js', 'lib/claims.js', 'lib/mypr.js');
+}
 // issue.js (the issue-page lookup) is loaded at the end, once the helpers it uses exist.
 
 const CFG = PREFLIGHT_CONFIG;
@@ -468,4 +470,6 @@ async function pruneCache() {
 chrome.runtime.onStartup.addListener(pruneCache);
 chrome.runtime.onInstalled.addListener(pruneCache);
 
-importScripts('issue.js', 'pr.js');
+if (typeof importScripts === 'function') {
+  importScripts('issue.js', 'pr.js');
+}

@@ -32,6 +32,15 @@ batsy isn't in the Chrome Web Store yet. To install it:
 3. Click "Load unpacked" and choose the unzipped folder.
 4. Open any public repo on GitHub, for example https://github.com/pandas-dev/pandas.
 
+### Firefox
+
+batsy isn't on addons.mozilla.org yet. To load it temporarily:
+
+1. Download the zip from the [latest release](https://github.com/KinjalGoswami68/batsy/releases/latest) and unzip it.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click "Load Temporary Add-on..." and select `manifest.json` from the unzipped folder.
+4. Open any public repo on GitHub, for example https://github.com/pandas-dev/pandas.
+
 ## What you'll see
 
 ### On a repo, its issues list, or an issue
