@@ -73,9 +73,8 @@
       <section class="band band-ink" id="demo" aria-labelledby="demo-title">
         <div class="grid">
           <header class="head">
-            <p class="kicker">01 / Before and after</p>
-            <h2 class="big" id="demo-title">Stop guessing which repos merge outsiders.</h2>
-            <p class="dek">The same godot page, without batsy and with it.</p>
+            <h2 class="big" id="demo-title">You fix a bug, open a pull request, and nobody ever looks at it.</h2>
+            <p class="intro">Some projects merge work from new people in a few days. Others leave it open for months, or only merge work from their own team. The repo page looks the same either way. batsy adds one line that tells you which kind it is.</p>
           </header>
           <figure class="shot shot-before">
             <figcaption class="shot-label">Without batsy</figcaption>
@@ -91,13 +90,11 @@
         </div>
       </section>
 
-      <!-- ============ What the panel tells you ============ -->
-      <section class="band band-ink" id="panel" aria-labelledby="panel-title">
+      <!-- ============ On a repo ============ -->
+      <section class="band band-ink" id="repo" aria-labelledby="repo-title">
         <div class="grid">
           <header class="head">
-            <p class="kicker">02 / What the panel tells you</p>
-            <h2 class="big" id="panel-title">Click the line, get the reasons.</h2>
-            <p class="dek">Each line answers one question, in plain words.</p>
+            <h2 class="big" id="repo-title">What you'll see on a repo</h2>
           </header>
           <div class="panel-notes">
             <div class="pair"><p class="say">The short answer, based on what happened to recent outside PRs.</p><div class="said panel-line" data-panel-line="godot" data-label="Worth your time?"></div></div>
@@ -110,26 +107,25 @@
             <div class="pair"><p class="say">One thing to do now.</p><div class="said panel-line" data-panel-line="godot" data-label="Next step"></div></div>
           </div>
           <p class="caption pages-caption">The godot panel from above. <span data-when="godot"></span></p>
-        </div>
-      </section>
-
-      <!-- ============ Three pages, three answers ============ -->
-      <section class="band band-ink" id="answers" aria-labelledby="answers-title">
-        <div class="grid">
-          <header class="head">
-            <p class="kicker">03 / Three pages</p>
-            <h2 class="big" id="answers-title">Three pages, three answers.</h2>
-            <p class="dek">A repo, an issue, and your own pull request.</p>
-          </header>
-          <ol class="pages">
-            <li>
-              <h3 class="page-kind"><span class="num" aria-hidden="true">1</span>On a repo</h3>
+          <div class="pages">
+            <div>
               <div class="pair"><p class="say">Most outside PRs here got merged.</p><div class="said"><div class="answer-line" data-line="apap"></div><p class="when" data-when="apap"></p></div></div>
               <div class="pair"><p class="say">Close to the line, so batsy doesn't pick a side.</p><div class="said"><div class="answer-line" data-line="peft"></div><p class="when" data-when="peft"></p></div></div>
               <div class="pair"><p class="say">Outside PRs rarely get merged here.</p><div class="said"><div class="answer-line" data-line="fastapi"></div><p class="when" data-when="fastapi"></p></div></div>
-            </li>
-            <li>
-              <h3 class="page-kind"><span class="num" aria-hidden="true">2</span>On an issue</h3>
+            </div>
+          </div>
+          <p class="caption pages-caption">Counts from public GitHub data.</p>
+        </div>
+      </section>
+
+      <!-- ============ On an issue ============ -->
+      <section class="band band-ink" id="issue" aria-labelledby="issue-title">
+        <div class="grid">
+          <header class="head">
+            <h2 class="big" id="issue-title">What you'll see on an issue</h2>
+          </header>
+          <div class="pages">
+            <div>
               <div class="pair"><p class="say">Someone already opened a PR for it, so you don't do the same work twice.</p><div class="said"><div class="answer-line" data-line="apap-248"></div><p class="when" data-when="apap-248"></p></div></div>
               <div class="pair"><p class="say">batsy checks these in order and shows the first one that applies.</p>
                 <ul class="said answer-line checks">
@@ -143,9 +139,20 @@
                   <li data-level="7"><span class="b-glyph" aria-hidden="true">✓</span>Looks free. Comment before you start.</li>
                 </ul>
               </div>
-            </li>
-            <li>
-              <h3 class="page-kind"><span class="num" aria-hidden="true">3</span>On your own PR</h3>
+            </div>
+          </div>
+          <p class="caption pages-caption">Counts from public GitHub data.</p>
+        </div>
+      </section>
+
+      <!-- ============ On your own pull request ============ -->
+      <section class="band band-ink" id="mypr" aria-labelledby="mypr-title">
+        <div class="grid">
+          <header class="head">
+            <h2 class="big" id="mypr-title">What you'll see on your own pull request</h2>
+          </header>
+          <div class="pages">
+            <div>
               <div class="pair"><p class="say">How long you've waited, next to how long merged PRs here took.</p><div class="said"><div class="answer-line" data-line="my-pr"></div><p class="when" data-when="my-pr"></p></div></div>
               <div class="pair"><p class="say">What batsy can tell you while you wait:</p>
                 <ul class="said states">
@@ -164,20 +171,17 @@
                   <li><strong>Nothing merged here:</strong> ask whether it's wanted before doing more work.</li>
                 </ul>
               </div>
-              <p class="maintainers">On the repo's team? On a PR, batsy shows public counts about its author: earlier PRs here, how many were merged, and PRs they opened across GitHub in the last 7 days. No labels, no scores.</p>
-            </li>
-          </ol>
+            </div>
+          </div>
           <p class="caption pages-caption">Counts from public GitHub data.</p>
         </div>
       </section>
 
-      <!-- ============ Every answer batsy gives ============ -->
+      <!-- ============ What each verdict means ============ -->
       <section class="band band-ink" id="verdicts" aria-labelledby="verdicts-title">
         <div class="grid">
           <header class="head">
-            <p class="kicker">04 / Every answer batsy gives</p>
-            <h2 class="big" id="verdicts-title">Every answer batsy can give.</h2>
-            <p class="dek">The exact words you'll see on GitHub.</p>
+            <h2 class="big" id="verdicts-title">What each verdict means</h2>
           </header>
           <ul class="verdicts">
             <li data-verdict="open"><div class="answer-line" data-verdict-line="open"></div><p class="say">Clearly more than half of the outside PRs batsy checked were merged.</p></li>
@@ -206,9 +210,7 @@
       <section class="band band-ink" id="how" aria-labelledby="how-title">
         <div class="grid">
           <header class="head">
-            <p class="kicker">05 / How it works</p>
             <h2 class="big" id="how-title">How batsy gets its answers.</h2>
-            <p class="dek">Four steps, all in your browser.</p>
           </header>
           <ol class="steps how">
             <li><h3>Public data</h3><p>batsy reads GitHub's public API: the repo, and pull requests opened 30 to 120 days ago.</p></li>
@@ -223,7 +225,6 @@
       <section class="band band-ink" id="accuracy" aria-labelledby="accuracy-title">
         <div class="grid">
           <header class="head">
-            <p class="kicker">06 / Accuracy</p>
             <h2 class="sr-only" id="accuracy-title">Accuracy</h2>
           </header>
           <p class="huge">97.9%</p>
@@ -238,9 +239,7 @@
       <section class="band band-ink" id="install" aria-labelledby="install-title">
         <div class="grid">
           <header class="head">
-            <p class="kicker">07 / Install</p>
             <h2 class="big" id="install-title">Two ways to install.</h2>
-            <p class="dek">Edge has a store page. On Chrome you load the folder yourself.</p>
           </header>
           <div class="install-col install-edge">
             <h3 class="install-for">On Microsoft Edge</h3>
@@ -290,23 +289,6 @@
         </div>
       </section>
 
-      <!-- ============ Privacy ============ -->
-      <section class="band band-ink" id="privacy" aria-labelledby="privacy-title">
-        <div class="grid">
-          <header class="head">
-            <p class="kicker">08 / Privacy</p>
-            <h2 class="big" id="privacy-title">No server. The extension tracks nothing.</h2>
-            <p class="dek">It reads public GitHub data and keeps it on your computer.</p>
-          </header>
-          <ul class="privacy">
-            <li><strong>No account, no token.</strong> It works once it's installed.</li>
-            <li><strong>Only GitHub's public API.</strong> No cookies, no login.</li>
-            <li><strong>Results stay on your computer,</strong> in your browser.</li>
-            <li><strong>No analytics, no tracking in the extension.</strong> This website counts visits with Cloudflare Web Analytics, which uses no cookies and doesn't identify you. Read the full <a href="https://github.com/KinjalGoswami68/batsy/blob/main/PRIVACY.md">privacy policy</a>.</li>
-          </ul>
-        </div>
-      </section>
-
       <p class="wordmark" aria-hidden="true">batsy</p>
     </main>
 
@@ -315,11 +297,11 @@
         <div>
           <p class="footer-bat" aria-hidden="true">\(oo)/</p>
           <p class="footer-note">batsy is free and open source. It is not affiliated with GitHub.</p>
+          <p class="footer-note footer-privacy" id="privacy"><a href="https://github.com/KinjalGoswami68/batsy/blob/main/PRIVACY.md">Privacy policy</a>. No account, no server, no tracking in the extension. This site counts visits without cookies.</p>
         </div>
         <ul class="footer-links" aria-label="More">
           <li><a href="https://github.com/KinjalGoswami68/batsy">GitHub</a></li>
           <li><a href="https://github.com/KinjalGoswami68/batsy/releases">Releases</a></li>
-          <li><a href="https://github.com/KinjalGoswami68/batsy/blob/main/PRIVACY.md">Privacy policy</a></li>
           <li><a href="stats.html">Stats</a></li>
           <li><a href="https://github.com/KinjalGoswami68/batsy/blob/main/LICENSE">MIT licence</a></li>
         </ul>

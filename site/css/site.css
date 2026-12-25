@@ -836,19 +836,13 @@ main {
   }
 }
 
-.kicker {
-  margin: 0 0 18px;
-  font: 600 0.74rem/1 var(--mono);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-
-/* One italic line under each heading. */
-.dek {
-  margin: 18px 0 0;
-  font: italic 400 clamp(1.1rem, 1.7vw, 1.45rem) / 1.35 var(--serif);
-  color: var(--text-strong);
+/* The plain paragraph under the first heading. */
+.intro {
+  margin: 22px 0 0;
+  max-width: 60ch;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--text);
 }
 
 .big {
@@ -917,38 +911,16 @@ main {
   }
 }
 
-/* Three pages: a numbered list on the left, batsy's real lines large on the right. */
+/* The examples on each page: the note on the left, batsy's real lines large on the right. */
 .pages {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.pages > li {
+.pages > div {
   padding: 28px 0 8px;
   border-top: 1px solid var(--line-strong);
-}
-
-.num {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 2.1em;
-  height: 2.1em;
-  font: 500 0.95rem/1 var(--mono);
-  color: var(--text-strong);
-  border: 1px solid var(--ring);
-  border-radius: 50%;
-}
-
-.page-kind {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 0 0 8px;
-  font: 700 clamp(1.3rem, 2.2vw, 1.8rem) / 1.1 var(--serif);
-  font-style: normal;
-  color: var(--text-strong);
 }
 
 .pair {
@@ -972,7 +944,6 @@ main {
 @media (min-width: 900px) {
   .say {
     grid-column: 1 / span 4;
-    padding-left: calc(2.1rem + 14px);
   }
 
   .said {
@@ -1201,52 +1172,9 @@ main {
   color: var(--text-dim);
 }
 
-/* Privacy: four short columns split by hairlines. */
-.privacy {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.privacy li {
-  padding: 18px 0;
-  font-size: 0.98rem;
-  border-top: 1px solid var(--line-strong);
-}
-
-.privacy strong {
-  display: block;
-  margin-bottom: 6px;
-  color: var(--text-strong);
-}
-
-@media (min-width: 900px) {
-  .privacy {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .privacy li {
-    padding: 4px var(--colgap) 4px;
-    border-top: 0;
-    border-left: 1px solid var(--line-strong);
-  }
-
-  .privacy li:first-child {
-    padding-left: 0;
-    border-left: 0;
-  }
-}
-
 /* What the panel tells you: the note on the left, the real line on the right. */
 .panel-notes .pair {
   border-top: 1px solid var(--line-strong);
-}
-
-@media (min-width: 900px) {
-  .panel-notes .say {
-    padding-left: 0;
-  }
 }
 
 .panel-line .b-panel {
@@ -1310,18 +1238,6 @@ main {
 
 .states strong {
   color: var(--text-strong);
-}
-
-.maintainers {
-  margin: 8px 0 18px;
-  color: var(--text-dim);
-}
-
-@media (min-width: 900px) {
-  .maintainers {
-    padding-left: calc(2.1rem + 14px);
-    max-width: 60ch;
-  }
 }
 
 /* Every answer: the headline as batsy draws it, a plain sentence beside it. */
@@ -1435,6 +1351,14 @@ main {
   margin: 0;
   max-width: 46ch;
   font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.footer-privacy {
+  margin-top: 10px;
+}
+
+.footer-privacy a {
   color: var(--text-dim);
 }
 

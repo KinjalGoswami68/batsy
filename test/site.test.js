@@ -124,17 +124,12 @@ test('/in, /x and /ig serve the home page, and its links work from there', () =>
   }
 });
 
-test('privacy wording: the extension tracks nothing; the website counts visits without cookies', () => {
-  const privacy = read('index.html').match(/<section class="band[^"]*" id="privacy"[\s\S]*?<\/section>/)[0];
-  assert.ok(!/No analytics, no tracking\.</.test(privacy), 'the old blanket claim is gone');
-  assert.match(privacy, /No analytics, no tracking in the extension\./);
-  assert.match(privacy, /counts visits with Cloudflare Web Analytics, which uses no cookies and doesn't identify you/);
-  const policy = fs.readFileSync(path.join(__dirname, '..', 'PRIVACY.md'), 'utf8');
-  const site = policy.match(/## The website\r?\n([\s\S]*?)\r?\n## /)[1];
-  assert.match(site, /Cloudflare Web Analytics/);
-  assert.match(site, /no cookies/);
-  assert.match(site, /doesn't identify you/);
-  assert.match(site, /The extension itself sends nothing to Cloudflare/);
+test('privacy: one line in the footer, next to the policy link; the nav points at it', () => {
+  const html = read('index.html');
+  assert.ok(!/<section[^>]*id="privacy"/.test(html), 'no privacy section');
+  const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];
+  assert.match(footer, /<p class="footer-note footer-privacy" id="privacy"><a href="https:\/\/github\.com\/KinjalGoswami68\/batsy\/blob\/main\/PRIVACY\.md">Privacy policy<\/a>\. No account, no server, no tracking in the extension\. This site counts visits without cookies\.<\/p>/);
+  assert.match(html, /<a href="#privacy" data-flock>Privacy<\/a>/);
 });
 
 test('every local file a page refers to exists', () => {
@@ -245,18 +240,29 @@ const demo = () => {
   return sandbox.window.BATSY_DEMO;
 };
 
-const SECTIONS = ['demo', 'panel', 'answers', 'verdicts', 'how', 'accuracy', 'install', 'privacy'];
+const SECTIONS = ['demo', 'repo', 'issue', 'mypr', 'verdicts', 'how', 'accuracy', 'install'];
+const HEADINGS = {
+  demo: 'You fix a bug, open a pull request, and nobody ever looks at it.',
+  repo: "What you'll see on a repo",
+  issue: "What you'll see on an issue",
+  mypr: "What you'll see on your own pull request",
+  verdicts: 'What each verdict means',
+  how: 'How batsy gets its answers.',
+  install: 'Two ways to install.',
+};
 
 test('below the hero: eight sections in order, with their headings', () => {
   const ids = [...belowHero().matchAll(/<section class="band[^"]*" id="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(ids, SECTIONS);
-  assert.match(section('panel'), />Click the line, get the reasons.</);
-  assert.match(section('verdicts'), />Every answer batsy can give.</);
-  assert.match(section('how'), />How batsy gets its answers.</);
-  assert.match(section('install'), />Two ways to install.</);
-  assert.match(section('demo'), />Stop guessing which repos merge outsiders\.</);
-  assert.match(section('answers'), />Three pages, three answers\.</);
-  for (const kind of ['On a repo', 'On an issue', 'On your own PR']) assert.match(section('answers'), new RegExp(`>${kind}<`));
+  for (const [id, h] of Object.entries(HEADINGS)) assert.ok(section(id).includes(`<h2 class="big" id="${id}-title">${h}</h2>`), id);
+  // The first heading has a plain paragraph under it, before the two frames.
+  assert.match(section('demo'), /<\/h2>\s*<p class="intro">Some projects merge work from new people in a few days\. Others leave it open for months, or only merge work from their own team\. The repo page looks the same either way\. batsy adds one line that tells you which kind it is\.<\/p>\s*<\/header>/);
+  assert.deepEqual([...section('demo').matchAll(/<figcaption class="shot-label">([^<]+)</g)].map((m) => m[1]), ['Without batsy', 'With batsy']);
+  // On a repo: the panel walk-through first, then the three verdict lines.
+  assert.ok(section('repo').indexOf('class="panel-notes"') < section('repo').indexOf('data-line="apap"'));
+  for (const l of ['apap', 'peft', 'fastapi']) assert.match(section('repo'), new RegExp(`data-line="${l}"`));
+  assert.match(section('issue'), /data-line="apap-248"/);
+  assert.match(section('mypr'), /data-line="my-pr"/);
   // The hero is untouched and still comes first.
   assert.ok(page().indexOf('<section id="hero"') < page().indexOf('id="demo"'));
 });
@@ -300,7 +306,7 @@ test('examples: only repos that matched in the audit, each with its real capture
   for (const m of belowHero().matchAll(/data-(?:line|example|when)="([^"]+)"/g)) assert.ok(ids.includes(m[1]), m[1]);
   for (const id of ['godot', 'apap', 'peft', 'fastapi', 'apap-248', 'my-pr']) assert.match(belowHero(), new RegExp(`data-when="${id}"`), id);
   assert.match(section('demo'), /Counts from public GitHub data\./);
-  assert.match(section('answers'), /Counts from public GitHub data\./);
+  for (const id of ['repo', 'issue', 'mypr']) assert.match(section(id), /Counts from public GitHub data\./, id);
   // The lines are batsy's own wording.
   const byId = Object.fromEntries(data.examples.map((e) => [e.id, e]));
   assert.equal(byId.apap.verdict.state, 'open');
@@ -328,15 +334,10 @@ test('hero: no pop-up cards and no empty scroll space after them', () => {
   assert.ok(!/\.card|STEPS/.test(read('js/hero.js')));
 });
 
-test('labels: a numbered grey label above every heading, and an italic line under it', () => {
-  SECTIONS.forEach((id, i) => {
-    const n = String(i + 1).padStart(2, '0');
-    assert.match(section(id), new RegExp(`<p class="kicker">${n} / [^<]+<\\/p>\\s*<h2`), id);
-    // Accuracy keeps its huge number instead of a line under the heading.
-    if (id !== 'accuracy') assert.match(section(id), /<\/h2>\s*<p class="dek">[^<]+<\/p>\s*<\/header>/, id);
-  });
-  assert.match(read('css/site.css'), /\.dek \{[^}]*font: italic/);
-  assert.match(read('css/site.css'), /\.kicker \{[^}]*color: var\(--text-dim\);/);
+test('below the hero: no numbered labels, no italic lines under headings, no maintainer line', () => {
+  const html = belowHero();
+  assert.ok(!/class="kicker"|class="dek"|class="maintainers"|On the repo's team/.test(html));
+  assert.ok(!/\.kicker \{|\.dek \{|\.maintainers \{|\.privacy \{/.test(read('css/site.css')));
 });
 
 // The CSS for everything below the hero: the frames, batsy's lines and the sections.
@@ -409,14 +410,14 @@ test('every answer: the list holds every headline in lib/verdict.js, once each',
 test('issue checks: same order and marks as the extension', () => {
   const badge = fs.readFileSync(path.join(__dirname, '..', 'ui/badge.js'), 'utf8');
   const glyphs = Function(`return ${badge.match(/const ISSUE_GLYPHS = (\{[^}]*\})/)[1]}`)();
-  const rows = [...section('answers').matchAll(/<li data-level="(\w+)"><span class="b-glyph" aria-hidden="true">([^<]+)<\/span>/g)];
+  const rows = [...section('issue').matchAll(/<li data-level="(\w+)"><span class="b-glyph" aria-hidden="true">([^<]+)<\/span>/g)];
   assert.deepEqual(rows.map((m) => m[1]), ['1', '2', '3', 'own', '4', '5', '6', '7']);
   for (const [, level, glyph] of rows) assert.equal(glyph, glyphs[level], level);
 });
 
 test('panel lines: every labelled row exists in the godot panel', () => {
   const godot = demo().examples.find((e) => e.id === 'godot').verdict;
-  const labels = [...section('panel').matchAll(/data-label="([^"]+)"/g)].map((m) => m[1]);
+  const labels = [...section('repo').matchAll(/data-label="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(labels.length, 7);
   for (const l of labels) assert.ok(l === 'Next step' || godot.answers.some((a) => a.label === l), l);
 });
