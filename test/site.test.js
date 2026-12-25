@@ -152,8 +152,10 @@ test('every local file a page refers to exists', () => {
 test('the hero has only the rotating bat: no smoke, sky bats, REC, corner marks or old ASCII bat', () => {
   const html = read('index.html');
   for (const gone of ['data-smoke', 'data-sky', 'data-rec', 'class="marks"', 'data-emblem', 'chrome-bat', 'nv-grain', 'id="bg"']) assert.ok(!html.includes(gone), gone);
-  assert.match(html, /<canvas id="lines" aria-hidden="true"><\/canvas>/);
-  for (const f of ['bat', 'line-ripple', 'goo-button']) assert.ok(html.includes(`src="js/gl/${f}.js"`), f);
+  for (const f of ['bat', 'goo-button']) assert.ok(html.includes(`src="js/gl/${f}.js"`), f);
+  // No line field behind the hero: the plain near-black of the page.
+  assert.ok(!fs.existsSync(path.join(__dirname, '..', 'site', 'js', 'gl', 'line-ripple.js')));
+  assert.ok(!/line-ripple|LineRipple|id="lines"|#lines/.test(html + read('js/hero.js') + read('css/hero.css')));
   // The liquid chrome background is gone; the bat lives on in bat.js.
   assert.ok(!fs.existsSync(path.join(__dirname, '..', 'site', 'js', 'gl', 'liquid-chrome.js')));
   assert.ok(!/liquid-chrome|LiquidChrome/.test(html + read('js/hero.js')));
@@ -180,7 +182,7 @@ test('morph line: decoration hidden from screen readers, exactly the five verdic
   assert.equal((css.match(/animation-delay: [\d.]+s/g) || []).join(), 'animation-delay: 2.4s,animation-delay: 4.8s,animation-delay: 7.2s,animation-delay: 9.6s');
 });
 
-test('hero motion: paused off screen, still with reduced motion, plain pill on phones and without WebGL', () => {
+test('hero motion: paused off screen, still with reduced motion, plain pill only without motion or WebGL', () => {
   const css = read('css/hero.css');
   const js = read('js/hero.js');
   assert.match(js, /new IntersectionObserver/);
@@ -189,40 +191,39 @@ test('hero motion: paused off screen, still with reduced motion, plain pill on p
   assert.match(css, /#hero\.is-off \.morph-words span \{ animation-play-state: paused; \}/);
   const reduced = css.match(/@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n\}/)[1];
   assert.match(reduced, /animation: none;/);
-  // The goo only runs with motion allowed, a mouse and a wide screen; otherwise the CSS pill stays.
-  assert.match(js, /if \(!reduce && !phone && typeof GooButton === 'function'\)/);
-  assert.match(js, /matchMedia\('\(max-width: 700px\), \(hover: none\)'\)/);
+  // The goo runs wherever motion is allowed and WebGL works, phones included; otherwise the CSS pill.
+  assert.match(js, /if \(!reduce && typeof GooButton === 'function'\)/);
+  assert.match(js, /var touch = window\.matchMedia\('\(hover: none\)'\)\.matches;/);
+  assert.match(js, /GooButton\(cta, document\.getElementById\('goo'\), \{ touch: touch \}\)/);
+  // Too slow even at its lowest resolution: the goo gives up and the plain pill comes back.
+  assert.match(js, /if \(goo && goo\.frame\(now\) === false\) \{ goo = null; hero\.classList\.remove\('goo-on'\);/);
   assert.match(css, /#hero \.cta \{[^}]*color: var\(--ink\);\s+background: var\(--beige\);/);
   assert.match(css, /#goo \{ display: none;/);
   assert.match(css, /#hero\.goo-on #goo \{ display: block; \}/);
-  // Reduced motion: the lines are drawn once and never animated.
-  assert.match(js, /if \(field && !reduce && fade > 0\) field\.frame\(now\);/);
-  // Phones: fewer lines, and the hero never scrolls sideways.
-  assert.match(read('js/gl/line-ripple.js'), /const gap = opts && opts\.phone \? 60 : 44;/);
+  // The goo's canvas reaches past the button, but the hero never scrolls sideways.
   assert.match(css, /overflow-x: clip;/);
-  // A finger scrolls the page; it never drives the lines or the goo.
-  for (const f of ['js/gl/line-ripple.js', 'js/gl/goo-button.js']) assert.match(read(f), /if \(e\.pointerType === 'touch'\) return;/, f);
+});
+
+test('goo on touch screens: follows a finger without blocking scroll, plays on its own, steps down when slow', () => {
+  const goo = read('js/gl/goo-button.js');
+  // Passive touch listeners only: the page keeps scrolling, and the tap still follows the link.
+  for (const ev of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) assert.match(goo, new RegExp(`addEventListener\\('${ev}', \\w+, \\{ passive: true \\}\\)`), ev);
+  assert.ok(!/preventDefault|touch-action/.test(goo + read('css/hero.css')));
+  // It lets go a moment after the finger lifts.
+  assert.match(goo, /now - ptr\.upAt > 450/);
+  // The unseen pointer comes by only on touch screens, and a finger takes over.
+  assert.match(goo, /if \(touch && !on\) \{ const v = visitor\(dt\);/);
+  // Slow moving frames: a quarter less resolution each time, never under 0.8 px per CSS px, then give up.
+  assert.match(goo, /if \(\+\+slowN > 45 && slowMs > 38\)/);
+  assert.match(goo, /if \(dpr \* res \* 0\.75 < 0\.8\) return false;/);
+  assert.match(goo, /gl\.uniform1f\(U\.uDpr, dpr \* res\)/);
 });
 
 test('the goo button is ours: no names, pointers or ghosts from the reference', () => {
-  for (const f of ['index.html', 'js/hero.js', 'js/gl/goo-button.js', 'js/gl/line-ripple.js', 'js/gl/bat.js', 'css/hero.css']) {
+  for (const f of ['index.html', 'js/hero.js', 'js/gl/goo-button.js', 'js/gl/bat.js', 'css/hero.css']) {
     assert.ok(!/venom|glove|ghost|originkit|framer|symbiote/i.test(read(f)), f);
   }
   assert.ok(!fs.existsSync(path.join(__dirname, '..', 'site', 'js', 'gl', 'venom.js')));
-});
-
-test('hero text stays readable over the lines (4.5:1 where a line crosses it)', () => {
-  const lum = (c) => { const l = c.map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; };
-  const hex = (h) => h.match(/\w\w/g).map((x) => parseInt(x, 16));
-  const [r, g, b, a] = read('js/gl/line-ripple.js').match(/const STROKE = 'rgba\((\d+), (\d+), (\d+), ([\d.]+)\)'/).slice(1).map(Number);
-  const bg = hex('0c0c0d');
-  const under = [r, g, b].map((c, i) => c * a + bg[i] * (1 - a));   // a line over the black
-  const css = read('css/hero.css');
-  for (const v of ['--mute', '--beige', '--paper']) {
-    const fg = hex(css.match(new RegExp(`${v}: #([0-9a-f]{6});`))[1]);
-    const ratio = (lum(fg) + 0.05) / (lum(under) + 0.05);
-    assert.ok(ratio >= 4.5, `${v}: ${ratio.toFixed(2)}`);
-  }
 });
 
 test('in-page links point at sections that exist', () => {
@@ -458,7 +459,7 @@ const allowedCss = (css) => {
 };
 
 test('home page: no red, blue or purple in the hero, the background, the nav or the page', () => {
-  for (const f of ['css/hero.css', 'js/gl/bat.js', 'js/gl/line-ripple.js', 'js/gl/goo-button.js', 'js/hero.js', 'index.html']) {
+  for (const f of ['css/hero.css', 'js/gl/bat.js', 'js/gl/goo-button.js', 'js/hero.js', 'index.html']) {
     for (const [txt, rgb] of coloursIn(read(f))) assert.ok(!tinted(rgb), `${f}: ${txt}`);
   }
   // site.css is shared with stats and 404. On the home page every palette variable

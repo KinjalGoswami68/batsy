@@ -1,4 +1,4 @@
-/* The hero: one centred column on black, beige text, over a field of faint lines.
+/* The hero: one centred column on the page's plain near-black, beige text.
    Top to bottom: the release pill, a small rotating bat, the headline, the morphing verdict
    words, the sub line, "Get batsy", a grey line of facts, and three short columns.
    Everything is scoped to #hero so the rest of the page keeps its own styles. */
@@ -19,10 +19,6 @@
   color: var(--paper);
   font-family: var(--body);
 }
-
-/* The lines sit behind the whole window while the hero is on screen; hero.js fades them out
-   as it scrolls away and stops drawing them once they're gone. */
-#lines { position: fixed; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 
 /* The top padding clears the 72px navigation bar. On a 1366 x 650 laptop the headline, the words
    and the button still fit on the first screen; the three columns may sit below it. */
@@ -122,7 +118,7 @@
   #hero .where li, #hero .where li:first-child { padding: 14px 0; border-left: 0; border-top: 1px solid var(--hairline); }
 }
 
-/* Reduced motion: one still word, no morph. (hero.js also keeps the lines still and the pill plain.) */
+/* Reduced motion: one still word, no morph. (hero.js also keeps the bat still and the pill plain.) */
 @media (prefers-reduced-motion: reduce) {
   #hero .morph-words { filter: none; }
   #hero .morph-words span + span { animation: none; }

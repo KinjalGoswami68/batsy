@@ -5,10 +5,13 @@
    The goo is one WebGL shader: the pill, the swelling and the strands are distance fields joined
    with a smooth minimum, so every join melts, lit like glossy lacquer. The strands are ropes of
    points (verlet) with heavy damping, so they move like something thick.
-   Usage: const goo = GooButton(button, canvas); goo.frame(nowMs) every animation frame,
-   goo.resize() when the layout changes. Returns null without WebGL: the button's own CSS pill
+   A finger works too. On touch screens (opts.touch) an unseen pointer also comes by on its own,
+   and the goo lowers its resolution when frames run slow, then gives up if they still do.
+   Usage: const goo = GooButton(button, canvas, { touch }); goo.frame(nowMs) every animation frame
+   (false means it gave up: show the plain pill), goo.resize() when the layout changes. Returns null without WebGL: the button's own CSS pill
    (beige, black label) is then all there is. The button stays a normal link throughout. */
-function GooButton(btn, cv) {
+function GooButton(btn, cv, opts) {
+  const touch = !!(opts && opts.touch);
   const gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: false, alpha: true });
   if (!gl) return null;
   const MS = 7, NP = 12, MSPK = 8;   // strands, points per strand, spikes (limits baked into the shader)
@@ -141,23 +144,55 @@ void main(){
   }
   const loopDiff = (a, b) => { let d = (b - a) % pill.P; if (d > pill.P / 2) d -= pill.P; if (d < -pill.P / 2) d += pill.P; return d; };
 
+  // Resolution as a share of the screen's. On touch screens it steps down by a quarter while moving
+  // frames average over 38 ms (never below 0.8 px per CSS px); still slow after that, it gives up.
+  let res = 1, slowMs = 16, slowN = 0;
   function resize() {
     dpr = Math.min(2, devicePixelRatio || 1);
     w = cv.clientWidth; h = cv.clientHeight;
-    cv.width = Math.max(1, Math.round(w * dpr)); cv.height = Math.max(1, Math.round(h * dpr));
+    cv.width = Math.max(1, Math.round(w * dpr * res)); cv.height = Math.max(1, Math.round(h * dpr * res));
     gl.viewport(0, 0, cv.width, cv.height);
     lastKey = '';
   }
 
-  // The mouse in canvas px. Touch never drives the goo: phones get the plain pill anyway.
-  const ptr = { x: -999, y: -999, present: false };
+  // The pointer in window px (made canvas px each frame, as the canvas scrolls with the page).
+  // A finger comes through passive touch events, which keep arriving while the page scrolls, so
+  // the goo follows the finger and the page still scrolls. It lets go a moment after the lift.
+  const ptr = { x: -999, y: -999, on: false, down: false, upAt: -1 };
   addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch') return;
-    const c = cv.getBoundingClientRect();
-    ptr.x = e.clientX - c.left; ptr.y = e.clientY - c.top;
-    ptr.present = ptr.x >= 0 && ptr.y >= 0 && ptr.x <= w && ptr.y <= h;
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true;
   }, { passive: true });
-  document.documentElement.addEventListener('mouseleave', () => { ptr.present = false; });
+  const finger = (e) => { const f = e.touches[0]; if (f) { ptr.x = f.clientX; ptr.y = f.clientY; ptr.on = ptr.down = true; } };
+  const lift = (e) => { if (!e.touches.length && ptr.down) { ptr.down = false; ptr.upAt = performance.now(); } };
+  addEventListener('touchstart', finger, { passive: true });
+  addEventListener('touchmove', finger, { passive: true });
+  addEventListener('touchend', lift, { passive: true });
+  addEventListener('touchcancel', lift, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { ptr.on = false; });
+
+  // Nobody hovers on a phone, so every few seconds an unseen pointer drifts in from above or below,
+  // the strands grab it, it pulls away and they let go. It only moves while frame() is called
+  // (the hero on screen), and a finger takes over at once. Times in seconds into each visit.
+  let visit = -1.5, from = null, to = null, away = null;
+  const ease = (k) => k * k * (3 - 2 * k);
+  const mix = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k });
+  function visitor(dt) {
+    visit += dt;
+    if (visit > 5) { visit = -2.5; from = null; }
+    if (visit < 0 || visit > 3.9) return null;
+    if (!from) {
+      const b = btn.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+      const side = Math.random() < 0.5 ? -1 : 1, up = Math.random() < 0.5 ? -1 : 1;
+      const inside = (x) => Math.max(12, Math.min(innerWidth - 12, x));
+      from = { x: inside(cx + side * (b.width / 2 + 150)), y: cy + up * 205 };
+      to = { x: inside(cx + side * (b.width * 0.3 + 30)), y: cy + up * (b.height / 2 + 60) };
+      away = { x: from.x, y: cy + up * 340 };
+    }
+    if (visit < 1.6) return mix(from, to, ease(visit / 1.6));
+    if (visit < 3.2) return { x: to.x + Math.sin(visit * 2.3) * 12, y: to.y + Math.cos(visit * 1.7) * 8 };
+    return mix(to, away, ease((visit - 3.2) / 0.7));
+  }
   btn.addEventListener('pointerdown', () => { pressed = true; });
   addEventListener('pointerup', () => { pressed = false; });
   btn.addEventListener('keydown', (e) => { if (e.key === 'Enter') pressed = true; });
@@ -205,7 +240,8 @@ void main(){
   let prev = -1, t0 = -1;
   function frame(now) {
     // dt capped at 1/30 s, the step the ropes were tuned for; 0 on the first frame
-    const dt = prev < 0 ? 0 : Math.min(0.033, (now - prev) / 1000);
+    const raw = prev < 0 ? 16 : now - prev;
+    const dt = prev < 0 ? 0 : Math.min(0.033, raw / 1000);
     prev = now;
     if (t0 < 0) t0 = now;
     if (!w || !h) return;
@@ -218,7 +254,12 @@ void main(){
     if (btn.style.transform !== transform) btn.style.transform = transform;
     measure();
 
-    const hand = { x: ptr.x, y: ptr.y }, present = ptr.present;
+    if (!ptr.down && ptr.upAt > 0 && now - ptr.upAt > 450) { ptr.on = false; ptr.upAt = -1; }
+    let px = ptr.x, py = ptr.y, on = ptr.on;
+    if (touch && !on) { const v = visitor(dt); if (v) { px = v.x; py = v.y; on = true; } }
+    else if (touch) { visit = -2.5; from = null; }
+    const c = cv.getBoundingClientRect(), hand = { x: px - c.left, y: py - c.top };
+    const present = on && hand.x >= 0 && hand.y >= 0 && hand.x <= w && hand.y <= h;
     near = nearest(hand.x, hand.y);
     const D = Math.max(0, near.dist), cx = pill.x + pill.w / 2;
     lean += ((present ? Math.max(-1, Math.min(1, (hand.x - cx) / (pill.w * 1.5))) : 0) - lean) * Math.min(1, dt * 4);
@@ -345,10 +386,18 @@ void main(){
     const still = mode === 'idle' && spikes.length === 0 && mr === 0;
     const key = still ? [w, h, pill.x, pill.y, pill.w, pill.h, lean.toFixed(3)].join('|') : '';
     if (still && key === lastKey) return;
+    if (touch && !still && raw < 250) {
+      slowMs += (raw - slowMs) * 0.08;
+      if (++slowN > 45 && slowMs > 38) {
+        slowN = 0; slowMs = 16;
+        if (dpr * res * 0.75 < 0.8) return false;
+        res *= 0.75; resize();
+      }
+    }
     lastKey = key;
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform1f(U.uDpr, dpr);
+    gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform1f(U.uDpr, dpr * res);
     gl.uniform4f(U.uPill, pill.x, pill.y, pill.w, pill.h);
     gl.uniform4fv(U.uPts, pts); gl.uniform4fv(U.uBox, box); gl.uniform1f(U.uCount, list.length);
     gl.uniform4fv(U.uSpk, spk); gl.uniform4fv(U.uSpkR, spkR);
